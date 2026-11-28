@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2f35" />
+  <title>Revive 26 — Renew. Rejoice. Reignite.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Raleway:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <style>
+    /* ══ RESET ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #0d2f35;
+      color: #fff;
+      overflow-x: hidden;
+      /* safe areas for notched phones */
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { -webkit-tap-highlight-color: transparent; }
+
+    /* ══ TOKENS ═════════════════════════════════════════ */
+    :root {
+      --teal-dark:    #0d2f35;
+      --teal:         #1a5f6b;
+      --teal-mid:     #2a7f8f;
+      --teal-light:   #4aa8b5;
+      --gold:         #f5a623;
+      --gold-light:   #ffd27f;
+      --cream:        #f5e9c8;
+      --glass:        rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.14);
+      --radius:       18px;
+    }
+
+    /* ══ SHARED HELPERS ══════════════════════════════════ */
+    .section {
+      padding: 64px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 6vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .section-divider {
+      width: 52px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--teal-light));
+      border-radius: 2px;
+      margin-bottom: 40px;
+    }
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* ══ NAVBAR ═════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      background: rgba(10,34,41,0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.3s;
+    }
+    .nav-left {
+      display: flex; align-items: center; gap: 10px;
+      flex: 1; min-width: 0;
+    }
+    .nav-logo {
+      height: 30px; object-fit: contain; flex-shrink: 0;
+    }
+    .nav-org-logos {
+      display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+    }
+    .nav-org-logos img { height: 26px; object-fit: contain; }
+    .nav-cta {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), #d07a00);
+      color: #111;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 50px;
+      text-decoration: none; white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+      touch-action: manipulation;
+    }
+    .nav-cta:active { transform: scale(0.96); }
+
+    /* ══ HERO ════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex; align-items: flex-start; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('Assets/background.png') center top / cover no-repeat;
+      filter: brightness(0.48) saturate(1.15);
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(13,47,53,0.60) 0%,
+        rgba(13,47,53,0.10) 50%,
+        rgba(13,47,53,0.75) 85%,
+        rgba(13,47,53,1.00) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Jesus — bottom-right, IN FRONT of content */
+    .hero-jesus {
+      display: block;
+      position: absolute;
+      bottom: 0; right: 0;
+      height: clamp(220px, 48vh, 300px);
+      object-fit: contain;
+      z-index: 10; /* above everything */
+      pointer-events: none;
+      filter: drop-shadow(-8px 0 32px rgba(13,47,53,0.7));
+    }
+    .glow-pulse {
+      display: block;
+      position: absolute; bottom: -40px; right: 3%;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.13) 0%, transparent 70%);
+      animation: glowpulse 4s ease-in-out infinite;
+      pointer-events: none; z-index: 2;
+    }
+    @keyframes glowpulse {
+      0%,100% { opacity:.6; transform:scale(1); }
+      50%      { opacity:1;  transform:scale(1.18); }
+    }
+
+    /* ── HERO CONTENT — full-width, centered, sits at top ── */
+    .hero-content {
+      position: relative; z-index: 3;
+      width: 100%; max-width: 480px;
+      padding: 84px 28px 24px;   /* 84px clears navbar height */
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      gap: 14px;
+    }
+    .hero-org-line {
+      display: flex; align-items: center; gap: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      white-space: nowrap;
+    }
+    .hero-org-line span { width:1px; height:12px; background:rgba(255,255,255,0.3); flex-shrink:0; }
+    .hero-logo {
+      width: min(80vw, 380px);
+      object-fit: contain;
+      filter: drop-shadow(0 2px 24px rgba(0,0,0,0.7));
+    }
+    .hero-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cream); opacity:.85;
+    }
+    /* Info card — neat vertical stack, centered */
+    .hero-info-card {
+      display: flex; flex-direction: column; gap: 9px;
+      padding: 14px 18px; border-radius: 14px;
+      width: 100%; max-width: 290px; text-align: left;
+    }
+    .hero-info-item {
+      display: flex; align-items: center; gap: 9px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem; font-weight: 600; color: #fff;
+    }
+    .hero-info-item .icon { font-size: 0.95rem; color: var(--gold); flex-shrink:0; }
+
+    /* ── COUNTDOWN — 4 boxes, equal, never wraps ── */
+    .countdown-wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px; width: 100%; max-width: 290px;
+    }
+    .countdown-box {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 10px 2px; border-radius: 11px;
+    }
+    .countdown-box .num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.4rem, 6vw, 2rem);
+      font-weight: 800; color: var(--gold-light); line-height: 1;
+    }
+    .countdown-box .lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.52rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-top: 4px;
+    }
+    /* Scroll hint */
+    .hero-scroll-hint {
+      position: absolute; bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      left: 50%; transform: translateX(-50%);
+      z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.4); text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll-hint svg { width:18px; height:18px; stroke:rgba(255,255,255,0.35); }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ══ ABOUT ═══════════════════════════════════════════ */
+    #about { background: linear-gradient(180deg, var(--teal-dark) 0%, #0a2229 100%); }
+    .about-inner {
+      display: grid; gap: 32px;
+      grid-template-columns: 1fr; /* mobile: stacked */
+    }
+    .about-text p {
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      line-height: 1.85; color: rgba(255,255,255,0.75); margin-bottom: 16px;
+    }
+    .about-pillars { display: flex; flex-direction: column; gap: 12px; }
+    .pillar {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px; border-radius: 14px;
+    }
+    .pillar-icon {
+      width: 42px; height: 42px; min-width: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #d07a00);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .pillar-text h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 0.95rem; color: var(--gold-light); margin-bottom: 2px;
+    }
+    .pillar-text p { font-size: 0.84rem; color: rgba(255,255,255,0.58); line-height: 1.5; }
+
+    /* ══ SPEAKER ═════════════════════════════════════════ */
+    #speaker { background: #071c20; }
+    .speaker-card {
+      display: grid; grid-template-columns: 1fr; /* mobile: stacked */
+      border-radius: 20px; overflow: hidden;
+      max-width: 860px; margin: 0 auto;
+    }
+    .speaker-img {
+      width: 100%; max-height: 380px;
+      object-fit: cover; object-position: top center;
+    }
+    .speaker-info {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 28px 24px;
+      background: linear-gradient(135deg, rgba(26,95,107,0.9), rgba(13,47,53,0.98));
+    }
+    .speaker-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .speaker-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: 800; line-height: 1.2; color: #fff; margin-bottom: 16px;
+    }
+    .speaker-bio {
+      font-size: clamp(0.88rem, 3.2vw, 0.95rem);
+      line-height: 1.8; color: rgba(255,255,255,0.7);
+    }
+
+    /* ══ DETAILS ═════════════════════════════════════════ */
+    #details { background: linear-gradient(180deg, #071c20 0%, var(--teal-dark) 100%); }
+    /* 2-col grid on mobile, 4-col on desktop */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px; margin-bottom: 32px;
+    }
+    .detail-card {
+      padding: 22px 18px; border-radius: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.25s;
+    }
+    .detail-card:active { transform: scale(0.97); }
+    .d-icon {
+      font-size: 1.5rem; width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .detail-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-light);
+    }
+    .detail-card p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.88rem, 3vw, 1rem); font-weight: 700; color: #fff; line-height: 1.4;
+    }
+    .map-wrapper { border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); }
+    .map-wrapper iframe { width: 100%; height: 300px; border: none; display: block; }
+
+    /* ══ ORGANIZERS ══════════════════════════════════════ */
+    #organizers { background: #0a2229; }
+    .org-cards { display: flex; flex-direction: column; gap: 16px; }
+    .org-card {
+      display: flex; align-items: center; gap: 20px;
+      padding: 24px 22px; border-radius: 18px;
+      transition: transform 0.25s;
+    }
+    .org-card:active { transform: scale(0.97); }
+    .org-card img { height: 64px; width: 64px; object-fit: contain; flex-shrink: 0; }
+    .org-card-text h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 4px;
+    }
+    .org-card-text p { font-size: 0.84rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ══ GALLERY ═════════════════════════════════════════ */
+    #gallery { background: var(--teal-dark); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .gallery-item {
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      aspect-ratio: 4/5;
+      transition: transform 0.3s;
+    }
+    .gallery-item:active { transform: scale(0.97); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold), #d07a00);
+      color: #111; font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 15px 32px;
+      border-radius: 50px; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(245,166,35,0.35);
+      touch-action: manipulation; transition: transform 0.2s;
+      /* make it full-width on mobile */
+      width: 100%; justify-content: center;
+      margin-top: 24px;
+    }
+    .download-btn:active { transform: scale(0.97); }
+
+    /* ══ FOOTER ══════════════════════════════════════════ */
+    footer {
+      background: #071c20;
+      border-top: 1px solid var(--glass-border);
+      padding: 48px 20px max(28px, env(safe-area-inset-bottom, 28px));
+      text-align: center;
+    }
+    .footer-logo { height: 36px; object-fit: contain; margin: 0 auto 16px; }
+    .footer-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .footer-org-logos {
+      display: flex; justify-content: center; align-items: center;
+      gap: 16px; margin-bottom: 24px;
+    }
+    .footer-org-logos img { height: 32px; object-fit: contain; opacity: 0.75; }
+    .footer-links {
+      display: flex; justify-content: center; gap: 20px;
+      flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .footer-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); text-decoration: none;
+      padding: 6px 2px; /* bigger tap target */
+    }
+    .footer-copy { font-size: 0.74rem; color: rgba(255,255,255,0.28); line-height: 1.6; }
+
+    /* ══ DESKTOP UPGRADES (≥ 700px) ═════════════════════ */
+    @media (min-width: 700px) {
+      .section { padding: 90px 32px; }
+
+      /* Hero — Jesus bigger on desktop, content centred */
+      .hero-jesus { height: clamp(400px, 60vh, 620px); right: 0; }
+      .glow-pulse  { display: block; }
+      .hero-content {
+        width: 55%; max-width: 580px;
+        margin-left: 4vw; margin-right: auto;
+        align-items: flex-start; text-align: left;
+        padding: 0 0 60px 32px; gap: 16px;
+      }
+      .hero-logo { width: clamp(320px, 42vw, 520px); }
+      .hero-tagline { font-size: clamp(0.72rem, 1.6vw, 0.95rem); letter-spacing: 0.28em; }
+      .hero-info-card { flex-direction: column; max-width: 100%; padding: 16px 20px; }
+      .countdown-wrapper { gap: 12px; max-width: 100%; }
+      .countdown-box { padding: 14px 18px; }
+      .countdown-box .num { font-size: 2.4rem; }
+      .countdown-box .lbl { font-size: 0.65rem; }
+
+      /* About */
+      .about-inner { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+
+      /* Speaker */
+      .speaker-card { grid-template-columns: 1fr 1fr; }
+      .speaker-img  { max-height: none; min-height: 440px; }
+      .speaker-info { padding: 44px 40px; }
+
+      /* Details */
+      .details-grid { grid-template-columns: repeat(4,1fr); gap: 18px; }
+      .map-wrapper iframe { height: 360px; }
+
+      /* Organizers — side by side */
+      .org-cards { flex-direction: row; }
+      .org-card   {
+        flex: 1; flex-direction: column; align-items: center; text-align: center;
+        padding: 36px 32px; gap: 14px;
+      }
+      .org-card img { width: 80px; height: 80px; }
+
+      /* Gallery */
+      .gallery-grid { gap: 20px; }
+      .download-btn { width: auto; }
+
+      /* Footer */
+      .footer-links { gap: 32px; }
+    }
+
+    /* ══ AOS ═════════════════════════════════════════════ */
+    [data-aos] { will-change: transform, opacity; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ NAVBAR ════════════════════════════════ -->
+<nav id="topnav">
+  <div class="nav-left">
+    <img src="Assets/revive logo.png" alt="Revive 26" class="nav-logo" />
+    <div class="nav-org-logos">
+      <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth" />
+      <img src="Assets/Kcym Logo.png" alt="KCYM Pulpally" />
+    </div>
+  </div>
+  <a href="register.html" class="nav-cta">Register Now</a>
+</nav>
+
+
+<!-- ════════════ HERO ══════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="glow-pulse"></div>
+  <img src="Assets/jesus.png" alt="" class="hero-jesus" aria-hidden="true" />
+
+  <div class="hero-content">
+    <div class="hero-org-line" data-aos="fade-down" data-aos-delay="80">
+      Jesus Youth <span></span> KCYM Pulpally
+    </div>
+
+    <img
+      src="Assets/revive logo.png"
+      alt="Revive 26 — Renew. Rejoice. Reignite."
+      class="hero-logo"
+      data-aos="zoom-in" data-aos-delay="180"
+    />
+
+    <p class="hero-tagline" data-aos="fade-up" data-aos-delay="300">
+      Renew &nbsp;·&nbsp; Rejoice &nbsp;·&nbsp; Reignite
+    </p>
+
+    <div class="hero-info-card glass-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="hero-info-item">
+        <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>12 December 2026
+      </div>
+      <div class="hero-info-item">
+        <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>9 PM – 3 AM
+      </div>
+      <div class="hero-info-item">
+        <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Sacred Heart Church, Pulpally
+      </div>
+    </div>
+
+    <div class="countdown-wrapper" data-aos="fade-up" data-aos-delay="500">
+      <div class="countdown-box glass-card">
+        <span class="num" id="cd-days">--</span>
+        <span class="lbl">Days</span>
+      </div>
+      <div class="countdown-box glass-card">
+        <span class="num" id="cd-hours">--</span>
+        <span class="lbl">Hours</span>
+      </div>
+      <div class="countdown-box glass-card">
+        <span class="num" id="cd-mins">--</span>
+        <span class="lbl">Mins</span>
+      </div>
+      <div class="countdown-box glass-card">
+        <span class="num" id="cd-secs">--</span>
+        <span class="lbl">Secs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    Scroll
+  </div>
+</section>
+
+
+<!-- ════════════ ABOUT ═════════════════════════════════ -->
+<section id="about">
+  <div class="section">
+    <p class="section-title" data-aos="fade-right">About the Event</p>
+    <div class="section-divider" data-aos="fade-right" data-aos-delay="80"></div>
+
+    <div class="about-inner">
+      <div class="about-text" data-aos="fade-right" data-aos-delay="120">
+        <p>
+          <strong style="color:#fff">Revive 26</strong> is a night of deep spiritual renewal
+          brought to you by <strong style="color:var(--gold-light)">Jesus Youth</strong> and
+          <strong style="color:var(--gold-light)">KCYM Pulpally</strong> — a gathering where
+          young hearts encounter the living God, worship without limits, and leave forever changed.
+        </p>
+        <p>
+          From 9 PM to 3 AM, surrender the night to prayer, praise, and powerful ministry
+          at the historic <strong style="color:#fff">Sacred Heart Church, Pulpally</strong>.
+          Come with an open heart. Leave renewed.
+        </p>
+      </div>
+
+      <div class="about-pillars" data-aos="fade-left" data-aos-delay="160">
+        <div class="pillar glass-card">
+          <div class="pillar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+          <div class="pillar-text">
+            <h4>Renew</h4>
+            <p>Let God restore what was lost and refresh every weary soul.</p>
+          </div>
+        </div>
+        <div class="pillar glass-card">
+          <div class="pillar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+          <div class="pillar-text">
+            <h4>Rejoice</h4>
+            <p>Celebrate in His presence through praise, worship, and community.</p>
+          </div>
+        </div>
+        <div class="pillar glass-card">
+          <div class="pillar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5 3 5.5 3 9a3 3 0 0 1-6 0c0-1.5.5-2.5 1-3.5-2.5 1.5-4 4-4 6.5a6 6 0 0 0 12 0c0-4.5-3-8-6-12z"/></svg></div>
+          <div class="pillar-text">
+            <h4>Reignite</h4>
+            <p>Fan the flame of faith and go forth with renewed purpose.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════ SPEAKER ═══════════════════════════════ -->
+<section id="speaker">
+  <div class="section">
+    <p class="section-title" data-aos="fade-right">Lead Speaker</p>
+    <div class="section-divider" data-aos="fade-right" data-aos-delay="80"></div>
+
+    <div class="speaker-card glass-card" data-aos="fade-up" data-aos-delay="120">
+      <img src="Assets/Revive (3).png" alt="Sr. Christy MSMI" class="speaker-img" />
+      <div class="speaker-info">
+        <p class="speaker-label">Lead By</p>
+        <h2 class="speaker-name">Sr. Christy<br/>MSMI</h2>
+        <p class="speaker-bio">
+          A beloved minister of the Word, Sr. Christy MSMI carries a heart for young people
+          and a powerful anointing for healing and renewal. Her ministry has touched thousands
+          across Kerala, drawing hearts into a deeper encounter with Christ.
+        </p>
+        <p class="speaker-bio" style="margin-top:14px;">
+          Join us for a Spirit-filled night as she leads us through prayer, the Word,
+          and worship into the presence of God.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════ DETAILS ═══════════════════════════════ -->
+<section id="details">
+  <div class="section">
+    <p class="section-title" data-aos="fade-right">Event Details</p>
+    <div class="section-divider" data-aos="fade-right" data-aos-delay="80"></div>
+
+    <div class="details-grid">
+      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>Date</h3>
+        <p>Saturday<br/>12 Dec 2026</p>
+      </div>
+      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="140">
+        <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Time</h3>
+        <p>9:00 PM<br/>to 3:00 AM</p>
+      </div>
+      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Venue</h3>
+        <p>Sacred Heart Church<br/>Pulpally, Kerala</p>
+      </div>
+      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="260">
+        <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg></div>
+        <h3>Registration</h3>
+        <p>&#8377;100 Fee<br/>Open to All</p>
+      </div>
+    </div>
+
+    <div class="map-wrapper" data-aos="fade-up" data-aos-delay="160">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.4!2d76.317!3d9.618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07c3b6f1e1e1e1%3A0x1!2sSacred+Heart+Church%2C+Pulpally!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Sacred Heart Church, Pulpally"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════ ORGANIZERS ════════════════════════════ -->
+<section id="organizers">
+  <div class="section">
+    <p class="section-title" data-aos="fade-up">Organized By</p>
+    <div class="section-divider" data-aos="fade-up" data-aos-delay="80"></div>
+
+    <div class="org-cards">
+      <div class="org-card glass-card" data-aos="fade-up" data-aos-delay="120">
+        <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth" />
+        <div class="org-card-text">
+          <h3>Jesus Youth</h3>
+          <p>An international Catholic charismatic movement committed to building the kingdom of God by transforming young lives through the power of the Holy Spirit.</p>
+        </div>
+      </div>
+      <div class="org-card glass-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="Assets/Kcym Logo.png" alt="KCYM Pulpally" />
+        <div class="org-card-text">
+          <h3>KCYM Pulpally</h3>
+          <p>Kerala Catholic Youth Movement — Pulpally unit, bringing together the youth of the diocese in faith, fellowship, and service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════ GALLERY ═══════════════════════════════ -->
+<section id="gallery">
+  <div class="section">
+    <p class="section-title" data-aos="fade-up" style="text-align:center">Event Posters</p>
+    <div class="section-divider" data-aos="fade-up" data-aos-delay="80" style="margin:0 auto 40px;"></div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+        <img src="Assets/Revive (2).png" alt="Revive 26 Poster" />
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+        <img src="Assets/Revive (3).png" alt="Revive 26 — Sr. Christy MSMI" />
+      </div>
+    </div>
+
+    <a href="Assets/Revive (A4).pdf" download class="download-btn" data-aos="fade-up" data-aos-delay="280">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Flyer (PDF)
+    </a>
+  </div>
+</section>
+
+
+<!-- ════════════ FOOTER ════════════════════════════════ -->
+<footer>
+  <img src="Assets/revive logo.png" alt="Revive 26" class="footer-logo" />
+  <p class="footer-tagline">Renew &nbsp;·&nbsp; Rejoice &nbsp;·&nbsp; Reignite</p>
+
+  <div class="footer-org-logos">
+    <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth" />
+    <img src="Assets/Kcym Logo.png" alt="KCYM Pulpally" />
+  </div>
+
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#speaker">Speaker</a>
+    <a href="#details">Details</a>
+    <a href="#organizers">Organizers</a>
+    <a href="#gallery">Gallery</a>
+  </div>
+
+  <p class="footer-copy">
+    © 2026 Revive 26 &nbsp;·&nbsp; Jesus Youth · KCYM Pulpally<br/>
+    Sacred Heart Church, Pulpally, Kerala
+  </p>
+</footer>
+
+
+<!-- ════════════ SCRIPTS ════════════════════════════════ -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  // ── AOS ──
+  AOS.init({ duration: 650, easing: 'ease-out-cubic', once: true, offset: 50 });
+
+  // ── Countdown to 12 Dec 2026, 9 PM IST ──
+  (function () {
+    const target = new Date('2026-12-12T21:00:00+05:30').getTime();
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        document.querySelector('.countdown-wrapper').style.display = 'none';
+        return;
+      }
+      const pad = n => String(Math.floor(n)).padStart(2, '0');
+      document.getElementById('cd-days').textContent  = pad(diff / 86400000);
+      document.getElementById('cd-hours').textContent = pad((diff % 86400000) / 3600000);
+      document.getElementById('cd-mins').textContent  = pad((diff % 3600000) / 60000);
+      document.getElementById('cd-secs').textContent  = pad((diff % 60000) / 1000);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  // ── Navbar darken on scroll ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('topnav').style.background =
+      scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'rgba(10,34,41,0.9)';
+  }, { passive: true });
+</script>
+</body>
+</html>

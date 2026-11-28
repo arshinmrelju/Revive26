@@ -1,0 +1,71 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'coordinator@revive26.local';
+    }
+
+    function validRegistration(data, registrationId) {
+      return data.keys().hasOnly([
+        'id', 'fullname', 'house', 'dob', 'parish', 'phone', 'email',
+        'occupation', 'detail', 'paid', 'checkedIn', 'source',
+        'createdAt', 'updatedAt'
+      ])
+        && data.id == registrationId
+        && data.id.size() > 0
+        && data.id.size() <= 128
+        && data.fullname is string
+        && data.fullname.trim().size() > 0
+        && data.fullname.size() <= 120
+        && data.house is string
+        && data.house.trim().size() > 0
+        && data.house.size() <= 160
+        && data.dob is string
+        && data.dob.size() <= 10
+        && data.parish is string
+        && data.parish.trim().size() > 0
+        && data.parish.size() <= 120
+        && data.phone is string
+        && data.phone.trim().size() >= 6
+        && data.phone.size() <= 20
+        && data.email is string
+        && data.email.size() <= 160
+        && data.occupation is string
+        && data.occupation.trim().size() > 0
+        && data.occupation.size() <= 120
+        && data.detail is string
+        && data.detail.size() <= 200
+        && data.paid is bool
+        && data.checkedIn is bool
+        && data.source in ['web', 'walkin', 'csv', 'local']
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    match /registrations/{registrationId} {
+      allow read: if isAdmin();
+
+      allow create: if validRegistration(request.resource.data, registrationId)
+        && (
+          (isAdmin() && request.resource.data.source in ['walkin', 'csv', 'local'])
+          || (
+            !isAdmin()
+            && request.resource.data.source == 'web'
+            && request.resource.data.paid == false
+            && request.resource.data.checkedIn == false
+            && request.resource.data.dob.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+            && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+          )
+        );
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'updatedAt'])
+        && request.resource.data.paid is bool
+        && request.resource.data.checkedIn is bool;
+
+      allow delete: if isAdmin();
+    }
+  }
+}

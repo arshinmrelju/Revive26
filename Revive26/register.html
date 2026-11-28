@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#356c6f" />
+  <title>Revive 26 — Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ══ RESET & BASE ═══════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #ebf0f1;
+      color: #202124;
+      min-height: 100svh;
+      padding: 12px 12px 48px;
+      padding-bottom: max(48px, env(safe-area-inset-bottom, 48px));
+    }
+
+    :root {
+      --accent: #356c6f;
+      --accent-dark: #265154;
+      --accent-light: rgba(53, 108, 111, 0.08);
+      --danger: #d93025;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+    }
+
+    /* ══ CONTAINER ══════════════════════════════════════ */
+    .form-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ══ HEADER IMAGE CARD ══════════════════════════════ */
+    .banner-card {
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .banner-card img {
+      width: 100%;
+      display: block;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* ══ CARDS ══════════════════════════════════════════ */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card.title-card {
+      border-top: 10px solid var(--accent);
+      padding-top: 22px;
+    }
+    .card.section-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .section-band {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .title-card h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .title-card .subtitle {
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .title-card .fee-line {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .title-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px -24px;
+    }
+    .required-note {
+      font-size: 0.85rem;
+      color: var(--danger);
+      margin-top: 10px;
+    }
+
+    /* ══ QUESTION CARD ══════════════════════════════════ */
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .q-card.has-error {
+      border-color: var(--danger);
+    }
+    .q-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .q-label .req {
+      color: var(--danger);
+      margin-left: 3px;
+    }
+
+    /* Inputs */
+    .text-input,
+    .date-input,
+    .select-input {
+      width: 100%;
+      max-width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      padding: 8px 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .text-input { max-width: 340px; }
+    .date-input { max-width: 220px; }
+    .text-input:focus,
+    .date-input:focus {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 7px;
+    }
+
+    /* Custom Searchable Dropdown */
+    .custom-select {
+      position: relative;
+      width: 100%;
+    }
+    .cs-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cs-trigger.placeholder { color: var(--muted); }
+    .cs-trigger:hover { border-color: #9aa0a6; }
+    .custom-select.open .cs-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(53, 108, 111, 0.14);
+    }
+    .cs-chevron {
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .custom-select.open .cs-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .cs-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+    .custom-select.open .cs-menu { display: block; }
+    .cs-search-wrap {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f3f4;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cs-search {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+    .cs-list {
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+    .cs-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .cs-item:hover { background: var(--accent-light); }
+    .cs-item.selected {
+      background: rgba(53, 108, 111, 0.12);
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+    .cs-item svg { opacity: 0; color: var(--accent); flex-shrink: 0; }
+    .cs-item.selected svg { opacity: 1; }
+    .cs-empty {
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      display: none;
+    }
+
+    /* Radio options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      min-height: 28px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-row input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .option-row span {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .other-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .other-input {
+      flex: 1;
+      min-width: 140px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.93rem;
+      color: var(--text);
+      padding: 4px 0;
+      outline: none;
+      background: transparent;
+    }
+    .other-input:focus {
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .error-msg {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+    .q-card.has-error .error-msg {
+      display: flex;
+    }
+    #form-error {
+      display: none;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      background: #fef2f2;
+      color: var(--danger);
+      font-size: 0.85rem;
+    }
+
+    /* ══ NAVIGATION / BUTTONS ═══════════════════════════ */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      min-height: 40px;
+      touch-action: manipulation;
+    }
+    .btn-primary:hover { background: var(--accent-dark); box-shadow: 0 2px 6px rgba(53,108,111,0.35); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--accent);
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 22px;
+      cursor: pointer;
+      min-height: 40px;
+      touch-action: manipulation;
+    }
+    .btn-secondary:hover { background: var(--accent-light); }
+    .btn-clear {
+      background: none;
+      border: none;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 8px 4px;
+    }
+    .btn-clear:hover { text-decoration: underline; }
+
+    /* Step visibility */
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+
+    /* ══ SUCCESS SCREEN ═════════════════════════════════ */
+    #success-screen {
+      display: none;
+    }
+    #success-screen h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    #success-screen p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .success-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .success-links a {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .success-links a:hover { text-decoration: underline; }
+
+    /* ══ FOOTER ═════════════════════════════════════════ */
+    .form-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .form-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .form-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .card, .q-card { padding: 18px 16px; }
+      .title-divider { margin: 12px -16px; }
+      .title-card h1 { font-size: 1.65rem; }
+      .text-input, .date-input { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-wrap">
+
+  <!-- ── HEADER BANNER ─────────────────────────────── -->
+  <div class="banner-card">
+    <img src="Assets/Jesus Youth . KCYM.png" alt="Revive 26 — Jesus Youth · KCYM" />
+  </div>
+
+  <!-- ── TITLE CARD ────────────────────────────────── -->
+  <div class="card title-card" id="title-card">
+    <h1>Revive 26</h1>
+    <p class="subtitle"><strong>RENEW. REJOICE. REIGNITE</strong></p>
+    <p class="fee-line">Registration Fee: &#8377;100 &middot; 12 December 2026 &middot; Sacred Heart Church, Pulpally</p>
+    <div class="title-divider"></div>
+    <p class="required-note">* Indicates required question</p>
+  </div>
+
+  <!-- ── REGISTRATION FORM ─────────────────────────── -->
+  <form id="revive-form" novalidate>
+
+    <!-- ══ STEP 1: MAIN DETAILS ══════════════════════ -->
+    <div id="step-main" class="step-section active">
+
+      <!-- Full Name -->
+      <div class="q-card" data-required="text">
+        <label class="q-label" for="f-fullname">Full Name <span class="req">*</span></label>
+        <input class="text-input" type="text" id="f-fullname" name="entry.2089879781" placeholder="Your answer" required autocomplete="name" />
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+      <!-- House Name -->
+      <div class="q-card" data-required="text">
+        <label class="q-label" for="f-house">House Name <span class="req">*</span></label>
+        <input class="text-input" type="text" id="f-house" name="entry.293435853" placeholder="Your answer" required />
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="q-card" data-required="date">
+        <label class="q-label" for="f-dob">Date of Birth <span class="req">*</span></label>
+        <input class="date-input" type="date" id="f-dob" name="dob" required />
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+      <!-- Parish -->
+      <div class="q-card" data-required="select">
+        <label class="q-label">Parish <span class="req">*</span></label>
+        <input type="hidden" id="f-parish" name="entry.1987142216" value="" />
+        <div class="custom-select" id="parish-select">
+          <button type="button" class="cs-trigger placeholder" id="parish-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="parish-label">Choose</span>
+            <svg class="cs-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="cs-menu" role="listbox">
+            <div class="cs-search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="cs-search" id="parish-search" placeholder="Search parish..." autocomplete="off" />
+            </div>
+            <div class="cs-list" id="parish-list">
+              <div class="cs-item" data-value="St. Sebastian Church Adikolly"><span>St. Sebastian Church Adikolly</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Jude Pilgrim Centre, Amarakuni"><span>St. Jude Pilgrim Centre, Amarakuni</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Sebastian Church, Irulam"><span>St. Sebastian Church, Irulam</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Mary's Church, Kabanigiri"><span>St. Mary's Church, Kabanigiri</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Thomas Church, Marakavu"><span>St. Thomas Church, Marakavu</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Joseph Church, Marakkadavu"><span>St. Joseph Church, Marakkadavu</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Mary's Forane Church, Mullenkolly"><span>St. Mary's Forane Church, Mullenkolly</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Sebastian Church, Padichira"><span>St. Sebastian Church, Padichira</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="Infant Jesus Church, Sismala"><span>Infant Jesus Church, Sismala</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="Sacred Heart Church, Pulpally"><span>Sacred Heart Church, Pulpally</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Joseph Church, Seethamount"><span>St. Joseph Church, Seethamount</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="infant Jesus Church, Pattanikoop"><span>infant Jesus Church, Pattanikoop</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. George Malankara Catholic Church, Pulpally"><span>St. George Malankara Catholic Church, Pulpally</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Mary's Malankara Catholic Church, Sismala"><span>St. Mary's Malankara Catholic Church, Sismala</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. George Malankara Catholic Church, Chettapalam"><span>St. George Malankara Catholic Church, Chettapalam</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Mary's Malankara Catholic Church, Kolavally"><span>St. Mary's Malankara Catholic Church, Kolavally</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St Antonys Malankara Catholic Church Padichira"><span>St Antonys Malankara Catholic Church Padichira</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Thomas Knanaya Forane Church, Perikkalloor"><span>St. Thomas Knanaya Forane Church, Perikkalloor</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="St. Stephen's Knanaya Catholic Church, Pius Nagar"><span>St. Stephen's Knanaya Catholic Church, Pius Nagar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="Nithya Sahaya Matha Knanaya Church, Kappiset"><span>Nithya Sahaya Matha Knanaya Church, Kappiset</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="cs-item" data-value="Others"><span>Others</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            </div>
+            <div class="cs-empty" id="parish-empty">No matching parish found</div>
+          </div>
+        </div>
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="q-card" data-required="text">
+        <label class="q-label" for="f-phone">Phone Number <span class="req">*</span></label>
+        <input class="text-input" type="tel" id="f-phone" name="entry.1065674431" placeholder="Your answer" required autocomplete="tel" />
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+      <!-- E mail -->
+      <div class="q-card" data-required="email">
+        <label class="q-label" for="f-email">E mail <span class="req">*</span></label>
+        <input class="text-input" type="email" id="f-email" name="entry.1844944497" placeholder="Your answer" required autocomplete="email" />
+        <div class="error-msg">Please enter a valid email address</div>
+      </div>
+
+      <!-- What is your current occupation? -->
+      <div class="q-card" data-required="radio-occ">
+        <label class="q-label">What is your current occupation? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option-row">
+            <input type="radio" name="entry.1763775666" value="Studing" required />
+            <span>Studing</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="entry.1763775666" value="Working" />
+            <span>Working</span>
+          </label>
+          <label class="option-row other-wrap">
+            <input type="radio" name="entry.1763775666" value="__other_option__" id="occ-other-radio" />
+            <span>Other:</span>
+            <input type="text" class="other-input" id="occ-other-text" name="entry.1763775666.other_option_response" placeholder="" aria-label="Other occupation" />
+          </label>
+        </div>
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+    </div><!-- /step-main -->
+
+
+    <!-- ══ CONDITIONAL: EDUCATIONAL DETAILS (if Studing) ═ -->
+    <div id="step-edu" class="step-section">
+
+      <div class="card section-card">
+        <div class="section-band">Educational Details</div>
+      </div>
+
+      <div class="q-card" data-required="radio-edu">
+        <label class="q-label">What are you currently studying? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option-row">
+            <input type="radio" name="entry.490700898" value="10th" />
+            <span>10th</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="entry.490700898" value="Higher Secondary (+1 / +2)" />
+            <span>Higher Secondary (+1 / +2)</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="entry.490700898" value="Diploma" />
+            <span>Diploma</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="entry.490700898" value="Undergraduate Degree" />
+            <span>Undergraduate Degree</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="entry.490700898" value="Postgraduate Degree" />
+            <span>Postgraduate Degree</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="entry.490700898" value="PhD" />
+            <span>PhD</span>
+          </label>
+          <label class="option-row other-wrap">
+            <input type="radio" name="entry.490700898" value="__other_option__" id="edu-other-radio" />
+            <span>Other:</span>
+            <input type="text" class="other-input" id="edu-other-text" name="entry.490700898.other_option_response" placeholder="" aria-label="Other study" />
+          </label>
+        </div>
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+    </div><!-- /step-edu -->
+
+
+    <!-- ══ CONDITIONAL: PROFESSIONAL DETAILS (if Working) ═ -->
+    <div id="step-prof" class="step-section">
+
+      <div class="card section-card">
+        <div class="section-band">Professional Details</div>
+      </div>
+
+      <div class="q-card" data-required="job">
+        <label class="q-label" for="f-job">What is your current job / profession? <span class="req">*</span></label>
+        <input class="text-input" type="text" id="f-job" name="entry.1062706869" placeholder="Your answer" />
+        <div class="error-msg">This is a required question</div>
+      </div>
+
+    </div><!-- /step-prof -->
+
+    <div id="form-error" role="alert"></div>
+
+    <div class="actions-row">
+      <div class="btn-group">
+        <button type="submit" class="btn-primary" id="btn-submit">Submit</button>
+      </div>
+      <button type="button" class="btn-clear" onclick="clearForm()">Clear form</button>
+    </div>
+
+  </form>
+
+  <!-- ── SUCCESS SCREEN ────────────────────────────── -->
+  <div id="success-screen" class="card title-card">
+    <h2>Revive 26</h2>
+    <p>Your response has been recorded. Thank you for registering for <strong>Revive 26</strong>.<br/>Registration fee: &#8377;100. See you on 12 December 2026 at Sacred Heart Church, Pulpally.</p>
+    <div class="success-links">
+      <a href="register.html">Submit another response</a>
+      <a href="index.html">Back to Revive 26 Home</a>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    Jesus Youth &middot; KCYM Pulpally &nbsp;|&nbsp; <a href="index.html">Back to Revive 26 Website</a>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script>
+  const db = window.reviveDb;
+  let isSubmitting = false;
+  const form = document.getElementById('revive-form');
+  const occRadios = document.querySelectorAll('input[name="entry.1763775666"]');
+  const occOtherRadio = document.getElementById('occ-other-radio');
+  const occOtherText = document.getElementById('occ-other-text');
+  const eduOtherRadio = document.getElementById('edu-other-radio');
+  const eduOtherText = document.getElementById('edu-other-text');
+  const stepEdu = document.getElementById('step-edu');
+  const stepProf = document.getElementById('step-prof');
+
+  occOtherText.addEventListener('focus', () => {
+    occOtherRadio.checked = true;
+    updateOccupationSection();
+  });
+  eduOtherText.addEventListener('focus', () => {
+    eduOtherRadio.checked = true;
+  });
+
+  function updateOccupationSection() {
+    const selected = document.querySelector('input[name="entry.1763775666"]:checked')?.value || '';
+    stepEdu.classList.toggle('active', selected === 'Studing');
+    stepProf.classList.toggle('active', selected === 'Working');
+    stepEdu.querySelectorAll('.has-error').forEach(c => c.classList.remove('has-error'));
+    stepProf.querySelectorAll('.has-error').forEach(c => c.classList.remove('has-error'));
+  }
+  occRadios.forEach(r => r.addEventListener('change', updateOccupationSection));
+
+  form.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', () => el.closest('.q-card')?.classList.remove('has-error'));
+    el.addEventListener('change', () => el.closest('.q-card')?.classList.remove('has-error'));
+  });
+
+  function validateForm() {
+    let firstInvalid = null;
+    const occ = document.querySelector('input[name="entry.1763775666"]:checked')?.value || '';
+
+    form.querySelectorAll('.q-card[data-required]').forEach(card => {
+      const type = card.dataset.required;
+      let valid = true;
+
+      if (type === 'text' || type === 'date') {
+        const input = card.querySelector('input');
+        valid = input.value.trim() !== '';
+      } else if (type === 'email') {
+        const input = card.querySelector('input');
+        valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      } else if (type === 'select') {
+        valid = document.getElementById('f-parish').value !== '';
+      } else if (type === 'radio-occ') {
+        if (!occ) valid = false;
+        else if (occ === '__other_option__' && occOtherText.value.trim() === '') valid = false;
+      } else if (type === 'radio-edu' && occ === 'Studing') {
+        const checked = card.querySelector('input[type="radio"]:checked');
+        if (!checked) valid = false;
+        else if (checked.value === '__other_option__' && eduOtherText.value.trim() === '') valid = false;
+      } else if (type === 'job' && occ === 'Working') {
+        valid = document.getElementById('f-job').value.trim() !== '';
+      }
+
+      if (!valid) {
+        card.classList.add('has-error');
+        if (!firstInvalid) firstInvalid = card;
+      } else {
+        card.classList.remove('has-error');
+      }
+    });
+
+    if (firstInvalid) {
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (isSubmitting || !validateForm()) return;
+    saveRegistration();
+  });
+
+  async function saveRegistration() {
+    isSubmitting = true;
+    const submitBtn = document.getElementById('btn-submit');
+    const errorBox = document.getElementById('form-error');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Saving...';
+    errorBox.style.display = 'none';
+
+    const occ = document.querySelector('input[name="entry.1763775666"]:checked').value;
+    const occupation = occ === '__other_option__' ? occOtherText.value.trim() : occ;
+    let detail = '';
+
+    if (occ === 'Studing') {
+      const edu = document.querySelector('input[name="entry.490700898"]:checked').value;
+      detail = edu === '__other_option__' ? eduOtherText.value.trim() : edu;
+    } else if (occ === 'Working') {
+      detail = document.getElementById('f-job').value.trim();
+    }
+
+    try {
+      const registrationRef = db.collection('registrations').doc();
+      await registrationRef.set({
+        id: registrationRef.id,
+        fullname: document.getElementById('f-fullname').value.trim(),
+        house: document.getElementById('f-house').value.trim(),
+        dob: document.getElementById('f-dob').value,
+        parish: document.getElementById('f-parish').value,
+        phone: document.getElementById('f-phone').value.trim(),
+        email: document.getElementById('f-email').value.trim().toLowerCase(),
+        occupation,
+        detail,
+        paid: false,
+        checkedIn: false,
+        source: 'web',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      form.style.display = 'none';
+      document.getElementById('title-card').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      console.error('Registration save failed:', error);
+      let message = 'We could not save your registration. Please try again.';
+      if (error.code === 'permission-denied') {
+        message = 'Registration is temporarily unavailable. Please contact the coordinator.';
+      } else if (error.code === 'unavailable') {
+        message = 'Could not connect to Firestore. Check your internet connection and try again.';
+      }
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+      errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } finally {
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+    }
+  }
+
+  // Custom Searchable Parish Dropdown
+  const parishWrap = document.getElementById('parish-select');
+  const parishTrigger = document.getElementById('parish-trigger');
+  const parishLabel = document.getElementById('parish-label');
+  const parishInput = document.getElementById('f-parish');
+  const parishSearch = document.getElementById('parish-search');
+  const parishItems = document.querySelectorAll('#parish-list .cs-item');
+  const parishEmpty = document.getElementById('parish-empty');
+
+  parishTrigger.addEventListener('click', () => {
+    const isOpen = parishWrap.classList.toggle('open');
+    parishTrigger.setAttribute('aria-expanded', isOpen);
+    if (isOpen) {
+      parishSearch.value = '';
+      filterParishes('');
+      setTimeout(() => parishSearch.focus(), 50);
+    }
+  });
+
+  function filterParishes(q) {
+    const term = q.trim().toLowerCase();
+    let visibleCount = 0;
+    parishItems.forEach(item => {
+      const match = item.dataset.value.toLowerCase().includes(term);
+      item.style.display = match ? 'flex' : 'none';
+      if (match) visibleCount++;
+    });
+    parishEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  parishSearch.addEventListener('input', e => filterParishes(e.target.value));
+
+  parishItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const val = item.dataset.value;
+      parishInput.value = val;
+      parishLabel.textContent = val;
+      parishTrigger.classList.remove('placeholder');
+      parishItems.forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      parishWrap.classList.remove('open');
+      parishTrigger.setAttribute('aria-expanded', 'false');
+      parishWrap.closest('.q-card')?.classList.remove('has-error');
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if (!parishWrap.contains(e.target)) {
+      parishWrap.classList.remove('open');
+      parishTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && parishWrap.classList.contains('open')) {
+      parishWrap.classList.remove('open');
+      parishTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  function clearForm() {
+    if (confirm('Clear form? This will remove your answers from all questions.')) {
+      form.reset();
+      parishInput.value = '';
+      parishLabel.textContent = 'Choose';
+      parishTrigger.classList.add('placeholder');
+      parishItems.forEach(i => i.classList.remove('selected'));
+      form.querySelectorAll('.has-error').forEach(c => c.classList.remove('has-error'));
+      updateOccupationSection();
+    }
+  }
+</script>
+</body>
+</html>
