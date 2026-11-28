@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d2f35" />
   <title>Revive 26 — Renew. Rejoice. Reignite.</title>
+  <link rel="icon" href="Assets/revive logo.png" type="image/png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Raleway:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ══ RESET ══════════════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Raleway', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       background: #0d2f35;
       color: #fff;
       overflow-x: hidden;
@@ -48,19 +48,20 @@
       margin: 0 auto;
     }
     .section-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.5rem, 6vw, 2.6rem);
-      font-weight: 800;
-      letter-spacing: 0.07em;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.85rem, 6vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
       text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 10px;
+      color: var(--cream);
+      margin-bottom: 12px;
     }
     .section-divider {
-      width: 52px; height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--teal-light));
-      border-radius: 2px;
-      margin-bottom: 40px;
+      width: 40px; height: 1px;
+      background: var(--gold);
+      opacity: 0.75;
+      margin-bottom: 34px;
     }
     .glass-card {
       background: var(--glass);
@@ -71,46 +72,62 @@
     }
 
     /* ══ NAVBAR ═════════════════════════════════════════ */
+    section[id] { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0px)); }
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 16px;
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
-      background: rgba(10,34,41,0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--glass-border);
-      transition: background 0.3s;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      pointer-events: none;
     }
-    .nav-left {
-      display: flex; align-items: center; gap: 10px;
-      flex: 1; min-width: 0;
+    .nav-shell {
+      max-width: 1100px; min-height: 56px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 9px 8px 14px;
+      background: linear-gradient(135deg, rgba(13,47,53,0.96), rgba(7,28,32,0.94));
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.24);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      pointer-events: auto;
+      transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
     }
-    .nav-logo {
-      height: 30px; object-fit: contain; flex-shrink: 0;
-    }
+    .nav-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .nav-brand { display: flex; align-items: center; flex-shrink: 0; }
+    .nav-logo { height: 27px; width: auto; object-fit: contain; }
     .nav-org-logos {
-      display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+      padding-left: 12px; border-left: 1px solid rgba(255,255,255,0.12);
     }
-    .nav-org-logos img { height: 26px; object-fit: contain; }
+    .nav-org-logos img {
+      width: 28px; height: 28px; object-fit: contain; padding: 3px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+    }
+    .nav-org-logos img:first-child { background: rgba(245,166,35,0.94); border-color: rgba(245,166,35,0.5); }
+    .nav-org-logos img:last-child { background: rgba(255,255,255,0.95); }
     .nav-cta {
-      flex-shrink: 0;
+      min-height: 38px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       background: linear-gradient(135deg, var(--gold), #d07a00);
-      color: #111;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700; font-size: 0.72rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 8px 16px; border-radius: 50px;
-      text-decoration: none; white-space: nowrap;
+      color: #111; font-family: 'DM Sans', sans-serif;
+      font-weight: 700; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0 14px; border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(245,166,35,0.2);
+      text-decoration: none; white-space: nowrap; touch-action: manipulation;
       transition: transform 0.2s, box-shadow 0.2s;
-      touch-action: manipulation;
     }
+    .nav-cta svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .nav-cta:hover svg { transform: translateX(2px); }
     .nav-cta:active { transform: scale(0.96); }
+    .nav-cta-compact { display: none; }
+    @media (max-width: 370px) {
+      .nav-org-logos { display: none; }
+      .nav-cta-full { display: none; }
+      .nav-cta-compact { display: inline; }
+    }
 
     /* ══ HERO ════════════════════════════════════════════ */
     #hero {
       position: relative;
+      min-height: 100vh;
       min-height: 100svh;
       display: flex; align-items: flex-start; justify-content: center;
       overflow: hidden;
@@ -139,10 +156,12 @@
       position: absolute;
       bottom: 0; right: 0;
       height: clamp(220px, 48vh, 300px);
+      height: clamp(220px, 48svh, 300px);
       object-fit: contain;
-      z-index: 10; /* above everything */
+      z-index: 10;
       pointer-events: none;
-      filter: drop-shadow(-8px 0 32px rgba(13,47,53,0.7));
+      -webkit-user-drag: none;
+      user-select: none;
     }
     .glow-pulse {
       display: block;
@@ -150,28 +169,24 @@
       width: 220px; height: 220px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(245,166,35,0.13) 0%, transparent 70%);
-      animation: glowpulse 4s ease-in-out infinite;
+      opacity: 0.8;
       pointer-events: none; z-index: 2;
-    }
-    @keyframes glowpulse {
-      0%,100% { opacity:.6; transform:scale(1); }
-      50%      { opacity:1;  transform:scale(1.18); }
     }
 
     /* ── HERO CONTENT — full-width, centered, sits at top ── */
     .hero-content {
       position: relative; z-index: 3;
       width: 100%; max-width: 480px;
-      padding: 84px 28px 24px;   /* 84px clears navbar height */
+      padding: calc(104px + env(safe-area-inset-top, 0px)) 28px 24px;
       display: flex; flex-direction: column;
       align-items: center; text-align: center;
       gap: 14px;
     }
     .hero-org-line {
       display: flex; align-items: center; gap: 7px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.65rem; font-weight: 700;
-      letter-spacing: 0.16em; text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.5rem, 2.2vw, 0.65rem); font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
       color: rgba(255,255,255,0.65);
       white-space: nowrap;
     }
@@ -182,7 +197,7 @@
       filter: drop-shadow(0 2px 24px rgba(0,0,0,0.7));
     }
     .hero-tagline {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.65rem; font-weight: 700;
       letter-spacing: 0.22em; text-transform: uppercase;
       color: var(--cream); opacity:.85;
@@ -195,7 +210,7 @@
     }
     .hero-info-item {
       display: flex; align-items: center; gap: 9px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.85rem; font-weight: 600; color: #fff;
     }
     .hero-info-item .icon { font-size: 0.95rem; color: var(--gold); flex-shrink:0; }
@@ -211,12 +226,12 @@
       padding: 10px 2px; border-radius: 11px;
     }
     .countdown-box .num {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: clamp(1.4rem, 6vw, 2rem);
       font-weight: 800; color: var(--gold-light); line-height: 1;
     }
     .countdown-box .lbl {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.52rem; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase;
       color: rgba(255,255,255,0.5); margin-top: 4px;
@@ -229,39 +244,122 @@
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-size: 0.65rem; letter-spacing: 0.15em;
       color: rgba(255,255,255,0.4); text-transform: uppercase;
-      animation: bounce 2s infinite;
     }
     .hero-scroll-hint svg { width:18px; height:18px; stroke:rgba(255,255,255,0.35); }
-    @keyframes bounce {
-      0%,100% { transform: translateX(-50%) translateY(0); }
-      50%      { transform: translateX(-50%) translateY(8px); }
-    }
 
     /* ══ ABOUT ═══════════════════════════════════════════ */
-    #about { background: linear-gradient(180deg, var(--teal-dark) 0%, #0a2229 100%); }
-    .about-inner {
-      display: grid; gap: 32px;
-      grid-template-columns: 1fr; /* mobile: stacked */
+    #about {
+      --about-paper: #f1efe8;
+      --about-sage: #b8c9bf;
+      position: relative; overflow: hidden;
+      background: var(--teal-dark);
     }
-    .about-text p {
-      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
-      line-height: 1.85; color: rgba(255,255,255,0.75); margin-bottom: 16px;
+    .about-section { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 72px; }
+    .about-heading { display: grid; gap: 28px; margin-bottom: 42px; }
+    .about-eyebrow {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+      color: var(--about-sage); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
     }
-    .about-pillars { display: flex; flex-direction: column; gap: 12px; }
+    .about-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .about-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.65rem, 7vw, 3.6rem);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--about-paper);
+    }
+    .about-title em { display: inline-block; color: var(--about-sage); font-style: normal; font-weight: 700; }
+    .about-intro {
+      padding: 24px 22px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.11);
+      background: rgba(255,255,255,0.04);
+    }
+    .about-intro p {
+      font-size: clamp(0.9rem, 3.4vw, 1rem);
+      line-height: 1.75; color: rgba(255,255,255,0.72);
+    }
+    .about-intro p + p { margin-top: 14px; }
+    .about-intro strong { color: #fff; font-weight: 600; }
+    .about-intro .about-accent { color: var(--about-sage); }
+    .about-promise {
+      display: block; margin-top: 20px; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-family: 'Chakra Petch', sans-serif; font-size: 1.15rem; font-weight: 600;
+      line-height: 1.5; color: var(--about-paper);
+    }
+    .about-promise span { color: var(--about-sage); }
+    .about-organizers { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 24px; }
+    .about-organizers-label {
+      width: 100%; color: rgba(255,255,255,0.42);
+      font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .about-organizer {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 11px 6px 6px; border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.045);
+      color: rgba(255,255,255,0.8); font-size: 0.7rem; font-weight: 600;
+    }
+    .about-organizer img { width: 26px; height: 26px; border-radius: 50%; object-fit: contain; padding: 3px; background: var(--gold); }
+    .about-organizer.kcym img { background: #fff; }
+    .about-plus { color: rgba(255,255,255,0.32); font-size: 0.75rem; }
+    .about-pillars { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .pillar {
+      --pillar-accent: var(--gold-light);
+      --pillar-icon-bg: rgba(245,166,35,0.1);
+      --pillar-border: rgba(245,166,35,0.22);
+      position: relative; overflow: hidden;
       display: flex; align-items: center; gap: 14px;
-      padding: 14px 16px; border-radius: 14px;
+      padding: 14px 42px 14px 14px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      transition: border-color 0.25s;
+    }
+    .pillar-number {
+      position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
+      font-family: 'Chakra Petch', sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1;
+      color: rgba(255,255,255,0.07); pointer-events: none;
     }
     .pillar-icon {
-      width: 42px; height: 42px; min-width: 42px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), #d07a00);
-      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center;
+      border-radius: 13px;
+      color: var(--pillar-accent); background: var(--pillar-icon-bg);
+      border: 1px solid var(--pillar-border);
     }
-    .pillar-text h4 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700; font-size: 0.95rem; color: var(--gold-light); margin-bottom: 2px;
+    .pillar-kicker { display: none; }
+    .pillar-text { flex: 1; min-width: 0; }
+    .pillar-text h3 {
+      font-family: 'Chakra Petch', sans-serif; font-size: 1.25rem; font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; color: var(--cream);
     }
-    .pillar-text p { font-size: 0.84rem; color: rgba(255,255,255,0.58); line-height: 1.5; }
+    .pillar-text p { margin-top: 4px; font-size: 0.79rem; line-height: 1.45; color: rgba(255,255,255,0.64); }
+    .pillar-renew {
+      --pillar-accent: #ffd27f;
+      --pillar-icon-bg: rgba(245,166,35,0.12);
+      --pillar-border: rgba(245,166,35,0.24);
+      background: rgba(245,166,35,0.055);
+      border-color: rgba(245,166,35,0.18);
+    }
+    .pillar-rejoice {
+      --pillar-accent: #9ce4e9;
+      --pillar-icon-bg: rgba(74,168,181,0.14);
+      --pillar-border: rgba(74,168,181,0.25);
+      background: rgba(74,168,181,0.06);
+      border-color: rgba(74,168,181,0.2);
+    }
+    .pillar-reignite {
+      --pillar-accent: #ffad8f;
+      --pillar-icon-bg: rgba(224,100,69,0.13);
+      --pillar-border: rgba(224,100,69,0.24);
+      background: rgba(224,100,69,0.055);
+      border-color: rgba(224,100,69,0.18);
+    }
+    .about-invite {
+      display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap;
+      margin-top: 30px; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.78rem;
+    }
+    .about-invite::before, .about-invite::after { content: ""; width: 28px; height: 1px; background: rgba(184,201,191,0.4); }
+    .about-invite span { color: var(--about-sage); font-weight: 600; }
 
     /* ══ SPEAKER ═════════════════════════════════════════ */
     #speaker { background: #071c20; }
@@ -280,15 +378,15 @@
       background: linear-gradient(135deg, rgba(26,95,107,0.9), rgba(13,47,53,0.98));
     }
     .speaker-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.68rem; font-weight: 700;
-      letter-spacing: 0.25em; text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 8px;
     }
     .speaker-name {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.5rem, 6vw, 2.2rem);
-      font-weight: 800; line-height: 1.2; color: #fff; margin-bottom: 16px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.7rem, 6vw, 2.35rem);
+      font-weight: 700; line-height: 1.15; text-transform: uppercase; color: #fff; margin-bottom: 16px;
     }
     .speaker-bio {
       font-size: clamp(0.88rem, 3.2vw, 0.95rem);
@@ -304,24 +402,29 @@
       gap: 14px; margin-bottom: 32px;
     }
     .detail-card {
-      padding: 22px 18px; border-radius: 16px;
-      display: flex; flex-direction: column; gap: 10px;
-      transition: transform 0.25s;
+      padding: 22px 18px; border-radius: 14px;
+      background: rgba(255,255,255,0.045);
+      display: flex; flex-direction: column; gap: 9px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
-    .detail-card:active { transform: scale(0.97); }
+    .detail-card:active { transform: scale(0.98); }
     .d-icon {
-      font-size: 1.5rem; width: 48px; height: 48px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(245,166,35,0.1);
+      border: 1px solid rgba(245,166,35,0.18);
+      color: var(--gold-light);
       display: flex; align-items: center; justify-content: center;
     }
     .detail-card h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.65rem; font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.01em;
+      color: rgba(255,255,255,0.55);
     }
     .detail-card p {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.88rem, 3vw, 1rem); font-weight: 700; color: #fff; line-height: 1.4;
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.9rem, 3vw, 1rem); font-weight: 600;
+      color: #fff; line-height: 1.45; letter-spacing: -0.01em;
     }
     .map-wrapper { border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); }
     .map-wrapper iframe { width: 100%; height: 300px; border: none; display: block; }
@@ -337,7 +440,7 @@
     .org-card:active { transform: scale(0.97); }
     .org-card img { height: 64px; width: 64px; object-fit: contain; flex-shrink: 0; }
     .org-card-text h3 {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 4px;
     }
     .org-card-text p { font-size: 0.84rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
@@ -360,11 +463,10 @@
     .download-btn {
       display: inline-flex; align-items: center; gap: 10px;
       background: linear-gradient(135deg, var(--gold), #d07a00);
-      color: #111; font-family: 'Montserrat', sans-serif;
+      color: #111; font-family: 'DM Sans', sans-serif;
       font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em;
       text-transform: uppercase; padding: 15px 32px;
       border-radius: 50px; text-decoration: none;
-      box-shadow: 0 6px 24px rgba(245,166,35,0.35);
       touch-action: manipulation; transition: transform 0.2s;
       /* make it full-width on mobile */
       width: 100%; justify-content: center;
@@ -381,7 +483,7 @@
     }
     .footer-logo { height: 36px; object-fit: contain; margin: 0 auto 16px; }
     .footer-tagline {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.72rem; font-weight: 700;
       letter-spacing: 0.22em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 20px;
@@ -396,7 +498,7 @@
       flex-wrap: wrap; margin-bottom: 24px;
     }
     .footer-links a {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.72rem; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
       color: rgba(255,255,255,0.45); text-decoration: none;
@@ -409,7 +511,12 @@
       .section { padding: 90px 32px; }
 
       /* Hero — Jesus bigger on desktop, content centred */
-      .hero-jesus { height: clamp(400px, 60vh, 620px); right: 0; }
+      .hero-jesus {
+        height: clamp(400px, 60vh, 620px);
+        height: clamp(400px, 60svh, 620px);
+        right: 0;
+        filter: drop-shadow(-8px 0 32px rgba(13,47,53,0.7));
+      }
       .glow-pulse  { display: block; }
       .hero-content {
         width: 55%; max-width: 580px;
@@ -426,7 +533,8 @@
       .countdown-box .lbl { font-size: 0.65rem; }
 
       /* About */
-      .about-inner { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+      .about-section { padding-top: 96px; padding-bottom: 96px; }
+      .about-intro { padding: 30px; border-radius: 24px; }
 
       /* Speaker */
       .speaker-card { grid-template-columns: 1fr 1fr; }
@@ -435,6 +543,11 @@
 
       /* Details */
       .details-grid { grid-template-columns: repeat(4,1fr); gap: 18px; }
+      .detail-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(245,166,35,0.28);
+        background: rgba(255,255,255,0.065);
+      }
       .map-wrapper iframe { height: 360px; }
 
       /* Organizers — side by side */
@@ -453,22 +566,59 @@
       .footer-links { gap: 32px; }
     }
 
-    /* ══ AOS ═════════════════════════════════════════════ */
-    [data-aos] { will-change: transform, opacity; }
+    @media (min-width: 900px) {
+      .about-heading {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: 64px; align-items: center; margin-bottom: 62px;
+      }
+      .about-title { font-size: clamp(2.3rem, 3.3vw, 3rem); }
+      .about-pillars { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .pillar {
+        min-height: 230px; padding: 26px; border-radius: 20px;
+        flex-direction: column; align-items: flex-start; gap: 0;
+      }
+      .pillar-number { top: 16px; right: 18px; transform: none; font-size: 3.8rem; }
+      .pillar-icon { width: 48px; height: 48px; margin-bottom: 26px; }
+      .pillar-kicker {
+        display: block; margin-bottom: 5px; color: var(--pillar-accent);
+        font-size: 0.58rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      }
+      .pillar-text h3 { font-size: 1.65rem; }
+      .pillar-text p { max-width: 30ch; margin-top: 8px; font-size: 0.84rem; line-height: 1.6; }
+      .pillar:hover { border-color: var(--pillar-border); }
+      .about-invite { margin-top: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
 
 <!-- ════════════ NAVBAR ════════════════════════════════ -->
-<nav id="topnav">
-  <div class="nav-left">
-    <img src="Assets/revive logo.png" alt="Revive 26" class="nav-logo" />
-    <div class="nav-org-logos">
-      <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth" />
-      <img src="Assets/Kcym Logo.png" alt="KCYM Pulpally" />
+<nav id="topnav" aria-label="Primary navigation">
+  <div class="nav-shell">
+    <div class="nav-left">
+      <a href="#hero" class="nav-brand" aria-label="Revive 26 home">
+        <img src="Assets/revive logo.png" alt="Revive 26" class="nav-logo" />
+      </a>
+      <div class="nav-org-logos" role="group" aria-label="Organizers">
+        <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+        <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Megahala" />
+      </div>
     </div>
+    <a href="register.html" class="nav-cta" aria-label="Register for Revive 26">
+      <span class="nav-cta-full">Register Now</span>
+      <span class="nav-cta-compact">Register</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
   </div>
-  <a href="register.html" class="nav-cta">Register Now</a>
 </nav>
 
 
@@ -480,34 +630,33 @@
   <img src="Assets/jesus.png" alt="" class="hero-jesus" aria-hidden="true" />
 
   <div class="hero-content">
-    <div class="hero-org-line" data-aos="fade-down" data-aos-delay="80">
-      Jesus Youth <span></span> KCYM Pulpally
+    <div class="hero-org-line">
+      Jesus Youth Pulpally <span></span> KCYM Mullankolly Megahala
     </div>
 
     <img
       src="Assets/revive logo.png"
       alt="Revive 26 — Renew. Rejoice. Reignite."
       class="hero-logo"
-      data-aos="zoom-in" data-aos-delay="180"
-    />
+         />
 
-    <p class="hero-tagline" data-aos="fade-up" data-aos-delay="300">
+    <p class="hero-tagline">
       Renew &nbsp;·&nbsp; Rejoice &nbsp;·&nbsp; Reignite
     </p>
 
-    <div class="hero-info-card glass-card" data-aos="fade-up" data-aos-delay="400">
+    <div class="hero-info-card glass-card">
       <div class="hero-info-item">
         <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>12 December 2026
       </div>
       <div class="hero-info-item">
-        <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>9 PM – 3 AM
+        <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>9:00 AM – 3:00 PM
       </div>
       <div class="hero-info-item">
         <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Sacred Heart Church, Pulpally
       </div>
     </div>
 
-    <div class="countdown-wrapper" data-aos="fade-up" data-aos-delay="500">
+    <div class="countdown-wrapper">
       <div class="countdown-box glass-card">
         <span class="num" id="cd-days">--</span>
         <span class="lbl">Days</span>
@@ -538,49 +687,73 @@
 
 <!-- ════════════ ABOUT ═════════════════════════════════ -->
 <section id="about">
-  <div class="section">
-    <p class="section-title" data-aos="fade-right">About the Event</p>
-    <div class="section-divider" data-aos="fade-right" data-aos-delay="80"></div>
+  <div class="section about-section">
+    <div class="about-heading">
+      <div class="about-heading-copy">
+        <p class="about-eyebrow">About Revive 26</p>
+        <h2 class="about-title">More than an event.<br><em>A moment with God.</em></h2>
+      </div>
 
-    <div class="about-inner">
-      <div class="about-text" data-aos="fade-right" data-aos-delay="120">
+      <div class="about-intro">
         <p>
-          <strong style="color:#fff">Revive 26</strong> is a night of deep spiritual renewal
-          brought to you by <strong style="color:var(--gold-light)">Jesus Youth</strong> and
-          <strong style="color:var(--gold-light)">KCYM Pulpally</strong> — a gathering where
+          <strong>Revive 26</strong> is a day of deep spiritual renewal — a gathering where
           young hearts encounter the living God, worship without limits, and leave forever changed.
         </p>
         <p>
-          From 9 PM to 3 AM, surrender the night to prayer, praise, and powerful ministry
-          at the historic <strong style="color:#fff">Sacred Heart Church, Pulpally</strong>.
-          Come with an open heart. Leave renewed.
+          From <strong class="about-accent">9:00 AM to 3:00 PM</strong>, surrender the day to prayer,
+          praise, and powerful ministry at the historic
+          <strong>Sacred Heart Church, Pulpally.</strong>
         </p>
-      </div>
+        <p class="about-promise">Come with an open heart. <span>Leave renewed.</span></p>
 
-      <div class="about-pillars" data-aos="fade-left" data-aos-delay="160">
-        <div class="pillar glass-card">
-          <div class="pillar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
-          <div class="pillar-text">
-            <h4>Renew</h4>
-            <p>Let God restore what was lost and refresh every weary soul.</p>
+        <div class="about-organizers">
+          <span class="about-organizers-label">Brought to you by</span>
+          <div class="about-organizer">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" loading="lazy" />
+            <span>Jesus Youth Pulpally</span>
           </div>
-        </div>
-        <div class="pillar glass-card">
-          <div class="pillar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
-          <div class="pillar-text">
-            <h4>Rejoice</h4>
-            <p>Celebrate in His presence through praise, worship, and community.</p>
-          </div>
-        </div>
-        <div class="pillar glass-card">
-          <div class="pillar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5 3 5.5 3 9a3 3 0 0 1-6 0c0-1.5.5-2.5 1-3.5-2.5 1.5-4 4-4 6.5a6 6 0 0 0 12 0c0-4.5-3-8-6-12z"/></svg></div>
-          <div class="pillar-text">
-            <h4>Reignite</h4>
-            <p>Fan the flame of faith and go forth with renewed purpose.</p>
+          <span class="about-plus" aria-hidden="true">+</span>
+          <div class="about-organizer kcym">
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Megahala" loading="lazy" />
+            <span>KCYM Mullankolly Megahala</span>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="about-pillars">
+      <article class="pillar pillar-renew">
+        <span class="pillar-number" aria-hidden="true">01</span>
+        <div class="pillar-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+        <div class="pillar-text">
+          <span class="pillar-kicker">Restore</span>
+          <h3>Renew</h3>
+          <p>Let God restore what was lost and refresh every weary soul.</p>
+        </div>
+      </article>
+
+      <article class="pillar pillar-rejoice">
+        <span class="pillar-number" aria-hidden="true">02</span>
+        <div class="pillar-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+        <div class="pillar-text">
+          <span class="pillar-kicker">Celebrate</span>
+          <h3>Rejoice</h3>
+          <p>Celebrate in His presence through praise, worship, and community.</p>
+        </div>
+      </article>
+
+      <article class="pillar pillar-reignite">
+        <span class="pillar-number" aria-hidden="true">03</span>
+        <div class="pillar-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5 3 5.5 3 9a3 3 0 0 1-6 0c0-1.5.5-2.5 1-3.5-2.5 1.5-4 4-4 6.5a6 6 0 0 0 12 0c0-4.5-3-8-6-12z"/></svg></div>
+        <div class="pillar-text">
+          <span class="pillar-kicker">Carry forward</span>
+          <h3>Reignite</h3>
+          <p>Fan the flame of faith and go forth with renewed purpose.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="about-invite"><span>One day.</span> Open hearts. Unlimited worship. Renewed purpose.</p>
   </div>
 </section>
 
@@ -588,10 +761,10 @@
 <!-- ════════════ SPEAKER ═══════════════════════════════ -->
 <section id="speaker">
   <div class="section">
-    <p class="section-title" data-aos="fade-right">Lead Speaker</p>
-    <div class="section-divider" data-aos="fade-right" data-aos-delay="80"></div>
+    <p class="section-title">Lead Speaker</p>
+    <div class="section-divider"></div>
 
-    <div class="speaker-card glass-card" data-aos="fade-up" data-aos-delay="120">
+    <div class="speaker-card glass-card">
       <img src="Assets/Revive (3).png" alt="Sr. Christy MSMI" class="speaker-img" />
       <div class="speaker-info">
         <p class="speaker-label">Lead By</p>
@@ -602,7 +775,7 @@
           across Kerala, drawing hearts into a deeper encounter with Christ.
         </p>
         <p class="speaker-bio" style="margin-top:14px;">
-          Join us for a Spirit-filled night as she leads us through prayer, the Word,
+          Join us for a Spirit-filled day as she leads us through prayer, the Word,
           and worship into the presence of God.
         </p>
       </div>
@@ -614,33 +787,33 @@
 <!-- ════════════ DETAILS ═══════════════════════════════ -->
 <section id="details">
   <div class="section">
-    <p class="section-title" data-aos="fade-right">Event Details</p>
-    <div class="section-divider" data-aos="fade-right" data-aos-delay="80"></div>
+    <p class="section-title">Event Details</p>
+    <div class="section-divider"></div>
 
     <div class="details-grid">
-      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="80">
+      <div class="detail-card glass-card">
         <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
         <h3>Date</h3>
         <p>Saturday<br/>12 Dec 2026</p>
       </div>
-      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="140">
+      <div class="detail-card glass-card">
         <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
         <h3>Time</h3>
-        <p>9:00 PM<br/>to 3:00 AM</p>
+        <p>9:00 AM<br/>to 3:00 PM</p>
       </div>
-      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="detail-card glass-card">
         <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <h3>Venue</h3>
         <p>Sacred Heart Church<br/>Pulpally, Kerala</p>
       </div>
-      <div class="detail-card glass-card" data-aos="fade-up" data-aos-delay="260">
+      <div class="detail-card glass-card">
         <div class="d-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg></div>
         <h3>Registration</h3>
         <p>&#8377;100 Fee<br/>Open to All</p>
       </div>
     </div>
 
-    <div class="map-wrapper" data-aos="fade-up" data-aos-delay="160">
+    <div class="map-wrapper">
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.4!2d76.317!3d9.618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07c3b6f1e1e1e1%3A0x1!2sSacred+Heart+Church%2C+Pulpally!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
         allowfullscreen loading="lazy"
@@ -655,22 +828,22 @@
 <!-- ════════════ ORGANIZERS ════════════════════════════ -->
 <section id="organizers">
   <div class="section">
-    <p class="section-title" data-aos="fade-up">Organized By</p>
-    <div class="section-divider" data-aos="fade-up" data-aos-delay="80"></div>
+    <p class="section-title">Organized By</p>
+    <div class="section-divider"></div>
 
     <div class="org-cards">
-      <div class="org-card glass-card" data-aos="fade-up" data-aos-delay="120">
-        <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth" />
+      <div class="org-card glass-card">
+        <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
         <div class="org-card-text">
-          <h3>Jesus Youth</h3>
+          <h3>Jesus Youth Pulpally</h3>
           <p>An international Catholic charismatic movement committed to building the kingdom of God by transforming young lives through the power of the Holy Spirit.</p>
         </div>
       </div>
-      <div class="org-card glass-card" data-aos="fade-up" data-aos-delay="200">
-        <img src="Assets/Kcym Logo.png" alt="KCYM Pulpally" />
+      <div class="org-card glass-card">
+        <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Megahala" />
         <div class="org-card-text">
-          <h3>KCYM Pulpally</h3>
-          <p>Kerala Catholic Youth Movement — Pulpally unit, bringing together the youth of the diocese in faith, fellowship, and service.</p>
+          <h3>KCYM Mullankolly Megahala</h3>
+          <p>Kerala Catholic Youth Movement — Mullankolly Megahala, bringing together the youth of the diocese in faith, fellowship, and service.</p>
         </div>
       </div>
     </div>
@@ -681,19 +854,19 @@
 <!-- ════════════ GALLERY ═══════════════════════════════ -->
 <section id="gallery">
   <div class="section">
-    <p class="section-title" data-aos="fade-up" style="text-align:center">Event Posters</p>
-    <div class="section-divider" data-aos="fade-up" data-aos-delay="80" style="margin:0 auto 40px;"></div>
+    <p class="section-title" style="text-align:center">Event Posters</p>
+    <div class="section-divider" style="margin:0 auto 40px;"></div>
 
     <div class="gallery-grid">
-      <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+      <div class="gallery-item">
         <img src="Assets/Revive (2).png" alt="Revive 26 Poster" />
       </div>
-      <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+      <div class="gallery-item">
         <img src="Assets/Revive (3).png" alt="Revive 26 — Sr. Christy MSMI" />
       </div>
     </div>
 
-    <a href="Assets/Revive (A4).pdf" download class="download-btn" data-aos="fade-up" data-aos-delay="280">
+    <a href="Assets/Revive (A4).pdf" download class="download-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Download Flyer (PDF)
     </a>
@@ -707,8 +880,8 @@
   <p class="footer-tagline">Renew &nbsp;·&nbsp; Rejoice &nbsp;·&nbsp; Reignite</p>
 
   <div class="footer-org-logos">
-    <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth" />
-    <img src="Assets/Kcym Logo.png" alt="KCYM Pulpally" />
+    <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+    <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Megahala" />
   </div>
 
   <div class="footer-links">
@@ -721,21 +894,17 @@
   </div>
 
   <p class="footer-copy">
-    © 2026 Revive 26 &nbsp;·&nbsp; Jesus Youth · KCYM Pulpally<br/>
+    © 2026 Revive 26 &nbsp;·&nbsp; Jesus Youth Pulpally · KCYM Mullankolly Megahala<br/>
     Sacred Heart Church, Pulpally, Kerala
   </p>
 </footer>
 
 
 <!-- ════════════ SCRIPTS ════════════════════════════════ -->
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
-  // ── AOS ──
-  AOS.init({ duration: 650, easing: 'ease-out-cubic', once: true, offset: 50 });
-
-  // ── Countdown to 12 Dec 2026, 9 PM IST ──
+  // ── Countdown to 12 Dec 2026, 9:00 AM IST ──
   (function () {
-    const target = new Date('2026-12-12T21:00:00+05:30').getTime();
+    const target = new Date('2026-12-12T09:00:00+05:30').getTime();
     function tick() {
       const diff = target - Date.now();
       if (diff <= 0) {
@@ -753,8 +922,8 @@
 
   // ── Navbar darken on scroll ──
   window.addEventListener('scroll', () => {
-    document.getElementById('topnav').style.background =
-      scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'rgba(10,34,41,0.9)';
+    document.querySelector('.nav-shell').style.background =
+      scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'linear-gradient(135deg, rgba(13,47,53,0.96), rgba(7,28,32,0.94))';
   }, { passive: true });
 </script>
 </body>
