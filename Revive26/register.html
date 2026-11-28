@@ -7,7 +7,7 @@
   <title>Revive 26 — Registration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     /* ══ RESET & BASE ═══════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -388,35 +388,153 @@
     .step-section { display: none; }
     .step-section.active { display: block; }
 
-    /* ══ SUCCESS SCREEN ═════════════════════════════════ */
+    /* ══ SUCCESS TICKET ═════════════════════════════════ */
     #success-screen {
       display: none;
+      max-width: 640px;
+      margin: 28px auto 0;
+      outline: none;
     }
-    #success-screen h2 {
-      font-size: 1.6rem;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 12px;
+    #success-screen.is-visible { animation: ticket-arrive 0.45s ease both; }
+    @keyframes ticket-arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    #success-screen p {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 20px;
+    .success-intro { padding: 24px 12px 28px; text-align: center; }
+    .success-mark {
+      width: 54px; height: 54px; margin: 0 auto 18px;
+      display: grid; place-items: center;
+      border-radius: 50%; background: #0d2f35; color: #f5a623;
     }
-    .success-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
+    .success-mark svg { width: 26px; height: 26px; }
+    .success-eyebrow {
+      font-family: 'DM Sans', sans-serif; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: #356c6f;
     }
+    #success-screen .success-title {
+      margin: 8px 0 10px;
+      font-family: 'Chakra Petch', sans-serif; font-size: clamp(1.8rem, 7vw, 2.6rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.03em;
+      text-transform: uppercase; color: #0d2f35;
+    }
+    #success-screen .success-copy {
+      max-width: 470px; margin: 0 auto;
+      font-family: 'DM Sans', sans-serif; font-size: 0.94rem; line-height: 1.65;
+      color: #5f6368;
+    }
+    #success-screen .success-copy strong { color: #0d2f35; }
+
+    .event-ticket {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(13,47,53,0.14); border-radius: 22px;
+      background: #f1efe8; color: #0d2f35;
+      box-shadow: 0 16px 40px rgba(13,47,53,0.1);
+    }
+    .ticket-main { padding: 26px; }
+    .ticket-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+    .ticket-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .ticket-logo { display: block; width: 150px; max-width: 58%; height: auto; filter: brightness(0) saturate(100%); }
+    .ticket-organizers {
+      display: flex; align-items: center; gap: 8px; padding-left: 16px;
+      border-left: 1px solid rgba(13,47,53,0.16);
+    }
+    .ticket-organizer-logo { display: block; flex-shrink: 0; width: 42px; height: 42px; object-fit: contain; }
+    .ticket-admit {
+      flex-shrink: 0; padding: 7px 10px;
+      border: 1px solid rgba(13,47,53,0.22); border-radius: 6px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .ticket-theme {
+      margin-top: 30px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.63rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: #a66508;
+    }
+    .ticket-title {
+      margin-top: 5px;
+      font-family: 'Chakra Petch', sans-serif; font-size: clamp(2.2rem, 9vw, 3.4rem);
+      font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase;
+    }
+    .ticket-attendee {
+      margin-top: 24px; padding-left: 14px;
+      border-left: 3px solid #f5a623;
+    }
+    .ticket-attendee span,
+    .ticket-detail span,
+    .ticket-reference-label {
+      display: block;
+      font-family: 'DM Sans', sans-serif; font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; color: #6b7775;
+    }
+    .ticket-attendee strong {
+      display: block; margin-top: 4px;
+      font-family: 'Chakra Petch', sans-serif; font-size: 1.35rem; font-weight: 700;
+      line-height: 1.25; overflow-wrap: anywhere;
+    }
+    .ticket-attendee small { display: block; margin-top: 3px; font-size: 0.8rem; color: #6b7775; }
+    .ticket-details {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px;
+      margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(13,47,53,0.13);
+    }
+    .ticket-detail strong {
+      display: block; margin-top: 6px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.93rem; font-weight: 700; line-height: 1.4;
+    }
+    .ticket-detail small { display: block; margin-top: 2px; font-size: 0.76rem; color: #6b7775; }
+    .ticket-venue { grid-column: 1 / -1; }
+    .ticket-stub {
+      position: relative; display: grid; grid-template-columns: 1fr; gap: 10px;
+      padding: 23px 26px 25px; background: #fff;
+      border-top: 1px dashed rgba(13,47,53,0.25);
+    }
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: ""; position: absolute; top: -13px;
+      width: 26px; height: 26px; border-radius: 50%; background: #ebf0f1;
+    }
+    .ticket-stub::before { left: -13px; }
+    .ticket-stub::after { right: -13px; }
+    .ticket-reference {
+      display: block; margin-top: 7px;
+      font-family: 'Chakra Petch', sans-serif; font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.07em; overflow-wrap: anywhere;
+    }
+    .ticket-stub-note { font-size: 0.78rem; line-height: 1.5; color: #6b7775; }
+    .ticket-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .ticket-action {
+      flex: 1; min-width: 180px; min-height: 48px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid #0d2f35; border-radius: 10px;
+      background: #0d2f35; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; touch-action: manipulation; transition: background 0.2s, transform 0.2s;
+    }
+    .ticket-action svg { width: 18px; height: 18px; }
+    .ticket-action:hover { background: #1a5f6b; }
+    .ticket-action:active { transform: scale(0.98); }
+    .ticket-action.secondary { background: transparent; color: #0d2f35; border-color: rgba(13,47,53,0.3); }
+    .ticket-action.secondary:hover { background: rgba(13,47,53,0.05); }
+    .ticket-action:disabled { opacity: 0.6; cursor: wait; }
+    .ticket-fine-print {
+      margin-top: 12px; text-align: center;
+      font-size: 0.76rem; line-height: 1.55; color: #6b7775;
+    }
+    .ticket-invitation {
+      margin: 30px 0 18px; text-align: center;
+      font-family: 'Chakra Petch', sans-serif; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: #0d2f35;
+    }
+    .success-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
     .success-links a {
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none;
+      color: #356c6f; font-size: 0.86rem; font-weight: 700; text-decoration: none;
+      padding: 8px 2px;
     }
     .success-links a:hover { text-decoration: underline; }
+
+    @media (min-width: 520px) {
+      .ticket-stub { grid-template-columns: 1fr auto; align-items: center; gap: 28px; }
+      .ticket-stub-note { max-width: 190px; text-align: right; }
+    }
 
     /* ══ FOOTER ═════════════════════════════════════════ */
     .form-footer {
@@ -438,6 +556,24 @@
       .title-divider { margin: 12px -16px; }
       .title-card h1 { font-size: 1.65rem; }
       .text-input, .date-input { max-width: 100%; }
+      .success-intro { padding: 18px 8px 24px; }
+      .ticket-main { padding: 20px; }
+      .ticket-head { gap: 10px; }
+      .ticket-brand { gap: 8px; }
+      .ticket-logo { width: 126px; max-width: 52%; }
+      .ticket-organizers { gap: 5px; padding-left: 8px; }
+      .ticket-organizer-logo { width: 28px; height: 28px; }
+      .ticket-details { gap: 20px 14px; }
+      .ticket-stub { padding: 21px 20px 23px; }
+      .ticket-action { flex: 1 1 160px; min-width: 0; }
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .banner-card, .form-footer, .success-intro, .ticket-actions,
+      .ticket-fine-print, .ticket-invitation, .success-links { display: none !important; }
+      #success-screen { display: block !important; max-width: 640px; margin: 0 auto; }
+      .event-ticket { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -639,12 +775,77 @@
 
   </form>
 
-  <!-- ── SUCCESS SCREEN ────────────────────────────── -->
-  <div id="success-screen" class="card title-card">
-    <h2>Revive 26</h2>
-    <p>Your response has been recorded. Thank you for registering for <strong>Revive 26</strong>.<br/>Registration fee: &#8377;100. See you on 12 December 2026 at Sacred Heart Church, Pulpally.</p>
+  <!-- ── SUCCESS TICKET ──────────────────────────────── -->
+  <div id="success-screen" role="status" aria-live="polite" tabindex="-1">
+    <div class="success-intro">
+      <div class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <p class="success-eyebrow">Registration confirmed</p>
+      <h2 class="success-title">Your seat is ready.</h2>
+      <p class="success-copy"><strong id="ticket-first-name">Friend</strong>, you're on the list for Revive 26. Save this ticket and come expecting a day of renewal.</p>
+    </div>
+
+    <div class="event-ticket" aria-label="Revive 26 event ticket">
+      <div class="ticket-main">
+        <div class="ticket-head">
+          <div class="ticket-brand">
+            <img class="ticket-logo" src="Assets/revive logo.png" alt="Revive 26" />
+            <div class="ticket-organizers" role="group" aria-label="Organized by Jesus Youth and KCYM">
+              <img class="ticket-organizer-logo" src="Assets/Jesus Youth Logo.png" alt="Jesus Youth" />
+              <img class="ticket-organizer-logo" src="Assets/Kcym Logo.png" alt="KCYM" />
+            </div>
+          </div>
+          <span class="ticket-admit">Admit one</span>
+        </div>
+        <p class="ticket-theme">Renew &middot; Rejoice &middot; Reignite</p>
+        <h3 class="ticket-title">Revive 26</h3>
+        <div class="ticket-attendee">
+          <span>Attendee</span>
+          <strong id="ticket-name">Your name</strong>
+          <small id="ticket-parish">Your parish</small>
+        </div>
+        <div class="ticket-details">
+          <div class="ticket-detail">
+            <span>Date</span>
+            <strong>12 December 2026</strong>
+            <small>Saturday</small>
+          </div>
+          <div class="ticket-detail">
+            <span>Time</span>
+            <strong>9:00 AM &ndash; 3:00 PM</strong>
+            <small>Come with an open heart</small>
+          </div>
+          <div class="ticket-detail ticket-venue">
+            <span>Venue</span>
+            <strong>Sacred Heart Church, Pulpally</strong>
+            <small>Jesus Youth Pulpally + KCYM Mullankolly Megahala</small>
+          </div>
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <div>
+          <span class="ticket-reference-label">Registration reference</span>
+          <strong class="ticket-reference" id="ticket-reference">Pending</strong>
+        </div>
+        <p class="ticket-stub-note">Show this reference at the welcome desk.</p>
+      </div>
+    </div>
+
+    <div class="ticket-actions">
+      <button type="button" class="ticket-action" id="download-ticket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download ticket
+      </button>
+      <button type="button" class="ticket-action secondary" id="calendar-ticket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+        Add to calendar
+      </button>
+    </div>
+    <p class="ticket-fine-print">Keep this ticket saved on your phone. Registration fee: &#8377;100.</p>
+    <p class="ticket-invitation">Come expecting. Leave renewed.</p>
     <div class="success-links">
-      <a href="register.html">Submit another response</a>
+      <a href="register.html">Register another person</a>
       <a href="index.html">Back to Revive 26 Home</a>
     </div>
   </div>
@@ -761,7 +962,7 @@
 
     try {
       const registrationRef = db.collection('registrations').doc();
-      await registrationRef.set({
+      const registration = {
         id: registrationRef.id,
         fullname: document.getElementById('f-fullname').value.trim(),
         house: document.getElementById('f-house').value.trim(),
@@ -770,17 +971,25 @@
         phone: document.getElementById('f-phone').value.trim(),
         email: document.getElementById('f-email').value.trim().toLowerCase(),
         occupation,
-        detail,
+        detail
+      };
+
+      await registrationRef.set({
+        ...registration,
         paid: false,
         checkedIn: false,
         source: 'web',
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
 
+      showTicket(registration);
       form.style.display = 'none';
       document.getElementById('title-card').style.display = 'none';
-      document.getElementById('success-screen').style.display = 'block';
+      document.querySelector('.banner-card').style.display = 'none';
+      const successScreen = document.getElementById('success-screen');
+      successScreen.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => successScreen.focus({ preventScroll: true }));
     } catch (error) {
       console.error('Registration save failed:', error);
       let message = 'We could not save your registration. Please try again.';
@@ -798,6 +1007,271 @@
       submitBtn.textContent = 'Submit';
     }
   }
+
+  let currentTicket = null;
+
+  function showTicket(data) {
+    currentTicket = data;
+    document.getElementById('ticket-first-name').textContent = data.fullname.split(/\s+/)[0] || 'Friend';
+    document.getElementById('ticket-name').textContent = data.fullname;
+    document.getElementById('ticket-parish').textContent = data.parish;
+    document.getElementById('ticket-reference').textContent = data.id.toUpperCase();
+    document.getElementById('success-screen').classList.add('is-visible');
+  }
+
+  function roundedRectPath(ctx, x, y, width, height, radius) {
+    const r = Math.min(radius, width / 2, height / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + width - r, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+    ctx.lineTo(x + width, y + height - r);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+    ctx.lineTo(x + r, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function fillRoundedRect(ctx, x, y, width, height, radius, color) {
+    roundedRectPath(ctx, x, y, width, height, radius);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function setFittedFont(ctx, text, maxWidth, startSize, minSize, family, weight = 700) {
+    let size = startSize;
+    ctx.font = `${weight} ${size}px "${family}", sans-serif`;
+    while (size > minSize && ctx.measureText(text).width > maxWidth) {
+      size -= 2;
+      ctx.font = `${weight} ${size}px "${family}", sans-serif`;
+    }
+  }
+
+  function loadTicketImage(src) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error(`Ticket logo could not be loaded: ${src}`));
+      image.src = src;
+    });
+  }
+
+  async function createTicketImage(data) {
+    const [programLogo, jesusYouthLogo, kcymLogo] = await Promise.all([
+      loadTicketImage('Assets/revive logo.png'),
+      loadTicketImage('Assets/Jesus Youth Logo.png'),
+      loadTicketImage('Assets/Kcym Logo.png')
+    ]);
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 1500;
+    const ctx = canvas.getContext('2d');
+    const x = 70;
+    const y = 70;
+    const width = 1060;
+    const height = 1360;
+    const splitY = y + 1090;
+
+    ctx.fillStyle = '#ebf0f1';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    roundedRectPath(ctx, x, y, width, height, 34);
+    ctx.clip();
+    ctx.fillStyle = '#0d2f35';
+    ctx.fillRect(x, y, width, 360);
+    ctx.fillStyle = '#f1efe8';
+    ctx.fillRect(x, y + 360, width, 730);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, splitY, width, y + height - splitY);
+    ctx.restore();
+
+    roundedRectPath(ctx, x, y, width, height, 34);
+    ctx.strokeStyle = 'rgba(13,47,53,0.18)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.drawImage(programLogo, x + 64, y + 32, 170, 170 * 339 / 940);
+    ctx.drawImage(jesusYouthLogo, x + width - 170, y + 30, 58, 58);
+    ctx.drawImage(kcymLogo, x + width - 104, y + 30, 58, 58);
+
+    ctx.fillStyle = '#f5a623';
+    ctx.font = '700 24px "DM Sans", sans-serif';
+    ctx.fillText('RENEW  ·  REJOICE  ·  REIGNITE', x + 64, y + 132);
+
+    ctx.fillStyle = '#f1efe8';
+    setFittedFont(ctx, 'REVIVE 26', 710, 104, 72, 'Chakra Petch');
+    ctx.fillText('REVIVE 26', x + 60, y + 238);
+
+    ctx.fillStyle = 'rgba(241,239,232,0.65)';
+    ctx.font = '500 25px "DM Sans", sans-serif';
+    ctx.fillText('12 DECEMBER 2026  /  PULPALLY', x + 64, y + 304);
+
+    fillRoundedRect(ctx, x + width - 270, y + 276, 206, 54, 9, '#f5a623');
+    ctx.fillStyle = '#0d2f35';
+    ctx.textAlign = 'center';
+    ctx.font = '700 22px "DM Sans", sans-serif';
+    ctx.fillText('ADMIT ONE', x + width - 167, y + 311);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#6b7775';
+    ctx.font = '700 20px "DM Sans", sans-serif';
+    ctx.fillText('ATTENDEE', x + 64, y + 430);
+
+    ctx.fillStyle = '#0d2f35';
+    setFittedFont(ctx, data.fullname, width - 128, 62, 34, 'Chakra Petch');
+    ctx.fillText(data.fullname, x + 64, y + 500);
+
+    ctx.fillStyle = '#6b7775';
+    setFittedFont(ctx, data.parish, width - 128, 28, 20, 'DM Sans', 500);
+    ctx.fillText(data.parish, x + 64, y + 548);
+
+    ctx.strokeStyle = 'rgba(13,47,53,0.14)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x + 64, y + 602);
+    ctx.lineTo(x + width - 64, y + 602);
+    ctx.stroke();
+
+    const detailLabel = (label, detailX, detailY) => {
+      ctx.fillStyle = '#6b7775';
+      ctx.font = '700 19px "DM Sans", sans-serif';
+      ctx.fillText(label, detailX, detailY);
+    };
+    const detailValue = (value, detailX, detailY, maxWidth) => {
+      ctx.fillStyle = '#0d2f35';
+      setFittedFont(ctx, value, maxWidth, 34, 24, 'DM Sans');
+      ctx.fillText(value, detailX, detailY);
+    };
+
+    detailLabel('DATE', x + 64, y + 666);
+    detailValue('12 December 2026', x + 64, y + 716, 420);
+    ctx.fillStyle = '#6b7775';
+    ctx.font = '500 24px "DM Sans", sans-serif';
+    ctx.fillText('Saturday', x + 64, y + 756);
+
+    detailLabel('TIME', x + 552, y + 666);
+    detailValue('9:00 AM – 3:00 PM', x + 552, y + 716, 420);
+    ctx.fillStyle = '#6b7775';
+    ctx.font = '500 24px "DM Sans", sans-serif';
+    ctx.fillText('Come with an open heart', x + 552, y + 756);
+
+    detailLabel('VENUE', x + 64, y + 836);
+    detailValue('Sacred Heart Church, Pulpally', x + 64, y + 886, width - 128);
+    ctx.fillStyle = '#6b7775';
+    ctx.font = '500 23px "DM Sans", sans-serif';
+    ctx.fillText('Jesus Youth Pulpally + KCYM Mullankolly Megahala', x + 64, y + 928);
+
+    ctx.fillStyle = '#a66508';
+    ctx.textAlign = 'center';
+    ctx.font = '700 27px "Chakra Petch", sans-serif';
+    ctx.fillText('COME EXPECTING. LEAVE RENEWED.', x + width / 2, y + 1030);
+    ctx.textAlign = 'left';
+
+    ctx.strokeStyle = 'rgba(13,47,53,0.28)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(x, splitY);
+    ctx.lineTo(x + width, splitY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#6b7775';
+    ctx.font = '700 19px "DM Sans", sans-serif';
+    ctx.fillText('REGISTRATION REFERENCE', x + 64, splitY + 68);
+
+    ctx.fillStyle = '#0d2f35';
+    setFittedFont(ctx, data.id.toUpperCase(), width - 128, 43, 28, 'Chakra Petch');
+    ctx.fillText(data.id.toUpperCase(), x + 64, splitY + 132);
+
+    ctx.fillStyle = '#6b7775';
+    ctx.font = '500 24px "DM Sans", sans-serif';
+    ctx.fillText('Show this reference at the welcome desk.', x + 64, splitY + 188);
+
+    ctx.fillStyle = '#0d2f35';
+    ctx.textAlign = 'center';
+    ctx.font = '700 20px "DM Sans", sans-serif';
+    ctx.fillText('JESUS YOUTH PULPALLY  +  KCYM MULLANKOLLY MEGAHALA', x + width / 2, y + height - 48);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#ebf0f1';
+    ctx.beginPath();
+    ctx.arc(x, splitY, 25, 0, Math.PI * 2);
+    ctx.arc(x + width, splitY, 25, 0, Math.PI * 2);
+    ctx.fill();
+
+    return canvas;
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.getElementById('download-ticket').addEventListener('click', async () => {
+    if (!currentTicket) return;
+    const button = document.getElementById('download-ticket');
+    const originalContent = button.innerHTML;
+    button.disabled = true;
+    button.textContent = 'Preparing ticket…';
+
+    try {
+      if (document.fonts) {
+        await Promise.race([
+          document.fonts.ready,
+          new Promise(resolve => setTimeout(resolve, 1500))
+        ]);
+      }
+      const canvas = await createTicketImage(currentTicket);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Ticket image could not be created.');
+      const safeName = currentTicket.fullname.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'attendee';
+      downloadBlob(blob, `revive26-ticket-${safeName}.png`);
+    } catch (error) {
+      console.error('Ticket download failed:', error);
+      alert('We could not prepare your ticket image. Please try again or print this page.');
+    } finally {
+      button.disabled = false;
+      button.innerHTML = originalContent;
+    }
+  });
+
+  document.getElementById('calendar-ticket').addEventListener('click', () => {
+    if (!currentTicket) return;
+    const timestamp = new Date().toISOString()
+      .replace(/[-:]/g, '')
+      .replace(/\.\d{3}Z$/, 'Z');
+    const calendar = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Revive 26//Registration//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      `UID:${currentTicket.id}@revive26.local`,
+      `DTSTAMP:${timestamp}`,
+      'DTSTART:20261212T033000Z',
+      'DTEND:20261212T093000Z',
+      'SUMMARY:Revive 26 — Renew. Rejoice. Reignite.',
+      'LOCATION:Sacred Heart Church\\, Pulpally',
+      `DESCRIPTION:Registration reference: ${currentTicket.id}. Come with an open heart. Leave renewed.`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    downloadBlob(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }), 'revive26-event.ics');
+  });
 
   // Custom Searchable Parish Dropdown
   const parishWrap = document.getElementById('parish-select');

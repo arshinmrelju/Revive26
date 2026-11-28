@@ -79,10 +79,10 @@
       pointer-events: none;
     }
     .nav-shell {
-      max-width: 1100px; min-height: 56px; margin: 0 auto;
+      max-width: 1200px; min-height: 56px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 8px 9px 8px 14px;
-      background: linear-gradient(135deg, rgba(13,47,53,0.96), rgba(7,28,32,0.94));
+      background: rgba(13,47,53,0.96);
       border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
       box-shadow: 0 12px 34px rgba(0,0,0,0.24);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
@@ -106,13 +106,12 @@
     .nav-cta {
       min-height: 38px; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, var(--gold), #d07a00);
+      background: var(--gold);
       color: #111; font-family: 'DM Sans', sans-serif;
       font-weight: 700; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
       padding: 0 14px; border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(245,166,35,0.2);
       text-decoration: none; white-space: nowrap; touch-action: manipulation;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s;
     }
     .nav-cta svg { width: 14px; height: 14px; transition: transform 0.2s; }
     .nav-cta:hover svg { transform: translateX(2px); }
@@ -163,14 +162,10 @@
       -webkit-user-drag: none;
       user-select: none;
     }
-    .glow-pulse {
-      display: block;
-      position: absolute; bottom: -40px; right: 3%;
-      width: 220px; height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(245,166,35,0.13) 0%, transparent 70%);
-      opacity: 0.8;
-      pointer-events: none; z-index: 2;
+    .hero-container {
+      position: relative; z-index: 3;
+      display: flex; justify-content: center;
+      width: 100%; max-width: 1200px; margin: 0 auto;
     }
 
     /* ── HERO CONTENT — full-width, centered, sits at top ── */
@@ -508,26 +503,30 @@
 
     /* ══ DESKTOP UPGRADES (≥ 700px) ═════════════════════ */
     @media (min-width: 700px) {
+      nav { padding-left: 24px; padding-right: 24px; }
       .section { padding: 90px 32px; }
 
-      /* Hero — Jesus bigger on desktop, content centred */
-      .hero-jesus {
-        height: clamp(400px, 60vh, 620px);
-        height: clamp(400px, 60svh, 620px);
-        right: 0;
-        filter: drop-shadow(-8px 0 32px rgba(13,47,53,0.7));
+      /* Hero — shared 1200px container with 24px gutters */
+      #hero {
+        align-items: center;
+        padding: 112px 24px 80px;
       }
-      .glow-pulse  { display: block; }
+      .hero-jesus {
+        right: 24px; bottom: 0;
+        height: clamp(360px, min(68vh, calc((100vw - 680px) * 1.16)), 700px);
+        filter: none;
+      }
+      .hero-org-line { display: none; }
       .hero-content {
         width: 55%; max-width: 580px;
-        margin-left: 4vw; margin-right: auto;
+        margin: 0 auto 0 0;
         align-items: flex-start; text-align: left;
-        padding: 0 0 60px 32px; gap: 16px;
+        padding: 0 24px 0 0; gap: 16px;
       }
       .hero-logo { width: clamp(320px, 42vw, 520px); }
       .hero-tagline { font-size: clamp(0.72rem, 1.6vw, 0.95rem); letter-spacing: 0.28em; }
-      .hero-info-card { flex-direction: column; max-width: 100%; padding: 16px 20px; }
-      .countdown-wrapper { gap: 12px; max-width: 100%; }
+      .hero-info-card { flex-direction: column; max-width: 520px; padding: 16px 20px; }
+      .countdown-wrapper { gap: 12px; max-width: 520px; }
       .countdown-box { padding: 14px 18px; }
       .countdown-box .num { font-size: 2.4rem; }
       .countdown-box .lbl { font-size: 0.65rem; }
@@ -626,9 +625,9 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
-  <div class="glow-pulse"></div>
   <img src="Assets/jesus.png" alt="" class="hero-jesus" aria-hidden="true" />
 
+  <div class="hero-container">
   <div class="hero-content">
     <div class="hero-org-line">
       Jesus Youth Pulpally <span></span> KCYM Mullankolly Megahala
@@ -674,6 +673,7 @@
         <span class="lbl">Secs</span>
       </div>
     </div>
+  </div>
   </div>
 
   <div class="hero-scroll-hint" aria-hidden="true">
@@ -923,7 +923,7 @@
   // ── Navbar darken on scroll ──
   window.addEventListener('scroll', () => {
     document.querySelector('.nav-shell').style.background =
-      scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'linear-gradient(135deg, rgba(13,47,53,0.96), rgba(7,28,32,0.94))';
+      scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'rgba(13,47,53,0.96)';
   }, { passive: true });
 </script>
 </body>

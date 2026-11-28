@@ -473,7 +473,7 @@
     <!-- Table Panel -->
     <div class="panel">
       <div class="toolbar">
-        <input type="text" class="input" id="f-search" placeholder="Search name, house, phone, or email..." />
+        <input type="text" class="input" id="f-search" placeholder="Search name, phone, email, or ticket ID..." />
         <select class="select" id="f-parish-filter">
           <option value="">All Parishes</option>
         </select>
@@ -803,7 +803,7 @@
     // Filter rows
     const filtered = all.filter(r => {
       if (q) {
-        const hay = `${r.fullname} ${r.house} ${r.phone} ${r.email} ${r.parish}`.toLowerCase();
+        const hay = `${r.id} ${r.fullname} ${r.house} ${r.phone} ${r.email} ${r.parish}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (pf && r.parish !== pf) return false;
