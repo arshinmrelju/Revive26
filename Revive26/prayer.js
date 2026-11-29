@@ -5,8 +5,13 @@
   const collectionName = 'prayerEntries';
   const startDate = '2026-11-30';
   const endDate = '2026-12-12';
-  // Testing only: prayer.html?preview unlocks planting before 30 November.
-  const previewMode = new URLSearchParams(window.location.search).has('preview');
+  // Testing only: prayer.html?preview (or ?early) unlocks planting before
+  // 30 November. On touch devices five quick taps on the season chip unlock
+  // the same early access, so it no longer depends on typing a URL.
+  const params = new URLSearchParams(window.location.search);
+  const earlyAccessKeys = ['preview', 'early', 'earlyaccess', 'test'];
+  let previewMode = earlyAccessKeys.some(key => params.has(key))
+    || /preview|early/.test(window.location.hash.replace(/^#/, '').toLowerCase());
   const dayLength = 86400000;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dateFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -108,6 +113,7 @@
     waterLayer: document.getElementById('water-layer'),
     stageLabel: document.getElementById('stage-label'),
     seasonDay: document.getElementById('season-day'),
+    seasonChip: document.querySelector('.season-chip'),
     seasonBar: document.getElementById('season-bar'),
     timelinePoints: document.querySelectorAll('.timeline-point'),
     daysLeft: document.getElementById('days-left'),
@@ -171,6 +177,16 @@
 
   function prayerGrowth(total) {
     return total > 0 ? 1 - Math.exp(-total / 40) : 0;
+  }
+
+  // The shared tree grows only as prayers are offered, and it never runs ahead
+  // of the season: each day releases at most one day's share of growth, so a
+  // burst of prayers cannot make the tree jump. Because growth is a pure
+  // function of the shared prayer total and the season date, every visitor
+  // always sees exactly the same tree at the same size.
+  function seasonGrowth(season, prayerTotal) {
+    const dayCeiling = clamp((season.elapsed + 1) / season.totalDays);
+    return Math.min(dayCeiling, prayerGrowth(prayerTotal));
   }
 
   function stageFor(growth) {
@@ -463,12 +479,9 @@
   function updateTargets() {
     const season = seasonInfo();
     renderSeason(season);
-    state.targetGrowth = Math.max(season.timeProgress, prayerGrowth(state.prayerTotal));
-    state.targetLeaves = Math.min(
-      tree.leaves.length,
-      Math.round(tree.leaves.length * 0.72 * season.timeProgress)
-        + state.prayerTotal
-    );
+    const growth = seasonGrowth(season, state.prayerTotal);
+    state.targetGrowth = growth;
+    state.targetLeaves = Math.round(tree.leaves.length * clamp((growth - 0.1) / 0.9));
     renderStats();
     renderAction();
     animateToTargets();
@@ -628,12 +641,13 @@
       localConfirmed.forEach(id => state.pendingPrayerIds.delete(id));
       state.entries = confirmedDocs.map(doc => ({ ...doc.data(), id: doc.id }));
       const previousTotal = state.prayerTotal;
+      const previousGrowth = state.targetGrowth;
       state.prayerTotal = state.entries.reduce((total, entry) => total + (Number(entry.quantity) || 0), 0);
       updateTargets();
 
       if (state.hasSnapshot && state.prayerTotal > previousTotal) {
         waterTree(state.prayerTotal - previousTotal);
-        highlightNewestLeaf();
+        if (state.targetGrowth > previousGrowth + 0.0001) highlightNewestLeaf();
         pulsePrayerCount();
       }
       if (localConfirmed.length) {
@@ -726,6 +740,23 @@
         openPrayerDialog();
       }
     });
+
+    let previewTaps = 0;
+    let previewTapTimer = null;
+    if (el.seasonChip) {
+      el.seasonChip.addEventListener('click', () => {
+        if (previewMode) return;
+        clearTimeout(previewTapTimer);
+        previewTaps += 1;
+        previewTapTimer = setTimeout(() => { previewTaps = 0; }, 1500);
+        if (previewTaps < 5) return;
+        previewTaps = 0;
+        previewMode = true;
+        document.documentElement.dataset.preview = 'true';
+        updateTargets();
+        showToast('Early access unlocked for this visit.');
+      });
+    }
 
     el.prayerOptions.addEventListener('click', event => {
       const button = event.target.closest('[data-practice]');
