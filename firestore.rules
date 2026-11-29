@@ -7,6 +7,102 @@ service cloud.firestore {
         && request.auth.token.email == 'coordinator@revive26.local';
     }
 
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function validPrayerDate(value) {
+      let parts = value.split('-');
+      let year = int(parts[0]);
+      let month = int(parts[1]);
+      let day = int(parts[2]);
+      let leapYear = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+      let maxDay = month == 2 ? (leapYear ? 29 : 28) : (month in [4, 6, 9, 11] ? 30 : 31);
+      return value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && year >= 2020
+        && year <= 2100
+        && month >= 1
+        && month <= 12
+        && day >= 1
+        && day <= maxDay;
+    }
+
+    function validPrayer(data, prayerId) {
+      return data.keys().hasOnly([
+        'id', 'authorId', 'authorName', 'practice', 'customPractice',
+        'quantity', 'note', 'prayerDate', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'id', 'authorId', 'authorName', 'practice', 'customPractice',
+        'quantity', 'note', 'prayerDate', 'createdAt'
+      ])
+      && data.id == prayerId
+      && data.authorId is string
+      && data.authorId.size() > 0
+      && data.authorId.size() <= 128
+      && data.authorName is string
+      && data.authorName.trim().size() > 0
+      && data.authorName.size() <= 100
+      && data.practice in [
+        'fasting', 'holy-mass', 'decade', 'rosary', 'scripture',
+        'adoration', 'confession', 'personal-prayer', 'custom'
+      ]
+      && data.customPractice is string
+      && data.customPractice.size() <= 80
+      && (
+        (data.practice != 'custom' && data.customPractice == '')
+        || (data.practice == 'custom' && data.customPractice.trim().size() > 0)
+      )
+      && data.quantity is int
+      && data.quantity >= 1
+      && data.quantity <= 999
+      && data.note is string
+      && data.note.size() <= 500
+      && data.prayerDate is string
+      && validPrayerDate(data.prayerDate)
+      && data.createdAt is timestamp
+      && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    match /prayerEntries/{prayerId} {
+      allow read: if true;
+
+      allow create: if validPrayer(request.resource.data, prayerId)
+        && request.resource.data.createdAt == request.time
+        && !('updatedAt' in request.resource.data)
+        && (
+          (
+            request.auth == null
+            && request.resource.data.authorId == 'anonymous'
+            && request.resource.data.authorName == 'Anonymous'
+            && request.resource.data.practice == 'personal-prayer'
+            && request.resource.data.customPractice == ''
+            && request.resource.data.quantity == 1
+            && request.resource.data.note == ''
+          )
+          || (
+            isSignedIn()
+            && request.resource.data.authorId == request.auth.uid
+            && request.auth.token.name is string
+            && request.resource.data.authorName == request.auth.token.name
+          )
+        );
+
+      allow update: if isSignedIn()
+        && validPrayer(request.resource.data, prayerId)
+        && resource.data.authorId == request.auth.uid
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.authorName == resource.data.authorName
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'practice', 'customPractice', 'quantity', 'note', 'prayerDate', 'updatedAt'
+        ]);
+
+      allow delete: if isSignedIn()
+        && (resource.data.authorId == request.auth.uid || isAdmin());
+    }
+
     function validRegistration(data, registrationId) {
       return data.keys().hasOnly([
         'id', 'fullname', 'house', 'dob', 'parish', 'phone', 'email',

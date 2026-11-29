@@ -117,10 +117,34 @@
     .nav-cta:hover svg { transform: translateX(2px); }
     .nav-cta:active { transform: scale(0.96); }
     .nav-cta-compact { display: none; }
-    @media (max-width: 370px) {
-      .nav-org-logos { display: none; }
+    .nav-prayer {
+      display: none; align-items: center; min-height: 38px; padding: 0 10px;
+      color: var(--cream); font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    }
+    .nav-prayer:hover { color: var(--gold-light); }
+    @media (min-width: 700px) {
+      .nav-prayer { display: inline-flex; }
+    }
+    @media (max-width: 600px) {
+      .nav-shell { gap: 8px; padding: 7px 8px 7px 10px; }
+      .nav-left { gap: 8px; }
+      .nav-logo { height: 24px; }
+      .nav-org-logos { gap: 4px; padding-left: 8px; }
+      .nav-org-logos img { width: 23px; height: 23px; padding: 2px; }
+      .nav-cta { min-height: 36px; padding: 0 11px; font-size: 0.61rem; }
       .nav-cta-full { display: none; }
       .nav-cta-compact { display: inline; }
+    }
+    @media (max-width: 360px) {
+      .nav-shell { gap: 6px; padding: 6px 7px; }
+      .nav-left { gap: 6px; }
+      .nav-logo { height: 22px; }
+      .nav-org-logos { gap: 3px; padding-left: 6px; }
+      .nav-org-logos img { width: 21px; height: 21px; }
+      .nav-cta { min-height: 34px; padding: 0 9px; gap: 5px; }
+      .nav-cta svg { width: 12px; height: 12px; }
     }
 
     /* ══ HERO ════════════════════════════════════════════ */
@@ -241,6 +265,131 @@
       color: rgba(255,255,255,0.4); text-transform: uppercase;
     }
     .hero-scroll-hint svg { width:18px; height:18px; stroke:rgba(255,255,255,0.35); }
+
+    /* ══ PRAYER INVITE ═══════════════════════════════════ */
+    .prayer-invite {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: 12px 20px 44px;
+      border-top: 1px solid rgba(245,166,35,0.28);
+      background: var(--teal-dark);
+    }
+    .prayer-invite::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(115deg, rgba(13,47,53,0.97), rgba(13,47,53,0.82) 58%, rgba(13,47,53,0.94)),
+        url('Assets/background.png') center 45% / cover no-repeat;
+    }
+    .prayer-invite-shell {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto; padding: 30px 32px 24px;
+      border: 1px solid rgba(245,166,35,0.2); border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(26,95,107,0.12));
+      box-shadow: 0 18px 50px rgba(0,0,0,0.14);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .prayer-invite-main {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+      gap: 40px; align-items: center;
+    }
+    .prayer-invite-index {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 13px; color: var(--gold);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase;
+    }
+    .prayer-invite-index::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+    .prayer-invite-copy h2 {
+      color: var(--cream); font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem); font-weight: 700;
+      line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase;
+    }
+    .prayer-invite-copy h2 span { color: var(--gold-light); }
+    .prayer-invite-copy p {
+      max-width: 48ch; margin-top: 16px;
+      color: rgba(255,255,255,0.62); font-size: 0.88rem; line-height: 1.6;
+    }
+    .prayer-invite-action {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+      padding-left: 40px; border-left: 1px solid rgba(255,255,255,0.12);
+    }
+    .prayer-invite-cta {
+      min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 20px; border-radius: 12px;
+      background: var(--gold); color: #111;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.055em;
+      text-decoration: none; text-transform: uppercase; white-space: nowrap; touch-action: manipulation;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .prayer-invite-cta svg { width: 16px; height: 16px; transition: transform 0.2s; }
+    .prayer-invite-cta:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 11px 28px rgba(0,0,0,0.2); }
+    .prayer-invite-cta:hover svg { transform: translateX(2px); }
+    .prayer-invite-cta:active { transform: translateY(0); }
+    .prayer-invite-cta:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+    .prayer-invite-note {
+      color: rgba(255,255,255,0.45); font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+    .prayer-invite-timeline {
+      margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .prayer-invite-dates {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    }
+    .prayer-invite-date { display: flex; flex-direction: column; gap: 2px; }
+    .prayer-invite-date:last-child { text-align: right; }
+    .prayer-invite-date strong {
+      color: var(--cream); font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .prayer-invite-date span {
+      color: rgba(255,255,255,0.42); font-size: 0.56rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    }
+    .prayer-invite-growth {
+      position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+      margin-top: 18px;
+    }
+    .prayer-invite-growth::before {
+      content: ''; position: absolute; top: 4px; left: 16.6667%; right: 16.6667%;
+      height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.2), var(--gold));
+    }
+    .prayer-invite-stage {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px;
+      color: rgba(255,255,255,0.52); font-size: 0.56rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap;
+    }
+    .prayer-invite-stage::before {
+      content: ''; width: 9px; height: 9px;
+      border: 2px solid var(--teal-dark); border-radius: 50%; background: var(--teal-light);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.24);
+    }
+    .prayer-invite-stage:nth-child(2)::before { background: var(--cream); }
+    .prayer-invite-stage:nth-child(3)::before { background: var(--gold); }
+    @media (max-width: 700px) {
+      .prayer-invite { padding: 10px 13px 34px; }
+      .prayer-invite-shell { padding: 24px 20px 20px; border-radius: 20px; }
+      .prayer-invite-main { grid-template-columns: 1fr; gap: 19px; align-items: start; }
+      .prayer-invite-index { margin-bottom: 12px; font-size: 0.58rem; }
+      .prayer-invite-copy h2 { font-size: clamp(2.25rem, 10.5vw, 3rem); }
+      .prayer-invite-copy p { margin-top: 15px; font-size: 0.84rem; }
+      .prayer-invite-action {
+        width: 100%; gap: 10px; padding: 18px 0 0;
+        border-left: 0; border-top: 1px solid rgba(255,255,255,0.12);
+      }
+      .prayer-invite-cta { width: 100%; min-height: 49px; }
+      .prayer-invite-note { align-self: center; text-align: center; font-size: 0.56rem; }
+      .prayer-invite-timeline { margin-top: 20px; padding-top: 17px; }
+      .prayer-invite-date strong { font-size: 0.72rem; }
+      .prayer-invite-date span { font-size: 0.5rem; letter-spacing: 0.04em; }
+      .prayer-invite-growth { margin-top: 15px; }
+      .prayer-invite-stage { font-size: 0.52rem; letter-spacing: 0.06em; gap: 8px; }
+    }
+    @media (max-width: 360px) {
+      .prayer-invite { padding-left: 12px; padding-right: 12px; }
+      .prayer-invite-shell { padding-left: 17px; padding-right: 17px; }
+      .prayer-invite-copy h2 { font-size: 2.15rem; }
+      .prayer-invite-stage { font-size: 0.48rem; letter-spacing: 0.03em; }
+    }
 
     /* ══ ABOUT ═══════════════════════════════════════════ */
     #about {
@@ -612,6 +761,7 @@
         <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
       </div>
     </div>
+    <a href="prayer.html" class="nav-prayer">Prayer Tree</a>
     <a href="register.html" class="nav-cta" aria-label="Register for Revive 26">
       <span class="nav-cta-full">Register Now</span>
       <span class="nav-cta-compact">Register</span>
@@ -681,6 +831,44 @@
       <path d="M12 5v14M5 12l7 7 7-7"/>
     </svg>
     Scroll
+  </div>
+</section>
+
+
+<!-- ════════════ PRAYER INVITE ═══════════════════════════ -->
+<section class="prayer-invite" aria-labelledby="prayer-invite-title">
+  <div class="prayer-invite-shell">
+    <div class="prayer-invite-main">
+      <div class="prayer-invite-copy">
+        <p class="prayer-invite-index">Revive 26 · A living prayer</p>
+        <h2 id="prayer-invite-title">Every prayer<br><span>takes root.</span></h2>
+        <p>From 30 November to 12 December, every prayer waters the shared tree and helps it grow.</p>
+      </div>
+      <div class="prayer-invite-action">
+        <a href="prayer.html" class="prayer-invite-cta" aria-label="Water the Revive 26 Prayer Tree">
+          Water the Prayer Tree
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <span class="prayer-invite-note">No account. No personal details.</span>
+      </div>
+    </div>
+    <div class="prayer-invite-timeline" aria-label="Prayer tree growth from 30 November to 12 December">
+      <div class="prayer-invite-dates">
+        <div class="prayer-invite-date">
+          <strong>30 Nov</strong>
+          <span>The seed</span>
+        </div>
+        <div class="prayer-invite-date">
+          <strong>12 Dec</strong>
+          <span>The full tree</span>
+        </div>
+      </div>
+      <div class="prayer-invite-growth" aria-hidden="true">
+        <span class="prayer-invite-stage">Planted</span>
+        <span class="prayer-invite-stage">Watered</span>
+        <span class="prayer-invite-stage">Grown</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -815,10 +1003,10 @@
 
     <div class="map-wrapper">
       <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.4!2d76.317!3d9.618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07c3b6f1e1e1e1%3A0x1!2sSacred+Heart+Church%2C+Pulpally!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3905.609295582427!2d76.15943657780028!3d11.792536058579131!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba5e16f2bf08a23%3A0x7c23b94b0a0509c7!2sSacred%20Heart%20Church%20(%20Town%20Church%20)!5e0!3m2!1sen!2sin!4v1795972919719!5m2!1sen!2sin"
         allowfullscreen loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="Sacred Heart Church, Pulpally"
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="Sacred Heart Church (Town Church), Pulpally — map"
       ></iframe>
     </div>
   </div>
@@ -891,6 +1079,7 @@
     <a href="#details">Details</a>
     <a href="#organizers">Organizers</a>
     <a href="#gallery">Gallery</a>
+    <a href="prayer.html">Prayer Tree</a>
   </div>
 
   <p class="footer-copy">

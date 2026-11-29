@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2f35" />
+  <meta name="description" content="One seed. Many prayers. Water the Revive 26 community prayer tree as it grows from 30 November to 12 December 2026." />
+  <title>Revive 26 — Prayer Tree</title>
+  <link rel="icon" href="Assets/revive logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="prayer.css" />
+</head>
+<body>
+  <a class="skip-link" href="#prayer-tree">Skip to the prayer tree</a>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <nav class="primary-nav" aria-label="Primary navigation">
+    <div class="nav-shell">
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand" aria-label="Revive 26 home">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="nav-logo" />
+        </a>
+        <div class="nav-org-logos" role="group" aria-label="Organizers">
+          <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+          <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+        </div>
+      </div>
+      <a href="index.html" class="nav-link">Event</a>
+      <a href="prayer.html" class="nav-link is-active" aria-current="page">Prayer Tree</a>
+      <a href="register.html" class="nav-cta" aria-label="Register for Revive 26">
+        <span class="nav-cta-full">Register Now</span>
+        <span class="nav-cta-compact">Register</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main id="prayer-tree">
+    <section class="prayer-hero" aria-labelledby="page-title">
+      <div class="prayer-layout">
+        <div class="prayer-intro">
+          <p class="prayer-eyebrow"><span></span> Revive 26 · A living prayer</p>
+          <h1 id="page-title">Every prayer<br /><em>takes root.</em></h1>
+          <p class="intro-copy">We begin with a seed on 30 November. By 12 December, may it become a living tree — watered by every prayer we offer together.</p>
+          <div class="season-chip glass-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>30 November — 12 December 2026</span>
+          </div>
+          <p class="intro-note">The season grows the branches.<br />Your prayers bring the leaves.</p>
+
+          <aside class="growth-notes glass-card" aria-label="Live prayer tree progress">
+            <div class="growth-heading">
+              <p class="note-kicker">Live growth</p>
+              <span class="sync-status" id="sync-status" role="status"><span></span> Connecting</span>
+            </div>
+            <div class="prayer-total">
+              <strong id="prayer-count">0</strong>
+              <span>prayers<br />watered</span>
+            </div>
+            <p class="community-note" id="community-note">Every prayer is welcome</p>
+
+            <div class="growth-measure">
+              <div class="measure-heading">
+                <span>Tree growth</span>
+                <strong id="growth-percent">0%</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true"><span id="growth-bar"></span></div>
+            </div>
+
+            <div class="season-timeline" aria-label="Growing season">
+              <div class="timeline-point is-current">
+                <time datetime="2026-11-30">30 Nov</time>
+                <span>Seed</span>
+              </div>
+              <div class="timeline-line" aria-hidden="true"><span id="season-bar"></span></div>
+              <div class="timeline-point">
+                <time datetime="2026-12-12">12 Dec</time>
+                <span>Tree</span>
+              </div>
+            </div>
+            <p class="days-left" id="days-left">The seed is planted tomorrow.</p>
+
+            <blockquote>
+              “I planted the seed, Apollos watered it, but God has been making it grow.”
+              <cite>1 Corinthians 3:6</cite>
+            </blockquote>
+
+            <p class="latest-prayer" id="latest-prayer" aria-live="polite"></p>
+            <p class="public-note">No account. No personal details. Every prayer is counted publicly.</p>
+          </aside>
+        </div>
+
+        <div class="tree-column">
+          <div class="scene-topline">
+            <span>Fig. 01 / Shared growth</span>
+            <span class="tap-label">Tap the tree to water</span>
+          </div>
+
+          <div class="tree-scene" id="tree-scene" role="button" tabindex="0" aria-label="Water the Revive 26 prayer tree" aria-disabled="true">
+            <svg class="tree-svg" id="tree-svg" viewBox="0 0 800 900" role="img" aria-labelledby="tree-title tree-description">
+              <title id="tree-title">The Revive 26 community prayer tree</title>
+              <desc id="tree-description">A seed waiting to be planted on 30 November 2026.</desc>
+              <g class="landscape" aria-hidden="true">
+                <circle class="sun" cx="646" cy="164" r="72" />
+                <path class="contour" d="M-40 237C105 143 183 208 273 158s189-70 283 11 177 49 286-26" />
+                <path class="contour" d="M-50 271C91 190 184 247 294 191s187-52 269 20 189 48 300-17" />
+                <path class="contour" d="M-60 306C84 236 194 288 314 229s180-34 257 26 187 43 301-4" />
+                <path class="contour contour-low" d="M-40 691c121-58 214 6 329-27s194-12 283 20 187 18 284-28" />
+                <path class="ground" d="M76 780c81-13 166 7 250 1 104-8 178-15 274-3 70 9 128 4 174-5" />
+                <path class="ground-mark" d="M170 790l-20 7m84-4-15 8m356-8 17 7m82-12 23 6" />
+              </g>
+
+              <ellipse class="ground-shadow" id="ground-shadow" cx="400" cy="782" rx="110" ry="17" />
+              <g id="root-layer" aria-hidden="true"></g>
+
+              <g id="seed-layer" aria-hidden="true">
+                <path class="seed" d="M400 756c22-7 39 7 31 23-7 15-31 24-45 12-13-11-8-28 14-35Z" />
+                <path class="seed-line" d="M391 765c9 4 17 10 25 17" />
+              </g>
+
+              <g id="living-tree" aria-hidden="true">
+                <g id="sprout-layer" aria-hidden="true">
+                  <path class="sprout-stem" pathLength="1" d="M400 777c-5-25 4-48 0-76" />
+                  <path class="sprout-leaf" d="M400 742c-24-23-47-13-45 2 5 16 26 21 45-2Z" />
+                  <path class="sprout-leaf" d="M400 727c23-22 45-12 43 3-5 15-25 20-43-3Z" />
+                </g>
+
+                <g id="trunk-layer" aria-hidden="true">
+                  <path class="trunk trunk-base" pathLength="1" d="M400 780c-17-72 16-135 0-200" />
+                  <path class="trunk trunk-mid" pathLength="1" d="M400 580c-12-63 12-112 0-160" />
+                  <path class="trunk trunk-upper" pathLength="1" d="M400 420c-7-48 7-90 0-140" />
+                  <path class="trunk trunk-top" pathLength="1" d="M400 280c-3-35 3-66 0-100" />
+                </g>
+
+                <g id="branch-layer" aria-hidden="true"></g>
+                <g id="bark-layer" aria-hidden="true"></g>
+                <g id="leaf-layer" aria-hidden="true"></g>
+              </g>
+              <g id="pollen-layer" class="pollen-layer" aria-hidden="true"></g>
+            </svg>
+
+            <div class="water-layer" id="water-layer" aria-hidden="true"></div>
+            <div class="tree-ripple" id="tree-ripple" aria-hidden="true"></div>
+          </div>
+
+          <div class="scene-caption">
+            <span class="stage-label" id="stage-label">Seed</span>
+            <span id="season-day">Planting begins 30 Nov</span>
+          </div>
+
+          <div class="water-control">
+            <button type="button" class="water-button" id="water-button" disabled aria-describedby="water-hint action-error">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.5 10.1 5.5 14.7a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.8 12 2.8Z"/><path d="M9 15.2a3.2 3.2 0 0 0 3 2.1"/></svg>
+              <span id="water-button-label">Connecting…</span>
+            </button>
+            <p class="water-hint" id="water-hint">No account needed. One tap adds one prayer to the shared tree.</p>
+            <p class="action-error" id="action-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="Assets/revive logo.png" alt="Revive 26" class="footer-logo" />
+    <p class="footer-tagline">Renew &nbsp;·&nbsp; Rejoice &nbsp;·&nbsp; Reignite</p>
+    <div class="footer-org-logos">
+      <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+      <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#speaker">Speaker</a>
+      <a href="index.html#details">Details</a>
+      <a href="index.html#organizers">Organizers</a>
+      <a href="prayer.html">Prayer Tree</a>
+    </div>
+    <p class="footer-copy">© 2026 Revive 26 &nbsp;·&nbsp; Jesus Youth Pulpally · KCYM Mullankolly Mekhala<br />Sacred Heart Church, Pulpally, Kerala</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="prayer.js"></script>
+</body>
+</html>
