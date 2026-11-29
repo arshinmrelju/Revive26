@@ -182,6 +182,23 @@
     <p class="footer-copy">© 2026 Revive 26 &nbsp;·&nbsp; Jesus Youth Pulpally · KCYM Mullankolly Mekhala<br />Sacred Heart Church, Pulpally, Kerala</p>
   </footer>
 
+  <dialog class="prayer-dialog" id="prayer-dialog" aria-labelledby="prayer-dialog-title">
+    <div class="prayer-dialog-panel">
+      <div class="prayer-dialog-head">
+        <div>
+          <p class="note-kicker">Water the tree</p>
+          <h2 class="prayer-dialog-title" id="prayer-dialog-title">Which prayer did you offer?</h2>
+        </div>
+        <button type="button" class="prayer-dialog-close" id="prayer-dialog-close" aria-label="Close prayer menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="prayer-dialog-copy">Pick the prayer you prayed. Each one adds a leaf — offer as many as you like, as often as you like.</p>
+      <div class="prayer-options" id="prayer-options"></div>
+      <p class="prayer-dialog-note">No account. No personal details. Every prayer is counted publicly.</p>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>

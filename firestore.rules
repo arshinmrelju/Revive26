@@ -45,7 +45,8 @@ service cloud.firestore {
       && data.authorName.size() <= 100
       && data.practice in [
         'fasting', 'holy-mass', 'decade', 'rosary', 'scripture',
-        'adoration', 'confession', 'personal-prayer', 'custom'
+        'adoration', 'confession', 'personal-prayer', 'custom',
+        'our-father', 'hail-mary', 'divine-mercy'
       ]
       && data.customPractice is string
       && data.customPractice.size() <= 80
@@ -75,7 +76,11 @@ service cloud.firestore {
             request.auth == null
             && request.resource.data.authorId == 'anonymous'
             && request.resource.data.authorName == 'Anonymous'
-            && request.resource.data.practice == 'personal-prayer'
+            && request.resource.data.practice in [
+              'holy-mass', 'our-father', 'hail-mary', 'rosary',
+              'divine-mercy', 'scripture', 'adoration', 'fasting',
+              'personal-prayer'
+            ]
             && request.resource.data.customPractice == ''
             && request.resource.data.quantity == 1
             && request.resource.data.note == ''

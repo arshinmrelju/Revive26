@@ -247,6 +247,57 @@ blockquote cite { display: block; margin-top: 8px; color: var(--gold); font-size
 .water-hint { max-width: 390px; margin: 11px auto 0; color: rgba(255, 255, 255, 0.52); font-size: 0.72rem; line-height: 1.55; }
 .action-error { margin: 9px 0 0; color: #ffad8f; font-size: 0.73rem; line-height: 1.5; }
 
+.prayer-dialog {
+  width: min(520px, calc(100vw - 26px)); max-width: none; margin: auto;
+  max-height: min(88svh, 680px); padding: 0; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid rgba(245, 166, 35, 0.34); border-radius: 22px;
+  background: linear-gradient(165deg, rgba(20, 72, 82, 0.98), rgba(8, 33, 38, 0.99));
+  color: #fff; box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6);
+}
+.prayer-dialog::backdrop { background: rgba(2, 14, 17, 0.74); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+.prayer-dialog[open] { animation: dialog-in 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.prayer-dialog[open]::backdrop { animation: backdrop-in 260ms ease-out; }
+.prayer-dialog-panel { padding: 24px 22px calc(22px + env(safe-area-inset-bottom)); }
+.prayer-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.prayer-dialog-title {
+  margin-top: 8px; color: var(--cream); font-family: var(--display);
+  font-size: 1.42rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em;
+}
+.prayer-dialog-close {
+  flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center;
+  border: 1px solid var(--glass-border); border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.7); cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.prayer-dialog-close:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
+.prayer-dialog-close svg { width: 16px; height: 16px; }
+.prayer-dialog-copy { margin-top: 12px; color: rgba(255, 255, 255, 0.62); font-size: 0.82rem; line-height: 1.6; }
+.prayer-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 18px; }
+.prayer-option {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 84px; padding: 12px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05); color: var(--cream);
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3;
+  text-align: center; text-transform: uppercase; cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.prayer-option svg {
+  width: 22px; height: 22px; fill: none; stroke: var(--gold-light); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.prayer-option:hover { background: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.5); transform: translateY(-1px); }
+.prayer-option:active { transform: scale(0.97); }
+.prayer-option:disabled { opacity: 0.5; cursor: wait; }
+.prayer-dialog-note { margin-top: 16px; color: rgba(255, 255, 255, 0.34); font-size: 0.62rem; line-height: 1.55; text-align: center; }
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+
 .site-footer {
   padding: 48px 20px max(28px, env(safe-area-inset-bottom, 28px));
   border-top: 1px solid var(--glass-border); background: #071c20; text-align: center;
@@ -341,6 +392,14 @@ blockquote cite { display: block; margin-top: 8px; color: var(--gold); font-size
 }
 
 @media (max-width: 560px) {
+  .prayer-dialog {
+    width: 100%; max-width: none; max-height: 86svh;
+    margin: auto auto 0; border-radius: 22px 22px 0 0; border-bottom: 0;
+  }
+  .prayer-dialog-panel { padding: 22px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .prayer-dialog-title { font-size: 1.24rem; }
+  .prayer-options { gap: 7px; margin-top: 16px; }
+  .prayer-option { min-height: 78px; font-size: 0.58rem; }
   .prayer-hero { padding-inline: 13px; }
   .prayer-eyebrow { font-size: 0.58rem; letter-spacing: 0.14em; }
   .prayer-intro h1 { font-size: clamp(2.55rem, 12.5vw, 3.7rem); }
@@ -359,6 +418,8 @@ blockquote cite { display: block; margin-top: 8px; color: var(--gold); font-size
 }
 
 @media (max-width: 360px) {
+  .prayer-option { min-height: 72px; font-size: 0.55rem; letter-spacing: 0.03em; }
+  .prayer-option svg { width: 19px; height: 19px; }
   .nav-shell { gap: 6px; padding: 6px 7px; }
   .nav-left { gap: 6px; }
   .nav-logo { height: 22px; }

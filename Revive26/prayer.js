@@ -14,6 +14,53 @@
   });
   const numberFormatter = new Intl.NumberFormat('en-IN');
   const leafColors = ['#7fb68b', '#a7c889', '#d2d58c', '#f5c96b'];
+  const prayerChoices = [
+    {
+      key: 'holy-mass',
+      label: 'Holy Mass',
+      icon: '<path d="M7 3h10l-1.3 6.4a3.7 3.7 0 0 1-7.4 0Z"/><path d="M12 13.2V19"/><path d="M8 21h8"/>'
+    },
+    {
+      key: 'our-father',
+      label: 'Our Father',
+      icon: '<path d="M12 3v18"/><path d="M6.5 8.5h11"/>'
+    },
+    {
+      key: 'hail-mary',
+      label: 'Hail Mary',
+      icon: '<path d="M12 3.2 13.7 9l5.8 1.7-5.8 1.7L12 18.2l-1.7-5.8L4.5 10.7 10.3 9Z"/><path d="M18.5 16.5v4M16.5 18.5h4"/>'
+    },
+    {
+      key: 'rosary',
+      label: 'Rosary',
+      icon: '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="4.4" r="1"/><circle cx="17.4" cy="6.6" r="1"/><circle cx="19.6" cy="12" r="1"/><circle cx="17.4" cy="17.4" r="1"/><circle cx="12" cy="19.6" r="1"/><circle cx="6.6" cy="17.4" r="1"/><circle cx="4.4" cy="12" r="1"/><circle cx="6.6" cy="6.6" r="1"/><path d="M12 19.6V22"/>'
+    },
+    {
+      key: 'divine-mercy',
+      label: 'Divine Mercy',
+      icon: '<path d="M12 20.4S5.2 16 5.2 11.6A3.8 3.8 0 0 1 12 9.1a3.8 3.8 0 0 1 6.8 2.5c0 4.4-6.8 8.8-6.8 8.8Z"/><path d="M12 9.1V4.2M8.6 10 6 6.4M15.4 10 18 6.4"/>'
+    },
+    {
+      key: 'scripture',
+      label: 'Scripture',
+      icon: '<path d="M12 6.6C10 5 7.4 4.4 4 4.6v13.7c3.4-.2 6 .4 8 1.8 2-1.4 4.6-2 8-1.8V4.6c-3.4-.2-6 .4-8 2Z"/><path d="M12 6.6v13.5"/>'
+    },
+    {
+      key: 'adoration',
+      label: 'Adoration',
+      icon: '<circle cx="12" cy="10" r="4"/><path d="M12 2.4v1.9M12 15.7v1.9M4.4 10h1.9M17.7 10h1.9M6.6 4.6 8 6M17.4 4.6 16 6M9 21h6"/>'
+    },
+    {
+      key: 'fasting',
+      label: 'Fasting',
+      icon: '<path d="M3.4 11.4h17.2a8.6 8.6 0 0 1-17.2 0Z"/><path d="M8.4 21h7.2"/><path d="M9.2 3.4c-.8 1 .8 1.6 0 2.6M14.8 3.4c-.8 1 .8 1.6 0 2.6"/>'
+    },
+    {
+      key: 'personal-prayer',
+      label: 'Personal prayer',
+      icon: '<path d="M12 3c1.9 2.7 2.9 4.3 2.9 5.9a2.9 2.9 0 0 1-5.8 0C9.1 7.3 10.1 5.7 12 3Z"/><rect x="9" y="13.6" width="6" height="7.4" rx="1"/>'
+    }
+  ];
 
   const state = {
     entries: [],
@@ -36,6 +83,7 @@
     isSubmitting: false,
     isCoolingDown: false,
     pendingPrayerIds: new Set(),
+    pendingPrayerLabel: '',
     toastTimer: null,
     lastStage: ''
   };
@@ -72,6 +120,9 @@
     waterButtonLabel: document.getElementById('water-button-label'),
     waterHint: document.getElementById('water-hint'),
     actionError: document.getElementById('action-error'),
+    prayerDialog: document.getElementById('prayer-dialog'),
+    prayerOptions: document.getElementById('prayer-options'),
+    prayerDialogClose: document.getElementById('prayer-dialog-close'),
     toast: document.getElementById('toast')
   };
 
@@ -399,7 +450,7 @@
     } else {
       canWater = true;
       el.waterButtonLabel.textContent = 'Water with a prayer';
-      el.waterHint.textContent = 'Tap the tree or button. One prayer, no account needed.';
+      el.waterHint.textContent = 'Tap the tree or button, then choose the prayer you offered.';
     }
 
     el.waterButton.disabled = !canWater;
@@ -529,6 +580,36 @@
     el.actionError.hidden = !message;
   }
 
+  function buildPrayerChoices() {
+    const fragment = document.createDocumentFragment();
+    prayerChoices.forEach(choice => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'prayer-option';
+      button.dataset.practice = choice.key;
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${choice.icon}</svg><span>${choice.label}</span>`;
+      fragment.append(button);
+    });
+    el.prayerOptions.replaceChildren(fragment);
+  }
+
+  function openPrayerDialog() {
+    if (!el.prayerDialog || el.waterButton.disabled || state.isSubmitting) return;
+    showActionError('');
+    if (!el.prayerDialog.open) {
+      if (typeof el.prayerDialog.showModal === 'function') el.prayerDialog.showModal();
+      else el.prayerDialog.setAttribute('open', '');
+    }
+    const firstChoice = el.prayerOptions.querySelector('.prayer-option');
+    if (firstChoice) firstChoice.focus();
+  }
+
+  function closePrayerDialog() {
+    if (!el.prayerDialog || !el.prayerDialog.open) return;
+    if (typeof el.prayerDialog.close === 'function') el.prayerDialog.close();
+    else el.prayerDialog.removeAttribute('open');
+  }
+
   function subscribeToTree() {
     if (!db) {
       state.loadError = new Error('Firestore is unavailable.');
@@ -555,7 +636,12 @@
         highlightNewestLeaf();
         pulsePrayerCount();
       }
-      if (localConfirmed.length) showToast('Your prayer watered the tree.');
+      if (localConfirmed.length) {
+        showToast(state.pendingPrayerLabel
+          ? `Your ${state.pendingPrayerLabel} watered the tree.`
+          : 'Your prayer watered the tree.');
+        state.pendingPrayerLabel = '';
+      }
       state.hasSnapshot = true;
 
       if (snapshot.metadata.hasPendingWrites) {
@@ -583,7 +669,7 @@
     }, 900);
   }
 
-  async function savePrayer() {
+  async function savePrayer(practice) {
     if (state.isSubmitting || state.isCoolingDown) return;
     const season = seasonInfo();
     if (!season.started) {
@@ -595,7 +681,9 @@
       return;
     }
 
+    const choice = prayerChoices.find(item => item.key === practice) || prayerChoices[prayerChoices.length - 1];
     state.isSubmitting = true;
+    state.pendingPrayerLabel = choice.label;
     showActionError('');
     renderAction();
     const reference = db.collection(collectionName).doc();
@@ -606,7 +694,7 @@
         id: reference.id,
         authorId: 'anonymous',
         authorName: 'Anonymous',
-        practice: 'personal-prayer',
+        practice: choice.key,
         customPractice: '',
         quantity: 1,
         note: '',
@@ -623,19 +711,32 @@
       showActionError(message);
     } finally {
       state.isSubmitting = false;
+      state.pendingPrayerLabel = saved ? state.pendingPrayerLabel : '';
       if (saved) beginCooldown();
       renderAction();
     }
   }
 
   function bindEvents() {
-    el.waterButton.addEventListener('click', savePrayer);
-    el.scene.addEventListener('click', savePrayer);
+    el.waterButton.addEventListener('click', openPrayerDialog);
+    el.scene.addEventListener('click', openPrayerDialog);
     el.scene.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        savePrayer();
+        openPrayerDialog();
       }
+    });
+
+    el.prayerOptions.addEventListener('click', event => {
+      const button = event.target.closest('[data-practice]');
+      if (!button || button.disabled) return;
+      const practice = button.dataset.practice;
+      closePrayerDialog();
+      savePrayer(practice);
+    });
+    el.prayerDialogClose.addEventListener('click', closePrayerDialog);
+    el.prayerDialog.addEventListener('click', event => {
+      if (event.target === el.prayerDialog) closePrayerDialog();
     });
     window.addEventListener('online', () => {
       if (state.snapshotMetadata && !state.snapshotMetadata.fromCache && !state.snapshotMetadata.hasPendingWrites) {
@@ -661,6 +762,7 @@
     }
     buildTree();
     buildPollen();
+    buildPrayerChoices();
     bindEvents();
     renderTree();
     updateTargets();
