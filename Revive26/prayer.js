@@ -5,6 +5,8 @@
   const collectionName = 'prayerEntries';
   const startDate = '2026-11-30';
   const endDate = '2026-12-12';
+  // Testing only: prayer.html?preview unlocks planting before 30 November.
+  const previewMode = new URLSearchParams(window.location.search).has('preview');
   const dayLength = 86400000;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dateFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -102,7 +104,8 @@
   }
 
   function seasonInfo() {
-    const today = istDateKey();
+    const realToday = istDateKey();
+    const today = previewMode && realToday < startDate ? startDate : realToday;
     const totalDays = Math.round((dateValue(endDate) - dateValue(startDate)) / dayLength);
     const elapsed = Math.floor((dateValue(today) - dateValue(startDate)) / dayLength);
     return {
@@ -652,6 +655,10 @@
   }
 
   function initialize() {
+    if (previewMode) {
+      document.documentElement.dataset.preview = 'true';
+      console.info('Revive 26 preview mode: the 30 November planting gate is bypassed for this visit.');
+    }
     buildTree();
     buildPollen();
     bindEvents();
