@@ -305,6 +305,129 @@
       border-bottom: 2px solid var(--accent);
     }
 
+    /* Payment */
+    .payment-panel[hidden] { display: none; }
+    .payment-lead {
+      font-size: 0.92rem; line-height: 1.55; color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .payment-lead strong { color: var(--text); }
+    .payment-option span strong { font-weight: 700; }
+    .upi-qr {
+      display: block; width: 100%; max-width: 300px; height: auto;
+      margin: 18px auto; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .upi-id-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+      padding: 12px 14px; border: 1px dashed rgba(53,108,111,0.45); border-radius: 8px;
+      background: #f7faf9;
+    }
+    .upi-id-row span {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .upi-id-row strong {
+      flex: 1; min-width: 160px;
+      font-size: 0.98rem; color: var(--text); overflow-wrap: anywhere;
+    }
+    .copy-upi {
+      border: 1px solid var(--border); border-radius: 6px; background: #fff;
+      color: var(--accent); font-family: inherit; font-size: 0.78rem; font-weight: 700;
+      padding: 6px 12px; cursor: pointer;
+    }
+    .copy-upi:hover { background: #eef5f4; }
+    .upi-pay-btn {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 46px; margin-top: 12px; padding: 10px 18px;
+      border-radius: 8px; background: #0d2f35; color: #fff;
+      font-size: 0.88rem; font-weight: 700; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .upi-pay-btn:hover { background: #1a5f6b; }
+    .q-card.payment-panel { padding: 20px 24px; }
+    .q-card.payment-panel + .q-card.payment-panel { margin-top: -6px; }
+    .q-card.payment-panel .q-label:first-child,
+    .q-card.payment-panel .payment-field-label:first-child { margin-top: 0; }
+    .payment-field-label { margin: 14px 0 6px; font-size: 0.92rem; }
+    .file-upload {
+      margin-top: 10px; cursor: pointer;
+    }
+    .file-upload input[type="file"] { display: none; }
+    .file-upload-box {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 22px 16px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      background: #f7faf9;
+      color: var(--muted);
+      transition: border-color .2s, background .2s, transform .2s;
+      text-align: center;
+    }
+    .file-upload:hover .file-upload-box,
+    .file-upload:focus-visible .file-upload-box {
+      border-color: var(--accent);
+      background: #eef6f4;
+    }
+    .file-upload.is-selected .file-upload-box {
+      border-color: #0f7a43;
+      background: #eefaf2;
+      color: #0f7a43;
+    }
+    .file-upload-box svg { flex-shrink: 0; }
+    .file-upload-primary { font-weight: 700; color: var(--accent); }
+    .file-upload.is-selected .file-upload-primary { color: #0f7a43; }
+    .file-upload-secondary { font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
+    .file-upload.is-selected .file-upload-secondary { color: #0f7a43; }
+    .file-upload.is-selected .file-upload-icon-upload { display: none; }
+    .file-upload-icon-check { display: none; }
+    .file-upload.is-selected .file-upload-icon-check { display: block; }
+    .payment-hint {
+      margin-top: 12px; padding: 10px 12px;
+      border-radius: 6px; background: #fffbeb; border: 1px solid #fde68a;
+      font-size: 0.8rem; line-height: 1.55; color: #78500a;
+    }
+    .payment-hint a { color: #78500a; font-weight: 700; }
+    .cash-confirm { margin-top: 16px; }
+    .cash-confirm input[type="checkbox"] {
+      width: 20px; height: 20px; accent-color: var(--accent);
+      cursor: pointer; flex-shrink: 0;
+    }
+    .file-input {
+      display: block; width: 100%; margin-top: 10px;
+      font-family: 'Roboto', Arial, sans-serif; font-size: 0.88rem; color: var(--text);
+    }
+    .screenshot-lead { font-size: 0.86rem; }
+    .screenshot-preview {
+      margin-top: 14px; padding: 8px; border: 1px solid var(--border);
+      border-radius: 8px; background: #f7faf9;
+    }
+    .screenshot-preview img {
+      display: block; width: 100%; max-height: 280px; object-fit: contain;
+      border-radius: 6px; margin: 0 auto;
+    }
+    .screenshot-status {
+      margin-top: 10px; font-size: 0.8rem; line-height: 1.5; color: var(--muted);
+    }
+    .screenshot-status.ok { color: #0f7a43; }
+    .screenshot-status.error { color: var(--danger); }
+    .screenshot-confirm {
+      margin-top: 16px;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .screenshot-confirm input[type="checkbox"] {
+      width: 20px; height: 20px; accent-color: var(--accent);
+      cursor: pointer; flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .screenshot-confirm span {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .ticket-detail .ticket-payment.is-paid { color: #0f7a43; }
+    .ticket-detail .ticket-payment.is-cash { color: #a16207; }
+
     .error-msg {
       display: none;
       align-items: center;
@@ -515,6 +638,34 @@
     .ticket-action.secondary { background: transparent; color: #0d2f35; border-color: rgba(13,47,53,0.3); }
     .ticket-action.secondary:hover { background: rgba(13,47,53,0.05); }
     .ticket-action:disabled { opacity: 0.6; cursor: wait; }
+    .whatsapp-cta {
+      margin-top: 18px; padding: 18px;
+      border: 1px solid rgba(15,122,67,0.25); border-radius: 14px;
+      background: #ecf9f1; text-align: center;
+    }
+    .whatsapp-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 24px;
+      border-radius: 10px; background: #0f7a43; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+    }
+    .whatsapp-link:hover { background: #0b5f34; }
+    .whatsapp-link:active { transform: scale(0.98); }
+    .whatsapp-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .whatsapp-note {
+      margin-top: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; line-height: 1.6;
+      color: #4d6660;
+    }
+    .whatsapp-note strong { color: #0d2f35; }
+    .whatsapp-stay {
+      padding: 0; border: 0; background: none;
+      color: #356c6f; font-family: inherit; font-size: inherit; font-weight: 700;
+      text-decoration: underline; cursor: pointer;
+    }
+    .whatsapp-stay:hover { color: #0d2f35; }
+
     .ticket-fine-print {
       margin-top: 12px; text-align: center;
       font-size: 0.76rem; line-height: 1.55; color: #6b7775;
@@ -566,12 +717,13 @@
       .ticket-details { gap: 20px 14px; }
       .ticket-stub { padding: 21px 20px 23px; }
       .ticket-action { flex: 1 1 160px; min-width: 0; }
+      .whatsapp-link { width: 100%; padding: 10px 16px; }
     }
 
     @media print {
       body { padding: 0; background: #fff; }
       .banner-card, .form-footer, .success-intro, .ticket-actions,
-      .ticket-fine-print, .ticket-invitation, .success-links { display: none !important; }
+      .whatsapp-cta, .ticket-fine-print, .ticket-invitation, .success-links { display: none !important; }
       #success-screen { display: block !important; max-width: 640px; margin: 0 auto; }
       .event-ticket { box-shadow: none; break-inside: avoid; }
     }
@@ -764,6 +916,73 @@
 
     </div><!-- /step-prof -->
 
+    <!-- ══ PAYMENT ═══════════════════════════════════════ -->
+    <div id="step-payment">
+
+      <div class="card section-card">
+        <div class="section-band">Payment</div>
+      </div>
+
+      <div class="q-card" data-required="payment-method">
+        <label class="q-label">How will you pay the &#8377;100 registration fee? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option-row payment-option">
+            <input type="radio" name="paymentMethod" value="upi" required />
+            <span><strong>UPI</strong> &mdash; pay now and receive a <strong>Paid</strong> ticket</span>
+          </label>
+          <label class="option-row payment-option">
+            <input type="radio" name="paymentMethod" value="cash" />
+            <span><strong>Cash</strong> &mdash; pay at the venue and receive a <strong>Cash</strong> ticket</span>
+          </label>
+        </div>
+        <div class="error-msg">Please choose a payment method</div>
+      </div>
+
+      <div class="q-card payment-panel" id="upi-panel" hidden>
+        <p class="payment-lead">Pay &#8377;100 by UPI using the QR code or UPI ID below, then upload today's payment screenshot.</p>
+        <img class="upi-qr" src="Assets/payment.png" alt="Revive 26 UPI payment QR code" loading="lazy" />
+        <div class="upi-id-row">
+          <span>UPI ID</span>
+          <strong id="upi-id">piouslenaerambil-1@oksbi</strong>
+          <button type="button" class="copy-upi" id="copy-upi">Copy</button>
+        </div>
+        <a class="upi-pay-btn" href="upi://pay?pa=piouslenaerambil-1%40oksbi&amp;pn=Revive%2026&amp;am=100&amp;cu=INR&amp;tn=Revive%2026%20Registration">Open UPI app to pay &#8377;100</a>
+      </div>
+
+      <div class="q-card payment-panel" id="upi-proof-card" data-required="upi-proof" hidden>
+        <label class="q-label payment-field-label" for="f-upi-screenshot">Payment screenshot <span class="req">*</span></label>
+        <p class="payment-lead screenshot-lead">Upload the screenshot of today's payment<span id="screenshot-today"></span>. It must clearly show today's date and the amount paid.</p>
+        <label class="file-upload" id="f-upi-upload" for="f-upi-screenshot">
+          <input class="file-input" type="file" id="f-upi-screenshot" accept="image/*" />
+          <div class="file-upload-box">
+            <svg class="file-upload-icon-upload" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
+            <svg class="file-upload-icon-check" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div class="file-upload-primary">Tap to upload screenshot</div>
+            <div class="file-upload-secondary" id="f-upi-file-name">PNG, JPG or any image · show the date & amount</div>
+          </div>
+        </label>
+        <div class="screenshot-preview" id="upi-screenshot-preview" hidden>
+          <img id="upi-screenshot-img" alt="Selected payment screenshot preview" />
+        </div>
+        <p class="screenshot-status" id="upi-screenshot-status" role="status"></p>
+        <label class="option-row screenshot-confirm">
+          <input type="checkbox" id="f-screenshot-confirm" />
+          <span>I confirm this screenshot shows today's payment.</span>
+        </label>
+        <div class="error-msg">Upload today's payment screenshot and confirm the details match</div>
+      </div>
+
+      <div class="q-card payment-panel" id="cash-panel" data-required="cash-confirm" hidden>
+        <p class="payment-lead">Your ticket will be marked <strong>Cash</strong>. Please pay &#8377;100 in cash at the welcome desk on the event day.</p>
+        <label class="option-row cash-confirm">
+          <input type="checkbox" id="f-cash-confirm" />
+          <span>I will pay the &#8377;100 registration fee in cash at the venue.</span>
+        </label>
+        <div class="error-msg">Please confirm that you will pay in cash at the venue</div>
+      </div>
+
+    </div><!-- /step-payment -->
+
     <div id="form-error" role="alert"></div>
 
     <div class="actions-row">
@@ -816,6 +1035,11 @@
             <strong>9:00 AM &ndash; 3:00 PM</strong>
             <small>Come with an open heart</small>
           </div>
+          <div class="ticket-detail">
+            <span>Payment</span>
+            <strong class="ticket-payment" id="ticket-payment">Pending</strong>
+            <small id="ticket-payment-note">&#8377;100</small>
+          </div>
           <div class="ticket-detail ticket-venue">
             <span>Venue</span>
             <strong>Sacred Heart Church, Pulpally</strong>
@@ -842,6 +1066,18 @@
         Add to calendar
       </button>
     </div>
+    <div class="whatsapp-cta" id="whatsapp-cta">
+      <a class="whatsapp-link" id="whatsapp-link" href="https://chat.whatsapp.com/CrrcHMtWZXSCi0HtjS5tyc?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Join the Revive 26 WhatsApp group
+      </a>
+      <p class="whatsapp-note">
+        <span id="whatsapp-auto-note" aria-live="off">Redirecting to WhatsApp in <strong id="whatsapp-countdown">8</strong> sec&hellip; or click the link above to go now.</span>
+        <span id="whatsapp-manual-note" hidden>Click the link above to join the group anytime.</span>
+        <button type="button" class="whatsapp-stay" id="whatsapp-stay">Stay on this page</button>
+      </p>
+    </div>
+
     <p class="ticket-fine-print">Keep this ticket saved on your phone. Registration fee: &#8377;100.</p>
     <p class="ticket-invitation">Come expecting. Leave renewed.</p>
     <div class="success-links">
@@ -871,6 +1107,53 @@
   const stepEdu = document.getElementById('step-edu');
   const stepProf = document.getElementById('step-prof');
 
+  const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/CrrcHMtWZXSCi0HtjS5tyc?s=cl&p=i&iam=2';
+  const WHATSAPP_REDIRECT_SECONDS = 8;
+  let whatsappTimer = null;
+
+  function startWhatsAppRedirect() {
+    if (whatsappTimer) clearInterval(whatsappTimer);
+
+    let seconds = WHATSAPP_REDIRECT_SECONDS;
+    const countdownEl = document.getElementById('whatsapp-countdown');
+    const autoNote = document.getElementById('whatsapp-auto-note');
+    const manualNote = document.getElementById('whatsapp-manual-note');
+    const stayBtn = document.getElementById('whatsapp-stay');
+
+    countdownEl.textContent = String(seconds);
+    autoNote.hidden = false;
+    manualNote.hidden = true;
+    stayBtn.hidden = false;
+
+    whatsappTimer = setInterval(() => {
+      seconds -= 1;
+      if (seconds <= 0) {
+        clearInterval(whatsappTimer);
+        whatsappTimer = null;
+        window.location.href = WHATSAPP_GROUP_URL;
+        return;
+      }
+      countdownEl.textContent = String(seconds);
+    }, 1000);
+  }
+
+  document.getElementById('whatsapp-stay').addEventListener('click', () => {
+    if (whatsappTimer) {
+      clearInterval(whatsappTimer);
+      whatsappTimer = null;
+    }
+    document.getElementById('whatsapp-auto-note').hidden = true;
+    document.getElementById('whatsapp-manual-note').hidden = false;
+    document.getElementById('whatsapp-stay').hidden = true;
+  });
+
+  document.getElementById('whatsapp-link').addEventListener('click', () => {
+    if (whatsappTimer) {
+      clearInterval(whatsappTimer);
+      whatsappTimer = null;
+    }
+  });
+
   occOtherText.addEventListener('focus', () => {
     occOtherRadio.checked = true;
     updateOccupationSection();
@@ -887,6 +1170,196 @@
     stepProf.querySelectorAll('.has-error').forEach(c => c.classList.remove('has-error'));
   }
   occRadios.forEach(r => r.addEventListener('change', updateOccupationSection));
+
+  const UPI_ID = 'piouslenaerambil-1@oksbi';
+  const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+
+  function getPaymentMethod() {
+    return document.querySelector('input[name="paymentMethod"]:checked')?.value || '';
+  }
+
+  function updatePaymentSection() {
+    const method = getPaymentMethod();
+    const upiPanel = document.getElementById('upi-panel');
+    const cashPanel = document.getElementById('cash-panel');
+    const upiProofCard = document.getElementById('upi-proof-card');
+    upiPanel.hidden = method !== 'upi';
+    cashPanel.hidden = method !== 'cash';
+    upiProofCard.hidden = method !== 'upi';
+    if (method !== 'upi') {
+      upiPanel.classList.remove('has-error');
+      upiProofCard.classList.remove('has-error');
+    }
+    if (method !== 'cash') cashPanel.classList.remove('has-error');
+  }
+
+  paymentRadios.forEach(r => r.addEventListener('change', updatePaymentSection));
+
+  document.getElementById('copy-upi').addEventListener('click', async () => {
+    const btn = document.getElementById('copy-upi');
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    } catch (_) {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('upi-id'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  });
+
+  let upiScreenshotBlob = null;
+  let upiScreenshotTakenAt = '';
+  let upiScreenshotPreviewUrl = null;
+
+  function formatShortDate(date) {
+    return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function isSameLocalDay(a, b) {
+    return a.getFullYear() === b.getFullYear()
+      && a.getMonth() === b.getMonth()
+      && a.getDate() === b.getDate();
+  }
+
+  function loadScreenshotImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('Could not read this image. Please choose another screenshot.'));
+        image.src = reader.result;
+      };
+      reader.onerror = () => reject(new Error('Could not read this file. Please choose another screenshot.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function compressScreenshot(file) {
+    const image = await loadScreenshotImage(file);
+    const sourceWidth = image.naturalWidth || image.width;
+    const sourceHeight = image.naturalHeight || image.height;
+    let lastBlob = null;
+
+    for (const maxSide of [1400, 1100, 900, 700]) {
+      const scale = Math.min(1, maxSide / Math.max(sourceWidth, sourceHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+      canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+      for (const quality of [0.78, 0.65, 0.55]) {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (!blob) continue;
+        lastBlob = blob;
+        if (blob.size <= 750 * 1024) return blob;
+      }
+    }
+
+    if (lastBlob && lastBlob.size <= 950 * 1024) return lastBlob;
+    throw new Error('Screenshot is too large. Please upload a smaller screenshot.');
+  }
+
+  function resetScreenshotSelection() {
+    upiScreenshotBlob = null;
+    upiScreenshotTakenAt = '';
+    if (upiScreenshotPreviewUrl) {
+      URL.revokeObjectURL(upiScreenshotPreviewUrl);
+      upiScreenshotPreviewUrl = null;
+    }
+    const preview = document.getElementById('upi-screenshot-preview');
+    const previewImg = document.getElementById('upi-screenshot-img');
+    const status = document.getElementById('upi-screenshot-status');
+    const input = document.getElementById('f-upi-screenshot');
+    preview.hidden = true;
+    previewImg.removeAttribute('src');
+    status.textContent = '';
+    status.className = 'screenshot-status';
+    input.value = '';
+    setUploadBox(null);
+  }
+
+  function setUploadBox(fileName) {
+    const upload = document.getElementById('f-upi-upload');
+    const nameEl = document.getElementById('f-upi-file-name');
+    if (!upload) return;
+    if (fileName) {
+      upload.classList.add('is-selected');
+      if (nameEl) nameEl.textContent = fileName;
+    } else {
+      upload.classList.remove('is-selected');
+      if (nameEl) nameEl.textContent = 'PNG, JPG or any image · show the date & amount';
+    }
+  }
+
+  document.getElementById('screenshot-today').textContent = ` (${formatShortDate(new Date())})`;
+
+  document.getElementById('f-upi-screenshot').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    const status = document.getElementById('upi-screenshot-status');
+    const preview = document.getElementById('upi-screenshot-preview');
+    const previewImg = document.getElementById('upi-screenshot-img');
+    const card = document.getElementById('upi-proof-card');
+
+    upiScreenshotBlob = null;
+    upiScreenshotTakenAt = '';
+    card.classList.remove('has-error');
+
+    if (upiScreenshotPreviewUrl) {
+      URL.revokeObjectURL(upiScreenshotPreviewUrl);
+      upiScreenshotPreviewUrl = null;
+    }
+    preview.hidden = true;
+    previewImg.removeAttribute('src');
+
+    if (!file) {
+      setUploadBox(null);
+      status.textContent = '';
+      status.className = 'screenshot-status';
+      return;
+    }
+
+    setUploadBox(file.name);
+
+    if (!file.type.startsWith('image/')) {
+      setUploadBox(null);
+      status.textContent = 'Please choose an image file.';
+      status.className = 'screenshot-status error';
+      return;
+    }
+
+    const takenAt = file.lastModified ? new Date(file.lastModified) : new Date();
+    if (!isSameLocalDay(takenAt, new Date())) {
+      setUploadBox(null);
+      status.textContent = `This screenshot is dated ${formatShortDate(takenAt)}. Please upload today's payment screenshot.`;
+      status.className = 'screenshot-status error';
+      return;
+    }
+
+    status.textContent = 'Preparing screenshot...';
+    status.className = 'screenshot-status';
+
+    try {
+      const blob = await compressScreenshot(file);
+      upiScreenshotBlob = blob;
+      upiScreenshotTakenAt = takenAt.toISOString();
+      upiScreenshotPreviewUrl = URL.createObjectURL(blob);
+      previewImg.src = upiScreenshotPreviewUrl;
+      preview.hidden = false;
+      status.textContent = `Screenshot ready (${formatShortDate(takenAt)}). It will be stored securely with your registration.`;
+      status.className = 'screenshot-status ok';
+    } catch (error) {
+      setUploadBox(null);
+      status.textContent = error.message || 'Could not process this screenshot. Please try another image.';
+      status.className = 'screenshot-status error';
+    }
+  });
 
   form.querySelectorAll('input, select').forEach(el => {
     el.addEventListener('input', () => el.closest('.q-card')?.classList.remove('has-error'));
@@ -918,6 +1391,16 @@
         else if (checked.value === '__other_option__' && eduOtherText.value.trim() === '') valid = false;
       } else if (type === 'job' && occ === 'Working') {
         valid = document.getElementById('f-job').value.trim() !== '';
+      } else if (type === 'payment-method') {
+        valid = getPaymentMethod() !== '';
+      } else if (type === 'upi-proof') {
+        if (getPaymentMethod() === 'upi') {
+          valid = Boolean(upiScreenshotBlob) && document.getElementById('f-screenshot-confirm').checked;
+        }
+      } else if (type === 'cash-confirm') {
+        if (getPaymentMethod() === 'cash') {
+          valid = document.getElementById('f-cash-confirm').checked;
+        }
       }
 
       if (!valid) {
@@ -960,7 +1443,31 @@
       detail = document.getElementById('f-job').value.trim();
     }
 
+    const paymentMethod = getPaymentMethod();
+
+    let paymentScreenshot = null;
+    let paymentScreenshotType = '';
+    let paymentScreenshotTakenAt = '';
+    let paymentScreenshotSize = 0;
+
     try {
+      if (paymentMethod === 'upi') {
+        if (!upiScreenshotBlob) {
+          const proofCard = document.getElementById('upi-proof-card');
+          proofCard.classList.add('has-error');
+          proofCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+          return;
+        }
+        const bytes = new Uint8Array(await upiScreenshotBlob.arrayBuffer());
+        paymentScreenshot = firebase.firestore.Blob.fromUint8Array(bytes);
+        paymentScreenshotType = upiScreenshotBlob.type || 'image/jpeg';
+        paymentScreenshotTakenAt = upiScreenshotTakenAt;
+        paymentScreenshotSize = upiScreenshotBlob.size;
+      }
+
       const registrationRef = db.collection('registrations').doc();
       const registration = {
         id: registrationRef.id,
@@ -971,12 +1478,18 @@
         phone: document.getElementById('f-phone').value.trim(),
         email: document.getElementById('f-email').value.trim().toLowerCase(),
         occupation,
-        detail
+        detail,
+        paymentMethod,
+        paymentScreenshot,
+        paymentScreenshotType,
+        paymentScreenshotTakenAt,
+        paymentScreenshotSize,
+        paid: paymentMethod === 'upi'
       };
 
       await registrationRef.set({
         ...registration,
-        paid: false,
+        paymentStatus: paymentMethod === 'upi' ? 'paid' : 'cash-pending',
         checkedIn: false,
         source: 'web',
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -1016,7 +1529,25 @@
     document.getElementById('ticket-name').textContent = data.fullname;
     document.getElementById('ticket-parish').textContent = data.parish;
     document.getElementById('ticket-reference').textContent = data.id.toUpperCase();
+
+    const paymentEl = document.getElementById('ticket-payment');
+    const paymentNote = document.getElementById('ticket-payment-note');
+    paymentEl.classList.remove('is-paid', 'is-cash');
+    if (data.paid) {
+      paymentEl.textContent = 'Paid';
+      paymentEl.classList.add('is-paid');
+      paymentNote.textContent = data.paymentMethod === 'upi' ? 'UPI \u00B7 \u20B9100' : '\u20B9100';
+    } else if (data.paymentMethod === 'cash') {
+      paymentEl.textContent = 'Cash';
+      paymentEl.classList.add('is-cash');
+      paymentNote.textContent = 'Pay \u20B9100 at the welcome desk';
+    } else {
+      paymentEl.textContent = 'Pending';
+      paymentNote.textContent = '\u20B9100';
+    }
+
     document.getElementById('success-screen').classList.add('is-visible');
+    startWhatsAppRedirect();
   }
 
   function roundedRectPath(ctx, x, y, width, height, radius) {
@@ -1190,6 +1721,23 @@
     ctx.fillText(data.id.toUpperCase(), x + 64, splitY + 132);
 
     ctx.fillStyle = '#6b7775';
+    ctx.font = '700 19px "DM Sans", sans-serif';
+    ctx.fillText('PAYMENT', x + 730, splitY + 68);
+
+    const isPaid = Boolean(data.paid);
+    const paymentLabel = isPaid ? 'PAID' : data.paymentMethod === 'cash' ? 'CASH' : 'PENDING';
+    const paymentDetail = isPaid
+      ? (data.paymentMethod === 'upi' ? 'UPI \u00B7 \u20B9100' : '\u20B9100')
+      : data.paymentMethod === 'cash' ? 'Pay \u20B9100 at the welcome desk' : '\u20B9100';
+    ctx.fillStyle = isPaid ? '#0f7a43' : data.paymentMethod === 'cash' ? '#a16207' : '#0d2f35';
+    ctx.font = '700 36px "Chakra Petch", sans-serif';
+    ctx.fillText(paymentLabel, x + 730, splitY + 126);
+
+    ctx.fillStyle = '#6b7775';
+    ctx.font = '500 23px "DM Sans", sans-serif';
+    ctx.fillText(paymentDetail, x + 730, splitY + 168);
+
+    ctx.fillStyle = '#6b7775';
     ctx.font = '500 24px "DM Sans", sans-serif';
     ctx.fillText('Show this reference at the welcome desk.', x + 64, splitY + 188);
 
@@ -1342,6 +1890,8 @@
       parishItems.forEach(i => i.classList.remove('selected'));
       form.querySelectorAll('.has-error').forEach(c => c.classList.remove('has-error'));
       updateOccupationSection();
+      updatePaymentSection();
+      resetScreenshotSelection();
     }
   }
 </script>
