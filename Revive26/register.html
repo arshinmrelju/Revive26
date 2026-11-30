@@ -344,6 +344,38 @@
       transition: background 0.2s;
     }
     .upi-pay-btn:hover { background: #1a5f6b; }
+    .upi-pay-btn-qr { border: 0; cursor: pointer; font-family: inherit; width: 100%; }
+    .qr-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .qr-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.55); }
+    .qr-modal-panel {
+      position: relative; width: 100%; max-width: 360px;
+      background: #fff; border-radius: 16px; padding: 28px 22px 22px;
+      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .qr-modal-close {
+      position: absolute; top: 8px; right: 12px;
+      background: none; border: 0; font-size: 1.6rem; line-height: 1;
+      color: #999; cursor: pointer;
+    }
+    .qr-modal-title { margin: 0 0 18px; font-size: 1.05rem; font-weight: 700; color: #0d2f35; }
+    .upi-app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .upi-app-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 14px 8px; border: 1px solid var(--border); border-radius: 12px;
+      background: #f7faf9; color: var(--text); font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; font-family: inherit;
+      transition: border-color .15s, background .15s, transform .1s;
+    }
+    .upi-app-btn:hover { border-color: var(--accent); background: #eef6f4; }
+    .upi-app-btn:active { transform: scale(0.96); }
+    .upi-app-btn svg { width: 28px; height: 28px; }
+    .qr-modal-hint { margin: 16px 0 18px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .qr-modal-btn {
+      width: 100%; min-height: 42px; border: 0; border-radius: 8px;
+      background: #0d2f35; color: #fff; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .qr-modal-btn:hover { background: #1a5f6b; }
     .q-card.payment-panel { padding: 20px 24px; }
     .q-card.payment-panel + .q-card.payment-panel { margin-top: -6px; }
     .q-card.payment-panel .q-label:first-child,
@@ -947,6 +979,19 @@
           <button type="button" class="copy-upi" id="copy-upi">Copy</button>
         </div>
         <a class="upi-pay-btn" id="upi-pay-link" href="upi://pay?pa=piouslenaerambil-1%40oksbi&amp;pn=Revive%2026&amp;am=100&amp;cu=INR&amp;tn=Revive%2026%20Registration">Open UPI app to pay &#8377;100</a>
+        <button type="button" class="upi-pay-btn upi-pay-btn-qr" id="upi-pay-qr" hidden>Open UPI app to pay &#8377;100</button>
+      </div>
+
+      <!-- UPI app picker (used on iOS where upi:// links are unreliable) -->
+      <div class="qr-modal" id="qr-modal" hidden>
+        <div class="qr-modal-backdrop" data-close-qr></div>
+        <div class="qr-modal-panel">
+          <button type="button" class="qr-modal-close" data-close-qr aria-label="Close">&times;</button>
+          <p class="qr-modal-title">Choose your UPI app</p>
+          <div class="upi-app-grid" id="upi-app-grid"></div>
+          <p class="qr-modal-hint">Tap your UPI app to pay &#8377;100. If it doesn't open, the app isn't installed.</p>
+          <button type="button" class="qr-modal-btn" data-close-qr>Cancel</button>
+        </div>
       </div>
 
       <div class="q-card payment-panel" id="upi-proof-card" data-required="upi-proof" hidden>
@@ -1195,17 +1240,71 @@
 
   paymentRadios.forEach(r => r.addEventListener('change', updatePaymentSection));
 
+  // On iOS the upi:// scheme is unreliable (often routes to WhatsApp UPI or
+  // nothing). Show a QR code instead so users scan with their own UPI app.
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const upiLink = document.getElementById('upi-pay-link');
+  const upiQrBtn = document.getElementById('upi-pay-qr');
+  if (isIOS && upiLink && upiQrBtn) {
+    upiLink.hidden = true;
+    upiQrBtn.hidden = false;
+    upiQrBtn.addEventListener('click', () => {
+      document.getElementById('qr-modal').hidden = false;
+    });
+    document.querySelectorAll('[data-close-qr]').forEach(el => {
+      el.addEventListener('click', () => {
+        document.getElementById('qr-modal').hidden = true;
+      });
+    });
+  }
+
   const UPI_PAYEE = 'piouslenaerambil-1@oksbi';
-  function refreshUpiLink() {
-    const link = document.getElementById('upi-pay-link');
-    if (!link) return;
+
+  function buildUpiNote() {
     const name = document.getElementById('f-fullname').value.trim();
     const phone = document.getElementById('f-phone').value.trim();
-    const noteParts = ['Revive 26'];
-    if (name) noteParts.push(name);
-    if (phone) noteParts.push(phone);
-    const note = noteParts.join(' · ').slice(0, 60);
-    link.href = `upi://pay?pa=${encodeURIComponent(UPI_PAYEE)}&pn=${encodeURIComponent('Revive 26')}&am=100&cu=INR&tn=${encodeURIComponent(note)}`;
+    const parts = ['Revive 26'];
+    if (name) parts.push(name);
+    if (phone) parts.push(phone);
+    return parts.join(' · ').slice(0, 60);
+  }
+
+  function upiUrl(scheme, path) {
+    const note = buildUpiNote();
+    const qs = `pa=${encodeURIComponent(UPI_PAYEE)}&pn=${encodeURIComponent('Revive 26')}&am=100&cu=INR&tn=${encodeURIComponent(note)}`;
+    return `${scheme}://${path}?${qs}`;
+  }
+
+  // App-specific UPI deep-link schemes (iOS cannot detect installed apps, so
+  // we offer the popular ones; tapping one opens that app if installed).
+  const UPI_APPS = [
+    { name: 'Google Pay',  scheme: 'tez',      path: 'upi/pay',  color: '#1a73e8' },
+    { name: 'PhonePe',     scheme: 'phonepe',  path: 'pay',      color: '#5f259f' },
+    { name: 'Paytm',       scheme: 'paytmmp',  path: 'pay',      color: '#00baF2' },
+    { name: 'BHIM',        scheme: 'bhim',     path: 'upi/pay',  color: '#0079c1' },
+    { name: 'WhatsApp',    scheme: 'whatsapp', path: 'pay',      color: '#25d366' },
+    { name: 'Amazon Pay',  scheme: 'amazon',   path: 'pay',      color: '#ff9900' }
+  ];
+
+  function buildAppIcon(color) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="3"/><line x1="6" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="18" y2="12"/></svg>`;
+  }
+
+  function renderUpiAppGrid() {
+    const grid = document.getElementById('upi-app-grid');
+    if (!grid) return;
+    grid.innerHTML = UPI_APPS.map(app =>
+      `<a class="upi-app-btn" href="${upiUrl(app.scheme, app.path)}" onclick="document.getElementById('qr-modal').hidden=true">
+        ${buildAppIcon(app.color)}<span>${app.name}</span>
+      </a>`
+    ).join('');
+  }
+
+  function refreshUpiLink() {
+    const link = document.getElementById('upi-pay-link');
+    if (link) link.href = upiUrl('upi', 'pay');
+    renderUpiAppGrid();
   }
   refreshUpiLink();
   ['f-fullname', 'f-phone'].forEach(id => {
