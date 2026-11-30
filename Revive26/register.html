@@ -946,7 +946,7 @@
           <strong id="upi-id">piouslenaerambil-1@oksbi</strong>
           <button type="button" class="copy-upi" id="copy-upi">Copy</button>
         </div>
-        <a class="upi-pay-btn" href="upi://pay?pa=piouslenaerambil-1%40oksbi&amp;pn=Revive%2026&amp;am=100&amp;cu=INR&amp;tn=Revive%2026%20Registration">Open UPI app to pay &#8377;100</a>
+        <a class="upi-pay-btn" id="upi-pay-link" href="upi://pay?pa=piouslenaerambil-1%40oksbi&amp;pn=Revive%2026&amp;am=100&amp;cu=INR&amp;tn=Revive%2026%20Registration">Open UPI app to pay &#8377;100</a>
       </div>
 
       <div class="q-card payment-panel" id="upi-proof-card" data-required="upi-proof" hidden>
@@ -1194,6 +1194,23 @@
   }
 
   paymentRadios.forEach(r => r.addEventListener('change', updatePaymentSection));
+
+  const UPI_PAYEE = 'piouslenaerambil-1@oksbi';
+  function refreshUpiLink() {
+    const link = document.getElementById('upi-pay-link');
+    if (!link) return;
+    const name = document.getElementById('f-fullname').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const noteParts = ['Revive 26'];
+    if (name) noteParts.push(name);
+    if (phone) noteParts.push(phone);
+    const note = noteParts.join(' · ').slice(0, 60);
+    link.href = `upi://pay?pa=${encodeURIComponent(UPI_PAYEE)}&pn=${encodeURIComponent('Revive 26')}&am=100&cu=INR&tn=${encodeURIComponent(note)}`;
+  }
+  refreshUpiLink();
+  ['f-fullname', 'f-phone'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', refreshUpiLink);
+  });
 
   document.getElementById('copy-upi').addEventListener('click', async () => {
     const btn = document.getElementById('copy-upi');
