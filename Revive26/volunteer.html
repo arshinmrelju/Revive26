@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#356c6f" />
+  <title>Revive 26 — Volunteer Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #ebf0f1;
+      color: #202124;
+      min-height: 100svh;
+      padding: 12px 12px 48px;
+      padding-bottom: max(48px, env(safe-area-inset-bottom, 48px));
+    }
+
+    :root {
+      --accent: #356c6f;
+      --accent-dark: #265154;
+      --accent-light: rgba(53, 108, 111, 0.08);
+      --danger: #d93025;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+    }
+
+    .form-wrap { max-width: 640px; margin: 0 auto; }
+
+    .banner-card {
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .banner-card img { width: 100%; display: block; height: auto; object-fit: cover; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .title-card { border-top: 10px solid var(--accent); padding-top: 22px; }
+    .title-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .title-card h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .title-card .subtitle { font-size: 0.92rem; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+    .title-card .meta-line { font-size: 0.85rem; color: var(--muted); }
+    .title-divider { height: 1px; background: var(--border); margin: 14px -24px; }
+    .required-note { font-size: 0.82rem; color: var(--danger); }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .q-card.has-error { border-color: var(--danger); }
+
+    .q-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+    .q-label .req { color: var(--danger); margin-left: 3px; }
+    .q-hint { font-size: 0.82rem; color: var(--muted); margin: -10px 0 14px; line-height: 1.45; }
+
+    .text-input, .date-input, .textarea-input {
+      width: 100%;
+      max-width: 340px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0 6px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+    }
+    .textarea-input { max-width: 100%; resize: vertical; min-height: 40px; }
+    .text-input:focus, .date-input:focus, .textarea-input:focus {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 5px;
+    }
+    .text-input::placeholder, .textarea-input::placeholder { color: #80868b; }
+
+    .option-list { display: flex; flex-direction: column; gap: 12px; }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      color: var(--text);
+      min-height: 28px;
+      user-select: none;
+    }
+    .option-row input[type="radio"],
+    .option-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #5f6368;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      background: #fff;
+    }
+    .option-row input[type="checkbox"] { border-radius: 4px; }
+    .option-row input[type="radio"]:checked { border-color: var(--accent); }
+    .option-row input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .option-row input[type="checkbox"]:checked {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .option-row input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 6px;
+      height: 11px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .custom-select { position: relative; max-width: 100%; }
+    .cs-trigger {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cs-trigger.placeholder { color: #80868b; }
+    .cs-trigger:hover { border-color: #9aa0a6; }
+    .custom-select.open .cs-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .cs-chevron { flex-shrink: 0; color: #5f6368; transition: transform 0.2s; }
+    .custom-select.open .cs-chevron { transform: rotate(180deg); color: var(--accent); }
+
+    .cs-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      z-index: 50;
+      display: none;
+      overflow: hidden;
+    }
+    .custom-select.open .cs-menu { display: block; }
+
+    .cs-search-wrap {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f3f4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fafafa;
+    }
+    .cs-search {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .cs-search::placeholder { color: #80868b; }
+    .cs-list { max-height: 260px; overflow-y: auto; padding: 4px 0; }
+    .cs-item {
+      padding: 10px 14px;
+      font-size: 0.91rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.12s;
+    }
+    .cs-item:hover { background: #f1f5f5; }
+    .cs-item.selected { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+    .cs-item svg { flex-shrink: 0; opacity: 0; }
+    .cs-item.selected svg { opacity: 1; }
+    .cs-empty { padding: 14px; font-size: 0.88rem; color: var(--muted); text-align: center; display: none; }
+
+    .error-msg { display: none; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.8rem; color: var(--danger); }
+    .q-card.has-error .error-msg { display: flex; }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); box-shadow: 0 2px 6px rgba(53, 108, 111, 0.35); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; box-shadow: none; }
+    .btn-clear {
+      background: transparent;
+      color: var(--accent);
+      border: none;
+      padding: 8px 12px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .btn-clear:hover { background: var(--accent-light); }
+
+    #form-error {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #fce8e6;
+      color: #b3261e;
+      font-size: 0.88rem;
+    }
+
+    #success-screen {
+      display: none;
+      font-family: 'DM Sans', 'Roboto', sans-serif;
+      outline: none;
+    }
+    .success-intro { text-align: center; padding: 24px 12px 26px; }
+    .success-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(53, 108, 111, 0.12);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .success-mark svg { width: 25px; height: 25px; }
+    .success-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .success-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.65rem, 5vw, 2.05rem);
+      font-weight: 700;
+      color: #0d2f35;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .success-copy { max-width: 440px; margin: 0 auto; font-size: 0.96rem; line-height: 1.65; color: var(--muted); }
+
+    .volunteer-card {
+      background: #fff;
+      border: 1px solid #d5e0e1;
+      border-radius: 16px;
+      box-shadow: 0 22px 44px -32px rgba(13, 47, 53, 0.45);
+      overflow: hidden;
+      padding: 24px;
+    }
+    .volunteer-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e6eded;
+      margin-bottom: 18px;
+    }
+    .volunteer-card-head img { width: 128px; height: auto; }
+    .volunteer-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(53, 108, 111, 0.12);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .volunteer-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #0d2f35;
+      margin-bottom: 16px;
+    }
+    .volunteer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 18px;
+    }
+    .volunteer-item span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #748486;
+      margin-bottom: 4px;
+    }
+    .volunteer-item strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0d2f35;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .volunteer-ref {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #c7d4d6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .volunteer-ref strong { font-family: 'Chakra Petch', sans-serif; color: var(--accent); letter-spacing: 0.05em; }
+
+    .success-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 0.86rem;
+    }
+    .success-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .success-links a:hover { text-decoration: underline; }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .form-footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .form-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .card, .q-card { padding: 18px 16px; }
+      .title-divider { margin: 12px -16px; }
+      .title-card h1 { font-size: 1.65rem; }
+      .text-input, .date-input { max-width: 100%; }
+      .volunteer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-wrap">
+
+  <div class="banner-card">
+    <img src="Assets/Jesus Youth . KCYM.png" alt="Revive 26 — Jesus Youth Pulpally · KCYM Mullankolly Mekhala" />
+  </div>
+
+  <div class="card title-card" id="title-card">
+    <span class="title-badge">Volunteer Team</span>
+    <h1>Revive 26 — Volunteers</h1>
+    <p class="subtitle"><strong>RENEW. REJOICE. REIGNITE</strong></p>
+    <p class="meta-line">12 December 2026 &middot; 9:00 AM – 3:00 PM &middot; Sacred Heart Church, Pulpally</p>
+    <div class="title-divider"></div>
+    <p class="required-note">* Indicates required question</p>
+  </div>
+
+  <form id="volunteer-form" novalidate>
+
+    <div class="q-card" data-required="text">
+      <label class="q-label" for="v-fullname">Full Name <span class="req">*</span></label>
+      <input class="text-input" type="text" id="v-fullname" placeholder="Your answer" required autocomplete="name" />
+      <div class="error-msg">This is a required question</div>
+    </div>
+
+    <div class="q-card" data-required="text">
+      <label class="q-label" for="v-house">House Name <span class="req">*</span></label>
+      <input class="text-input" type="text" id="v-house" placeholder="Your answer" required />
+      <div class="error-msg">This is a required question</div>
+    </div>
+
+    <div class="q-card" data-required="date">
+      <label class="q-label" for="v-dob">Date of Birth <span class="req">*</span></label>
+      <input class="date-input" type="date" id="v-dob" required />
+      <div class="error-msg">This is a required question</div>
+    </div>
+
+    <div class="q-card" data-required="select">
+      <label class="q-label">Parish <span class="req">*</span></label>
+      <input type="hidden" id="v-parish" value="" />
+      <div class="custom-select" id="parish-select">
+        <button type="button" class="cs-trigger placeholder" id="parish-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span id="parish-label">Choose</span>
+          <svg class="cs-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="cs-menu" role="listbox">
+          <div class="cs-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="cs-search" id="parish-search" placeholder="Search parish..." autocomplete="off" />
+          </div>
+          <div class="cs-list" id="parish-list">
+            <div class="cs-item" data-value="St. Sebastian Church Adikolly"><span>St. Sebastian Church Adikolly</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Jude Pilgrim Centre, Amarakuni"><span>St. Jude Pilgrim Centre, Amarakuni</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Sebastian Church, Irulam"><span>St. Sebastian Church, Irulam</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Mary's Church, Kabanigiri"><span>St. Mary's Church, Kabanigiri</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Thomas Church, Marakavu"><span>St. Thomas Church, Marakavu</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Joseph Church, Marakkadavu"><span>St. Joseph Church, Marakkadavu</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Mary's Forane Church, Mullenkolly"><span>St. Mary's Forane Church, Mullenkolly</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Sebastian Church, Padichira"><span>St. Sebastian Church, Padichira</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="Infant Jesus Church, Sismala"><span>Infant Jesus Church, Sismala</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="Sacred Heart Church, Pulpally"><span>Sacred Heart Church, Pulpally</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Joseph Church, Seethamount"><span>St. Joseph Church, Seethamount</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="infant Jesus Church, Pattanikoop"><span>infant Jesus Church, Pattanikoop</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. George Malankara Catholic Church, Pulpally"><span>St. George Malankara Catholic Church, Pulpally</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Mary's Malankara Catholic Church, Sismala"><span>St. Mary's Malankara Catholic Church, Sismala</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. George Malankara Catholic Church, Chettapalam"><span>St. George Malankara Catholic Church, Chettapalam</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Mary's Malankara Catholic Church, Kolavally"><span>St. Mary's Malankara Catholic Church, Kolavally</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St Antonys Malankara Catholic Church Padichira"><span>St Antonys Malankara Catholic Church Padichira</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Thomas Knanaya Forane Church, Perikkalloor"><span>St. Thomas Knanaya Forane Church, Perikkalloor</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="St. Stephen's Knanaya Catholic Church, Pius Nagar"><span>St. Stephen's Knanaya Catholic Church, Pius Nagar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="Nithya Sahaya Matha Knanaya Church, Kappiset"><span>Nithya Sahaya Matha Knanaya Church, Kappiset</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-item" data-value="Others"><span>Others</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          </div>
+          <div class="cs-empty" id="parish-empty">No matching parish found</div>
+        </div>
+      </div>
+      <div class="error-msg">This is a required question</div>
+    </div>
+
+    <div class="q-card" data-required="phone">
+      <label class="q-label" for="v-phone">Phone Number (WhatsApp) <span class="req">*</span></label>
+      <input class="text-input" type="tel" id="v-phone" placeholder="Your answer" required autocomplete="tel" />
+      <div class="error-msg">Please enter a valid phone number</div>
+    </div>
+
+    <div class="q-card" data-required="email">
+      <label class="q-label" for="v-email">Email <span class="req">*</span></label>
+      <input class="text-input" type="email" id="v-email" placeholder="Your answer" required autocomplete="email" />
+      <div class="error-msg">Please enter a valid email address</div>
+    </div>
+
+    <div class="q-card" data-required="radio-team">
+      <label class="q-label">Preferred Volunteer Team <span class="req">*</span></label>
+      <div class="option-list">
+        <label class="option-row"><input type="radio" name="team" value="Welcome & Registration Desk" /><span>Welcome &amp; Registration Desk</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Media & Photography" /><span>Media &amp; Photography</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Choir & Worship" /><span>Choir &amp; Worship</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Logistics & Stage" /><span>Logistics &amp; Stage</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Food & Hospitality" /><span>Food &amp; Hospitality</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Intercession & Prayer" /><span>Intercession &amp; Prayer</span></label>
+        <label class="option-row"><input type="radio" name="team" value="First Aid & Safety" /><span>First Aid &amp; Safety</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Anywhere Needed" /><span>Anywhere Needed</span></label>
+      </div>
+      <div class="error-msg">Please choose a volunteer team</div>
+    </div>
+
+    <div class="q-card" data-required="radio-availability">
+      <label class="q-label">Availability <span class="req">*</span></label>
+      <div class="option-list">
+        <label class="option-row"><input type="radio" name="availability" value="Event Day (12 Dec, Full Day)" /><span>Event Day (12 Dec, Full Day)</span></label>
+        <label class="option-row"><input type="radio" name="availability" value="Pre-Event Setup & Event Day (11–12 Dec)" /><span>Pre-Event Setup &amp; Event Day (11–12 Dec)</span></label>
+        <label class="option-row"><input type="radio" name="availability" value="Pre-Event Preparation Only" /><span>Pre-Event Preparation Only</span></label>
+      </div>
+      <div class="error-msg">Please choose your availability</div>
+    </div>
+
+    <div class="q-card">
+      <label class="q-label" for="v-experience">Skills or Previous Experience (optional)</label>
+      <p class="q-hint">Mention any relevant skills (e.g. camera, sound, music, first aid, anchoring) or notes for the coordinators.</p>
+      <textarea class="textarea-input" id="v-experience" rows="2" maxlength="300" placeholder="Your answer"></textarea>
+    </div>
+
+    <div class="q-card" data-required="commit">
+      <label class="q-label">Volunteer Commitment <span class="req">*</span></label>
+      <label class="option-row">
+        <input type="checkbox" id="v-commit" />
+        <span>I am available and committed to serve as a volunteer for Revive 26.</span>
+      </label>
+      <div class="error-msg">Please confirm your volunteer commitment</div>
+    </div>
+
+    <div id="form-error" role="alert"></div>
+
+    <div class="actions-row">
+      <button type="submit" class="btn-primary" id="btn-submit" disabled>Submit</button>
+      <button type="button" class="btn-clear" onclick="clearForm()">Clear form</button>
+    </div>
+
+  </form>
+
+  <div id="success-screen" role="status" aria-live="polite" tabindex="-1">
+    <div class="success-intro">
+      <div class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <p class="success-eyebrow">Volunteer registration received</p>
+      <h2 class="success-title">Thank you for stepping up!</h2>
+      <p class="success-copy"><strong id="vol-first-name">Friend</strong>, your volunteer registration for Revive 26 is recorded. Coordinators will reach out with team details.</p>
+    </div>
+
+    <div class="volunteer-card">
+      <div class="volunteer-card-head">
+        <img src="Assets/revive logo.png" alt="Revive 26" />
+        <span class="volunteer-pill">Volunteer</span>
+      </div>
+      <div class="volunteer-name" id="vol-card-name">Volunteer</div>
+      <div class="volunteer-grid">
+        <div class="volunteer-item">
+          <span>Preferred Team</span>
+          <strong id="vol-card-team">—</strong>
+        </div>
+        <div class="volunteer-item">
+          <span>Availability</span>
+          <strong id="vol-card-availability">—</strong>
+        </div>
+        <div class="volunteer-item">
+          <span>Parish</span>
+          <strong id="vol-card-parish">—</strong>
+        </div>
+        <div class="volunteer-item">
+          <span>Phone</span>
+          <strong id="vol-card-phone">—</strong>
+        </div>
+      </div>
+      <div class="volunteer-ref">
+        <span>Volunteer ID</span>
+        <strong id="vol-card-id">—</strong>
+      </div>
+    </div>
+
+    <div class="success-links">
+      <a href="volunteer.html">Register another volunteer</a>
+      <a href="register.html">Participant Registration</a>
+      <a href="index.html">Back to Revive 26 Home</a>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    Jesus Youth Pulpally &middot; KCYM Mullankolly Mekhala &nbsp;|&nbsp;
+    <a href="register.html">Participant Registration</a> &nbsp;&middot;&nbsp;
+    <a href="index.html">Back to Revive 26 Website</a>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script>
+  const db = window.reviveDb;
+  const form = document.getElementById('volunteer-form');
+  let isSubmitting = false;
+
+  const parishWrap = document.getElementById('parish-select');
+  const parishTrigger = document.getElementById('parish-trigger');
+  const parishLabel = document.getElementById('parish-label');
+  const parishSearch = document.getElementById('parish-search');
+  const parishItems = document.querySelectorAll('#parish-list .cs-item');
+  const parishEmpty = document.getElementById('parish-empty');
+  const parishInput = document.getElementById('v-parish');
+
+  parishTrigger.addEventListener('click', () => {
+    const isOpen = parishWrap.classList.toggle('open');
+    parishTrigger.setAttribute('aria-expanded', isOpen);
+    if (isOpen) {
+      parishSearch.value = '';
+      filterParishes('');
+      setTimeout(() => parishSearch.focus(), 40);
+    }
+  });
+
+  function filterParishes(query) {
+    const q = query.trim().toLowerCase();
+    let visible = 0;
+    parishItems.forEach(item => {
+      const match = item.dataset.value.toLowerCase().includes(q);
+      item.style.display = match ? 'flex' : 'none';
+      if (match) visible++;
+    });
+    parishEmpty.style.display = visible ? 'none' : 'block';
+  }
+
+  parishSearch.addEventListener('input', e => filterParishes(e.target.value));
+
+  parishItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const val = item.dataset.value;
+      parishInput.value = val;
+      parishLabel.textContent = val;
+      parishTrigger.classList.remove('placeholder');
+      parishItems.forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      parishWrap.classList.remove('open');
+      parishTrigger.setAttribute('aria-expanded', 'false');
+      parishWrap.closest('.q-card')?.classList.remove('has-error');
+      syncSubmitButtonState();
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if (!parishWrap.contains(e.target)) {
+      parishWrap.classList.remove('open');
+      parishTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && parishWrap.classList.contains('open')) {
+      parishWrap.classList.remove('open');
+      parishTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  function isCardValid(card) {
+    const type = card.dataset.required;
+    if (type === 'text' || type === 'date') {
+      return card.querySelector('input').value.trim() !== '';
+    }
+    if (type === 'phone') {
+      return card.querySelector('input').value.trim().length >= 6;
+    }
+    if (type === 'email') {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(card.querySelector('input').value.trim());
+    }
+    if (type === 'select') {
+      return parishInput.value !== '';
+    }
+    if (type === 'radio-team') {
+      return Boolean(document.querySelector('input[name="team"]:checked'));
+    }
+    if (type === 'radio-availability') {
+      return Boolean(document.querySelector('input[name="availability"]:checked'));
+    }
+    if (type === 'commit') {
+      return document.getElementById('v-commit').checked;
+    }
+    return true;
+  }
+
+  function isFormComplete() {
+    const cards = form.querySelectorAll('.q-card[data-required]');
+    for (const card of cards) {
+      if (!isCardValid(card)) return false;
+    }
+    return true;
+  }
+
+  function syncSubmitButtonState() {
+    if (isSubmitting) return;
+    const submitBtn = document.getElementById('btn-submit');
+    submitBtn.disabled = !isFormComplete();
+    submitBtn.textContent = 'Submit';
+  }
+
+  form.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      el.closest('.q-card')?.classList.remove('has-error');
+      syncSubmitButtonState();
+    });
+    el.addEventListener('change', () => {
+      el.closest('.q-card')?.classList.remove('has-error');
+      syncSubmitButtonState();
+    });
+  });
+
+  function validateForm() {
+    let firstInvalid = null;
+    form.querySelectorAll('.q-card[data-required]').forEach(card => {
+      const valid = isCardValid(card);
+      if (!valid) {
+        card.classList.add('has-error');
+        if (!firstInvalid) firstInvalid = card;
+      } else {
+        card.classList.remove('has-error');
+      }
+    });
+    if (firstInvalid) {
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (isSubmitting || !validateForm()) return;
+    saveVolunteer();
+  });
+
+  async function saveVolunteer() {
+    isSubmitting = true;
+    const submitBtn = document.getElementById('btn-submit');
+    const errorBox = document.getElementById('form-error');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Saving...';
+    errorBox.style.display = 'none';
+
+    try {
+      const ref = db.collection('volunteers').doc();
+      const fullname = document.getElementById('v-fullname').value.trim();
+      const team = document.querySelector('input[name="team"]:checked').value;
+      const availability = document.querySelector('input[name="availability"]:checked').value;
+      const parish = parishInput.value;
+      const phone = document.getElementById('v-phone').value.trim();
+
+      const volunteer = {
+        id: ref.id,
+        fullname,
+        house: document.getElementById('v-house').value.trim(),
+        dob: document.getElementById('v-dob').value,
+        parish,
+        phone,
+        email: document.getElementById('v-email').value.trim().toLowerCase(),
+        team,
+        availability,
+        experience: document.getElementById('v-experience').value.trim(),
+        status: 'pending',
+        checkedIn: false,
+        source: 'web',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      await ref.set(volunteer);
+
+      document.getElementById('vol-first-name').textContent = fullname.split(/\s+/)[0] || fullname;
+      document.getElementById('vol-card-name').textContent = fullname;
+      document.getElementById('vol-card-team').textContent = team;
+      document.getElementById('vol-card-availability').textContent = availability;
+      document.getElementById('vol-card-parish').textContent = parish;
+      document.getElementById('vol-card-phone').textContent = phone;
+      document.getElementById('vol-card-id').textContent = ref.id;
+
+      form.style.display = 'none';
+      document.getElementById('title-card').style.display = 'none';
+      document.querySelector('.banner-card').style.display = 'none';
+      const successScreen = document.getElementById('success-screen');
+      successScreen.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => successScreen.focus({ preventScroll: true }));
+    } catch (error) {
+      console.error('Volunteer registration failed:', error);
+      let message = 'We could not save your volunteer registration. Please try again.';
+      if (error.code === 'permission-denied') {
+        message = 'Volunteer registration is temporarily unavailable. Please contact the coordinator.';
+      } else if (error.code === 'unavailable') {
+        message = 'Could not connect to Firestore. Check your internet connection and try again.';
+      }
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+      errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } finally {
+      isSubmitting = false;
+      syncSubmitButtonState();
+    }
+  }
+
+  function clearForm() {
+    if (confirm('Clear form? This will remove your answers from all questions.')) {
+      form.reset();
+      parishInput.value = '';
+      parishLabel.textContent = 'Choose';
+      parishTrigger.classList.add('placeholder');
+      parishItems.forEach(i => i.classList.remove('selected'));
+      form.querySelectorAll('.has-error').forEach(c => c.classList.remove('has-error'));
+      syncSubmitButtonState();
+    }
+  }
+
+  syncSubmitButtonState();
+</script>
+</body>
+</html>

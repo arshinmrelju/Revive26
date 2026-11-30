@@ -210,6 +210,57 @@
       flex-wrap: wrap;
     }
 
+    /* ══ SECTION TABS ═══════════════════════════════════ */
+    .admin-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .admin-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .admin-tab:hover { color: var(--ink); }
+    .admin-tab.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .admin-tab.active .tab-count {
+      background: var(--teal-soft);
+      border-color: rgba(20, 79, 89, 0.18);
+      color: var(--teal);
+    }
+    .tab-section[hidden] { display: none; }
+
     /* ══ KPI GRID ═══════════════════════════════════════ */
     .kpi-grid {
       display: grid;
@@ -432,6 +483,7 @@
       <div class="top-actions">
         <a href="index.html" class="top-link">Event Page</a>
         <a href="register.html" class="top-link">Registration Form</a>
+        <a href="volunteer.html" class="top-link">Volunteer Form</a>
         <button type="button" class="top-link" style="background:none;border:none;cursor:pointer;" onclick="lockPortal()">Lock</button>
       </div>
     </div>
@@ -440,10 +492,10 @@
   <main class="main">
     <div class="page-head">
       <div>
-        <h2>Registrations &amp; Check-In</h2>
+        <h2 id="page-title">Registrations &amp; Check-In</h2>
         <p>12 December 2026 &middot; 9:00 AM – 3:00 PM &middot; Sacred Heart Church, Pulpally</p>
       </div>
-      <div class="head-btns">
+      <div class="head-btns" id="participants-head-btns">
         <label class="btn btn-outline" for="csv-import" style="cursor:pointer;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           Import Google CSV
@@ -458,7 +510,28 @@
           Add Walk-In
         </button>
       </div>
+      <div class="head-btns" id="volunteers-head-btns" hidden>
+        <button type="button" class="btn btn-outline" onclick="exportVolunteersCSV()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Volunteers CSV
+        </button>
+        <a href="volunteer.html" class="btn btn-primary" style="text-decoration:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Volunteer Form
+        </a>
+      </div>
     </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
+      <button type="button" class="admin-tab active" id="tab-participants" role="tab" aria-selected="true" onclick="switchTab('participants')">
+        Participants <span class="tab-count" id="tab-count-participants">0</span>
+      </button>
+      <button type="button" class="admin-tab" id="tab-volunteers" role="tab" aria-selected="false" onclick="switchTab('volunteers')">
+        Volunteers <span class="tab-count" id="tab-count-volunteers">0</span>
+      </button>
+    </div>
+
+    <div class="tab-section" id="section-participants">
 
     <!-- KPI Cards -->
     <div class="kpi-grid">
@@ -534,6 +607,88 @@
       <span style="font-size:0.78rem; color:var(--muted);" id="row-count">Showing 0 participants</span>
       <span style="font-size:0.78rem; color:var(--muted);" id="sync-status" role="status">Connecting to Firestore...</span>
       <button type="button" class="btn btn-danger-outline" style="height:34px; font-size:0.78rem;" onclick="clearAllData()">Clear Firestore Data</button>
+    </div>
+    </div>
+
+    <div class="tab-section" id="section-volunteers" hidden>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Total Volunteers</div>
+          <div class="kpi-val" id="v-kpi-total">0</div>
+          <div class="kpi-sub" id="v-kpi-pending-sub">0 pending review</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Approved</div>
+          <div class="kpi-val" id="v-kpi-approved">0</div>
+          <div class="kpi-sub" id="v-kpi-approved-sub">0% approved</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Checked In</div>
+          <div class="kpi-val" id="v-kpi-checked">0</div>
+          <div class="kpi-sub" id="v-kpi-checked-sub">0% attendance</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Parishes Represented</div>
+          <div class="kpi-val" id="v-kpi-parishes">0</div>
+          <div class="kpi-sub">Active parishes</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <input type="text" class="input" id="v-search" placeholder="Search volunteer name, phone, email, team, or ID..." />
+          <select class="select" id="v-parish-filter">
+            <option value="">All Parishes</option>
+          </select>
+          <select class="select" id="v-team-filter">
+            <option value="">All Teams</option>
+            <option value="Welcome & Registration Desk">Welcome &amp; Registration Desk</option>
+            <option value="Media & Photography">Media &amp; Photography</option>
+            <option value="Choir & Worship">Choir &amp; Worship</option>
+            <option value="Logistics & Stage">Logistics &amp; Stage</option>
+            <option value="Food & Hospitality">Food &amp; Hospitality</option>
+            <option value="Intercession & Prayer">Intercession &amp; Prayer</option>
+            <option value="First Aid & Safety">First Aid &amp; Safety</option>
+            <option value="Anywhere Needed">Anywhere Needed</option>
+          </select>
+          <select class="select" id="v-status-filter">
+            <option value="">All Statuses</option>
+            <option value="approved">Approved</option>
+            <option value="pending">Pending</option>
+            <option value="checked">Checked In</option>
+            <option value="not-checked">Not Checked In</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Volunteer</th>
+                <th>Parish</th>
+                <th>Contact</th>
+                <th>Team &amp; Availability</th>
+                <th>Status</th>
+                <th>Check-In</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="vol-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="vol-empty-state" style="display:none;">
+          <h3>No volunteers found</h3>
+          <p>Volunteer registrations from the Volunteer Form will appear here automatically.</p>
+          <a href="volunteer.html" class="btn btn-primary" style="text-decoration:none;">Open Volunteer Form</a>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px;">
+        <span style="font-size:0.78rem; color:var(--muted);" id="v-row-count">Showing 0 volunteers</span>
+        <span style="font-size:0.78rem; color:var(--muted);" id="v-sync-status" role="status">Connecting to Firestore...</span>
+        <button type="button" class="btn btn-danger-outline" style="height:34px; font-size:0.78rem;" onclick="clearAllVolunteers()">Clear Volunteers Data</button>
+      </div>
     </div>
   </main>
 </div>
@@ -666,9 +821,11 @@
   ];
 
   const parishFilter = document.getElementById('f-parish-filter');
+  const volParishFilter = document.getElementById('v-parish-filter');
   const walkinParish = document.getElementById('w-parish');
   PARISHES.forEach(p => {
     parishFilter.add(new Option(p, p));
+    volParishFilter.add(new Option(p, p));
     walkinParish.add(new Option(p, p));
   });
 
@@ -678,12 +835,34 @@
   const gateError = document.getElementById('gate-err');
   const gateSubmit = document.getElementById('gate-submit');
   const syncStatus = document.getElementById('sync-status');
+  const volSyncStatus = document.getElementById('v-sync-status');
   let registrations = [];
+  let volunteers = [];
   let unsubscribe = null;
+  let unsubscribeVolunteers = null;
+  let activeTab = 'participants';
   let currentUser = null;
   let isSigningIn = false;
   let migrationChecked = false;
   let pendingGateMessage = '';
+
+  function switchTab(tab) {
+    activeTab = tab === 'volunteers' ? 'volunteers' : 'participants';
+    const isVol = activeTab === 'volunteers';
+
+    document.getElementById('tab-participants').classList.toggle('active', !isVol);
+    document.getElementById('tab-participants').setAttribute('aria-selected', String(!isVol));
+    document.getElementById('tab-volunteers').classList.toggle('active', isVol);
+    document.getElementById('tab-volunteers').setAttribute('aria-selected', String(isVol));
+
+    document.getElementById('section-participants').hidden = isVol;
+    document.getElementById('section-volunteers').hidden = !isVol;
+    document.getElementById('participants-head-btns').hidden = isVol;
+    document.getElementById('volunteers-head-btns').hidden = !isVol;
+    document.getElementById('page-title').textContent = isVol
+      ? 'Volunteers & Team Assignments'
+      : 'Registrations & Check-In';
+  }
 
   function showGate(message = '') {
     app.style.display = 'none';
@@ -702,6 +881,7 @@
     gateError.textContent = '';
     gateError.style.display = 'none';
     subscribeToRegistrations();
+    subscribeToVolunteers();
   }
 
   async function lockPortal() {
@@ -709,7 +889,12 @@
       unsubscribe();
       unsubscribe = null;
     }
+    if (unsubscribeVolunteers) {
+      unsubscribeVolunteers();
+      unsubscribeVolunteers = null;
+    }
     registrations = [];
+    volunteers = [];
     currentUser = null;
     await auth.signOut();
   }
@@ -807,6 +992,30 @@
     });
   }
 
+  function subscribeToVolunteers() {
+    if (unsubscribeVolunteers) unsubscribeVolunteers();
+    volSyncStatus.textContent = 'Connecting to Firestore...';
+    volSyncStatus.style.color = 'var(--muted)';
+
+    unsubscribeVolunteers = db.collection('volunteers').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+      volunteers = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          ...data,
+          id: doc.id,
+          createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt
+        };
+      });
+      volSyncStatus.textContent = 'Live · Firestore';
+      volSyncStatus.style.color = 'var(--green-fg)';
+      renderVolunteers();
+    }, error => {
+      console.error('Volunteers subscription failed:', error);
+      volSyncStatus.textContent = 'Firestore connection error';
+      volSyncStatus.style.color = 'var(--danger)';
+    });
+  }
+
   function handleDataError(error) {
     console.error('Firestore operation failed:', error);
     let message = 'The Firestore operation failed. Please try again.';
@@ -828,6 +1037,7 @@
 
     // KPIs from full dataset
     const total = all.length;
+    document.getElementById('tab-count-participants').textContent = total;
     const checked = all.filter(r => r.checkedIn).length;
     const paid = all.filter(r => r.paid).length;
     const studying = all.filter(r => r.occupation === 'Studing' || r.occupation === 'Studying').length;
@@ -1021,6 +1231,163 @@
   ['f-search', 'f-parish-filter', 'f-occ-filter', 'f-status-filter'].forEach(id => {
     document.getElementById(id).addEventListener('input', render);
     document.getElementById(id).addEventListener('change', render);
+  });
+
+  function renderVolunteers() {
+    const all = volunteers;
+    const q = document.getElementById('v-search').value.trim().toLowerCase();
+    const pf = volParishFilter.value;
+    const tf = document.getElementById('v-team-filter').value;
+    const sf = document.getElementById('v-status-filter').value;
+
+    const total = all.length;
+    const approved = all.filter(v => v.status === 'approved').length;
+    const pending = total - approved;
+    const checked = all.filter(v => v.checkedIn).length;
+    const parishesSet = new Set(all.map(v => v.parish).filter(Boolean));
+
+    document.getElementById('tab-count-volunteers').textContent = total;
+    document.getElementById('v-kpi-total').textContent = total;
+    document.getElementById('v-kpi-pending-sub').textContent = `${pending} pending review`;
+    document.getElementById('v-kpi-approved').textContent = approved;
+    document.getElementById('v-kpi-approved-sub').textContent = total ? `${Math.round((approved / total) * 100)}% approved` : '0% approved';
+    document.getElementById('v-kpi-checked').textContent = checked;
+    document.getElementById('v-kpi-checked-sub').textContent = total ? `${Math.round((checked / total) * 100)}% attendance` : '0% attendance';
+    document.getElementById('v-kpi-parishes').textContent = parishesSet.size;
+
+    const filtered = all.filter(v => {
+      if (q) {
+        const hay = `${v.id} ${v.fullname} ${v.house} ${v.phone} ${v.email} ${v.parish} ${v.team} ${v.experience || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (pf && v.parish !== pf) return false;
+      if (tf && v.team !== tf) return false;
+      if (sf === 'approved' && v.status !== 'approved') return false;
+      if (sf === 'pending' && v.status === 'approved') return false;
+      if (sf === 'checked' && !v.checkedIn) return false;
+      if (sf === 'not-checked' && v.checkedIn) return false;
+      return true;
+    });
+
+    const tbody = document.getElementById('vol-tbody');
+    const empty = document.getElementById('vol-empty-state');
+    document.getElementById('v-row-count').textContent = `Showing ${filtered.length} of ${total} volunteer${total === 1 ? '' : 's'}`;
+
+    if (!filtered.length) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    tbody.innerHTML = filtered.map(v => {
+      const isApproved = v.status === 'approved';
+      return `
+        <tr>
+          <td>
+            <div class="cell-main">${esc(v.fullname)}</div>
+            <div class="cell-sub">${esc(v.house || '')}${v.dob ? ' · ' + esc(v.dob) : ''}</div>
+          </td>
+          <td>
+            <div class="cell-main">${esc(v.parish)}</div>
+          </td>
+          <td>
+            <div class="cell-main">${esc(v.phone)}</div>
+            <div class="cell-sub">${esc(v.email || '')}</div>
+          </td>
+          <td>
+            <div class="cell-main">${esc(v.team || '—')}</div>
+            <div class="cell-sub">${esc(v.availability || '')}${v.experience ? ' · ' + esc(v.experience) : ''}</div>
+          </td>
+          <td>
+            <button type="button" class="toggle-btn ${isApproved ? 'paid-yes' : 'paid-no'}" onclick="toggleVolunteerStatus('${esc(v.id)}')">
+              ${isApproved ? 'Approved' : 'Pending'}
+            </button>
+          </td>
+          <td>
+            <button type="button" class="toggle-btn ${v.checkedIn ? 'check-yes' : 'check-no'}" onclick="toggleVolunteerCheckIn('${esc(v.id)}')">
+              ${v.checkedIn ? 'Checked In' : 'Check In'}
+            </button>
+          </td>
+          <td>
+            <button type="button" class="del-btn" title="Remove volunteer" onclick="removeVolunteer('${esc(v.id)}')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  async function updateVolunteer(id, changes) {
+    try {
+      await db.collection('volunteers').doc(id).update({
+        ...changes,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } catch (error) {
+      handleDataError(error);
+    }
+  }
+
+  function toggleVolunteerStatus(id) {
+    const item = volunteers.find(v => v.id === id);
+    if (item) {
+      updateVolunteer(id, { status: item.status === 'approved' ? 'pending' : 'approved' });
+    }
+  }
+
+  function toggleVolunteerCheckIn(id) {
+    const item = volunteers.find(v => v.id === id);
+    if (item) {
+      updateVolunteer(id, { checkedIn: !item.checkedIn });
+    }
+  }
+
+  async function removeVolunteer(id) {
+    if (!confirm('Remove this volunteer from Firestore? This cannot be undone.')) return;
+    try {
+      await db.collection('volunteers').doc(id).delete();
+    } catch (error) {
+      handleDataError(error);
+    }
+  }
+
+  async function clearAllVolunteers() {
+    if (!volunteers.length) return;
+    if (!confirm(`Permanently delete all ${volunteers.length} volunteers from Firestore? This cannot be undone.`)) return;
+
+    try {
+      for (let i = 0; i < volunteers.length; i += BATCH_SIZE) {
+        const batch = db.batch();
+        volunteers.slice(i, i + BATCH_SIZE).forEach(item => {
+          batch.delete(db.collection('volunteers').doc(item.id));
+        });
+        await batch.commit();
+      }
+    } catch (error) {
+      handleDataError(error);
+    }
+  }
+
+  function exportVolunteersCSV() {
+    if (!volunteers.length) { alert('No volunteers to export.'); return; }
+    const headers = ['ID', 'Full Name', 'House Name', 'Date of Birth', 'Parish', 'Phone', 'Email', 'Preferred Team', 'Availability', 'Experience', 'Status', 'Checked In'];
+    const lines = [headers.join(',')];
+    volunteers.forEach(v => {
+      const vals = [v.id, v.fullname, v.house, v.dob, v.parish, v.phone, v.email, v.team, v.availability, v.experience || '', v.status || 'pending', v.checkedIn ? 'Yes' : 'No'];
+      lines.push(vals.map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'revive26-volunteers.csv';
+    a.click();
+  }
+
+  ['v-search', 'v-parish-filter', 'v-team-filter', 'v-status-filter'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderVolunteers);
+    document.getElementById(id).addEventListener('change', renderVolunteers);
   });
 
   // ── Walk-In Modal ──
