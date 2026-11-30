@@ -186,16 +186,20 @@
     <div class="prayer-dialog-panel">
       <div class="prayer-dialog-head">
         <div>
-          <p class="note-kicker">Water the tree</p>
+          <p class="prayer-dialog-kicker">Water the tree</p>
           <h2 class="prayer-dialog-title" id="prayer-dialog-title">Which prayer did you offer?</h2>
         </div>
         <button type="button" class="prayer-dialog-close" id="prayer-dialog-close" aria-label="Close prayer menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <p class="prayer-dialog-copy">Pick the prayer you prayed. Each one adds a leaf — offer as many as you like, as often as you like.</p>
+      <p class="prayer-dialog-copy" id="prayer-dialog-copy">Each prayer adds a leaf to the shared tree.</p>
+      <div class="prayer-today-strip" id="prayer-today-strip" aria-live="polite">
+        <span class="today-stat" id="today-community-stat"><strong>0</strong> prayers today</span>
+        <span class="today-stat is-personal" id="today-personal-stat">First drop today</span>
+      </div>
       <div class="prayer-options" id="prayer-options"></div>
-      <p class="prayer-dialog-note">No account. No personal details. Every prayer is counted publicly.</p>
+      <p class="prayer-dialog-note">No account or personal details. Counted publicly.</p>
     </div>
   </dialog>
 

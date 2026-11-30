@@ -127,6 +127,9 @@
     waterHint: document.getElementById('water-hint'),
     actionError: document.getElementById('action-error'),
     prayerDialog: document.getElementById('prayer-dialog'),
+    prayerDialogCopy: document.getElementById('prayer-dialog-copy'),
+    todayCommunityStat: document.getElementById('today-community-stat'),
+    todayPersonalStat: document.getElementById('today-personal-stat'),
     prayerOptions: document.getElementById('prayer-options'),
     prayerDialogClose: document.getElementById('prayer-dialog-close'),
     toast: document.getElementById('toast')
@@ -176,17 +179,22 @@
   }
 
   function prayerGrowth(total) {
-    return total > 0 ? 1 - Math.exp(-total / 40) : 0;
+    return total > 0 ? 1 - Math.exp(-total / 500) : 0;
   }
 
-  // The shared tree grows only as prayers are offered, and it never runs ahead
-  // of the season: each day releases at most one day's share of growth, so a
-  // burst of prayers cannot make the tree jump. Because growth is a pure
-  // function of the shared prayer total and the season date, every visitor
-  // always sees exactly the same tree at the same size.
+  // The shared tree grows slowly with each prayer and stays paced with the
+  // season: each day unlocks its share of growth, while any extra prayers past
+  // that mark still nudge the tree forward gently instead of hitting a hard
+  // daily stop. Because growth is a pure function of the shared prayer total
+  // and the season date, every visitor always sees the same tree at the same size.
   function seasonGrowth(season, prayerTotal) {
     const dayCeiling = clamp((season.elapsed + 1) / season.totalDays);
-    return Math.min(dayCeiling, prayerGrowth(prayerTotal));
+    const rawGrowth = prayerGrowth(prayerTotal);
+    if (rawGrowth <= dayCeiling) return rawGrowth;
+    const nextCeiling = clamp((season.elapsed + 2) / season.totalDays);
+    const headroom = Math.max(0, nextCeiling - dayCeiling) * 0.35;
+    const overflow = rawGrowth - dayCeiling;
+    return dayCeiling + headroom * (1 - Math.exp(-overflow / 0.25));
   }
 
   function stageFor(growth) {
@@ -593,6 +601,75 @@
     el.actionError.hidden = !message;
   }
 
+  const dailyStorageKey = 'revive26_daily_prayers';
+
+  function readDailyLog(today) {
+    try {
+      const raw = window.localStorage.getItem(dailyStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.date === today) {
+          return {
+            date: today,
+            total: Number(parsed.total) || 0,
+            byPractice: parsed.byPractice && typeof parsed.byPractice === 'object' ? parsed.byPractice : {}
+          };
+        }
+      }
+    } catch {
+      // Ignore storage errors in private browsing or restricted contexts.
+    }
+    return { date: today, total: 0, byPractice: {} };
+  }
+
+  function recordDailyPrayer(today, practiceKey) {
+    const log = readDailyLog(today);
+    log.total += 1;
+    log.byPractice[practiceKey] = (Number(log.byPractice[practiceKey]) || 0) + 1;
+    try {
+      window.localStorage.setItem(dailyStorageKey, JSON.stringify(log));
+    } catch {
+      // Ignore storage errors in private browsing or restricted contexts.
+    }
+    return log;
+  }
+
+  function communityTodayTotal(today) {
+    return state.entries.reduce((sum, entry) => (
+      entry.prayerDate === today ? sum + (Number(entry.quantity) || 0) : sum
+    ), 0);
+  }
+
+  function renderDialogStats() {
+    const season = seasonInfo();
+    const todayTotal = communityTodayTotal(season.today);
+    const log = readDailyLog(season.today);
+
+    if (el.todayCommunityStat) {
+      const unit = todayTotal === 1 ? 'prayer' : 'prayers';
+      el.todayCommunityStat.innerHTML = `<strong>${numberFormatter.format(todayTotal)}</strong> ${unit} today`;
+    }
+    if (el.todayPersonalStat) {
+      el.todayPersonalStat.textContent = log.total > 0
+        ? `${numberFormatter.format(log.total)}× by you`
+        : 'First drop today';
+    }
+    if (el.prayerDialogCopy) {
+      el.prayerDialogCopy.textContent = log.total > 0
+        ? 'Offer another prayer whenever you pray today.'
+        : 'Each prayer adds a leaf to the shared tree.';
+    }
+    if (el.prayerOptions) {
+      el.prayerOptions.querySelectorAll('.prayer-option').forEach(button => {
+        const badge = button.querySelector('.prayer-option-badge');
+        if (!badge) return;
+        const count = Number(log.byPractice[button.dataset.practice]) || 0;
+        badge.textContent = `×${count}`;
+        badge.hidden = count <= 0;
+      });
+    }
+  }
+
   function buildPrayerChoices() {
     const fragment = document.createDocumentFragment();
     prayerChoices.forEach(choice => {
@@ -600,7 +677,7 @@
       button.type = 'button';
       button.className = 'prayer-option';
       button.dataset.practice = choice.key;
-      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${choice.icon}</svg><span>${choice.label}</span>`;
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${choice.icon}</svg><span class="prayer-option-label">${choice.label}</span><span class="prayer-option-badge" hidden></span>`;
       fragment.append(button);
     });
     el.prayerOptions.replaceChildren(fragment);
@@ -609,6 +686,7 @@
   function openPrayerDialog() {
     if (!el.prayerDialog || el.waterButton.disabled || state.isSubmitting) return;
     showActionError('');
+    renderDialogStats();
     if (!el.prayerDialog.open) {
       if (typeof el.prayerDialog.showModal === 'function') el.prayerDialog.showModal();
       else el.prayerDialog.setAttribute('open', '');
@@ -644,6 +722,7 @@
       const previousGrowth = state.targetGrowth;
       state.prayerTotal = state.entries.reduce((total, entry) => total + (Number(entry.quantity) || 0), 0);
       updateTargets();
+      if (el.prayerDialog && el.prayerDialog.open) renderDialogStats();
 
       if (state.hasSnapshot && state.prayerTotal > previousTotal) {
         waterTree(state.prayerTotal - previousTotal);
@@ -674,17 +753,8 @@
     });
   }
 
-  function beginCooldown() {
-    clearTimeout(state.cooldownTimer);
-    state.isCoolingDown = true;
-    state.cooldownTimer = setTimeout(() => {
-      state.isCoolingDown = false;
-      renderAction();
-    }, 900);
-  }
-
   async function savePrayer(practice) {
-    if (state.isSubmitting || state.isCoolingDown) return;
+    if (state.isSubmitting) return;
     const season = seasonInfo();
     if (!season.started) {
       showActionError('The seed is planted on 30 November. Please return tomorrow to water it.');
@@ -716,6 +786,8 @@
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
       saved = true;
+      recordDailyPrayer(season.today, choice.key);
+      renderDialogStats();
     } catch (error) {
       console.error('Prayer save failed:', error);
       state.pendingPrayerIds.delete(reference.id);
@@ -726,7 +798,6 @@
     } finally {
       state.isSubmitting = false;
       state.pendingPrayerLabel = saved ? state.pendingPrayerLabel : '';
-      if (saved) beginCooldown();
       renderAction();
     }
   }
