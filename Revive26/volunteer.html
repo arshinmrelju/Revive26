@@ -554,34 +554,15 @@
     </div>
 
     <div class="q-card" data-required="radio-team">
-      <label class="q-label">Preferred Volunteer Team <span class="req">*</span></label>
+      <label class="q-label">Allotted Ministry <span class="req">*</span></label>
       <div class="option-list">
-        <label class="option-row"><input type="radio" name="team" value="Welcome & Registration Desk" /><span>Welcome &amp; Registration Desk</span></label>
-        <label class="option-row"><input type="radio" name="team" value="Media & Photography" /><span>Media &amp; Photography</span></label>
-        <label class="option-row"><input type="radio" name="team" value="Choir & Worship" /><span>Choir &amp; Worship</span></label>
-        <label class="option-row"><input type="radio" name="team" value="Logistics & Stage" /><span>Logistics &amp; Stage</span></label>
-        <label class="option-row"><input type="radio" name="team" value="Food & Hospitality" /><span>Food &amp; Hospitality</span></label>
-        <label class="option-row"><input type="radio" name="team" value="Intercession & Prayer" /><span>Intercession &amp; Prayer</span></label>
-        <label class="option-row"><input type="radio" name="team" value="First Aid & Safety" /><span>First Aid &amp; Safety</span></label>
-        <label class="option-row"><input type="radio" name="team" value="Anywhere Needed" /><span>Anywhere Needed</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Media" /><span>Media</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Program" /><span>Program</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Finance" /><span>Finance</span></label>
+        <label class="option-row"><input type="radio" name="team" value="Mobilization" /><span>Mobilization</span></label>
+        <label class="option-row"><input type="radio" name="team" value="General" /><span>General</span></label>
       </div>
-      <div class="error-msg">Please choose a volunteer team</div>
-    </div>
-
-    <div class="q-card" data-required="radio-availability">
-      <label class="q-label">Availability <span class="req">*</span></label>
-      <div class="option-list">
-        <label class="option-row"><input type="radio" name="availability" value="Event Day (12 Dec, Full Day)" /><span>Event Day (12 Dec, Full Day)</span></label>
-        <label class="option-row"><input type="radio" name="availability" value="Pre-Event Setup & Event Day (11–12 Dec)" /><span>Pre-Event Setup &amp; Event Day (11–12 Dec)</span></label>
-        <label class="option-row"><input type="radio" name="availability" value="Pre-Event Preparation Only" /><span>Pre-Event Preparation Only</span></label>
-      </div>
-      <div class="error-msg">Please choose your availability</div>
-    </div>
-
-    <div class="q-card">
-      <label class="q-label" for="v-experience">Skills or Previous Experience (optional)</label>
-      <p class="q-hint">Mention any relevant skills (e.g. camera, sound, music, first aid, anchoring) or notes for the coordinators.</p>
-      <textarea class="textarea-input" id="v-experience" rows="2" maxlength="300" placeholder="Your answer"></textarea>
+      <div class="error-msg">Please choose your allotted ministry</div>
     </div>
 
     <div class="q-card" data-required="commit">
@@ -609,7 +590,7 @@
       </div>
       <p class="success-eyebrow">Volunteer registration received</p>
       <h2 class="success-title">Thank you for stepping up!</h2>
-      <p class="success-copy"><strong id="vol-first-name">Friend</strong>, your volunteer registration for Revive 26 is recorded. Coordinators will reach out with team details.</p>
+      <p class="success-copy"><strong id="vol-first-name">Friend</strong>, your volunteer registration for Revive 26 is recorded. Coordinators will reach out with ministry details.</p>
     </div>
 
     <div class="volunteer-card">
@@ -620,12 +601,8 @@
       <div class="volunteer-name" id="vol-card-name">Volunteer</div>
       <div class="volunteer-grid">
         <div class="volunteer-item">
-          <span>Preferred Team</span>
+          <span>Allotted Ministry</span>
           <strong id="vol-card-team">—</strong>
-        </div>
-        <div class="volunteer-item">
-          <span>Availability</span>
-          <strong id="vol-card-availability">—</strong>
         </div>
         <div class="volunteer-item">
           <span>Parish</span>
@@ -801,9 +778,6 @@
     if (type === 'radio-team') {
       return Boolean(document.querySelector('input[name="team"]:checked'));
     }
-    if (type === 'radio-availability') {
-      return Boolean(document.querySelector('input[name="availability"]:checked'));
-    }
     if (type === 'commit') {
       return document.getElementById('v-commit').checked;
     }
@@ -872,7 +846,6 @@
       const ref = db.collection('volunteers').doc();
       const fullname = document.getElementById('v-fullname').value.trim();
       const team = document.querySelector('input[name="team"]:checked').value;
-      const availability = document.querySelector('input[name="availability"]:checked').value;
       const parish = parishInput.value;
       const phone = document.getElementById('v-phone').value.trim();
 
@@ -885,8 +858,8 @@
         phone,
         email: document.getElementById('v-email').value.trim().toLowerCase(),
         team,
-        availability,
-        experience: document.getElementById('v-experience').value.trim(),
+        availability: 'Confirmed',
+        experience: '',
         status: 'pending',
         checkedIn: false,
         source: 'web',
@@ -898,7 +871,6 @@
       document.getElementById('vol-first-name').textContent = fullname.split(/\s+/)[0] || fullname;
       document.getElementById('vol-card-name').textContent = fullname;
       document.getElementById('vol-card-team').textContent = team;
-      document.getElementById('vol-card-availability').textContent = availability;
       document.getElementById('vol-card-parish').textContent = parish;
       document.getElementById('vol-card-phone').textContent = phone;
       document.getElementById('vol-card-id').textContent = ref.id;
