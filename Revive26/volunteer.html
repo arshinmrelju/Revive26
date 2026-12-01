@@ -403,6 +403,34 @@
     }
     .volunteer-ref strong { font-family: 'Chakra Petch', sans-serif; color: var(--accent); letter-spacing: 0.05em; }
 
+    .whatsapp-cta {
+      margin-top: 18px; padding: 18px;
+      border: 1px solid rgba(15,122,67,0.25); border-radius: 14px;
+      background: #ecf9f1; text-align: center;
+    }
+    .whatsapp-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 24px;
+      border-radius: 10px; background: #0f7a43; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+    }
+    .whatsapp-link:hover { background: #0b5f34; }
+    .whatsapp-link:active { transform: scale(0.98); }
+    .whatsapp-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .whatsapp-note {
+      margin-top: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; line-height: 1.6;
+      color: #4d6660;
+    }
+    .whatsapp-note strong { color: #0d2f35; }
+    .whatsapp-stay {
+      padding: 0; border: 0; background: none;
+      color: #356c6f; font-family: inherit; font-size: inherit; font-weight: 700;
+      text-decoration: underline; cursor: pointer;
+    }
+    .whatsapp-stay:hover { color: #0d2f35; }
+
     .success-links {
       display: flex;
       justify-content: center;
@@ -430,6 +458,7 @@
       .title-card h1 { font-size: 1.65rem; }
       .text-input, .date-input { max-width: 100%; }
       .volunteer-grid { grid-template-columns: 1fr; }
+      .whatsapp-link { width: 100%; padding: 10px 16px; }
     }
   </style>
 </head>
@@ -613,6 +642,18 @@
       </div>
     </div>
 
+    <div class="whatsapp-cta" id="whatsapp-cta">
+      <a class="whatsapp-link" id="whatsapp-link" href="https://chat.whatsapp.com/DXyrKBtmFOxJ4O7hmYKdI5?s=sh&amp;p=i&amp;iam=2" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Join the Revive 26 Volunteers WhatsApp group
+      </a>
+      <p class="whatsapp-note">
+        <span id="whatsapp-auto-note" aria-live="off">Redirecting to WhatsApp in <strong id="whatsapp-countdown">8</strong> sec&hellip; or click the link above to go now.</span>
+        <span id="whatsapp-manual-note" hidden>Click the link above to join the group anytime.</span>
+        <button type="button" class="whatsapp-stay" id="whatsapp-stay">Stay on this page</button>
+      </p>
+    </div>
+
     <div class="success-links">
       <a href="volunteer.html">Register another volunteer</a>
       <a href="register.html">Participant Registration</a>
@@ -635,6 +676,53 @@
   const db = window.reviveDb;
   const form = document.getElementById('volunteer-form');
   let isSubmitting = false;
+
+  const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DXyrKBtmFOxJ4O7hmYKdI5?s=sh&p=i&iam=2';
+  const WHATSAPP_REDIRECT_SECONDS = 8;
+  let whatsappTimer = null;
+
+  function startWhatsAppRedirect() {
+    if (whatsappTimer) clearInterval(whatsappTimer);
+
+    let seconds = WHATSAPP_REDIRECT_SECONDS;
+    const countdownEl = document.getElementById('whatsapp-countdown');
+    const autoNote = document.getElementById('whatsapp-auto-note');
+    const manualNote = document.getElementById('whatsapp-manual-note');
+    const stayBtn = document.getElementById('whatsapp-stay');
+
+    countdownEl.textContent = String(seconds);
+    autoNote.hidden = false;
+    manualNote.hidden = true;
+    stayBtn.hidden = false;
+
+    whatsappTimer = setInterval(() => {
+      seconds -= 1;
+      if (seconds <= 0) {
+        clearInterval(whatsappTimer);
+        whatsappTimer = null;
+        window.location.href = WHATSAPP_GROUP_URL;
+        return;
+      }
+      countdownEl.textContent = String(seconds);
+    }, 1000);
+  }
+
+  document.getElementById('whatsapp-stay').addEventListener('click', () => {
+    if (whatsappTimer) {
+      clearInterval(whatsappTimer);
+      whatsappTimer = null;
+    }
+    document.getElementById('whatsapp-auto-note').hidden = true;
+    document.getElementById('whatsapp-manual-note').hidden = false;
+    document.getElementById('whatsapp-stay').hidden = true;
+  });
+
+  document.getElementById('whatsapp-link').addEventListener('click', () => {
+    if (whatsappTimer) {
+      clearInterval(whatsappTimer);
+      whatsappTimer = null;
+    }
+  });
 
   const parishWrap = document.getElementById('parish-select');
   const parishTrigger = document.getElementById('parish-trigger');
@@ -822,6 +910,7 @@
       successScreen.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       requestAnimationFrame(() => successScreen.focus({ preventScroll: true }));
+      startWhatsAppRedirect();
     } catch (error) {
       console.error('Volunteer registration failed:', error);
       let message = 'We could not save your volunteer registration. Please try again.';
