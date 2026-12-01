@@ -636,20 +636,17 @@
 
       <div class="panel">
         <div class="toolbar">
-          <input type="text" class="input" id="v-search" placeholder="Search volunteer name, phone, email, team, or ID..." />
+          <input type="text" class="input" id="v-search" placeholder="Search volunteer name, phone, email, ministry, or ID..." />
           <select class="select" id="v-parish-filter">
             <option value="">All Parishes</option>
           </select>
           <select class="select" id="v-team-filter">
-            <option value="">All Teams</option>
-            <option value="Welcome & Registration Desk">Welcome &amp; Registration Desk</option>
-            <option value="Media & Photography">Media &amp; Photography</option>
-            <option value="Choir & Worship">Choir &amp; Worship</option>
-            <option value="Logistics & Stage">Logistics &amp; Stage</option>
-            <option value="Food & Hospitality">Food &amp; Hospitality</option>
-            <option value="Intercession & Prayer">Intercession &amp; Prayer</option>
-            <option value="First Aid & Safety">First Aid &amp; Safety</option>
-            <option value="Anywhere Needed">Anywhere Needed</option>
+            <option value="">All Ministries</option>
+            <option value="Media">Media</option>
+            <option value="Program">Program</option>
+            <option value="Finance">Finance</option>
+            <option value="Mobilization">Mobilization</option>
+            <option value="General">General</option>
           </select>
           <select class="select" id="v-status-filter">
             <option value="">All Statuses</option>
@@ -667,7 +664,7 @@
                 <th>Volunteer</th>
                 <th>Parish</th>
                 <th>Contact</th>
-                <th>Team &amp; Availability</th>
+                <th>Ministry</th>
                 <th>Status</th>
                 <th>Check-In</th>
                 <th></th>
@@ -1297,7 +1294,7 @@
           </td>
           <td>
             <div class="cell-main">${esc(v.team || '—')}</div>
-            <div class="cell-sub">${esc(v.availability || '')}${v.experience ? ' · ' + esc(v.experience) : ''}</div>
+            <div class="cell-sub">${[v.availability && v.availability !== 'Confirmed' ? esc(v.availability) : '', v.experience ? esc(v.experience) : ''].filter(Boolean).join(' · ')}</div>
           </td>
           <td>
             <button type="button" class="toggle-btn ${isApproved ? 'paid-yes' : 'paid-no'}" onclick="toggleVolunteerStatus('${esc(v.id)}')">
@@ -1372,7 +1369,7 @@
 
   function exportVolunteersCSV() {
     if (!volunteers.length) { alert('No volunteers to export.'); return; }
-    const headers = ['ID', 'Full Name', 'House Name', 'Date of Birth', 'Parish', 'Phone', 'Email', 'Preferred Team', 'Availability', 'Experience', 'Status', 'Checked In'];
+    const headers = ['ID', 'Full Name', 'House Name', 'Date of Birth', 'Parish', 'Phone', 'Email', 'Allotted Ministry', 'Availability', 'Experience', 'Status', 'Checked In'];
     const lines = [headers.join(',')];
     volunteers.forEach(v => {
       const vals = [v.id, v.fullname, v.house, v.dob, v.parish, v.phone, v.email, v.team, v.availability, v.experience || '', v.status || 'pending', v.checkedIn ? 'Yes' : 'No'];
