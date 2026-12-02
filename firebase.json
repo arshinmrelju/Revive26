@@ -4,6 +4,8 @@
   },
   "hosting": {
     "public": "Revive26",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
