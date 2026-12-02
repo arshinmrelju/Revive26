@@ -296,6 +296,14 @@
       font-size: 0.88rem;
     }
 
+    .submit-hint {
+      margin: 14px 0 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .submit-hint[hidden] { display: none !important; }
+
     #success-screen {
       display: none;
       font-family: 'DM Sans', 'Roboto', sans-serif;
@@ -944,6 +952,7 @@
     </div>
 
     <div id="form-error" role="alert"></div>
+    <p class="submit-hint" id="submit-hint" aria-live="polite" hidden></p>
 
     <div class="actions-row">
       <button type="submit" class="btn-primary" id="btn-submit" disabled>Submit</button>
@@ -1192,12 +1201,25 @@
     cashPanel.hidden = method !== 'cash';
     upiProofCard.hidden = method !== 'upi' || !hasAmount;
 
+    const upiZeroNote = document.getElementById('upi-zero-note');
+    const cashZeroNote = document.getElementById('cash-zero-note');
+    const isEmpty = amount === null;
+
     document.getElementById('upi-payment-content').hidden = !hasAmount;
-    document.getElementById('upi-zero-note').hidden = hasAmount;
     document.getElementById('upi-lead').hidden = !hasAmount;
     document.getElementById('cash-confirm-row').hidden = !hasAmount;
-    document.getElementById('cash-zero-note').hidden = hasAmount;
     document.getElementById('cash-lead').hidden = !hasAmount;
+
+    upiZeroNote.hidden = hasAmount;
+    cashZeroNote.hidden = hasAmount;
+    if (!hasAmount) {
+      upiZeroNote.textContent = isEmpty
+        ? 'Enter an amount above to continue.'
+        : 'You entered \u20B90, so no UPI payment is needed. You can submit without a screenshot.';
+      cashZeroNote.textContent = isEmpty
+        ? 'Enter an amount above to continue.'
+        : 'You entered \u20B90, so there is no cash payment due.';
+    }
 
     if (method !== 'upi') {
       upiPanel.classList.remove('has-error');
@@ -1721,6 +1743,16 @@
     return true;
   }
 
+  function getMissingRequiredLabels() {
+    return [...form.querySelectorAll('.q-card[data-required]')]
+      .filter(card => !isCardValid(card))
+      .map(card => {
+        const label = card.querySelector('.q-label')?.textContent || '';
+        return label.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+      })
+      .filter(Boolean);
+  }
+
   function isFormComplete() {
     if (isValidatingScreenshot) return false;
     const cards = form.querySelectorAll('.q-card[data-required]');
@@ -1733,13 +1765,31 @@
   function syncSubmitButtonState() {
     if (isSubmitting) return;
     const submitBtn = document.getElementById('btn-submit');
+    const hint = document.getElementById('submit-hint');
     if (isValidatingScreenshot) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Verifying payment...';
+      if (hint) hint.hidden = true;
       return;
     }
-    submitBtn.disabled = !isFormComplete();
+    const complete = isFormComplete();
+    submitBtn.disabled = !complete;
     submitBtn.textContent = 'Submit';
+    if (!hint) return;
+    if (complete) {
+      hint.hidden = true;
+      hint.textContent = '';
+      return;
+    }
+    const missing = getMissingRequiredLabels();
+    if (missing.length) {
+      const shown = missing.slice(0, 3).join(' \u00B7 ');
+      const extra = missing.length > 3 ? ` +${missing.length - 3} more` : '';
+      hint.textContent = `Still needed: ${shown}${extra}.`;
+    } else {
+      hint.textContent = 'Complete the required fields above to enable Submit.';
+    }
+    hint.hidden = false;
   }
 
   form.querySelectorAll('input, textarea').forEach(el => {

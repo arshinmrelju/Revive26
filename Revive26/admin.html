@@ -209,6 +209,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+    .head-btns[hidden] { display: none; }
 
     /* ══ SECTION TABS ═══════════════════════════════════ */
     .admin-tabs {
@@ -1297,17 +1298,17 @@
             <div class="cell-sub">${[v.availability && v.availability !== 'Confirmed' ? esc(v.availability) : '', v.experience ? esc(v.experience) : ''].filter(Boolean).join(' · ')}</div>
           </td>
           <td>
-            <button type="button" class="toggle-btn ${isApproved ? 'paid-yes' : 'paid-no'}" onclick="toggleVolunteerStatus('${esc(v.id)}')">
+            <button type="button" class="status-btn ${isApproved ? 'status-paid' : 'status-pending'}" onclick="toggleVolunteerStatus('${esc(v.id)}')">
               ${isApproved ? 'Approved' : 'Pending'}
             </button>
           </td>
           <td>
-            <button type="button" class="toggle-btn ${v.checkedIn ? 'check-yes' : 'check-no'}" onclick="toggleVolunteerCheckIn('${esc(v.id)}')">
+            <button type="button" class="status-btn ${v.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleVolunteerCheckIn('${esc(v.id)}')">
               ${v.checkedIn ? 'Checked In' : 'Check In'}
             </button>
           </td>
           <td>
-            <button type="button" class="del-btn" title="Remove volunteer" onclick="removeVolunteer('${esc(v.id)}')">
+            <button type="button" class="icon-btn" title="Remove volunteer" onclick="removeVolunteer('${esc(v.id)}')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
             </button>
           </td>
