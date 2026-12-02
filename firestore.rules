@@ -195,6 +195,9 @@ service cloud.firestore {
       return data.keys().hasOnly([
         'id', 'fullname', 'house', 'dob', 'parish', 'phone', 'email',
         'team', 'availability', 'experience', 'status', 'checkedIn',
+        'paid', 'paymentMethod', 'paymentStatus', 'paymentAmount',
+        'paymentScreenshot', 'paymentScreenshotType',
+        'paymentScreenshotTakenAt', 'paymentScreenshotSize',
         'source', 'createdAt', 'updatedAt'
       ])
         && data.id == volunteerId
@@ -227,6 +230,13 @@ service cloud.firestore {
         && data.status in ['pending', 'approved']
         && data.checkedIn is bool
         && data.source in ['web', 'walkin']
+        && (!('paid' in data) || data.paid is bool)
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod in ['upi', 'cash']))
+        && (!('paymentStatus' in data) || (data.paymentStatus is string && data.paymentStatus in ['paid', 'cash-pending', 'not-required', 'pending']))
+        && (!('paymentAmount' in data) || (data.paymentAmount is int && data.paymentAmount >= 0 && data.paymentAmount <= 100000))
+        && (!('paymentScreenshotType' in data) || (data.paymentScreenshotType is string && data.paymentScreenshotType.size() <= 64))
+        && (!('paymentScreenshotTakenAt' in data) || (data.paymentScreenshotTakenAt is string && data.paymentScreenshotTakenAt.size() <= 64))
+        && (!('paymentScreenshotSize' in data) || (data.paymentScreenshotSize is int && data.paymentScreenshotSize >= 0))
         && data.createdAt is timestamp
         && (!('updatedAt' in data) || data.updatedAt is timestamp);
     }
@@ -244,6 +254,34 @@ service cloud.firestore {
             && request.resource.data.checkedIn == false
             && request.resource.data.dob.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
             && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+            && (
+              !('paymentMethod' in request.resource.data)
+              || (
+                request.resource.data.paymentMethod in ['upi', 'cash']
+                && request.resource.data.paymentAmount is int
+                && request.resource.data.paymentAmount >= 0
+                && request.resource.data.paid is bool
+                && (
+                  (
+                    request.resource.data.paymentAmount == 0
+                    && request.resource.data.paid == false
+                    && request.resource.data.paymentStatus == 'not-required'
+                  )
+                  || (
+                    request.resource.data.paymentAmount > 0
+                    && request.resource.data.paymentMethod == 'cash'
+                    && request.resource.data.paid == false
+                    && request.resource.data.paymentStatus == 'cash-pending'
+                  )
+                  || (
+                    request.resource.data.paymentAmount > 0
+                    && request.resource.data.paymentMethod == 'upi'
+                    && request.resource.data.paid == true
+                    && request.resource.data.paymentStatus == 'paid'
+                  )
+                )
+              )
+            )
           )
         );
 

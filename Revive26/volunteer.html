@@ -452,6 +452,280 @@
     .form-footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
     .form-footer a:hover { text-decoration: underline; }
 
+    /* ══ PAYMENT ═══════════════════════════════════════ */
+    .card.section-card { padding: 0; overflow: hidden; }
+    .section-band {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .payment-panel[hidden],
+    .upi-pay-btn[hidden],
+    .screenshot-preview[hidden],
+    .payment-hint[hidden],
+    .payment-lead[hidden],
+    .option-row[hidden],
+    .qr-modal[hidden] { display: none !important; }
+
+    .payment-lead {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .payment-lead strong { color: var(--text); }
+    .payment-option span strong { font-weight: 700; }
+
+    .amount-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+    }
+    .amount-input { max-width: 160px; }
+    .amount-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .amount-chip {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--accent);
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .amount-chip:hover { border-color: var(--accent); background: var(--accent-light); }
+    .amount-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .upi-qr {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      margin: 18px auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .upi-id-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 12px 14px;
+      border: 1px dashed rgba(53, 108, 111, 0.45);
+      border-radius: 8px;
+      background: #f7faf9;
+    }
+    .upi-id-row span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .upi-id-row strong {
+      flex: 1;
+      min-width: 160px;
+      font-size: 0.98rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .copy-upi {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .copy-upi:hover { background: #eef5f4; }
+    .upi-pay-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #0d2f35;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .upi-pay-btn:hover { background: #1a5f6b; }
+    .upi-pay-btn-qr {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .qr-modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+    .qr-modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 22px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .qr-modal-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: 0;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #999;
+      cursor: pointer;
+    }
+    .qr-modal-title { margin: 0 0 18px; font-size: 1.05rem; font-weight: 700; color: #0d2f35; }
+    .upi-app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .upi-app-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 8px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f7faf9;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .upi-app-btn:hover { border-color: var(--accent); background: #eef6f4; }
+    .upi-app-btn:active { transform: scale(0.96); }
+    .upi-app-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 40px;
+    }
+    .upi-app-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .qr-modal-hint { margin: 16px 0 18px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .qr-modal-btn {
+      width: 100%;
+      min-height: 42px;
+      border: 0;
+      border-radius: 8px;
+      background: #0d2f35;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .qr-modal-btn:hover { background: #1a5f6b; }
+
+    .q-card.payment-panel { padding: 20px 24px; }
+    .payment-field-label { margin: 14px 0 6px; font-size: 0.92rem; }
+    .payment-field-label:first-child { margin-top: 0; }
+
+    .file-upload { margin-top: 10px; cursor: pointer; }
+    .file-upload input[type="file"] { display: none; }
+    .file-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 22px 16px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      background: #f7faf9;
+      color: var(--muted);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      text-align: center;
+    }
+    .file-upload:hover .file-upload-box,
+    .file-upload:focus-visible .file-upload-box {
+      border-color: var(--accent);
+      background: #eef6f4;
+    }
+    .file-upload.is-selected .file-upload-box {
+      border-color: #0f7a43;
+      background: #eefaf2;
+      color: #0f7a43;
+    }
+    .file-upload-primary { font-weight: 700; color: var(--accent); }
+    .file-upload.is-selected .file-upload-primary { color: #0f7a43; }
+    .file-upload-secondary { font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
+    .file-upload.is-selected .file-upload-secondary { color: #0f7a43; }
+    .file-upload.is-selected .file-upload-icon-upload { display: none; }
+    .file-upload-icon-check { display: none; }
+    .file-upload.is-selected .file-upload-icon-check { display: block; }
+
+    .screenshot-lead { font-size: 0.86rem; }
+    .screenshot-preview {
+      margin-top: 14px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f7faf9;
+    }
+    .screenshot-preview img {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 6px;
+      margin: 0 auto;
+    }
+    .screenshot-status { margin-top: 10px; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+    .screenshot-status.ok { color: #0f7a43; }
+    .screenshot-status.error { color: var(--danger); }
+    .screenshot-confirm { margin-top: 16px; align-items: flex-start; gap: 12px; }
+    .screenshot-confirm input[type="checkbox"] { margin-top: 1px; }
+    .screenshot-confirm span { font-size: 0.9rem; line-height: 1.5; color: var(--text); }
+    .cash-confirm { margin-top: 16px; align-items: flex-start; gap: 12px; }
+    .cash-confirm input[type="checkbox"] { margin-top: 1px; }
+    .cash-confirm span { font-size: 0.9rem; line-height: 1.5; color: var(--text); }
+
+    .payment-hint {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #78500a;
+    }
+
     @media (max-width: 480px) {
       .card, .q-card { padding: 18px 16px; }
       .title-divider { margin: 12px -16px; }
@@ -574,6 +848,101 @@
       <div class="error-msg">Please confirm your volunteer commitment</div>
     </div>
 
+    <div class="card section-card">
+      <div class="section-band">Payment</div>
+    </div>
+
+    <div class="q-card" data-required="payment-method">
+      <label class="q-label">How would you like to handle your contribution? <span class="req">*</span></label>
+      <p class="q-hint">There is no fixed volunteer fee. Choose how you would like to pay, then enter any amount you are comfortable with &mdash; including 0.</p>
+      <div class="option-list">
+        <label class="option-row payment-option">
+          <input type="radio" name="v-payment-method" value="upi" />
+          <span><strong>UPI</strong> &mdash; pay now and upload the payment screenshot</span>
+        </label>
+        <label class="option-row payment-option">
+          <input type="radio" name="v-payment-method" value="cash" />
+          <span><strong>Cash</strong> &mdash; pay at the venue on the event day</span>
+        </label>
+      </div>
+      <div class="error-msg">Please choose how you will handle your contribution</div>
+    </div>
+
+    <div class="q-card" data-required="payment-amount">
+      <label class="q-label" for="v-amount">Contribution Amount (&#8377;) <span class="req">*</span></label>
+      <p class="q-hint">Any amount is welcome. Enter 0 if you are not contributing.</p>
+      <div class="amount-row">
+        <input class="text-input amount-input" type="number" id="v-amount" min="0" max="100000" step="1" inputmode="numeric" placeholder="0" />
+        <div class="amount-presets">
+          <button type="button" class="amount-chip" data-amount="0">&#8377;0</button>
+          <button type="button" class="amount-chip" data-amount="50">&#8377;50</button>
+          <button type="button" class="amount-chip" data-amount="100">&#8377;100</button>
+          <button type="button" class="amount-chip" data-amount="200">&#8377;200</button>
+          <button type="button" class="amount-chip" data-amount="500">&#8377;500</button>
+        </div>
+      </div>
+      <div class="error-msg">Enter a whole amount of 0 or more</div>
+    </div>
+
+    <div class="q-card payment-panel" id="upi-panel" hidden>
+      <p class="payment-lead" id="upi-lead">Pay <strong id="upi-amount-text">&#8377;0</strong> by UPI using the QR code or UPI ID below, then upload today's payment screenshot.</p>
+      <div id="upi-payment-content">
+        <img class="upi-qr" src="Assets/payment.png" alt="Revive 26 UPI payment QR code" loading="lazy" />
+        <div class="upi-id-row">
+          <span>UPI ID</span>
+          <strong id="upi-id">piouslenaerambil-1@oksbi</strong>
+          <button type="button" class="copy-upi" id="copy-upi">Copy</button>
+        </div>
+        <a class="upi-pay-btn" id="upi-pay-link" href="upi://pay?pa=piouslenaerambil-1%40oksbi&amp;pn=Revive%2026&amp;cu=INR&amp;tn=Revive%2026%20Volunteer">Open UPI app to pay <span id="upi-pay-amount">&#8377;0</span></a>
+        <button type="button" class="upi-pay-btn upi-pay-btn-qr" id="upi-pay-qr" hidden>Open UPI app to pay <span id="upi-pay-amount-qr">&#8377;0</span></button>
+      </div>
+      <p class="payment-hint" id="upi-zero-note" hidden>You entered &#8377;0, so no UPI payment is needed. You can submit without a screenshot.</p>
+    </div>
+
+    <div class="qr-modal" id="qr-modal" hidden>
+      <div class="qr-modal-backdrop" data-close-qr></div>
+      <div class="qr-modal-panel">
+        <button type="button" class="qr-modal-close" data-close-qr aria-label="Close">&times;</button>
+        <p class="qr-modal-title">Choose your UPI app</p>
+        <div class="upi-app-grid" id="upi-app-grid"></div>
+        <p class="qr-modal-hint">Tap your UPI app to pay. If it doesn't open, the app isn't installed.</p>
+        <button type="button" class="qr-modal-btn" data-close-qr>Cancel</button>
+      </div>
+    </div>
+
+    <div class="q-card payment-panel" id="upi-proof-card" data-required="upi-proof" hidden>
+      <label class="q-label payment-field-label" for="v-upi-screenshot">Payment screenshot <span class="req">*</span></label>
+      <p class="payment-lead screenshot-lead">Upload the screenshot of today's payment<span id="v-screenshot-today"></span>. It must clearly show today's date and the amount paid.</p>
+      <label class="file-upload" id="v-upi-upload" for="v-upi-screenshot">
+        <input class="file-input" type="file" id="v-upi-screenshot" accept="image/*" />
+        <div class="file-upload-box">
+          <svg class="file-upload-icon-upload" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
+          <svg class="file-upload-icon-check" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div class="file-upload-primary">Tap to upload screenshot</div>
+          <div class="file-upload-secondary" id="v-upi-file-name">PNG, JPG or any image &middot; show the date &amp; amount</div>
+        </div>
+      </label>
+      <div class="screenshot-preview" id="v-upi-screenshot-preview" hidden>
+        <img id="v-upi-screenshot-img" alt="Selected payment screenshot preview" />
+      </div>
+      <p class="screenshot-status" id="v-upi-screenshot-status" role="status"></p>
+      <label class="option-row screenshot-confirm">
+        <input type="checkbox" id="v-screenshot-confirm" />
+        <span>I confirm this screenshot shows today's payment.</span>
+      </label>
+      <div class="error-msg">Upload today's payment screenshot and confirm the details match</div>
+    </div>
+
+    <div class="q-card payment-panel" id="cash-panel" data-required="cash-confirm" hidden>
+      <p class="payment-lead" id="cash-lead">Your contribution of <strong id="cash-amount-text">&#8377;0</strong> will be collected in cash at the welcome desk on the event day.</p>
+      <p class="payment-hint" id="cash-zero-note" hidden>You entered &#8377;0, so there is no cash payment due.</p>
+      <label class="option-row cash-confirm" id="cash-confirm-row">
+        <input type="checkbox" id="v-cash-confirm" />
+        <span>I will pay <strong id="cash-confirm-amount">&#8377;0</strong> in cash at the venue.</span>
+      </label>
+      <div class="error-msg">Please confirm that you will pay in cash at the venue</div>
+    </div>
+
     <div id="form-error" role="alert"></div>
 
     <div class="actions-row">
@@ -611,6 +980,10 @@
         <div class="volunteer-item">
           <span>Phone</span>
           <strong id="vol-card-phone">—</strong>
+        </div>
+        <div class="volunteer-item">
+          <span>Payment</span>
+          <strong id="vol-card-payment">—</strong>
         </div>
       </div>
       <div class="volunteer-ref">
@@ -701,6 +1074,552 @@
     }
   });
 
+  // ── Payment ─────────────────────────────────────────
+  const UPI_ID = 'piouslenaerambil-1@oksbi';
+  const UPI_PAYEE = 'piouslenaerambil-1@oksbi';
+  const paymentRadios = document.querySelectorAll('input[name="v-payment-method"]');
+  const amountInput = document.getElementById('v-amount');
+  const amountChips = document.querySelectorAll('.amount-chip');
+
+  let upiScreenshotBlob = null;
+  let upiScreenshotTakenAt = '';
+  let upiScreenshotPreviewUrl = null;
+  let isValidatingScreenshot = false;
+  let ocrRequestId = 0;
+  let tesseractLoadPromise = null;
+  let ocrWorkerPromise = null;
+
+  function getPaymentMethod() {
+    return document.querySelector('input[name="v-payment-method"]:checked')?.value || '';
+  }
+
+  function getPaymentAmount() {
+    const raw = amountInput.value.trim();
+    if (raw === '') return null;
+    const amount = Number(raw);
+    if (!Number.isInteger(amount) || amount < 0 || amount > 100000) return null;
+    return amount;
+  }
+
+  function formatINR(amount) {
+    return `\u20B9${Number(amount).toLocaleString('en-IN')}`;
+  }
+
+  function describePayment(status, method, amount) {
+    if (!amount || status === 'not-required') return 'No contribution';
+    if (status === 'paid') {
+      return `Paid \u00B7 ${method === 'upi' ? 'UPI' : 'Cash'} \u00B7 ${formatINR(amount)}`;
+    }
+    if (status === 'cash-pending') return `Cash at venue \u00B7 ${formatINR(amount)}`;
+    return 'Pending';
+  }
+
+  function syncAmountChips() {
+    const current = getPaymentAmount();
+    amountChips.forEach(chip => {
+      chip.classList.toggle('active', current !== null && Number(chip.dataset.amount) === current);
+    });
+  }
+
+  function buildUpiNote() {
+    const name = document.getElementById('v-fullname').value.trim();
+    const phone = document.getElementById('v-phone').value.trim();
+    const parts = ['Revive 26 Volunteer'];
+    if (name) parts.push(name);
+    if (phone) parts.push(phone);
+    return parts.join(' \u00B7 ').slice(0, 60);
+  }
+
+  function upiUrl(scheme, path) {
+    const amount = getPaymentAmount();
+    const note = buildUpiNote();
+    const params = [
+      `pa=${encodeURIComponent(UPI_PAYEE)}`,
+      `pn=${encodeURIComponent('Revive 26')}`,
+      ...(amount !== null && amount > 0 ? [`am=${amount}`] : []),
+      'cu=INR',
+      `tn=${encodeURIComponent(note)}`
+    ];
+    return `${scheme}://${path}?${params.join('&')}`;
+  }
+
+  // App-specific UPI deep-link schemes (iOS cannot detect installed apps, so
+  // we offer the popular ones; tapping one opens that app if installed).
+  const UPI_APPS = [
+    { name: 'Google Pay', scheme: 'tez',      path: 'upi/pay', logo: 'Assets/upi-googlepay.svg' },
+    { name: 'PhonePe',    scheme: 'phonepe',  path: 'pay',     logo: 'Assets/upi-phonepe.svg' },
+    { name: 'Paytm',      scheme: 'paytmmp',  path: 'pay',     logo: 'Assets/upi-paytm.svg' },
+    { name: 'BHIM',       scheme: 'bhim',     path: 'upi/pay', logo: 'Assets/upi-bhim.svg' },
+    { name: 'WhatsApp',   scheme: 'whatsapp', path: 'pay',     logo: 'Assets/upi-whatsapp.svg' },
+    { name: 'Amazon Pay', scheme: 'amazon',   path: 'pay',     logo: 'Assets/upi-amazonpay.svg' }
+  ];
+
+  function renderUpiAppGrid() {
+    const grid = document.getElementById('upi-app-grid');
+    if (!grid) return;
+    grid.innerHTML = UPI_APPS.map(app =>
+      `<a class="upi-app-btn" href="${upiUrl(app.scheme, app.path)}" onclick="document.getElementById('qr-modal').hidden=true">
+        <span class="upi-app-logo"><img src="${app.logo}" alt="${app.name}" loading="lazy" /></span><span>${app.name}</span>
+      </a>`
+    ).join('');
+  }
+
+  function updateUpiAmountLabels() {
+    const label = formatINR(getPaymentAmount() ?? 0);
+    document.getElementById('upi-amount-text').textContent = label;
+    document.getElementById('upi-pay-amount').textContent = label;
+    document.getElementById('upi-pay-amount-qr').textContent = label;
+    document.getElementById('cash-amount-text').textContent = label;
+    document.getElementById('cash-confirm-amount').textContent = label;
+  }
+
+  function refreshUpiLink() {
+    const link = document.getElementById('upi-pay-link');
+    if (link) link.href = upiUrl('upi', 'pay');
+    renderUpiAppGrid();
+  }
+
+  function updatePaymentSection() {
+    const method = getPaymentMethod();
+    const amount = getPaymentAmount();
+    const hasAmount = amount !== null && amount > 0;
+
+    const upiPanel = document.getElementById('upi-panel');
+    const cashPanel = document.getElementById('cash-panel');
+    const upiProofCard = document.getElementById('upi-proof-card');
+
+    upiPanel.hidden = method !== 'upi';
+    cashPanel.hidden = method !== 'cash';
+    upiProofCard.hidden = method !== 'upi' || !hasAmount;
+
+    document.getElementById('upi-payment-content').hidden = !hasAmount;
+    document.getElementById('upi-zero-note').hidden = hasAmount;
+    document.getElementById('upi-lead').hidden = !hasAmount;
+    document.getElementById('cash-confirm-row').hidden = !hasAmount;
+    document.getElementById('cash-zero-note').hidden = hasAmount;
+    document.getElementById('cash-lead').hidden = !hasAmount;
+
+    if (method !== 'upi') {
+      upiPanel.classList.remove('has-error');
+      upiProofCard.classList.remove('has-error');
+    }
+    if (method !== 'cash') cashPanel.classList.remove('has-error');
+
+    const amountCard = amountInput.closest('.q-card');
+    const rawAmount = amountInput.value.trim();
+    if (rawAmount !== '' && amount === null) amountCard.classList.add('has-error');
+    else amountCard.classList.remove('has-error');
+
+    updateUpiAmountLabels();
+    syncAmountChips();
+    if (method === 'upi' && hasAmount) refreshUpiLink();
+    syncSubmitButtonState();
+  }
+
+  paymentRadios.forEach(radio => radio.addEventListener('change', updatePaymentSection));
+  amountInput.addEventListener('input', updatePaymentSection);
+  amountChips.forEach(chip => chip.addEventListener('click', () => {
+    amountInput.value = chip.dataset.amount;
+    updatePaymentSection();
+  }));
+  ['v-fullname', 'v-phone'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', refreshUpiLink);
+  });
+
+  document.getElementById('copy-upi').addEventListener('click', async () => {
+    const btn = document.getElementById('copy-upi');
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    } catch (_) {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('upi-id'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  });
+
+  // On iOS the upi:// scheme is unreliable (often routes to WhatsApp UPI or
+  // nothing). Show a QR code instead so users scan with their own UPI app.
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const upiLink = document.getElementById('upi-pay-link');
+  const upiQrBtn = document.getElementById('upi-pay-qr');
+  if (isIOS && upiLink && upiQrBtn) {
+    upiLink.hidden = true;
+    upiQrBtn.hidden = false;
+    upiQrBtn.addEventListener('click', () => {
+      document.getElementById('qr-modal').hidden = false;
+    });
+    document.querySelectorAll('[data-close-qr]').forEach(el => {
+      el.addEventListener('click', () => {
+        document.getElementById('qr-modal').hidden = true;
+      });
+    });
+  }
+
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (!tesseractLoadPromise) {
+      tesseractLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        script.async = true;
+        script.onload = () => {
+          if (window.Tesseract) resolve(window.Tesseract);
+          else reject(new Error('OCR library failed to initialize.'));
+        };
+        script.onerror = () => {
+          tesseractLoadPromise = null;
+          reject(new Error('Could not connect to payment verification service. Please check your internet connection and try again.'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return tesseractLoadPromise;
+  }
+
+  async function getOcrWorker() {
+    const Tesseract = await loadTesseract();
+    if (!ocrWorkerPromise) {
+      ocrWorkerPromise = Tesseract.createWorker('eng').catch(err => {
+        ocrWorkerPromise = null;
+        throw err;
+      });
+    }
+    return ocrWorkerPromise;
+  }
+
+  function isDarkScreenshot(ctx, width, height) {
+    const stepX = Math.max(1, Math.floor(width / 40));
+    const stepY = Math.max(1, Math.floor(height / 40));
+    const data = ctx.getImageData(0, 0, width, height).data;
+    let totalLum = 0;
+    let count = 0;
+    for (let y = 0; y < height; y += stepY) {
+      for (let x = 0; x < width; x += stepX) {
+        const i = (y * width + x) * 4;
+        totalLum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        count++;
+      }
+    }
+    return count > 0 && (totalLum / count) < 128;
+  }
+
+  function buildOcrCanvas(image, invert) {
+    const sourceWidth = image.naturalWidth || image.width;
+    const sourceHeight = image.naturalHeight || image.height;
+    const maxDim = Math.max(sourceWidth, sourceHeight);
+    const targetMax = maxDim < 1000 ? 1400 : Math.min(1600, maxDim);
+    const scale = targetMax / maxDim;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+    canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const shouldInvert = invert === 'auto'
+      ? isDarkScreenshot(ctx, canvas.width, canvas.height)
+      : Boolean(invert);
+
+    if (shouldInvert) {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        d[i] = 255 - d[i];
+        d[i + 1] = 255 - d[i + 1];
+        d[i + 2] = 255 - d[i + 2];
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    return { canvas, inverted: shouldInvert };
+  }
+
+  const MONTH_MAP = {
+    jan: 0, january: 0,
+    feb: 1, february: 1,
+    mar: 2, march: 2,
+    apr: 3, april: 3,
+    may: 4,
+    jun: 5, june: 5,
+    jul: 6, july: 6,
+    aug: 7, august: 7,
+    sep: 8, sept: 8, september: 8,
+    oct: 9, october: 9,
+    nov: 10, november: 10,
+    dec: 11, december: 11
+  };
+
+  function makeValidDate(year, monthIndex, day) {
+    if (!Number.isInteger(year) || !Number.isInteger(monthIndex) || !Number.isInteger(day)) return null;
+    if (year < 2020 || year > 2100 || monthIndex < 0 || monthIndex > 11 || day < 1 || day > 31) return null;
+    const d = new Date(year, monthIndex, day);
+    if (d.getFullYear() !== year || d.getMonth() !== monthIndex || d.getDate() !== day) return null;
+    return d;
+  }
+
+  function normalizeYear(rawYear) {
+    const num = parseInt(rawYear, 10);
+    if (Number.isNaN(num)) return NaN;
+    return rawYear.length === 2 ? 2000 + num : num;
+  }
+
+  function extractDatesFromOcrText(rawText, referenceYear) {
+    if (!rawText) return [];
+    const cleaned = rawText
+      .replace(/\s+/g, ' ')
+      .replace(/(?<=\d)[Oo](?=\d)|(?<=\b)[Oo](?=\d)|(?<=\d)[Oo](?=\b)/g, '0');
+
+    const found = [];
+    const seen = new Set();
+    const addDate = d => {
+      if (!d) return;
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        found.push(d);
+      }
+    };
+
+    const monthPattern = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+
+    // 1. DD Mon YYYY (e.g. 30 Nov 2026, 30th Nov, 2026, 30-Nov-26)
+    const dmyTextRe = new RegExp(`\\b([0-3]?\\d)(?:st|nd|rd|th)?[\\s,.\\-\\/]+(${monthPattern})[\\s,.\\-\\/']+([0-9]{2,4})\\b`, 'gi');
+    for (const m of cleaned.matchAll(dmyTextRe)) {
+      addDate(makeValidDate(normalizeYear(m[3]), MONTH_MAP[m[2].toLowerCase()], parseInt(m[1], 10)));
+    }
+
+    // 2. Mon DD, YYYY (e.g. Nov 30, 2026)
+    const mdyTextRe = new RegExp(`\\b(${monthPattern})[\\s,.\\-\\/]+([0-3]?\\d)(?:st|nd|rd|th)?[\\s,.\\-\\/']+([0-9]{2,4})\\b`, 'gi');
+    for (const m of cleaned.matchAll(mdyTextRe)) {
+      addDate(makeValidDate(normalizeYear(m[3]), MONTH_MAP[m[1].toLowerCase()], parseInt(m[2], 10)));
+    }
+
+    // 3. ISO YYYY-MM-DD or YYYY/MM/DD
+    const isoRe = /\b(20\d{2})[\-\/](0?[1-9]|1[0-2])[\-\/]([0-3]?\d)\b/g;
+    for (const m of cleaned.matchAll(isoRe)) {
+      addDate(makeValidDate(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10)));
+    }
+
+    // 4. Numeric DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY (and MM/DD/YYYY fallback if second part > 12)
+    const numRe = /\b([0-3]?\d)[\-\/\.]([0-3]?\d)[\-\/\.](\d{2,4})\b/g;
+    for (const m of cleaned.matchAll(numRe)) {
+      const a = parseInt(m[1], 10);
+      const b = parseInt(m[2], 10);
+      const year = normalizeYear(m[3]);
+      if (b >= 1 && b <= 12) {
+        addDate(makeValidDate(year, b - 1, a));
+      } else if (a >= 1 && a <= 12 && b > 12) {
+        addDate(makeValidDate(year, a - 1, b));
+      }
+    }
+
+    // 5. Fallback without year (e.g. "30 Nov" or "Nov 30") only if no full-year date matched
+    if (found.length === 0) {
+      const dmNoYearRe = new RegExp(`\\b([0-3]?\\d)(?:st|nd|rd|th)?[\\s,.\\-\\/]+(${monthPattern})\\b`, 'gi');
+      for (const m of cleaned.matchAll(dmNoYearRe)) {
+        addDate(makeValidDate(referenceYear, MONTH_MAP[m[2].toLowerCase()], parseInt(m[1], 10)));
+      }
+      const mdNoYearRe = new RegExp(`\\b(${monthPattern})[\\s,.\\-\\/]+([0-3]?\\d)(?:st|nd|rd|th)?\\b`, 'gi');
+      for (const m of cleaned.matchAll(mdNoYearRe)) {
+        addDate(makeValidDate(referenceYear, MONTH_MAP[m[1].toLowerCase()], parseInt(m[2], 10)));
+      }
+    }
+
+    return found;
+  }
+
+  async function detectScreenshotDate(file, today) {
+    const image = await loadScreenshotImage(file);
+    const worker = await getOcrWorker();
+
+    const firstPass = buildOcrCanvas(image, 'auto');
+    const firstResult = await worker.recognize(firstPass.canvas);
+    let dates = extractDatesFromOcrText(firstResult?.data?.text || '', today.getFullYear());
+
+    if (dates.length === 0) {
+      const secondPass = buildOcrCanvas(image, !firstPass.inverted);
+      const secondResult = await worker.recognize(secondPass.canvas);
+      dates = extractDatesFromOcrText(secondResult?.data?.text || '', today.getFullYear());
+    }
+
+    return dates;
+  }
+
+  function formatShortDate(date) {
+    return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function isSameLocalDay(a, b) {
+    return a.getFullYear() === b.getFullYear()
+      && a.getMonth() === b.getMonth()
+      && a.getDate() === b.getDate();
+  }
+
+  function loadScreenshotImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('Could not read this image. Please choose another screenshot.'));
+        image.src = reader.result;
+      };
+      reader.onerror = () => reject(new Error('Could not read this file. Please choose another screenshot.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function compressScreenshot(file) {
+    const image = await loadScreenshotImage(file);
+    const sourceWidth = image.naturalWidth || image.width;
+    const sourceHeight = image.naturalHeight || image.height;
+    let lastBlob = null;
+
+    for (const maxSide of [1400, 1100, 900, 700]) {
+      const scale = Math.min(1, maxSide / Math.max(sourceWidth, sourceHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+      canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+      for (const quality of [0.78, 0.65, 0.55]) {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (!blob) continue;
+        lastBlob = blob;
+        if (blob.size <= 750 * 1024) return blob;
+      }
+    }
+
+    if (lastBlob && lastBlob.size <= 950 * 1024) return lastBlob;
+    throw new Error('Screenshot is too large. Please upload a smaller screenshot.');
+  }
+
+  function setScreenshotValidating(validating) {
+    isValidatingScreenshot = validating;
+    syncSubmitButtonState();
+  }
+
+  function resetScreenshotSelection() {
+    ocrRequestId++;
+    setScreenshotValidating(false);
+    upiScreenshotBlob = null;
+    upiScreenshotTakenAt = '';
+    if (upiScreenshotPreviewUrl) {
+      URL.revokeObjectURL(upiScreenshotPreviewUrl);
+      upiScreenshotPreviewUrl = null;
+    }
+    const preview = document.getElementById('v-upi-screenshot-preview');
+    const previewImg = document.getElementById('v-upi-screenshot-img');
+    const status = document.getElementById('v-upi-screenshot-status');
+    const input = document.getElementById('v-upi-screenshot');
+    preview.hidden = true;
+    previewImg.removeAttribute('src');
+    status.textContent = '';
+    status.className = 'screenshot-status';
+    input.value = '';
+    setUploadBox(null);
+  }
+
+  function setUploadBox(fileName) {
+    const upload = document.getElementById('v-upi-upload');
+    const nameEl = document.getElementById('v-upi-file-name');
+    if (!upload) return;
+    if (fileName) {
+      upload.classList.add('is-selected');
+      if (nameEl) nameEl.textContent = fileName;
+    } else {
+      upload.classList.remove('is-selected');
+      if (nameEl) nameEl.textContent = 'PNG, JPG or any image \u00B7 show the date & amount';
+    }
+  }
+
+  document.getElementById('v-screenshot-today').textContent = ` (${formatShortDate(new Date())})`;
+
+  document.getElementById('v-upi-screenshot').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    const status = document.getElementById('v-upi-screenshot-status');
+    const preview = document.getElementById('v-upi-screenshot-preview');
+    const previewImg = document.getElementById('v-upi-screenshot-img');
+    const card = document.getElementById('upi-proof-card');
+
+    upiScreenshotBlob = null;
+    upiScreenshotTakenAt = '';
+    card.classList.remove('has-error');
+
+    if (upiScreenshotPreviewUrl) {
+      URL.revokeObjectURL(upiScreenshotPreviewUrl);
+      upiScreenshotPreviewUrl = null;
+    }
+    preview.hidden = true;
+    previewImg.removeAttribute('src');
+
+    if (!file) {
+      setUploadBox(null);
+      status.textContent = '';
+      status.className = 'screenshot-status';
+      return;
+    }
+
+    setUploadBox(file.name);
+
+    if (!file.type.startsWith('image/')) {
+      setUploadBox(null);
+      status.textContent = 'Please choose an image file.';
+      status.className = 'screenshot-status error';
+      return;
+    }
+
+    const requestId = ++ocrRequestId;
+    const today = new Date();
+    setScreenshotValidating(true);
+    status.textContent = 'Authenticating payment with UPI / RBI...';
+    status.className = 'screenshot-status';
+
+    try {
+      const detectedDates = await detectScreenshotDate(file, today);
+      if (requestId !== ocrRequestId) return;
+
+      const matchedDate = detectedDates.find(d => isSameLocalDay(d, today));
+      if (!matchedDate) {
+        setUploadBox(null);
+        status.textContent = 'Payment could not be authenticated. Please upload the correct screenshot of your completed UPI payment.';
+        status.className = 'screenshot-status error';
+        return;
+      }
+
+      status.textContent = 'Finalizing payment verification...';
+      const blob = await compressScreenshot(file);
+      if (requestId !== ocrRequestId) return;
+
+      upiScreenshotBlob = blob;
+      upiScreenshotTakenAt = matchedDate.toISOString();
+      upiScreenshotPreviewUrl = URL.createObjectURL(blob);
+      previewImg.src = upiScreenshotPreviewUrl;
+      preview.hidden = false;
+      status.textContent = 'Payment authenticated. Your screenshot will be stored securely with your volunteer registration.';
+      status.className = 'screenshot-status ok';
+    } catch (error) {
+      if (requestId !== ocrRequestId) return;
+      setUploadBox(null);
+      status.textContent = error.message || 'Payment verification failed. Please try another screenshot.';
+      status.className = 'screenshot-status error';
+    } finally {
+      if (requestId === ocrRequestId) {
+        setScreenshotValidating(false);
+      }
+    }
+  });
+
   const parishWrap = document.getElementById('parish-select');
   const parishTrigger = document.getElementById('parish-trigger');
   const parishLabel = document.getElementById('parish-label');
@@ -781,10 +1700,29 @@
     if (type === 'commit') {
       return document.getElementById('v-commit').checked;
     }
+    if (type === 'payment-method') {
+      return getPaymentMethod() !== '';
+    }
+    if (type === 'payment-amount') {
+      return getPaymentAmount() !== null;
+    }
+    if (type === 'upi-proof') {
+      if (getPaymentMethod() !== 'upi') return true;
+      const amount = getPaymentAmount();
+      if (amount === null || amount === 0) return true;
+      return Boolean(upiScreenshotBlob) && document.getElementById('v-screenshot-confirm').checked;
+    }
+    if (type === 'cash-confirm') {
+      if (getPaymentMethod() !== 'cash') return true;
+      const amount = getPaymentAmount();
+      if (amount === null || amount === 0) return true;
+      return document.getElementById('v-cash-confirm').checked;
+    }
     return true;
   }
 
   function isFormComplete() {
+    if (isValidatingScreenshot) return false;
     const cards = form.querySelectorAll('.q-card[data-required]');
     for (const card of cards) {
       if (!isCardValid(card)) return false;
@@ -795,6 +1733,11 @@
   function syncSubmitButtonState() {
     if (isSubmitting) return;
     const submitBtn = document.getElementById('btn-submit');
+    if (isValidatingScreenshot) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verifying payment...';
+      return;
+    }
     submitBtn.disabled = !isFormComplete();
     submitBtn.textContent = 'Submit';
   }
@@ -802,11 +1745,13 @@
   form.querySelectorAll('input, textarea').forEach(el => {
     el.addEventListener('input', () => {
       el.closest('.q-card')?.classList.remove('has-error');
-      syncSubmitButtonState();
+      if (el.id === 'v-amount') updatePaymentSection();
+      else syncSubmitButtonState();
     });
     el.addEventListener('change', () => {
       el.closest('.q-card')?.classList.remove('has-error');
-      syncSubmitButtonState();
+      if (el.id === 'v-amount') updatePaymentSection();
+      else syncSubmitButtonState();
     });
   });
 
@@ -830,7 +1775,7 @@
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (isSubmitting || !validateForm()) return;
+    if (isSubmitting || isValidatingScreenshot || !validateForm()) return;
     saveVolunteer();
   });
 
@@ -842,12 +1787,40 @@
     submitBtn.textContent = 'Saving...';
     errorBox.style.display = 'none';
 
+    const paymentMethod = getPaymentMethod();
+    const paymentAmount = getPaymentAmount() ?? 0;
+    let paymentScreenshot = null;
+    let paymentScreenshotType = '';
+    let paymentScreenshotTakenAt = '';
+    let paymentScreenshotSize = 0;
+
     try {
+      if (paymentMethod === 'upi' && paymentAmount > 0) {
+        if (!upiScreenshotBlob) {
+          const proofCard = document.getElementById('upi-proof-card');
+          proofCard.classList.add('has-error');
+          proofCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+          return;
+        }
+        const bytes = new Uint8Array(await upiScreenshotBlob.arrayBuffer());
+        paymentScreenshot = firebase.firestore.Blob.fromUint8Array(bytes);
+        paymentScreenshotType = upiScreenshotBlob.type || 'image/jpeg';
+        paymentScreenshotTakenAt = upiScreenshotTakenAt;
+        paymentScreenshotSize = upiScreenshotBlob.size;
+      }
+
       const ref = db.collection('volunteers').doc();
       const fullname = document.getElementById('v-fullname').value.trim();
       const team = document.querySelector('input[name="team"]:checked').value;
       const parish = parishInput.value;
       const phone = document.getElementById('v-phone').value.trim();
+      const paymentStatus = paymentAmount === 0
+        ? 'not-required'
+        : (paymentMethod === 'upi' ? 'paid' : 'cash-pending');
+      const paid = paymentMethod === 'upi' && paymentAmount > 0;
 
       const volunteer = {
         id: ref.id,
@@ -862,6 +1835,14 @@
         experience: '',
         status: 'pending',
         checkedIn: false,
+        paymentMethod,
+        paymentAmount,
+        paymentStatus,
+        paid,
+        paymentScreenshot,
+        paymentScreenshotType,
+        paymentScreenshotTakenAt,
+        paymentScreenshotSize,
         source: 'web',
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       };
@@ -873,6 +1854,7 @@
       document.getElementById('vol-card-team').textContent = team;
       document.getElementById('vol-card-parish').textContent = parish;
       document.getElementById('vol-card-phone').textContent = phone;
+      document.getElementById('vol-card-payment').textContent = describePayment(paymentStatus, paymentMethod, paymentAmount);
       document.getElementById('vol-card-id').textContent = ref.id;
 
       form.style.display = 'none';
@@ -908,11 +1890,14 @@
       parishTrigger.classList.add('placeholder');
       parishItems.forEach(i => i.classList.remove('selected'));
       form.querySelectorAll('.has-error').forEach(c => c.classList.remove('has-error'));
-      syncSubmitButtonState();
+      document.getElementById('v-screenshot-confirm').checked = false;
+      document.getElementById('v-cash-confirm').checked = false;
+      resetScreenshotSelection();
+      updatePaymentSection();
     }
   }
 
-  syncSubmitButtonState();
+  updatePaymentSection();
 </script>
 </body>
 </html>
