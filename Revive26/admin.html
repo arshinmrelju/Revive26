@@ -442,6 +442,14 @@
       text-decoration: underline; cursor: pointer;
     }
     .screenshot-btn:hover { color: var(--ink); }
+    .payment-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin-top: 4px;
+    }
+    .payment-actions .screenshot-btn { margin-top: 0; }
 
     @media (max-width: 900px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -573,7 +581,7 @@
         </select>
         <select class="select" id="f-status-filter">
           <option value="">All Statuses</option>
-          <option value="paid">Paid (&#8377;100)</option>
+          <option value="paid">Paid</option>
           <option value="pending">Fee Pending</option>
           <option value="checked">Checked In</option>
           <option value="not-checked">Not Checked In</option>
@@ -588,7 +596,7 @@
               <th>Parish</th>
               <th>Contact</th>
               <th>Occupation</th>
-              <th>Fee (&#8377;100)</th>
+              <th>Fee</th>
               <th>Check-In</th>
               <th></th>
             </tr>
@@ -616,12 +624,12 @@
         <div class="kpi-card">
           <div class="kpi-lbl">Total Volunteers</div>
           <div class="kpi-val" id="v-kpi-total">0</div>
-          <div class="kpi-sub" id="v-kpi-pending-sub">0 pending review</div>
+          <div class="kpi-sub" id="v-kpi-pending-sub">0 awaiting check-in</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-lbl">Approved</div>
+          <div class="kpi-lbl">Payment Recorded</div>
           <div class="kpi-val" id="v-kpi-approved">0</div>
-          <div class="kpi-sub" id="v-kpi-approved-sub">0% approved</div>
+          <div class="kpi-sub" id="v-kpi-approved-sub">No contributions yet</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-lbl">Checked In</div>
@@ -651,8 +659,6 @@
           </select>
           <select class="select" id="v-status-filter">
             <option value="">All Statuses</option>
-            <option value="approved">Approved</option>
-            <option value="pending">Pending</option>
             <option value="checked">Checked In</option>
             <option value="not-checked">Not Checked In</option>
           </select>
@@ -666,7 +672,7 @@
                 <th>Parish</th>
                 <th>Contact</th>
                 <th>Ministry</th>
-                <th>Status</th>
+                <th>Payment</th>
                 <th>Check-In</th>
                 <th></th>
               </tr>
@@ -764,6 +770,53 @@
         <button type="submit" class="btn btn-primary">Save Participant</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- ══ PAYMENT AMOUNT MODAL ═════════════════════════════ -->
+<div class="modal-backdrop" id="vol-amount-modal">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-head">
+      <h3>Edit Payment Amount</h3>
+      <button type="button" class="icon-btn" onclick="closePaymentAmountModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="screenshot-meta" id="vol-amount-summary" style="text-align:left;"></p>
+      <label class="m-field">
+        <span>Payment amount (&#8377;)</span>
+        <input type="number" class="input" id="vol-amount-input" min="0" max="100000" step="1" inputmode="numeric" />
+      </label>
+      <p id="vol-amount-error" style="display:none; color:var(--danger); font-size:0.8rem; margin:0;">Enter a whole amount of 0 or more.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-outline" onclick="closePaymentAmountModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" id="vol-amount-save" onclick="savePaymentAmount()">Save Amount</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RECORD PAYMENT MODAL ═════════════════════════════ -->
+<div class="modal-backdrop" id="vol-payment-modal">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-head">
+      <h3>Record Payment</h3>
+      <button type="button" class="icon-btn" onclick="closePaymentModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="screenshot-meta" id="vol-payment-summary" style="text-align:left;"></p>
+      <p style="font-size:0.86rem; color:var(--muted);">How was the payment received?</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" class="btn btn-primary" onclick="confirmPayment('cash')">Cash</button>
+        <button type="button" class="btn btn-primary" onclick="confirmPayment('upi')">UPI</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-outline" onclick="closePaymentModal()">Cancel</button>
+    </div>
   </div>
 </div>
 
@@ -1038,6 +1091,7 @@
     document.getElementById('tab-count-participants').textContent = total;
     const checked = all.filter(r => r.checkedIn).length;
     const paid = all.filter(r => r.paid).length;
+    const feeCollected = all.reduce((sum, r) => sum + (r.paid ? participantAmount(r) : 0), 0);
     const studying = all.filter(r => r.occupation === 'Studing' || r.occupation === 'Studying').length;
     const working = all.filter(r => r.occupation === 'Working').length;
     const parishesSet = new Set(all.map(r => r.parish).filter(Boolean));
@@ -1046,8 +1100,8 @@
     document.getElementById('kpi-occ-sub').textContent = `${studying} studying · ${working} working`;
     document.getElementById('kpi-checked').textContent = checked;
     document.getElementById('kpi-checked-sub').textContent = total ? `${Math.round((checked / total) * 100)}% attendance` : '0% attendance';
-    document.getElementById('kpi-fee').textContent = `\u20B9${(paid * 100).toLocaleString('en-IN')}`;
-    document.getElementById('kpi-paid-sub').textContent = `${paid} of ${total} paid (\u20B9100 each)`;
+    document.getElementById('kpi-fee').textContent = formatINR(feeCollected);
+    document.getElementById('kpi-paid-sub').textContent = `${paid} of ${total} paid`;
     document.getElementById('kpi-parishes').textContent = parishesSet.size;
 
     // Filter rows
@@ -1079,13 +1133,13 @@
       empty.style.display = 'none';
       filtered.forEach(r => {
         const tr = document.createElement('tr');
-        const paymentSummary = [
-          r.paymentMethod === 'upi' ? 'UPI' : r.paymentMethod === 'cash' ? 'Cash at venue' : '',
-          r.paymentReference || ''
-        ].filter(Boolean).join(' \u00B7 ');
-        const feeLabel = r.paid
-          ? (r.paymentMethod === 'upi' ? 'Paid \u00B7 UPI' : 'Paid')
-          : (r.paymentMethod === 'cash' ? 'Cash Pending' : 'Pending');
+        const amount = participantAmount(r);
+        const hasFee = amount > 0;
+        const method = r.paymentMethod === 'upi' ? 'UPI' : r.paymentMethod === 'cash' ? 'Cash at venue' : '';
+        const feeLabel = !hasFee || r.paymentStatus === 'not-required'
+          ? 'No fee'
+          : `Paid${method ? ' \u00B7 ' + method : ''} \u00B7 ${formatINR(amount)}`;
+        const isPendingPayment = hasFee && !r.paid && r.paymentStatus !== 'not-required';
         tr.innerHTML = `
           <td>
             <div class="cell-main">${esc(r.fullname)}</div>
@@ -1101,11 +1155,17 @@
             <div class="cell-sub">${esc(r.detail || '')}</div>
           </td>
           <td>
-            <button type="button" class="status-btn ${r.paid ? 'status-paid' : 'status-pending'}" onclick="togglePaid('${esc(r.id)}')">
-              ${feeLabel}
-            </button>
-            ${paymentSummary ? `<div class="cell-sub">${esc(paymentSummary)}</div>` : ''}
-            ${r.paymentScreenshot ? `<button type="button" class="screenshot-btn" onclick="viewScreenshot('${esc(r.id)}')">View payment screenshot</button>` : ''}
+            ${!hasFee || r.paymentStatus === 'not-required'
+              ? `<div class="cell-main">No fee</div>`
+              : isPendingPayment
+                ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(r.id)}', 'registrations')">Pending</button>
+                   <div class="cell-sub">${esc(method || 'Cash at venue')} \u00B7 ${formatINR(amount)}</div>`
+                : `<div class="cell-main">${esc(feeLabel)}</div>`}
+            ${r.paymentReference ? `<div class="cell-sub">UTR ${esc(r.paymentReference)}</div>` : ''}
+            <div class="payment-actions">
+              ${r.paymentScreenshot ? `<button type="button" class="screenshot-btn" onclick="viewScreenshot('${esc(r.id)}')">View payment screenshot</button>` : ''}
+              <button type="button" class="screenshot-btn" onclick="openPaymentAmountModal('${esc(r.id)}', 'registrations')">Edit amount</button>
+            </div>
           </td>
           <td>
             <button type="button" class="status-btn ${r.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleCheckIn('${esc(r.id)}')">
@@ -1129,6 +1189,15 @@
     return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
   }
 
+  function formatINR(amount) {
+    return `\u20B9${Number(amount).toLocaleString('en-IN')}`;
+  }
+
+  // Older participant records predate paymentAmount and used the fixed ₹100 fee.
+  function participantAmount(item) {
+    return typeof item.paymentAmount === 'number' ? item.paymentAmount : 100;
+  }
+
   async function updateRegistration(id, changes) {
     try {
       await db.collection('registrations').doc(id).update({
@@ -1140,21 +1209,12 @@
     }
   }
 
-  function togglePaid(id) {
-    const item = registrations.find(r => r.id === id);
-    if (item) {
-      const paid = !item.paid;
-      updateRegistration(id, {
-        paid,
-        paymentStatus: paid ? 'paid' : (item.paymentMethod === 'cash' ? 'cash-pending' : 'pending')
-      });
-    }
-  }
-
   let screenshotPreviewUrl = null;
 
-  function viewScreenshot(id) {
-    const item = registrations.find(r => r.id === id);
+  function viewScreenshot(id, source = 'registrations') {
+    const item = source === 'volunteers'
+      ? volunteers.find(v => v.id === id)
+      : registrations.find(r => r.id === id);
     if (!item || !item.paymentScreenshot) return;
 
     let bytes;
@@ -1172,6 +1232,8 @@
     screenshotPreviewUrl = URL.createObjectURL(new Blob([bytes], { type }));
 
     const meta = [item.fullname];
+    if (item.paymentMethod) meta.push(item.paymentMethod === 'upi' ? 'UPI' : 'Cash at venue');
+    if (typeof item.paymentAmount === 'number') meta.push(`Amount: \u20B9${item.paymentAmount.toLocaleString('en-IN')}`);
     if (item.paymentReference) meta.push(`UTR: ${item.paymentReference}`);
     if (item.paymentScreenshotTakenAt) meta.push(`Captured: ${new Date(item.paymentScreenshotTakenAt).toLocaleString('en-IN')}`);
     if (item.paymentScreenshotSize) meta.push(`${Math.round(item.paymentScreenshotSize / 1024)} KB`);
@@ -1192,6 +1254,108 @@
 
   document.getElementById('screenshot-modal').addEventListener('click', event => {
     if (event.target.id === 'screenshot-modal') closeScreenshotModal();
+  });
+
+  let pendingPayment = null;
+
+  function openPaymentModal(id, source = 'volunteers') {
+    const item = paymentRecord(id, source);
+    if (!item) return;
+    pendingPayment = { id, source };
+    const fallback = source === 'registrations' ? 100 : 0;
+    const amount = typeof item.paymentAmount === 'number' ? item.paymentAmount : fallback;
+    document.getElementById('vol-payment-summary').textContent =
+      `${item.fullname} \u00B7 ${source === 'registrations' ? 'Participant' : 'Volunteer'}${amount > 0 ? ' \u00B7 ' + formatINR(amount) : ''}`;
+    document.getElementById('vol-payment-modal').classList.add('open');
+  }
+
+  function closePaymentModal() {
+    pendingPayment = null;
+    document.getElementById('vol-payment-modal').classList.remove('open');
+  }
+
+  async function confirmPayment(method) {
+    const state = pendingPayment;
+    if (!state) return;
+    closePaymentModal();
+    const changes = { paid: true, paymentStatus: 'paid', paymentMethod: method };
+    if (state.source === 'registrations') {
+      await updateRegistration(state.id, changes);
+    } else {
+      await updateVolunteer(state.id, changes);
+    }
+  }
+
+  document.getElementById('vol-payment-modal').addEventListener('click', event => {
+    if (event.target.id === 'vol-payment-modal') closePaymentModal();
+  });
+
+  let editingPaymentAmount = null;
+
+  function paymentRecord(id, source) {
+    return source === 'registrations'
+      ? registrations.find(r => r.id === id)
+      : volunteers.find(v => v.id === id);
+  }
+
+  function openPaymentAmountModal(id, source = 'volunteers') {
+    const item = paymentRecord(id, source);
+    if (!item) return;
+    editingPaymentAmount = { id, source };
+    const current = typeof item.paymentAmount === 'number'
+      ? item.paymentAmount
+      : (source === 'registrations' ? 100 : 0);
+    document.getElementById('vol-amount-summary').textContent =
+      `${item.fullname} \u00B7 ${source === 'registrations' ? 'Participant' : 'Volunteer'}`;
+    document.getElementById('vol-amount-input').value = current;
+    document.getElementById('vol-amount-error').style.display = 'none';
+    document.getElementById('vol-amount-modal').classList.add('open');
+    setTimeout(() => document.getElementById('vol-amount-input').focus(), 40);
+  }
+
+  function closePaymentAmountModal() {
+    editingPaymentAmount = null;
+    document.getElementById('vol-amount-modal').classList.remove('open');
+  }
+
+  async function savePaymentAmount() {
+    const state = editingPaymentAmount;
+    if (!state) return;
+    const item = paymentRecord(state.id, state.source);
+    if (!item) return closePaymentAmountModal();
+
+    const raw = document.getElementById('vol-amount-input').value.trim();
+    const amount = Number(raw);
+    if (raw === '' || !Number.isInteger(amount) || amount < 0 || amount > 100000) {
+      document.getElementById('vol-amount-error').style.display = 'block';
+      return;
+    }
+
+    const changes = { paymentAmount: amount };
+    if (amount === 0) {
+      changes.paid = false;
+      changes.paymentStatus = 'not-required';
+    } else if (item.paymentStatus === 'paid' || item.paid) {
+      changes.paid = true;
+      changes.paymentStatus = 'paid';
+    } else if (item.paymentMethod === 'cash') {
+      changes.paid = false;
+      changes.paymentStatus = 'cash-pending';
+    } else {
+      changes.paid = false;
+      changes.paymentStatus = 'pending';
+    }
+
+    closePaymentAmountModal();
+    if (state.source === 'registrations') {
+      await updateRegistration(state.id, changes);
+    } else {
+      await updateVolunteer(state.id, changes);
+    }
+  }
+
+  document.getElementById('vol-amount-modal').addEventListener('click', event => {
+    if (event.target.id === 'vol-amount-modal') closePaymentAmountModal();
   });
 
   function toggleCheckIn(id) {
@@ -1239,16 +1403,22 @@
     const sf = document.getElementById('v-status-filter').value;
 
     const total = all.length;
-    const approved = all.filter(v => v.status === 'approved').length;
-    const pending = total - approved;
     const checked = all.filter(v => v.checkedIn).length;
+    const paidUpi = all.filter(v => v.paymentStatus === 'paid' && v.paymentMethod === 'upi').length;
+    const paidCash = all.filter(v => v.paymentStatus === 'paid' && v.paymentMethod === 'cash').length;
+    const cashPending = all.filter(v => Number(v.paymentAmount || 0) > 0 && v.paymentStatus !== 'paid' && v.paymentStatus !== 'not-required').length;
+    const withPayment = all.filter(v => Number(v.paymentAmount || 0) > 0).length;
     const parishesSet = new Set(all.map(v => v.parish).filter(Boolean));
 
     document.getElementById('tab-count-volunteers').textContent = total;
     document.getElementById('v-kpi-total').textContent = total;
-    document.getElementById('v-kpi-pending-sub').textContent = `${pending} pending review`;
-    document.getElementById('v-kpi-approved').textContent = approved;
-    document.getElementById('v-kpi-approved-sub').textContent = total ? `${Math.round((approved / total) * 100)}% approved` : '0% approved';
+    document.getElementById('v-kpi-pending-sub').textContent = `${total - checked} awaiting check-in`;
+    document.getElementById('v-kpi-approved').textContent = withPayment;
+    const paymentParts = [];
+    if (paidUpi) paymentParts.push(`${paidUpi} UPI paid`);
+    if (paidCash) paymentParts.push(`${paidCash} cash paid`);
+    if (cashPending) paymentParts.push(`${cashPending} cash pending`);
+    document.getElementById('v-kpi-approved-sub').textContent = paymentParts.length ? paymentParts.join(' \u00B7 ') : 'No contributions yet';
     document.getElementById('v-kpi-checked').textContent = checked;
     document.getElementById('v-kpi-checked-sub').textContent = total ? `${Math.round((checked / total) * 100)}% attendance` : '0% attendance';
     document.getElementById('v-kpi-parishes').textContent = parishesSet.size;
@@ -1260,8 +1430,6 @@
       }
       if (pf && v.parish !== pf) return false;
       if (tf && v.team !== tf) return false;
-      if (sf === 'approved' && v.status !== 'approved') return false;
-      if (sf === 'pending' && v.status === 'approved') return false;
       if (sf === 'checked' && !v.checkedIn) return false;
       if (sf === 'not-checked' && v.checkedIn) return false;
       return true;
@@ -1279,7 +1447,19 @@
     empty.style.display = 'none';
 
     tbody.innerHTML = filtered.map(v => {
-      const isApproved = v.status === 'approved';
+      const amount = Number(v.paymentAmount || 0);
+      const hasAmount = amount > 0;
+      const method = v.paymentMethod === 'upi' ? 'UPI' : v.paymentMethod === 'cash' ? 'Cash at venue' : '';
+      const paymentLabel = v.paymentStatus === 'paid'
+        ? `Paid${method ? ' \u00B7 ' + method : ''}${hasAmount ? ' \u00B7 ' + formatINR(amount) : ''}`
+        : v.paymentStatus === 'cash-pending'
+          ? `Cash at venue${hasAmount ? ' \u00B7 ' + formatINR(amount) : ''}`
+          : v.paymentStatus === 'not-required' || amount === 0
+            ? 'No contribution'
+            : v.paymentStatus === 'pending'
+              ? `Pending${method ? ' \u00B7 ' + method : ''}`
+              : method || '\u2014';
+      const isPendingPayment = hasAmount && v.paymentStatus !== 'paid' && v.paymentStatus !== 'not-required';
       return `
         <tr>
           <td>
@@ -1298,9 +1478,14 @@
             <div class="cell-sub">${[v.availability && v.availability !== 'Confirmed' ? esc(v.availability) : '', v.experience ? esc(v.experience) : ''].filter(Boolean).join(' · ')}</div>
           </td>
           <td>
-            <button type="button" class="status-btn ${isApproved ? 'status-paid' : 'status-pending'}" onclick="toggleVolunteerStatus('${esc(v.id)}')">
-              ${isApproved ? 'Approved' : 'Pending'}
-            </button>
+            ${isPendingPayment
+              ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(v.id)}', 'volunteers')">Pending</button>
+                 <div class="cell-sub">${esc(method || 'Cash at venue')}${hasAmount ? ' \u00B7 ' + formatINR(amount) : ''}</div>`
+              : `<div class="cell-main">${esc(paymentLabel)}</div>`}
+            <div class="payment-actions">
+              ${v.paymentScreenshot ? `<button type="button" class="screenshot-btn" onclick="viewScreenshot('${esc(v.id)}', 'volunteers')">View payment screenshot</button>` : ''}
+              <button type="button" class="screenshot-btn" onclick="openPaymentAmountModal('${esc(v.id)}', 'volunteers')">Edit amount</button>
+            </div>
           </td>
           <td>
             <button type="button" class="status-btn ${v.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleVolunteerCheckIn('${esc(v.id)}')">
@@ -1325,13 +1510,6 @@
       });
     } catch (error) {
       handleDataError(error);
-    }
-  }
-
-  function toggleVolunteerStatus(id) {
-    const item = volunteers.find(v => v.id === id);
-    if (item) {
-      updateVolunteer(id, { status: item.status === 'approved' ? 'pending' : 'approved' });
     }
   }
 
@@ -1415,6 +1593,7 @@
         detail: document.getElementById('w-detail').value.trim(),
         paymentMethod,
         paymentReference,
+        paymentAmount: 100,
         paid: document.getElementById('w-paid').checked,
         checkedIn: document.getElementById('w-checked').checked,
         source: 'walkin',
@@ -1474,6 +1653,7 @@
         email: String(item.email || '').trim().toLowerCase().slice(0, 160),
         occupation: occupation.slice(0, 120),
         detail: String(item.detail || '').trim().slice(0, 200),
+        paymentAmount: 100,
         paid: Boolean(item.paid),
         checkedIn: Boolean(item.checkedIn),
         source: 'local',
@@ -1558,6 +1738,7 @@
             email: (cols[iEmail] || '').trim().toLowerCase().slice(0, 160),
             occupation: occupation.slice(0, 120),
             detail: ((cols[iStudy] || cols[iJob] || '').trim()).slice(0, 200),
+            paymentAmount: 100,
             paid: false,
             checkedIn: false,
             source: 'csv',

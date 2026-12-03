@@ -112,7 +112,7 @@ service cloud.firestore {
       return data.keys().hasOnly([
         'id', 'fullname', 'house', 'dob', 'parish', 'phone', 'email',
         'occupation', 'detail', 'paid', 'checkedIn', 'source',
-        'paymentMethod', 'paymentStatus', 'paymentReference',
+        'paymentMethod', 'paymentStatus', 'paymentAmount', 'paymentReference',
         'paymentScreenshot', 'paymentScreenshotType',
         'paymentScreenshotTakenAt', 'paymentScreenshotSize',
         'createdAt', 'updatedAt'
@@ -146,6 +146,7 @@ service cloud.firestore {
         && data.source in ['web', 'walkin', 'csv', 'local']
         && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod in ['upi', 'cash']))
         && (!('paymentStatus' in data) || (data.paymentStatus is string && data.paymentStatus in ['paid', 'cash-pending', 'pending']))
+        && (!('paymentAmount' in data) || (data.paymentAmount is int && data.paymentAmount >= 0 && data.paymentAmount <= 100000))
         && (!('paymentReference' in data) || (data.paymentReference is string && data.paymentReference.size() <= 64))
         && (!('paymentScreenshotType' in data) || (data.paymentScreenshotType is string && data.paymentScreenshotType.size() <= 64))
         && (!('paymentScreenshotTakenAt' in data) || (data.paymentScreenshotTakenAt is string && data.paymentScreenshotTakenAt.size() <= 64))
@@ -166,6 +167,7 @@ service cloud.firestore {
             && request.resource.data.checkedIn == false
             && request.resource.data.dob.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
             && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+            && (!('paymentAmount' in request.resource.data) || request.resource.data.paymentAmount == 100)
             && (
               (
                 request.resource.data.paymentMethod == 'cash'
@@ -182,11 +184,12 @@ service cloud.firestore {
         );
 
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'paymentAmount', 'updatedAt'])
         && request.resource.data.paid is bool
         && request.resource.data.checkedIn is bool
-        && (!('paymentStatus' in request.resource.data) || (request.resource.data.paymentStatus is string && request.resource.data.paymentStatus in ['paid', 'cash-pending', 'pending']))
-        && (!('paymentMethod' in request.resource.data) || (request.resource.data.paymentMethod is string && request.resource.data.paymentMethod in ['upi', 'cash']));
+        && (!('paymentStatus' in request.resource.data) || (request.resource.data.paymentStatus is string && request.resource.data.paymentStatus in ['paid', 'cash-pending', 'not-required', 'pending']))
+        && (!('paymentMethod' in request.resource.data) || (request.resource.data.paymentMethod is string && request.resource.data.paymentMethod in ['upi', 'cash']))
+        && (!('paymentAmount' in request.resource.data) || (request.resource.data.paymentAmount is int && request.resource.data.paymentAmount >= 0 && request.resource.data.paymentAmount <= 100000));
 
       allow delete: if isAdmin();
     }
@@ -250,7 +253,7 @@ service cloud.firestore {
           || (
             !isAdmin()
             && request.resource.data.source == 'web'
-            && request.resource.data.status == 'pending'
+            && request.resource.data.status == 'approved'
             && request.resource.data.checkedIn == false
             && request.resource.data.dob.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
             && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
@@ -286,9 +289,17 @@ service cloud.firestore {
         );
 
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'checkedIn', 'team', 'updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'checkedIn', 'team',
+          'paid', 'paymentStatus', 'paymentMethod', 'paymentAmount',
+          'updatedAt'
+        ])
         && request.resource.data.status in ['pending', 'approved']
-        && request.resource.data.checkedIn is bool;
+        && request.resource.data.checkedIn is bool
+        && (!('paid' in request.resource.data) || request.resource.data.paid is bool)
+        && (!('paymentStatus' in request.resource.data) || (request.resource.data.paymentStatus is string && request.resource.data.paymentStatus in ['paid', 'cash-pending', 'not-required', 'pending']))
+        && (!('paymentMethod' in request.resource.data) || (request.resource.data.paymentMethod is string && request.resource.data.paymentMethod in ['upi', 'cash']))
+        && (!('paymentAmount' in request.resource.data) || (request.resource.data.paymentAmount is int && request.resource.data.paymentAmount >= 0 && request.resource.data.paymentAmount <= 100000));
 
       allow delete: if isAdmin();
     }
