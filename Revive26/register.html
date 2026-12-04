@@ -981,7 +981,7 @@
           <strong id="upi-id">arshinmrelju@oksbi</strong>
           <button type="button" class="copy-upi" id="copy-upi">Copy</button>
         </div>
-        <a class="upi-pay-btn" id="upi-pay-link" href="upi://pay?pa=arshinmrelju%40oksbi&amp;pn=Revive%2026&amp;am=100&amp;cu=INR&amp;tn=Revive%2026%20Registration">Open UPI app to pay &#8377;100</a>
+        <a class="upi-pay-btn" id="upi-pay-link" href="upi://pay?pa=arshinmrelju%40oksbi&amp;pn=Arshin%20M%20Relju&amp;am=100&amp;cu=INR&amp;tn=Revive%2026%20Registration">Open UPI app to pay &#8377;100</a>
         <button type="button" class="upi-pay-btn upi-pay-btn-qr" id="upi-pay-qr" hidden>Open UPI app to pay &#8377;100</button>
       </div>
 
@@ -1263,6 +1263,7 @@
   }
 
   const UPI_PAYEE = 'arshinmrelju@oksbi';
+  const UPI_PAYEE_NAME = 'Arshin M Relju';
 
   function buildUpiNote() {
     const name = document.getElementById('f-fullname').value.trim();
@@ -1275,7 +1276,7 @@
 
   function upiUrl(scheme, path) {
     const note = buildUpiNote();
-    const qs = `pa=${encodeURIComponent(UPI_PAYEE)}&pn=${encodeURIComponent('Revive 26')}&am=100&cu=INR&tn=${encodeURIComponent(note)}`;
+    const qs = `pa=${encodeURIComponent(UPI_PAYEE)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=100&cu=INR&tn=${encodeURIComponent(note)}`;
     return `${scheme}://${path}?${qs}`;
   }
 

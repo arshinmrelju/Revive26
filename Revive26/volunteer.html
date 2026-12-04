@@ -901,7 +901,7 @@
           <strong id="upi-id">arshinmrelju@oksbi</strong>
           <button type="button" class="copy-upi" id="copy-upi">Copy</button>
         </div>
-        <a class="upi-pay-btn" id="upi-pay-link" href="upi://pay?pa=arshinmrelju%40oksbi&amp;pn=Revive%2026&amp;cu=INR&amp;tn=Revive%2026%20Volunteer">Open UPI app to pay <span id="upi-pay-amount">&#8377;0</span></a>
+        <a class="upi-pay-btn" id="upi-pay-link" href="upi://pay?pa=arshinmrelju%40oksbi&amp;pn=Arshin%20M%20Relju&amp;cu=INR&amp;tn=Revive%2026%20Volunteer">Open UPI app to pay <span id="upi-pay-amount">&#8377;0</span></a>
         <button type="button" class="upi-pay-btn upi-pay-btn-qr" id="upi-pay-qr" hidden>Open UPI app to pay <span id="upi-pay-amount-qr">&#8377;0</span></button>
       </div>
       <p class="payment-hint" id="upi-zero-note" hidden>You entered &#8377;0, so no UPI payment is needed. You can submit without a screenshot.</p>
@@ -1086,6 +1086,7 @@
   // ── Payment ─────────────────────────────────────────
   const UPI_ID = 'arshinmrelju@oksbi';
   const UPI_PAYEE = 'arshinmrelju@oksbi';
+  const UPI_PAYEE_NAME = 'Arshin M Relju';
   const paymentRadios = document.querySelectorAll('input[name="v-payment-method"]');
   const amountInput = document.getElementById('v-amount');
   const amountChips = document.querySelectorAll('.amount-chip');
@@ -1144,7 +1145,7 @@
     const note = buildUpiNote();
     const params = [
       `pa=${encodeURIComponent(UPI_PAYEE)}`,
-      `pn=${encodeURIComponent('Revive 26')}`,
+      `pn=${encodeURIComponent(UPI_PAYEE_NAME)}`,
       ...(amount !== null && amount > 0 ? [`am=${amount}`] : []),
       'cu=INR',
       `tn=${encodeURIComponent(note)}`
