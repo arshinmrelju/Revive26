@@ -847,37 +847,51 @@
   const LOCAL_STORAGE_KEY = 'revive26_registrations';
   const BATCH_SIZE = 400;
 
-  const PARISHES = [
-    "St. Sebastian Church Adikolly",
-    "St. Jude Pilgrim Centre, Amarakuni",
-    "St. Sebastian Church, Irulam",
-    "St. Mary's Church, Kabanigiri",
-    "St. Thomas Church, Marakavu",
-    "St. Joseph Church, Marakkadavu",
-    "St. Mary's Forane Church, Mullenkolly",
-    "St. Sebastian Church, Padichira",
-    "Infant Jesus Church, Sismala",
-    "Sacred Heart Church, Pulpally",
-    "St. Joseph Church, Seethamount",
-    "infant Jesus Church, Pattanikoop",
-    "St. George Malankara Catholic Church, Pulpally",
-    "St. Mary's Malankara Catholic Church, Sismala",
-    "St. George Malankara Catholic Church, Chettapalam",
-    "St. Mary's Malankara Catholic Church, Kolavally",
-    "St Antonys Malankara Catholic Church Padichira",
-    "St. Thomas Knanaya Forane Church, Perikkalloor",
-    "St. Stephen's Knanaya Catholic Church, Pius Nagar",
-    "Nithya Sahaya Matha Knanaya Church, Kappiset",
-    "Others"
+  const PARISH_GROUPS = [
+    { label: null, parishes: [
+      "St. Sebastian Church Adikolly",
+      "St. Jude Pilgrim Centre, Amarakuni",
+      "St. Sebastian Church, Irulam",
+      "St. Mary's Church, Kabanigiri",
+      "St. Thomas Church, Marakavu",
+      "St. Joseph Church, Marakkadavu",
+      "St. Mary's Forane Church, Mullenkolly",
+      "St. Sebastian Church, Padichira",
+      "Infant Jesus Church, Sismala",
+      "Sacred Heart Church, Pulpally",
+      "St. Joseph Church, Seethamount",
+      "infant Jesus Church, Pattanikoop",
+      "St. George Malankara Catholic Church, Pulpally",
+      "St. Mary's Malankara Catholic Church, Sismala",
+      "St. George Malankara Catholic Church, Chettapalam",
+      "St. Mary's Malankara Catholic Church, Kolavally",
+      "St Antonys Malankara Catholic Church Padichira",
+      "St. Thomas Knanaya Forane Church, Perikkalloor",
+      "St. Stephen's Knanaya Catholic Church, Pius Nagar",
+      "Nithya Sahaya Matha Knanaya Church, Kappiset"
+    ] },
+    { label: "Colleges", parishes: [
+      "Pazhassiraja College"
+    ] },
+    { label: null, parishes: [
+      "Others"
+    ] }
   ];
 
   const parishFilter = document.getElementById('f-parish-filter');
   const volParishFilter = document.getElementById('v-parish-filter');
   const walkinParish = document.getElementById('w-parish');
-  PARISHES.forEach(p => {
-    parishFilter.add(new Option(p, p));
-    volParishFilter.add(new Option(p, p));
-    walkinParish.add(new Option(p, p));
+  [parishFilter, volParishFilter, walkinParish].forEach(select => {
+    PARISH_GROUPS.forEach(group => {
+      if (group.label) {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = group.label;
+        group.parishes.forEach(p => optgroup.appendChild(new Option(p, p)));
+        select.appendChild(optgroup);
+      } else {
+        group.parishes.forEach(p => select.add(new Option(p, p)));
+      }
+    });
   });
 
   const gate = document.getElementById('gate');

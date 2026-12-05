@@ -246,6 +246,15 @@
     .cs-item.selected { background: var(--accent-light); color: var(--accent); font-weight: 500; }
     .cs-item svg { flex-shrink: 0; opacity: 0; }
     .cs-item.selected svg { opacity: 1; }
+    .cs-group-label {
+      padding: 10px 14px 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+    }
     .cs-empty { padding: 14px; font-size: 0.88rem; color: var(--muted); text-align: center; display: none; }
 
     .error-msg { display: none; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.8rem; color: var(--danger); }
@@ -815,6 +824,10 @@
             <div class="cs-item" data-value="St. Thomas Knanaya Forane Church, Perikkalloor"><span>St. Thomas Knanaya Forane Church, Perikkalloor</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="cs-item" data-value="St. Stephen's Knanaya Catholic Church, Pius Nagar"><span>St. Stephen's Knanaya Catholic Church, Pius Nagar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="cs-item" data-value="Nithya Sahaya Matha Knanaya Church, Kappiset"><span>Nithya Sahaya Matha Knanaya Church, Kappiset</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cs-group" data-group="Colleges">
+              <div class="cs-group-label">Colleges</div>
+              <div class="cs-item" data-value="Pazhassiraja College"><span>Pazhassiraja College</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            </div>
             <div class="cs-item" data-value="Others"><span>Others</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
           </div>
           <div class="cs-empty" id="parish-empty">No matching parish found</div>
@@ -1668,6 +1681,11 @@
       const match = item.dataset.value.toLowerCase().includes(q);
       item.style.display = match ? 'flex' : 'none';
       if (match) visible++;
+    });
+    document.querySelectorAll('#parish-list .cs-group').forEach(group => {
+      const hasVisible = Array.from(group.querySelectorAll('.cs-item'))
+        .some(item => item.style.display !== 'none');
+      group.style.display = hasVisible ? '' : 'none';
     });
     parishEmpty.style.display = visible ? 'none' : 'block';
   }
