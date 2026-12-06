@@ -2066,6 +2066,11 @@
         padding-bottom: calc(92px + env(safe-area-inset-bottom, 16px));
       }
 
+      /* Keep the sticky header clear of the notch / status bar on phones */
+      .topbar {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+
       .input,
       .select,
       .search-box .input {
