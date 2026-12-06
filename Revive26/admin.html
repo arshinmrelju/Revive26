@@ -2841,6 +2841,23 @@
           padding: 16px;
           max-height: none;
           flex: 1;
+          min-height: 0;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          overscroll-behavior: contain;
+        }
+
+        /* Forms wrap .modal-body + .modal-foot: let the body flex and scroll */
+        .modal>form {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-height: 0;
+        }
+
+        .modal-head,
+        .modal-foot {
+          flex-shrink: 0;
         }
 
         .modal-foot {
