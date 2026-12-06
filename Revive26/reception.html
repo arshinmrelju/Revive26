@@ -11,6 +11,7 @@
   <title>Revive 26 — Reception Desk</title>
   <link rel="icon" href="Assets/Jesus Youth Logo.png" type="image/png" />
   <link rel="apple-touch-icon" href="Assets/Jesus Youth Logo.png" />
+  <link rel="manifest" href="reception.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1910,6 +1911,148 @@
 
     .toast-close:hover {
       color: #ffffff;
+    }
+
+    /* ══ ADD TO HOME SCREEN PROMPT ══════════════════════ */
+    .install-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      background: rgba(8, 24, 27, 0.52);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+
+    .install-overlay[hidden] {
+      display: none;
+    }
+
+    .install-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 26px 22px calc(20px + env(safe-area-inset-bottom, 0px));
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: installUp 240ms var(--ease);
+    }
+
+    @keyframes installUp {
+      from {
+        opacity: 0.7;
+        transform: translateY(32px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .install-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .install-close:hover {
+      background: var(--border);
+      color: var(--ink);
+    }
+
+    .install-badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: var(--accent-deep);
+      box-shadow: var(--shadow-md);
+    }
+
+    .install-badge img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .install-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .install-copy {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .install-steps {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--accent-line);
+      border-radius: var(--radius-lg);
+      background: var(--accent-soft);
+      color: var(--ink-2);
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .install-steps[hidden] {
+      display: none;
+    }
+
+    .install-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .install-actions .btn {
+      width: 100%;
+    }
+
+    .install-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 720px) {
+      .install-overlay {
+        align-items: center;
+        padding: 24px;
+      }
+
+      .install-sheet {
+        border-radius: 22px;
+        padding-bottom: 22px;
+      }
     }
 
     .toast-undo {
@@ -3816,6 +3959,28 @@
 
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Add to Home Screen prompt (shown once per device after the first login) -->
+  <div class="install-overlay" id="install-overlay" hidden>
+    <div class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="install-title"
+      aria-describedby="install-copy">
+      <button type="button" class="install-close" id="install-close" aria-label="Close">&times;</button>
+      <div class="install-badge" aria-hidden="true">
+        <img src="Assets/Jesus Youth Logo.png" alt="" />
+      </div>
+      <h2 class="install-title" id="install-title">Add Reception to your home screen</h2>
+      <p class="install-copy" id="install-copy">Keep the check-in desk one tap away. When installed it opens full screen,
+        straight to Reception.</p>
+      <div class="install-steps" id="install-steps" hidden>
+        <p id="install-steps-text"></p>
+      </div>
+      <div class="install-actions">
+        <button type="button" class="btn btn-gold btn-lg" id="install-accept">Add to Home Screen</button>
+        <button type="button" class="btn btn-outline btn-lg" id="install-later">Not now</button>
+      </div>
+      <p class="install-note">You can do this later from the browser menu too.</p>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -3901,6 +4066,122 @@
     let isSigningIn = false;
     let pendingGateMessage = '';
     let inspectedRecord = null; // { id, source }
+
+    // ── Add to Home Screen ──────────────────────────────────
+    const INSTALL_PROMPT_KEY = 'revive26_reception_install_prompted';
+    const installOverlay = document.getElementById('install-overlay');
+    const installAccept = document.getElementById('install-accept');
+    const installLater = document.getElementById('install-later');
+    const installClose = document.getElementById('install-close');
+    const installSteps = document.getElementById('install-steps');
+    const installStepsText = document.getElementById('install-steps-text');
+    let deferredInstallPrompt = null;
+    let installPromptTimer = null;
+
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      // If the prompt is already open, upgrade it from instructions to the
+      // real install button (the browser event can arrive a moment later).
+      if (installOverlay && !installOverlay.hidden) {
+        installSteps.hidden = true;
+        installAccept.textContent = 'Add to Home Screen';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      hideInstallPrompt();
+      markInstallPromptSeen();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(error => {
+          console.warn('Reception service worker registration failed:', error);
+        });
+      });
+    }
+
+    function isStandaloneApp() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true;
+    }
+
+    function isMobileDevice() {
+      return window.matchMedia('(max-width: 900px)').matches ||
+        window.matchMedia('(pointer: coarse)').matches;
+    }
+
+    function markInstallPromptSeen() {
+      try {
+        localStorage.setItem(INSTALL_PROMPT_KEY, '1');
+      } catch (_) { }
+    }
+
+    function hideInstallPrompt() {
+      if (installPromptTimer) {
+        clearTimeout(installPromptTimer);
+        installPromptTimer = null;
+      }
+      if (installOverlay) installOverlay.hidden = true;
+    }
+
+    function maybeOfferInstall() {
+      if (!installOverlay) return;
+      if (isStandaloneApp() || !isMobileDevice()) return;
+      try {
+        if (localStorage.getItem(INSTALL_PROMPT_KEY) === '1') return;
+      } catch (_) { }
+      // Show only on the first login on this device.
+      markInstallPromptSeen();
+      installPromptTimer = setTimeout(() => {
+        installPromptTimer = null;
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (deferredInstallPrompt) {
+          installSteps.hidden = true;
+          installAccept.textContent = 'Add to Home Screen';
+        } else {
+          installSteps.hidden = false;
+          installAccept.textContent = 'Got it';
+          installStepsText.textContent = isIOS
+            ? 'Tap the Share button, then choose “Add to Home Screen”.'
+            : 'Open the browser menu (⋮), then tap “Add to Home screen” or “Install app”.';
+        }
+        installOverlay.hidden = false;
+        installAccept.focus();
+      }, 1600);
+    }
+
+    installAccept?.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) {
+        hideInstallPrompt();
+        return;
+      }
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      hideInstallPrompt();
+      try {
+        promptEvent.prompt();
+        await promptEvent.userChoice;
+      } catch (error) {
+        console.warn('Install prompt failed:', error);
+      }
+    });
+
+    installLater?.addEventListener('click', hideInstallPrompt);
+    installClose?.addEventListener('click', hideInstallPrompt);
+    installOverlay?.addEventListener('click', event => {
+      if (event.target === installOverlay) hideInstallPrompt();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && installOverlay && !installOverlay.hidden) {
+        hideInstallPrompt();
+      }
+    });
 
     function setMobileView(mode) {
       const isSheet = mode === 'sheet';
@@ -4031,11 +4312,13 @@
       gateError.style.display = 'none';
       subscribeToRegistrations();
       subscribeToVolunteers();
+      maybeOfferInstall();
     }
 
     async function lockDesk() {
       closeInspector();
       closeAllMenus();
+      hideInstallPrompt();
       if (unsubscribe) {
         unsubscribe();
         unsubscribe = null;

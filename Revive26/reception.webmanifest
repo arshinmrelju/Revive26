@@ -1,0 +1,31 @@
+{
+  "id": "/reception",
+  "name": "Revive 26 — Reception Desk",
+  "short_name": "Reception",
+  "description": "Check-in desk for Revive 26 at Sacred Heart Church, Pulpally.",
+  "start_url": "/reception",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d2f35",
+  "theme_color": "#0d2f35",
+  "icons": [
+    {
+      "src": "Assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
