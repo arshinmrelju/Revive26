@@ -7,6 +7,15 @@ service cloud.firestore {
         && request.auth.token.email == 'coordinator@revive26.local';
     }
 
+    function isReception() {
+      return request.auth != null
+        && request.auth.token.email == 'reception@revive26.local';
+    }
+
+    function isStaff() {
+      return isAdmin() || isReception();
+    }
+
     function isSignedIn() {
       return request.auth != null;
     }
@@ -156,13 +165,14 @@ service cloud.firestore {
     }
 
     match /registrations/{registrationId} {
-      allow read: if isAdmin();
+      allow read: if isStaff();
 
       allow create: if validRegistration(request.resource.data, registrationId)
         && (
           (isAdmin() && request.resource.data.source in ['walkin', 'csv', 'local'])
+          || (isReception() && request.resource.data.source == 'walkin')
           || (
-            !isAdmin()
+            !isStaff()
             && request.resource.data.source == 'web'
             && request.resource.data.checkedIn == false
             && request.resource.data.dob.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
@@ -183,8 +193,10 @@ service cloud.firestore {
           )
         );
 
-      allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'paymentAmount', 'updatedAt'])
+      allow update: if (
+          (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'paymentAmount', 'updatedAt']))
+          || (isReception() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'updatedAt']))
+        )
         && request.resource.data.paid is bool
         && request.resource.data.checkedIn is bool
         && (!('paymentStatus' in request.resource.data) || (request.resource.data.paymentStatus is string && request.resource.data.paymentStatus in ['paid', 'cash-pending', 'not-required', 'pending']))
@@ -245,13 +257,13 @@ service cloud.firestore {
     }
 
     match /volunteers/{volunteerId} {
-      allow read: if isAdmin();
+      allow read: if isStaff();
 
       allow create: if validVolunteer(request.resource.data, volunteerId)
         && (
           (isAdmin() && request.resource.data.source == 'walkin')
           || (
-            !isAdmin()
+            !isStaff()
             && request.resource.data.source == 'web'
             && request.resource.data.status == 'approved'
             && request.resource.data.checkedIn == false
@@ -288,12 +300,18 @@ service cloud.firestore {
           )
         );
 
-      allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'status', 'checkedIn', 'team',
-          'paid', 'paymentStatus', 'paymentMethod', 'paymentAmount',
-          'updatedAt'
-        ])
+      allow update: if (
+          (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'checkedIn', 'team',
+            'paid', 'paymentStatus', 'paymentMethod', 'paymentAmount',
+            'updatedAt'
+          ]))
+          || (isReception() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'checkedIn',
+            'paid', 'paymentStatus', 'paymentMethod',
+            'updatedAt'
+          ]))
+        )
         && request.resource.data.status in ['pending', 'approved']
         && request.resource.data.checkedIn is bool
         && (!('paid' in request.resource.data) || request.resource.data.paid is bool)

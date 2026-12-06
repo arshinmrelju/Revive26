@@ -1,0 +1,5500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2f35" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Revive 26 — Reception Desk</title>
+  <link rel="icon" href="Assets/revive logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="Assets/revive logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #f3f5f3;
+      --surface: #ffffff;
+      --surface-2: #eaeeeb;
+      --surface-hover: #f7f9f7;
+      --ink: #102124;
+      --ink-2: #3d5256;
+      --muted: #66787b;
+      --border: rgba(16, 33, 36, 0.09);
+      --border-strong: rgba(16, 33, 36, 0.16);
+
+      --accent-deep: #0d2f35;
+      --accent: #15535d;
+      --accent-hover: #0f3f47;
+      --accent-soft: rgba(21, 83, 93, 0.09);
+      --accent-line: rgba(21, 83, 93, 0.24);
+      --gold: #d98b14;
+      --gold-soft: rgba(245, 166, 35, 0.14);
+
+      --positive: #15803d;
+      --positive-bg: #ecfdf5;
+      --positive-line: #bbf7d0;
+      --warning: #a16207;
+      --warning-bg: #fef9ec;
+      --warning-line: #f3d796;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-line: #fecaca;
+
+      --radius-sm: 7px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+
+      --shadow-sm: 0 1px 2px rgba(16, 33, 36, 0.04);
+      --shadow-md: 0 8px 24px rgba(16, 33, 36, 0.08);
+      --shadow-lg: 0 20px 48px rgba(16, 33, 36, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --display: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100svh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button,
+    .desk-tab,
+    .filter-chip,
+    .scope-pill,
+    .bnav-btn {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .code-mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ══ LOGIN GATE ══════════════════════════════════════ */
+    .gate-wrap {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(42, 127, 143, 0.28), transparent 62%), var(--accent-deep);
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gate-hero {
+      background: linear-gradient(135deg, #0d2f35 0%, #144852 100%);
+      padding: 18px 24px;
+      border-bottom: 2px solid rgba(245, 166, 35, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gate-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .gate-revive-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .gate-body {
+      padding: 26px 28px 28px;
+    }
+
+    .gate-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffd27f;
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .gate-card h1 {
+      font-family: var(--display);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .gate-card p {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .input {
+      padding-right: 44px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .pw-toggle:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .gate-error {
+      display: none;
+      font-size: 13px;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-line);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .gate-submit {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    /* ══ CONTROLS & BUTTONS ══════════════════════════════ */
+    .input,
+    .select {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .input::placeholder {
+      color: var(--muted);
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-lg {
+      height: 44px;
+      padding: 0 18px;
+      font-size: 14.5px;
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(13, 47, 53, 0.18);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-gold {
+      background: #f5a623;
+      color: #102124;
+      font-weight: 700;
+      border-color: rgba(16, 33, 36, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 3px rgba(13, 47, 53, 0.18);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #e59612;
+      color: #102124;
+    }
+
+    .btn-win {
+      background: var(--positive);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(21, 128, 61, 0.2);
+    }
+
+    .btn-win:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: rgba(17, 24, 39, 0.24);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-2);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    /* ══ APP SHELL ═══════════════════════════════════════ */
+    #app {
+      display: none;
+      padding-bottom: 56px;
+    }
+
+    .topbar {
+      background: linear-gradient(180deg, #0f363d 0%, #0d2f35 100%);
+      color: #ffffff;
+      border-bottom: 2px solid rgba(245, 166, 35, 0.45);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      min-height: 62px;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-brand-logo {
+      height: 27px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .top-org-logos {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .top-org-logos img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      padding: 3px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: block;
+    }
+
+    .top-org-logos img:first-child {
+      background: rgba(245, 166, 35, 0.95);
+      border-color: rgba(245, 166, 35, 0.55);
+    }
+
+    .top-org-logos img:last-child {
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .top-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffd27f;
+      background: rgba(245, 166, 35, 0.13);
+      border: 1px solid rgba(245, 166, 35, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .top-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .top-link-lock {
+      margin-left: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .mobile-nav-wrap {
+      display: none;
+      position: relative;
+    }
+
+    .mobile-nav-menu {
+      min-width: 196px;
+      right: 0;
+    }
+
+    .main {
+      max-width: 1360px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+
+    /* ══ PAGE HEADER ═════════════════════════════════════ */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .page-head h1 {
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .page-subtitle {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-top: 4px;
+    }
+
+    .head-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .head-btns[hidden] {
+      display: none;
+    }
+
+    /* Dropdown menu */
+    .menu-wrap {
+      position: relative;
+    }
+
+    .menu-popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      box-shadow: var(--shadow-md);
+      z-index: 30;
+    }
+
+    .menu-popover.open {
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .menu-item:hover {
+      background: var(--surface-2);
+    }
+
+    /* ══ TABS ════════════════════════════════════════════ */
+    .desk-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .desk-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .desk-tab:hover {
+      color: var(--ink);
+    }
+
+    .desk-tab.active {
+      color: var(--accent-deep);
+      border-bottom-color: #f5a623;
+      font-weight: 700;
+    }
+
+    .tab-count {
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+
+    .desk-tab.active .tab-count {
+      background: rgba(245, 166, 35, 0.18);
+      color: #8c5605;
+    }
+
+    .tab-section[hidden] {
+      display: none;
+    }
+
+    /* ══ KPI GRID ════════════════════════════════════════ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card.kpi-win {
+      border-top-color: var(--positive);
+    }
+
+    .kpi-card.kpi-gold {
+      border-top-color: #f5a623;
+    }
+
+    .kpi-card.kpi-parish {
+      border-top-color: #2a7f8f;
+    }
+
+    .kpi-card-clickable {
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .kpi-card-clickable:hover {
+      border-color: var(--accent-line);
+      background: var(--surface-hover);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-lbl {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-progress {
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .kpi-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 320ms var(--ease);
+    }
+
+    .kpi-link {
+      color: var(--accent);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ══ PANEL, QUICK FILTERS & SEARCH ══════════════════ */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-bar {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-hover);
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
+      color: #ffffff;
+    }
+
+    .chip-num {
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+
+    .filter-chip.active .chip-num {
+      color: #ffd27f;
+      opacity: 1;
+    }
+
+    .filter-reset-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .filter-reset-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+      transition: color 140ms var(--ease);
+    }
+
+    .search-box:focus-within .search-icon {
+      color: var(--accent);
+    }
+
+    .search-box .input {
+      height: 44px;
+      padding-left: 40px;
+      padding-right: 116px;
+      font-size: 14.5px;
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .search-box .input:focus {
+      background: var(--surface);
+    }
+
+    .search-right {
+      position: absolute;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-match-pill {
+      display: none;
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .search-match-pill.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-match-pill.zero {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .search-clear {
+      display: none;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      border-radius: var(--radius-sm);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      line-height: 1.3;
+      pointer-events: none;
+    }
+
+    .filters-toggle-btn {
+      display: none;
+      height: 44px;
+      padding: 0 12px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .filters-badge {
+      display: none;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 11px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filters-badge.visible {
+      display: inline-flex;
+    }
+
+    .toolbar-filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-scope-row {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .toolbar.scope-open .search-scope-row {
+      display: flex;
+    }
+
+    .search-scope-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scope-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-right: 2px;
+    }
+
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .scope-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .scope-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .recent-searches {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .recent-searches.visible {
+      display: flex;
+    }
+
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .recent-chip:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      padding-top: 2px;
+    }
+
+    .search-status-bar.visible {
+      display: flex;
+    }
+
+    .search-hl {
+      background: rgba(22, 83, 93, 0.14);
+      color: var(--accent-deep);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 600;
+    }
+
+    /* ══ TABLE ═══════════════════════════════════════════ */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead th {
+      background: var(--surface-hover);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th:first-child,
+    tbody td:first-child {
+      padding-left: 20px;
+    }
+
+    thead th:last-child,
+    tbody td:last-child {
+      padding-right: 20px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 120ms var(--ease);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    tbody tr.selected-row {
+      background: var(--accent-soft);
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      color: var(--ink-2);
+      vertical-align: middle;
+    }
+
+    .cell-main {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .cell-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cell-sub-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .source-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-paid {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-line);
+    }
+
+    .status-paid .status-dot {
+      background: var(--positive);
+    }
+
+    .status-pending-badge {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-line);
+    }
+
+    .status-pending-badge .status-dot {
+      background: var(--warning);
+    }
+
+    .status-muted-badge {
+      background: var(--surface-2);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+
+    .status-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .status-btn:active {
+      transform: scale(0.97);
+    }
+
+    .status-pending {
+      background: #fef6e0;
+      color: #92400e;
+      border-color: #f3c868;
+      font-weight: 600;
+    }
+
+    .status-pending:hover {
+      background: #fdecc4;
+    }
+
+    .status-in {
+      background: var(--positive);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(21, 128, 61, 0.18);
+    }
+
+    .status-in:hover {
+      background: #166534;
+    }
+
+    .status-out {
+      background: rgba(21, 83, 93, 0.08);
+      color: var(--accent-deep);
+      border-color: rgba(21, 83, 93, 0.28);
+      font-weight: 600;
+    }
+
+    .status-out:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .payment-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .payment-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .text-action-btn {
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .text-action-btn:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .empty-state {
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin-bottom: 16px;
+    }
+
+    .panel-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      background: var(--surface-hover);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ══ DRAWER (RECORD INSPECTOR) ═══════════════════════ */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.42);
+      z-index: 80;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      animation: drawerIn 220ms var(--ease);
+    }
+
+    @keyframes drawerIn {
+      from {
+        transform: translateX(24px);
+        opacity: 0.7;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .drawer-pos {
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .drawer-quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .drawer-contact-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .drawer-contact-bar .btn {
+      height: 38px;
+      padding: 0 8px;
+      font-size: 13px;
+    }
+
+    .drawer-title {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .drawer-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-body > * {
+      flex-shrink: 0;
+    }
+
+    .drawer-id-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .checkin-win-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-line);
+      flex-shrink: 0;
+    }
+
+    .checkin-win-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .checkin-win-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--positive);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      animation: winPop 260ms var(--ease);
+    }
+
+    @keyframes winPop {
+      0% { transform: scale(0.84); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .checkin-win-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #14532d;
+      line-height: 1.25;
+    }
+
+    .checkin-win-sub {
+      font-size: 12.5px;
+      color: var(--positive);
+      margin-top: 1px;
+    }
+
+    .checkin-win-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .drawer-action-stack {
+      display: grid;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .drawer-cta-btn {
+      width: 100%;
+      min-height: 46px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .drawer-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: var(--surface);
+    }
+
+    .drawer-section-head {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kv-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .kv-key {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .kv-val {
+      color: var(--ink);
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .kv-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .mini-link {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+    }
+
+    .mini-link:hover {
+      background: rgba(22, 83, 93, 0.14);
+    }
+
+    .drawer-screenshot {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .drawer-screenshot img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+
+    .drawer-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .drawer-foot {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-hover);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ══ MODALS ══════════════════════════════════════════ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.48);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 180ms var(--ease);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-sm {
+      max-width: 420px;
+    }
+
+    .modal-lg {
+      max-width: 760px;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+      max-height: 75svh;
+      overflow-y: auto;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .m-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .m-field label,
+    .m-field span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .check-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-hover);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .screenshot-body {
+      justify-items: center;
+    }
+
+    .screenshot-img {
+      display: block;
+      max-width: 100%;
+      max-height: 66svh;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      object-fit: contain;
+      background: var(--surface-2);
+    }
+
+    .screenshot-meta {
+      font-size: 13px;
+      color: var(--ink-2);
+      text-align: center;
+    }
+
+    .pay-modal-subhead {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Parish breakdown table inside modal */
+    .parish-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .parish-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .parish-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .parish-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* ══ TOASTS ══════════════════════════════════════════ */
+    .toast-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 140;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      width: calc(100% - 40px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 180ms var(--ease);
+    }
+
+    .toast.success {
+      background: var(--accent-deep);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .toast.error {
+      background: #7f1d1d;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast-close {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      display: inline-flex;
+      padding: 2px;
+    }
+
+    .toast-close:hover {
+      color: #ffffff;
+    }
+
+    .toast-undo {
+      background: rgba(245, 166, 35, 0.2);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      color: #ffd27f;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast-undo:hover {
+      background: rgba(245, 166, 35, 0.32);
+    }
+
+    .hide-sm {
+      display: inline;
+    }
+
+    .desk-footer {
+      margin-top: 24px;
+      padding: 16px 4px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .desk-footer-orgs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desk-footer-orgs img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      padding: 2px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    .desk-footer-orgs img:first-child {
+      background: #f5a623;
+    }
+
+    .desk-footer-orgs img:last-child {
+      background: #ffffff;
+    }
+
+    .mobile-kpi-bar,
+    .mobile-view-bar,
+    .app-bottom-nav,
+    .sheet-grabber {
+      display: none;
+    }
+
+    /* ══ RESPONSIVE ══════════════════════════════════════ */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      #app {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom, 16px));
+      }
+
+      .input,
+      .select,
+      .search-box .input {
+        font-size: 16px;
+      }
+
+      .gate-wrap {
+        padding: 16px;
+      }
+
+      .gate-card {
+        padding: 24px 20px;
+      }
+
+      .gate-logos img {
+        height: 24px;
+      }
+
+      .topbar-inner {
+        min-height: 56px;
+        padding: 8px 14px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+
+      .top-left {
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .top-brand-logo {
+        height: 21px;
+        flex-shrink: 0;
+      }
+
+      .top-org-logos {
+        gap: 4px;
+        padding-left: 7px;
+      }
+
+      .top-org-logos img {
+        width: 23px;
+        height: 23px;
+        padding: 2px;
+      }
+
+      .top-badge,
+      .top-link-hide-sm {
+        display: none;
+      }
+
+      .mobile-nav-wrap {
+        display: inline-flex;
+      }
+
+      .top-link-lock {
+        padding: 0 10px;
+        height: 34px;
+      }
+
+      .main {
+        padding: 0 14px;
+        margin-top: 12px;
+      }
+
+      .page-head {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .page-head h1 {
+        font-size: 20px;
+      }
+
+      .page-subtitle {
+        display: none;
+      }
+
+      .hide-sm {
+        display: none;
+      }
+
+      .head-btns {
+        display: none;
+      }
+
+      .desk-tabs {
+        display: none;
+      }
+
+      /* Compact summary bar on mobile with live goal-gradient progress */
+      .mobile-kpi-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        font-size: 13px;
+        color: var(--ink-2);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .mobile-kpi-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .mobile-kpi-progress {
+        width: 100%;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+
+      .mobile-kpi-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent) 0%, var(--positive) 100%);
+        border-radius: 999px;
+        transition: width 320ms var(--ease);
+      }
+
+      .mobile-kpi-stats {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .mobile-kpi-item strong {
+        color: var(--ink);
+        font-family: var(--sans);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+      }
+
+      .mobile-kpi-sep {
+        color: var(--border-strong);
+      }
+
+      .mobile-kpi-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .mobile-kpi-btn {
+        border: 1px solid var(--border);
+        background: var(--surface-hover);
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .kpi-grid {
+        display: none;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .kpi-grid.mobile-open {
+        display: grid;
+      }
+
+      .kpi-card {
+        padding: 14px;
+      }
+
+      .kpi-lbl {
+        font-size: 12px;
+      }
+
+      .kpi-val {
+        font-size: 22px;
+      }
+
+      .kpi-sub {
+        font-size: 12px;
+        margin-top: 6px;
+      }
+
+      .menu-popover {
+        left: auto;
+        right: 0;
+        min-width: 210px;
+      }
+
+      .mobile-nav-menu {
+        left: auto;
+        right: 0;
+        min-width: 196px;
+      }
+
+      .panel {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      /* Mobile horizontal chip rail & search */
+      .quick-bar {
+        padding: 4px 0 10px;
+        flex-wrap: nowrap;
+        gap: 8px;
+        background: transparent;
+        border-bottom: none;
+        border-radius: 0;
+      }
+
+      .chip-group {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .chip-group::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-chip {
+        height: 34px;
+      }
+
+      .toolbar {
+        position: static;
+        padding: 12px;
+        gap: 10px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 10px;
+      }
+
+      .search-box .input {
+        height: 44px;
+        padding-left: 38px;
+        padding-right: 40px;
+      }
+
+      .search-match-pill,
+      .kbd-hint {
+        display: none !important;
+      }
+
+      .filters-toggle-btn {
+        display: inline-flex;
+      }
+
+      .toolbar-filters {
+        display: none;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .toolbar-filters.mobile-open {
+        display: grid;
+      }
+
+      .toolbar-filters .select {
+        height: 42px;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      /* Card-style rows on phones */
+      .table-wrap {
+        overflow-x: visible;
+      }
+
+      .table-wrap:not(.sheet-mode) {
+        background: transparent;
+        padding: 0;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      .table-wrap:not(.sheet-mode) tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      tbody tr {
+        padding: 14px 14px 12px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+        transition: transform 120ms var(--ease), background-color 120ms var(--ease), border-color 120ms var(--ease);
+      }
+
+      tbody tr.row-fee-due {
+        border-left: 3px solid #f5a623;
+      }
+
+      tbody tr.row-checked {
+        background: #f6fbf8;
+        border-color: #c9e8d3;
+      }
+
+      tbody tr.row-checked td[data-col="primary"] .cell-main {
+        color: #164e32;
+      }
+
+      tbody tr:active {
+        transform: scale(0.988);
+      }
+
+      tbody td {
+        padding: 0;
+        border: none;
+      }
+
+      tbody td:first-child,
+      tbody td:last-child {
+        padding: 0;
+      }
+
+      tbody td[data-col="primary"] {
+        grid-column: 1 / 2;
+        padding-bottom: 4px;
+        padding-right: 8px;
+      }
+
+      tbody td[data-col="primary"] .cell-main {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      tbody td[data-col="actions"] {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        align-self: start;
+      }
+
+      tbody td[data-col="parish"],
+      tbody td[data-col="contact"],
+      tbody td[data-col="meta"] {
+        grid-column: 1 / -1;
+        position: relative;
+        padding-left: 72px;
+        font-size: 13px;
+        line-height: 1.45;
+        min-height: 18px;
+        text-align: left;
+      }
+
+      tbody td[data-col="parish"]::before,
+      tbody td[data-col="contact"]::before,
+      tbody td[data-col="meta"]::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 64px;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+        text-align: left;
+      }
+
+      tbody td[data-col="contact"] .cell-sub {
+        display: none;
+      }
+
+      tbody td[data-col="meta"] .cell-sub {
+        margin-top: 1px;
+        font-size: 12px;
+      }
+
+      tbody td[data-col="payment"] {
+        grid-column: 1 / 2;
+        align-self: center;
+        display: flex;
+        align-items: center;
+        padding-top: 10px;
+        padding-right: 10px;
+        margin-top: 6px;
+        border-top: 1px solid var(--border);
+      }
+
+      tbody td[data-col="payment"] .payment-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      tbody td[data-col="payment"] .cell-sub {
+        margin-top: 0;
+        font-size: 11.5px;
+      }
+
+      tbody td[data-col="payment"] .payment-links {
+        display: flex;
+        gap: 10px;
+        margin-top: 2px;
+      }
+
+      tbody td[data-col="checkin"] {
+        grid-column: 2 / 3;
+        align-self: stretch;
+        justify-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-top: 10px;
+        margin-top: 6px;
+        border-top: 1px solid var(--border);
+      }
+
+      .status-btn {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 10px;
+      }
+
+      /* Mobile View Bar */
+      .mobile-view-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 2px 10px;
+        border-bottom: none;
+        background: transparent;
+      }
+
+      .mobile-view-count {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+
+      .view-switch {
+        display: inline-flex;
+        align-items: center;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .view-switch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 10px;
+        border: none;
+        background: transparent;
+        color: var(--ink-2);
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: background-color 140ms var(--ease), color 140ms var(--ease);
+      }
+
+      .view-switch-btn.active {
+        background: var(--surface);
+        color: var(--accent);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Mobile Spreadsheet / Sheet Mode */
+      .table-wrap.sheet-mode {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+
+      .table-wrap.sheet-mode table {
+        display: table;
+        width: max-content;
+        min-width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 13px;
+      }
+
+      .table-wrap.sheet-mode thead {
+        display: table-header-group;
+      }
+
+      .table-wrap.sheet-mode tbody {
+        display: table-row-group;
+      }
+
+      .table-wrap.sheet-mode tr {
+        display: table-row;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .table-wrap.sheet-mode th,
+      .table-wrap.sheet-mode td {
+        display: table-cell;
+        width: auto;
+        position: static;
+        padding: 8px 10px;
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        margin-top: 0;
+        white-space: nowrap;
+        vertical-align: middle;
+        text-align: left;
+        min-height: 0;
+      }
+
+      .table-wrap.sheet-mode th:last-child,
+      .table-wrap.sheet-mode td:last-child {
+        border-right: none;
+        padding-right: 12px;
+      }
+
+      .table-wrap.sheet-mode thead th {
+        background: var(--surface-hover);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 8px 10px;
+      }
+
+      .table-wrap.sheet-mode th:first-child,
+      .table-wrap.sheet-mode td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--surface);
+        min-width: 136px;
+        max-width: 168px;
+        padding-left: 12px;
+        box-shadow: 2px 0 6px rgba(17, 24, 39, 0.06);
+      }
+
+      .table-wrap.sheet-mode thead th:first-child {
+        z-index: 3;
+        background: var(--surface-hover);
+      }
+
+      .table-wrap.sheet-mode tbody tr:nth-child(even) td {
+        background: #fafbfc;
+      }
+
+      .table-wrap.sheet-mode tbody tr.selected-row td,
+      .table-wrap.sheet-mode tbody tr.selected-row td:first-child {
+        background: #e8eff0;
+      }
+
+      .table-wrap.sheet-mode tbody td[data-col="parish"]::before,
+      .table-wrap.sheet-mode tbody td[data-col="contact"]::before,
+      .table-wrap.sheet-mode tbody td[data-col="meta"]::before {
+        content: none;
+      }
+
+      .table-wrap.sheet-mode td:first-child .cell-main {
+        font-size: 13px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .table-wrap.sheet-mode td:first-child .cell-sub,
+      .table-wrap.sheet-mode td:first-child .cell-sub-inline {
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .table-wrap.sheet-mode tbody td[data-col="contact"] .cell-sub {
+        display: block;
+        font-size: 11.5px;
+      }
+
+      .table-wrap.sheet-mode tbody td[data-col="meta"] .cell-sub {
+        font-size: 11.5px;
+      }
+
+      .table-wrap.sheet-mode tbody td[data-col="payment"] .payment-cell {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+
+      .table-wrap.sheet-mode tbody td[data-col="payment"] .payment-links {
+        display: inline-flex;
+        gap: 8px;
+      }
+
+      .table-wrap.sheet-mode tbody td[data-col="checkin"] {
+        justify-content: flex-start;
+      }
+
+      .table-wrap.sheet-mode .status-btn {
+        min-height: 28px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
+
+      .table-wrap.sheet-mode .status-badge {
+        padding: 3px 8px;
+        font-size: 11.5px;
+      }
+
+      .panel-footer {
+        display: none;
+      }
+
+      .desk-footer {
+        margin-top: 18px;
+        padding: 14px 4px 6px;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* Mobile Bottom Sheets for Modals & Inspector Drawer */
+      .drawer-backdrop {
+        align-items: flex-end;
+      }
+
+      .drawer {
+        max-width: 100%;
+        height: auto;
+        max-height: 92svh;
+        border-left: none;
+        border-radius: 22px 22px 0 0;
+        animation: sheetUp 220ms var(--ease);
+      }
+
+      @keyframes sheetUp {
+        from {
+          transform: translateY(32px);
+          opacity: 0.7;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .sheet-grabber {
+        display: block;
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(16, 33, 36, 0.16);
+        margin: 8px auto 0;
+        flex-shrink: 0;
+      }
+
+      .drawer-head {
+        padding: 12px 16px 14px;
+      }
+
+      .drawer-body {
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .drawer-foot {
+        padding: 12px 16px max(12px, env(safe-area-inset-bottom, 12px));
+      }
+
+      .drawer-foot .btn {
+        min-height: 44px;
+        flex: 1;
+      }
+
+      .mini-link {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal {
+        max-width: 100% !important;
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        max-height: 92svh;
+        display: flex;
+        flex-direction: column;
+        animation: sheetUp 220ms var(--ease);
+      }
+
+      .modal-body {
+        padding: 16px;
+        max-height: none;
+        flex: 1;
+      }
+
+      .modal-foot {
+        padding: 12px 16px max(12px, env(safe-area-inset-bottom, 12px));
+      }
+
+      .modal-foot .btn {
+        min-height: 44px;
+        flex: 1;
+      }
+
+      .toast-stack {
+        right: 16px;
+        left: 16px;
+        bottom: calc(82px + env(safe-area-inset-bottom, 12px));
+        width: auto;
+        max-width: none;
+      }
+
+      /* Fixed Native App Bottom Navigation (centered Walk-In CTA) */
+      .app-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 4px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        padding: 7px 8px max(10px, env(safe-area-inset-bottom, 10px));
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -6px 24px rgba(13, 47, 53, 0.08);
+      }
+
+      .bnav-btn {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 50px;
+        padding: 4px 2px;
+        border: none;
+        background: transparent;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        transition: color 140ms var(--ease), background-color 140ms var(--ease), transform 120ms var(--ease);
+      }
+
+      .bnav-btn:active {
+        transform: scale(0.95);
+      }
+
+      .bnav-btn.active {
+        color: var(--accent-deep);
+        background: var(--accent-soft);
+      }
+
+      .bnav-icon-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 22px;
+      }
+
+      .bnav-badge {
+        position: absolute;
+        top: -4px;
+        left: calc(100% + 2px);
+        min-width: 18px;
+        height: 15px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--ink-2);
+        font-size: 10px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+      }
+
+      .bnav-btn.active .bnav-badge {
+        background: #f5a623;
+        color: #102124;
+        border-color: transparent;
+      }
+
+      .bnav-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        height: 50px;
+        padding: 4px 6px;
+        border-radius: 14px;
+        border: 1px solid rgba(16, 33, 36, 0.08);
+        background: #f5a623;
+        color: #102124;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(245, 166, 35, 0.32);
+        transition: transform 120ms var(--ease), background-color 140ms var(--ease);
+      }
+
+      .bnav-cta:active {
+        transform: scale(0.95);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ RECEPTION CODE GATE ═════════════════════════════ -->
+  <div class="gate-wrap" id="gate">
+    <form class="gate-card" id="gate-form">
+      <div class="gate-hero">
+        <div class="gate-logos">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="gate-revive-logo" />
+          <div class="top-org-logos" aria-label="Organizers">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          </div>
+        </div>
+        <span class="gate-pill">Reception Desk</span>
+      </div>
+      <div class="gate-body">
+        <h1>Revive 26 Reception</h1>
+        <p>Sign in with the reception desk code to check in participants and volunteers, verify fees, and add walk-ins.</p>
+
+        <label class="field-label" for="gate-code">Reception code</label>
+        <div class="password-wrap">
+          <input type="password" class="input" id="gate-code" placeholder="Enter reception code"
+            autocomplete="current-password" required />
+          <button type="button" class="pw-toggle" id="gate-pw-toggle" aria-label="Show reception code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="gate-error" id="gate-err" role="alert"></div>
+        <button type="submit" class="btn btn-gold btn-lg gate-submit" id="gate-submit">Unlock Reception Desk</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ══ RECEPTION DASHBOARD ═════════════════════════════ -->
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-left">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="top-brand-logo" />
+          <div class="top-org-logos" role="group" aria-label="Organizers">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          </div>
+          <span class="top-badge">Reception Desk</span>
+        </div>
+        <nav class="top-actions" aria-label="Public event pages">
+          <a href="./" class="top-link top-link-hide-sm">Event Page</a>
+          <a href="register" class="top-link top-link-hide-sm">Registration Form</a>
+          <a href="volunteer" class="top-link top-link-hide-sm">Volunteer Form</a>
+          <div class="menu-wrap mobile-nav-wrap">
+            <button type="button" class="top-link" id="mobile-nav-btn" aria-haspopup="true" aria-expanded="false"
+              aria-label="Open page links" onclick="toggleMenu('mobile-nav-menu', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+              Pages
+            </button>
+            <div class="menu-popover mobile-nav-menu" id="mobile-nav-menu" role="menu">
+              <a href="./" class="menu-item" role="menuitem">Event Page</a>
+              <a href="register" class="menu-item" role="menuitem">Registration Form</a>
+              <a href="volunteer" class="menu-item" role="menuitem">Volunteer Form</a>
+            </div>
+          </div>
+          <button type="button" class="top-link top-link-lock" onclick="lockDesk()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Lock
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1 id="page-title">Reception Check-In</h1>
+          <p class="page-subtitle">12 December 2026 &middot; 9:00 AM – 3:00 PM &middot; Sacred Heart Church, Pulpally</p>
+        </div>
+
+        <div class="head-btns" id="participants-head-btns">
+          <button type="button" class="btn btn-gold" onclick="openWalkinModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add Walk-In
+          </button>
+        </div>
+
+        <div class="head-btns" id="volunteers-head-btns" hidden>
+          <a href="volunteer" class="btn btn-gold">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            Volunteer Form
+          </a>
+        </div>
+      </div>
+
+      <div class="desk-tabs" role="tablist" aria-label="Reception desk sections">
+        <button type="button" class="desk-tab active" id="tab-participants" role="tab" aria-selected="true"
+          onclick="switchTab('participants')">
+          Participants <span class="tab-count" id="tab-count-participants">0</span>
+        </button>
+        <button type="button" class="desk-tab" id="tab-volunteers" role="tab" aria-selected="false"
+          onclick="switchTab('volunteers')">
+          Volunteers <span class="tab-count" id="tab-count-volunteers">0</span>
+        </button>
+      </div>
+
+      <!-- ══ PARTICIPANTS SECTION ═══════════════════════════ -->
+      <div class="tab-section" id="section-participants">
+        <div class="mobile-kpi-bar">
+          <div class="mobile-kpi-top">
+            <div class="mobile-kpi-stats">
+              <span class="mobile-kpi-item"><strong id="p-mob-checked">0/0</strong> in</span>
+              <span class="mobile-kpi-sep">&middot;</span>
+              <span class="mobile-kpi-item"><strong id="p-mob-pending">0</strong> fee due</span>
+              <span class="mobile-kpi-sep">&middot;</span>
+              <button type="button" class="text-action-btn" onclick="openParishBreakdown('registrations')"><span id="p-mob-parishes">0</span> parishes</button>
+            </div>
+            <div class="mobile-kpi-actions">
+              <button type="button" class="mobile-kpi-btn" id="p-stats-toggle" aria-expanded="false" onclick="toggleMobileStats('p')">Stats</button>
+            </div>
+          </div>
+          <div class="mobile-kpi-progress" aria-hidden="true">
+            <div class="mobile-kpi-progress-fill" id="p-mob-bar"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="p-kpi-grid">
+          <div class="kpi-card kpi-win">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Checked In</span></div>
+              <div class="kpi-val mono" id="kpi-checked">0</div>
+            </div>
+            <div>
+              <div class="kpi-progress" aria-hidden="true">
+                <div class="kpi-progress-fill" id="kpi-checked-bar"></div>
+              </div>
+              <div class="kpi-sub"><span id="kpi-checked-sub">0% of 0 arrived</span></div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Awaiting Check-In</span></div>
+              <div class="kpi-val mono" id="kpi-awaiting">0</div>
+            </div>
+            <div class="kpi-sub"><span id="kpi-occ-sub">0 studying &middot; 0 working</span></div>
+          </div>
+
+          <div class="kpi-card kpi-gold">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Fee Pending</span></div>
+              <div class="kpi-val mono" id="kpi-pending-fee">0</div>
+            </div>
+            <div class="kpi-sub"><span id="kpi-paid-sub">0 of 0 paid</span></div>
+          </div>
+
+          <button type="button" class="kpi-card kpi-parish kpi-card-clickable" onclick="openParishBreakdown('registrations')">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Parishes</span></div>
+              <div class="kpi-val mono" id="kpi-parishes">0</div>
+            </div>
+            <div class="kpi-sub">
+              <span class="kpi-link">
+                View breakdown
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="quick-bar">
+            <div class="chip-group" id="p-quick-chips" role="group" aria-label="Quick status filters">
+              <button type="button" class="filter-chip active" data-filter=""
+                onclick="setParticipantQuickFilter('')">All <span class="chip-num" id="p-chip-all">0</span></button>
+              <button type="button" class="filter-chip" data-filter="not-checked"
+                onclick="setParticipantQuickFilter('not-checked')">Awaiting Check-In <span class="chip-num"
+                  id="p-chip-not-checked">0</span></button>
+              <button type="button" class="filter-chip" data-filter="pending"
+                onclick="setParticipantQuickFilter('pending')">Fee Pending <span class="chip-num"
+                  id="p-chip-pending">0</span></button>
+              <button type="button" class="filter-chip" data-filter="checked"
+                onclick="setParticipantQuickFilter('checked')">Checked In <span class="chip-num"
+                  id="p-chip-checked">0</span></button>
+              <button type="button" class="filter-chip" data-filter="paid"
+                onclick="setParticipantQuickFilter('paid')">Paid <span class="chip-num"
+                  id="p-chip-paid">0</span></button>
+            </div>
+            <button type="button" class="filter-reset-btn" id="p-reset-filters" hidden
+              onclick="resetParticipantFilters()">Reset filters</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-row">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </span>
+                <input type="search" class="input" id="f-search"
+                  placeholder="Search name, phone, house, parish, or UTR..." aria-label="Search participants"
+                  enterkeyhint="search" autocomplete="off" />
+                <div class="search-right">
+                  <span class="search-match-pill" id="f-match-pill"></span>
+                  <button type="button" class="search-clear" id="f-search-clear" aria-label="Clear search"
+                    onclick="clearSearch('f-search', render)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </button>
+                  <span class="kbd-hint" aria-hidden="true">/</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline filters-toggle-btn" id="p-filters-toggle"
+                aria-expanded="false" onclick="toggleMobileFilters('p')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                Filters
+                <span class="filters-badge" id="p-filters-badge">0</span>
+              </button>
+            </div>
+
+            <div class="search-scope-row" id="p-scope-bar" role="group" aria-label="Search field scope">
+              <span class="scope-label">Search in:</span>
+              <button type="button" class="scope-pill active" data-scope="all" onclick="setSearchScope('p', 'all')">All fields</button>
+              <button type="button" class="scope-pill" data-scope="name" onclick="setSearchScope('p', 'name')">Name</button>
+              <button type="button" class="scope-pill" data-scope="phone" onclick="setSearchScope('p', 'phone')">Phone</button>
+              <button type="button" class="scope-pill" data-scope="house" onclick="setSearchScope('p', 'house')">House</button>
+              <button type="button" class="scope-pill" data-scope="parish" onclick="setSearchScope('p', 'parish')">Parish</button>
+              <button type="button" class="scope-pill" data-scope="utr" onclick="setSearchScope('p', 'utr')">UTR / ID</button>
+              <button type="button" class="scope-pill" data-scope="detail" onclick="setSearchScope('p', 'detail')">Course / Job</button>
+            </div>
+
+            <div class="recent-searches" id="f-recent-bar"></div>
+
+            <div class="toolbar-filters" id="p-toolbar-filters">
+              <select class="select" id="f-parish-filter" aria-label="Filter by parish">
+                <option value="">All Parishes</option>
+              </select>
+
+              <select class="select" id="f-occ-filter" aria-label="Filter by occupation">
+                <option value="">All Occupations</option>
+                <option value="Studing">Studying</option>
+                <option value="Working">Working</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <select class="select" id="f-pay-filter" aria-label="Filter by payment method">
+                <option value="">All Payment Methods</option>
+                <option value="upi">UPI</option>
+                <option value="cash">Cash at venue</option>
+                <option value="none">Not specified</option>
+              </select>
+
+              <select class="select" id="f-proof-filter" aria-label="Filter by screenshot">
+                <option value="">All Screenshots</option>
+                <option value="has">Has screenshot</option>
+                <option value="none">No screenshot</option>
+              </select>
+
+              <select class="select" id="f-source-filter" aria-label="Filter by registration source">
+                <option value="">All Sources</option>
+                <option value="web">Web form</option>
+                <option value="walkin">Walk-in</option>
+              </select>
+
+              <select class="select" id="f-sort" aria-label="Sort participants">
+                <option value="newest">Sort: Newest first</option>
+                <option value="checkin">Sort: Awaiting check-in</option>
+                <option value="name">Sort: Name A–Z</option>
+                <option value="parish">Sort: Parish A–Z</option>
+              </select>
+            </div>
+
+            <div class="search-status-bar" id="f-search-status">
+              <span id="f-search-summary"></span>
+              <button type="button" class="text-action-btn" onclick="clearSearch('f-search', render)">Clear search</button>
+            </div>
+          </div>
+
+          <div class="mobile-view-bar">
+            <span class="mobile-view-count" id="p-mobile-count">0 participants</span>
+            <div class="view-switch" role="group" aria-label="View mode">
+              <button type="button" class="view-switch-btn active" data-view="cards" onclick="setMobileView('cards')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/></svg>
+                Cards
+              </button>
+              <button type="button" class="view-switch-btn" data-view="sheet" onclick="setMobileView('sheet')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                Sheet
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="p-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Participant</th>
+                  <th>Parish</th>
+                  <th>Contact</th>
+                  <th>Occupation</th>
+                  <th>Fee</th>
+                  <th>Check-In</th>
+                  <th style="text-align:right;">Details</th>
+                </tr>
+              </thead>
+              <tbody id="reg-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="empty-state" style="display:none;">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 id="empty-title">No registrations yet</h3>
+            <p id="empty-desc">New web registrations and walk-ins will appear here automatically.</p>
+            <button type="button" class="btn btn-primary" id="empty-action" onclick="openWalkinModal()">Add Walk-In</button>
+          </div>
+
+          <div class="panel-footer">
+            <span id="row-count">Showing 0 participants</span>
+            <span>Tap any row to check in, collect fee, or verify UPI screenshot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ VOLUNTEERS SECTION ═════════════════════════════ -->
+      <div class="tab-section" id="section-volunteers" hidden>
+        <div class="mobile-kpi-bar">
+          <div class="mobile-kpi-top">
+            <div class="mobile-kpi-stats">
+              <span class="mobile-kpi-item"><strong id="v-mob-checked">0/0</strong> in</span>
+              <span class="mobile-kpi-sep">&middot;</span>
+              <span class="mobile-kpi-item"><strong id="v-mob-pending">0</strong> fee due</span>
+              <span class="mobile-kpi-sep">&middot;</span>
+              <button type="button" class="text-action-btn" onclick="openParishBreakdown('volunteers')"><span id="v-mob-parishes">0</span> parishes</button>
+            </div>
+            <div class="mobile-kpi-actions">
+              <button type="button" class="mobile-kpi-btn" id="v-stats-toggle" aria-expanded="false" onclick="toggleMobileStats('v')">Stats</button>
+            </div>
+          </div>
+          <div class="mobile-kpi-progress" aria-hidden="true">
+            <div class="mobile-kpi-progress-fill" id="v-mob-bar"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="v-kpi-grid">
+          <div class="kpi-card kpi-win">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Checked In</span></div>
+              <div class="kpi-val mono" id="v-kpi-checked">0</div>
+            </div>
+            <div>
+              <div class="kpi-progress" aria-hidden="true">
+                <div class="kpi-progress-fill" id="v-kpi-checked-bar"></div>
+              </div>
+              <div class="kpi-sub"><span id="v-kpi-checked-sub">0% of 0 arrived</span></div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Awaiting Check-In</span></div>
+              <div class="kpi-val mono" id="v-kpi-awaiting">0</div>
+            </div>
+            <div class="kpi-sub"><span id="v-kpi-total-sub">0 total volunteers</span></div>
+          </div>
+
+          <div class="kpi-card kpi-gold">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Payment Pending</span></div>
+              <div class="kpi-val mono" id="v-kpi-pending">0</div>
+            </div>
+            <div class="kpi-sub"><span id="v-kpi-paid-sub">0 paid</span></div>
+          </div>
+
+          <button type="button" class="kpi-card kpi-parish kpi-card-clickable" onclick="openParishBreakdown('volunteers')">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Parishes</span></div>
+              <div class="kpi-val mono" id="v-kpi-parishes">0</div>
+            </div>
+            <div class="kpi-sub">
+              <span class="kpi-link">
+                View breakdown
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="quick-bar">
+            <div class="chip-group" id="v-quick-chips" role="group" aria-label="Quick volunteer filters">
+              <button type="button" class="filter-chip active" data-filter="" onclick="setVolunteerQuickFilter('')">All
+                <span class="chip-num" id="v-chip-all">0</span></button>
+              <button type="button" class="filter-chip" data-filter="not-checked"
+                onclick="setVolunteerQuickFilter('not-checked')">Awaiting Check-In <span class="chip-num"
+                  id="v-chip-not-checked">0</span></button>
+              <button type="button" class="filter-chip" data-filter="pending"
+                onclick="setVolunteerQuickFilter('pending')">Payment Pending <span class="chip-num"
+                  id="v-chip-pending">0</span></button>
+              <button type="button" class="filter-chip" data-filter="checked"
+                onclick="setVolunteerQuickFilter('checked')">Checked In <span class="chip-num"
+                  id="v-chip-checked">0</span></button>
+            </div>
+            <button type="button" class="filter-reset-btn" id="v-reset-filters" hidden
+              onclick="resetVolunteerFilters()">Reset filters</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-row">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </span>
+                <input type="search" class="input" id="v-search"
+                  placeholder="Search volunteer name, phone, house, ministry, or ID..." aria-label="Search volunteers"
+                  enterkeyhint="search" autocomplete="off" />
+                <div class="search-right">
+                  <span class="search-match-pill" id="v-match-pill"></span>
+                  <button type="button" class="search-clear" id="v-search-clear" aria-label="Clear search"
+                    onclick="clearSearch('v-search', renderVolunteers)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </button>
+                  <span class="kbd-hint" aria-hidden="true">/</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline filters-toggle-btn" id="v-filters-toggle"
+                aria-expanded="false" onclick="toggleMobileFilters('v')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                Filters
+                <span class="filters-badge" id="v-filters-badge">0</span>
+              </button>
+            </div>
+
+            <div class="search-scope-row" id="v-scope-bar" role="group" aria-label="Search volunteer field scope">
+              <span class="scope-label">Search in:</span>
+              <button type="button" class="scope-pill active" data-scope="all" onclick="setSearchScope('v', 'all')">All fields</button>
+              <button type="button" class="scope-pill" data-scope="name" onclick="setSearchScope('v', 'name')">Name</button>
+              <button type="button" class="scope-pill" data-scope="phone" onclick="setSearchScope('v', 'phone')">Phone</button>
+              <button type="button" class="scope-pill" data-scope="house" onclick="setSearchScope('v', 'house')">House</button>
+              <button type="button" class="scope-pill" data-scope="parish" onclick="setSearchScope('v', 'parish')">Parish</button>
+              <button type="button" class="scope-pill" data-scope="team" onclick="setSearchScope('v', 'team')">Ministry</button>
+              <button type="button" class="scope-pill" data-scope="utr" onclick="setSearchScope('v', 'utr')">ID</button>
+            </div>
+
+            <div class="recent-searches" id="v-recent-bar"></div>
+
+            <div class="toolbar-filters" id="v-toolbar-filters">
+              <select class="select" id="v-parish-filter" aria-label="Filter volunteers by parish">
+                <option value="">All Parishes</option>
+              </select>
+
+              <select class="select" id="v-team-filter" aria-label="Filter volunteers by ministry">
+                <option value="">All Ministries</option>
+                <option value="Media">Media</option>
+                <option value="Program">Program</option>
+                <option value="Finance">Finance</option>
+                <option value="Mobilization">Mobilization</option>
+                <option value="General">General</option>
+              </select>
+
+              <select class="select" id="v-pay-filter" aria-label="Filter volunteers by payment method">
+                <option value="">All Payment Methods</option>
+                <option value="upi">UPI</option>
+                <option value="cash">Cash at venue</option>
+                <option value="none">Not specified</option>
+              </select>
+
+              <select class="select" id="v-proof-filter" aria-label="Filter volunteers by screenshot">
+                <option value="">All Screenshots</option>
+                <option value="has">Has screenshot</option>
+                <option value="none">No screenshot</option>
+              </select>
+
+              <select class="select" id="v-approval-filter" aria-label="Filter volunteers by approval status">
+                <option value="">All Approvals</option>
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+              </select>
+
+              <select class="select" id="v-sort" aria-label="Sort volunteers">
+                <option value="newest">Sort: Newest first</option>
+                <option value="checkin">Sort: Awaiting check-in</option>
+                <option value="name">Sort: Name A–Z</option>
+                <option value="team">Sort: Ministry</option>
+              </select>
+            </div>
+
+            <div class="search-status-bar" id="v-search-status">
+              <span id="v-search-summary"></span>
+              <button type="button" class="text-action-btn" onclick="clearSearch('v-search', renderVolunteers)">Clear search</button>
+            </div>
+          </div>
+
+          <div class="mobile-view-bar">
+            <span class="mobile-view-count" id="v-mobile-count">0 volunteers</span>
+            <div class="view-switch" role="group" aria-label="View mode">
+              <button type="button" class="view-switch-btn active" data-view="cards" onclick="setMobileView('cards')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/></svg>
+                Cards
+              </button>
+              <button type="button" class="view-switch-btn" data-view="sheet" onclick="setMobileView('sheet')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                Sheet
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="v-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Volunteer</th>
+                  <th>Parish</th>
+                  <th>Contact</th>
+                  <th>Ministry</th>
+                  <th>Payment</th>
+                  <th>Check-In</th>
+                  <th style="text-align:right;">Details</th>
+                </tr>
+              </thead>
+              <tbody id="vol-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="vol-empty-state" style="display:none;">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 id="vol-empty-title">No volunteers yet</h3>
+            <p id="vol-empty-desc">Volunteer sign-ups from the Volunteer Form will appear here automatically.</p>
+            <a href="volunteer" class="btn btn-primary" id="vol-empty-link">Open Volunteer Form</a>
+            <button type="button" class="btn btn-primary" id="vol-empty-reset" hidden
+              onclick="resetVolunteerFilters()">Reset Filters</button>
+          </div>
+
+          <div class="panel-footer">
+            <span id="v-row-count">Showing 0 volunteers</span>
+            <span>Tap any row to check in volunteer or view assigned ministry</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="desk-footer">
+        <div class="desk-footer-orgs">
+          <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+          <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          <span>Revive 26 &middot; Jesus Youth Pulpally &middot; KCYM Mullankolly Mekhala</span>
+        </div>
+        <span>12 Dec 2026 &middot; Sacred Heart Church, Pulpally</span>
+      </footer>
+    </main>
+
+    <!-- ══ MOBILE BOTTOM APP BAR ═════════════════════════ -->
+    <nav class="app-bottom-nav" aria-label="Desk navigation">
+      <button type="button" class="bnav-btn active" id="bnav-participants" onclick="switchTab('participants')">
+        <span class="bnav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="bnav-badge" id="bnav-count-participants">0</span>
+        </span>
+        <span>Participants</span>
+      </button>
+
+      <button type="button" class="bnav-btn" id="bnav-volunteers" onclick="switchTab('volunteers')">
+        <span class="bnav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span class="bnav-badge" id="bnav-count-volunteers">0</span>
+        </span>
+        <span>Volunteers</span>
+      </button>
+
+      <button type="button" class="bnav-cta" onclick="openWalkinModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Walk-In</span>
+      </button>
+
+      <button type="button" class="bnav-btn" onclick="openParishBreakdown(activeTab === 'volunteers' ? 'volunteers' : 'registrations')">
+        <span class="bnav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </span>
+        <span>Parishes</span>
+      </button>
+
+      <button type="button" class="bnav-btn" onclick="focusQuickSearch()">
+        <span class="bnav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <span>Search</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ══ RECORD INSPECTOR DRAWER ═════════════════════════ -->
+  <div class="drawer-backdrop" id="inspector-drawer" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="drawer-head">
+        <div style="min-width:0;">
+          <h2 class="drawer-title" id="drawer-title">Record Details</h2>
+          <div class="drawer-sub" id="drawer-sub"></div>
+        </div>
+        <div class="drawer-nav">
+          <span class="drawer-pos" id="drawer-pos"></span>
+          <button type="button" class="icon-btn" id="drawer-prev-btn" onclick="stepInspector(-1)" aria-label="Previous record" title="Previous">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-next-btn" onclick="stepInspector(1)" aria-label="Next record" title="Next">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" onclick="closeInspector()" aria-label="Close details">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-primary" style="width:100%; height:42px;" onclick="closeInspector()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ WALK-IN MODAL ═══════════════════════════════════ -->
+  <div class="modal-backdrop" id="walkin-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="walkin-modal-title">
+      <div class="modal-head">
+        <h3 id="walkin-modal-title">Add Walk-In Registration</h3>
+        <button type="button" class="icon-btn" onclick="closeWalkinModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="walkin-form">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="w-name">Full Name *</label>
+              <input type="text" class="input" id="w-name" required />
+            </div>
+            <div class="m-field">
+              <label for="w-house">House Name *</label>
+              <input type="text" class="input" id="w-house" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="w-parish">Parish *</label>
+              <select class="select" id="w-parish" required></select>
+            </div>
+            <div class="m-field">
+              <label for="w-dob">Date of Birth</label>
+              <input type="date" class="input" id="w-dob" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="w-phone">Phone Number *</label>
+              <input type="tel" class="input" id="w-phone" minlength="6" required />
+            </div>
+            <div class="m-field">
+              <label for="w-email">Email</label>
+              <input type="email" class="input" id="w-email" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="w-occ">Occupation *</label>
+              <select class="select" id="w-occ" required>
+                <option value="Studing">Studying</option>
+                <option value="Working">Working</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="m-field">
+              <label for="w-detail">Course / Job Detail</label>
+              <input type="text" class="input" id="w-detail" placeholder="e.g. B.Com / Software Engineer" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="w-pay-method">Payment Method</label>
+              <select class="select" id="w-pay-method">
+                <option value="cash">Cash at venue</option>
+                <option value="upi">UPI</option>
+              </select>
+            </div>
+            <div class="m-field">
+              <label for="w-pay-amount">Fee Amount (&#8377;)</label>
+              <input type="number" class="input mono" id="w-pay-amount" value="100" min="0" max="100000" step="1"
+                inputmode="numeric" />
+            </div>
+          </div>
+          <div class="m-field">
+            <label for="w-pay-ref">UPI Transaction ID / UTR</label>
+            <input type="text" class="input mono" id="w-pay-ref" placeholder="Optional" />
+          </div>
+          <div class="check-row">
+            <label class="check-label">
+              <input type="checkbox" id="w-paid" checked /> Mark Fee Paid
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="w-checked" checked /> Check In Immediately
+            </label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeWalkinModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Walk-In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══ RECORD PAYMENT MODAL ══════════════════════════════ -->
+  <div class="modal-backdrop" id="desk-payment-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="desk-payment-title">
+      <div class="modal-head">
+        <h3 id="desk-payment-title">Collect Fee at Desk</h3>
+        <button type="button" class="icon-btn" onclick="closePaymentModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="screenshot-meta" id="desk-payment-summary" style="text-align:left;"></p>
+        <div>
+          <p class="pay-modal-subhead" style="margin-bottom:8px;">Collect &amp; check in immediately</p>
+          <div class="form-grid-2">
+            <button type="button" class="btn btn-win btn-lg" onclick="confirmPayment('cash', true)">Cash + Check In</button>
+            <button type="button" class="btn btn-primary btn-lg" onclick="confirmPayment('upi', true)">UPI + Check In</button>
+          </div>
+        </div>
+        <div>
+          <p class="pay-modal-subhead" style="margin-bottom:8px;">Or record payment only</p>
+          <div class="form-grid-2">
+            <button type="button" class="btn btn-outline" onclick="confirmPayment('cash', false)">Cash Only</button>
+            <button type="button" class="btn btn-outline" onclick="confirmPayment('upi', false)">UPI Only</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closePaymentModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAYMENT SCREENSHOT MODAL ══════════════════════════ -->
+  <div class="modal-backdrop" id="screenshot-modal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="screenshot-title">
+      <div class="modal-head">
+        <h3 id="screenshot-title">Payment Screenshot</h3>
+        <button type="button" class="icon-btn" onclick="closeScreenshotModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body screenshot-body">
+        <p class="screenshot-meta" id="screenshot-meta"></p>
+        <img class="screenshot-img" id="screenshot-img" alt="Payment screenshot" />
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeScreenshotModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PARISH BREAKDOWN MODAL ════════════════════════════ -->
+  <div class="modal-backdrop" id="parish-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="parish-modal-title">
+      <div class="modal-head">
+        <h3 id="parish-modal-title">Parish Breakdown</h3>
+        <button type="button" class="icon-btn" onclick="closeParishModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="parish-table">
+          <thead>
+            <tr>
+              <th>Parish</th>
+              <th class="num-col">Total</th>
+              <th class="num-col">Checked In</th>
+              <th class="num-col">Pending Fee</th>
+            </tr>
+          </thead>
+          <tbody id="parish-breakdown-body"></tbody>
+        </table>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeParishModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script>
+    const db = window.reviveDb;
+    const auth = window.reviveAuth;
+    const RECEPTION_EMAIL = 'reception@revive26.local';
+    const COORDINATOR_EMAIL = 'coordinator@revive26.local';
+
+    const PARISH_GROUPS = [
+      {
+        label: null, parishes: [
+          "St. Sebastian Church Adikolly",
+          "St. Jude Pilgrim Centre, Amarakuni",
+          "St. Sebastian Church, Irulam",
+          "St. Mary's Church, Kabanigiri",
+          "St. Thomas Church, Marakavu",
+          "St. Joseph Church, Marakkadavu",
+          "St. Mary's Forane Church, Mullenkolly",
+          "St. Sebastian Church, Padichira",
+          "Infant Jesus Church, Sismala",
+          "Sacred Heart Church, Pulpally",
+          "St. Joseph Church, Seethamount",
+          "infant Jesus Church, Pattanikoop",
+          "St. George Malankara Catholic Church, Pulpally",
+          "St. Mary's Malankara Catholic Church, Sismala",
+          "St. George Malankara Catholic Church, Chettapalam",
+          "St. Mary's Malankara Catholic Church, Kolavally",
+          "St Antonys Malankara Catholic Church Padichira",
+          "St. Thomas Knanaya Forane Church, Perikkalloor",
+          "St. Stephen's Knanaya Catholic Church, Pius Nagar",
+          "Nithya Sahaya Matha Knanaya Church, Kappiset"
+        ]
+      },
+      {
+        label: "Colleges", parishes: [
+          "Pazhassiraja College"
+        ]
+      },
+      {
+        label: null, parishes: [
+          "Others"
+        ]
+      }
+    ];
+
+    const parishFilter = document.getElementById('f-parish-filter');
+    const volParishFilter = document.getElementById('v-parish-filter');
+    const walkinParish = document.getElementById('w-parish');
+    [parishFilter, volParishFilter, walkinParish].forEach(select => {
+      PARISH_GROUPS.forEach(group => {
+        if (group.label) {
+          const optgroup = document.createElement('optgroup');
+          optgroup.label = group.label;
+          group.parishes.forEach(p => optgroup.appendChild(new Option(p, p)));
+          select.appendChild(optgroup);
+        } else {
+          group.parishes.forEach(p => select.add(new Option(p, p)));
+        }
+      });
+    });
+
+    const gate = document.getElementById('gate');
+    const app = document.getElementById('app');
+    const gateForm = document.getElementById('gate-form');
+    const gateCode = document.getElementById('gate-code');
+    const gateError = document.getElementById('gate-err');
+    const gateSubmit = document.getElementById('gate-submit');
+
+    let registrations = [];
+    let volunteers = [];
+    let unsubscribe = null;
+    let unsubscribeVolunteers = null;
+    let activeTab = 'participants';
+    let participantQuickFilter = '';
+    let volunteerQuickFilter = '';
+    let participantSearchScope = 'all';
+    let volunteerSearchScope = 'all';
+    const RECENT_SEARCH_KEY = 'revive26_reception_recent_searches';
+    const MOBILE_VIEW_KEY = 'revive26_reception_mobile_view';
+    let currentUser = null;
+    let isSigningIn = false;
+    let pendingGateMessage = '';
+    let inspectedRecord = null; // { id, source }
+
+    function setMobileView(mode) {
+      const isSheet = mode === 'sheet';
+      document.getElementById('p-table-wrap').classList.toggle('sheet-mode', isSheet);
+      document.getElementById('v-table-wrap').classList.toggle('sheet-mode', isSheet);
+      document.querySelectorAll('.view-switch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === (isSheet ? 'sheet' : 'cards'));
+      });
+      try {
+        localStorage.setItem(MOBILE_VIEW_KEY, isSheet ? 'sheet' : 'cards');
+      } catch (_) { }
+    }
+
+    try {
+      const savedView = localStorage.getItem(MOBILE_VIEW_KEY);
+      if (savedView === 'sheet') setMobileView('sheet');
+    } catch (_) { }
+
+    // ── Toast notifications ─────────────────────────────────
+    function showToast(message, type = 'default', undoFn = null) {
+      const stack = document.getElementById('toast-stack');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const span = document.createElement('span');
+      span.textContent = message;
+      toast.appendChild(span);
+
+      if (typeof undoFn === 'function') {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.className = 'toast-undo';
+        undoBtn.textContent = 'Undo';
+        undoBtn.onclick = () => {
+          toast.remove();
+          undoFn();
+        };
+        toast.appendChild(undoBtn);
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-close';
+      btn.setAttribute('aria-label', 'Dismiss notification');
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      btn.onclick = () => toast.remove();
+      toast.appendChild(btn);
+      stack.appendChild(toast);
+      setTimeout(() => {
+        if (toast.isConnected) toast.remove();
+      }, undoFn ? 5000 : 4200);
+    }
+
+    // ── Dropdown menus ──────────────────────────────────────
+    function closeAllMenus() {
+      document.querySelectorAll('.menu-popover.open').forEach(menu => menu.classList.remove('open'));
+      document.querySelectorAll('[aria-expanded="true"]').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+    }
+
+    function toggleMenu(menuId, triggerBtn) {
+      const menu = document.getElementById(menuId);
+      const willOpen = !menu.classList.contains('open');
+      closeAllMenus();
+      if (willOpen) {
+        menu.classList.add('open');
+        triggerBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.menu-wrap')) closeAllMenus();
+    });
+
+    // ── Password toggle on login gate ───────────────────────
+    document.getElementById('gate-pw-toggle').addEventListener('click', () => {
+      const showing = gateCode.type === 'text';
+      gateCode.type = showing ? 'password' : 'text';
+      const toggle = document.getElementById('gate-pw-toggle');
+      toggle.setAttribute('aria-label', showing ? 'Show reception code' : 'Hide reception code');
+      toggle.innerHTML = showing
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+    });
+
+    function focusQuickSearch() {
+      const target = document.getElementById(activeTab === 'volunteers' ? 'v-search' : 'f-search');
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => target.focus(), 180);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab === 'volunteers' ? 'volunteers' : 'participants';
+      const isVol = activeTab === 'volunteers';
+
+      document.getElementById('tab-participants').classList.toggle('active', !isVol);
+      document.getElementById('tab-participants').setAttribute('aria-selected', String(!isVol));
+      document.getElementById('tab-volunteers').classList.toggle('active', isVol);
+      document.getElementById('tab-volunteers').setAttribute('aria-selected', String(isVol));
+
+      document.getElementById('bnav-participants').classList.toggle('active', !isVol);
+      document.getElementById('bnav-volunteers').classList.toggle('active', isVol);
+
+      document.getElementById('section-participants').hidden = isVol;
+      document.getElementById('section-volunteers').hidden = !isVol;
+      document.getElementById('participants-head-btns').hidden = isVol;
+      document.getElementById('volunteers-head-btns').hidden = !isVol;
+      document.getElementById('page-title').textContent = isVol
+        ? 'Volunteer Check-In'
+        : 'Reception Check-In';
+      closeAllMenus();
+    }
+
+    function showGate(message = '') {
+      app.style.display = 'none';
+      gate.style.display = 'flex';
+      gateError.textContent = message;
+      gateError.style.display = message ? 'block' : 'none';
+      gateCode.value = '';
+      gateSubmit.disabled = false;
+      gateSubmit.textContent = 'Unlock Reception Desk';
+      isSigningIn = false;
+    }
+
+    function unlockDesk() {
+      gate.style.display = 'none';
+      app.style.display = 'block';
+      gateError.textContent = '';
+      gateError.style.display = 'none';
+      subscribeToRegistrations();
+      subscribeToVolunteers();
+    }
+
+    async function lockDesk() {
+      closeInspector();
+      closeAllMenus();
+      if (unsubscribe) {
+        unsubscribe();
+        unsubscribe = null;
+      }
+      if (unsubscribeVolunteers) {
+        unsubscribeVolunteers();
+        unsubscribeVolunteers = null;
+      }
+      registrations = [];
+      volunteers = [];
+      currentUser = null;
+      await auth.signOut();
+    }
+
+    auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(error => {
+      console.error('Could not set auth persistence:', error);
+    });
+
+    auth.onAuthStateChanged(async user => {
+      if (!user) {
+        const message = pendingGateMessage;
+        pendingGateMessage = '';
+        showGate(message);
+        return;
+      }
+
+      gateError.textContent = 'Checking reception access...';
+      gateError.style.display = 'block';
+      gateSubmit.disabled = true;
+      gateSubmit.textContent = 'Checking...';
+
+      try {
+        const email = user.email?.toLowerCase();
+        if (email !== RECEPTION_EMAIL && email !== COORDINATOR_EMAIL) {
+          pendingGateMessage = 'This session is not authorized for reception access.';
+          await auth.signOut();
+          return;
+        }
+        currentUser = user;
+        unlockDesk();
+      } catch (error) {
+        console.error('Reception access check failed:', error);
+        pendingGateMessage = 'Reception access could not be verified. Please try again.';
+        await auth.signOut();
+      }
+    });
+
+    gateForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (isSigningIn) return;
+      isSigningIn = true;
+      gateError.style.display = 'none';
+      gateSubmit.disabled = true;
+      gateSubmit.textContent = 'Checking code...';
+
+      const code = gateCode.value.trim();
+      if (code.length < 6) {
+        showGate('Enter a valid reception code.');
+        return;
+      }
+
+      try {
+        await auth.signInWithEmailAndPassword(RECEPTION_EMAIL, code);
+      } catch (error) {
+        console.error('Reception code login failed:', error);
+        let message = 'Could not verify the code. Please try again.';
+        if (['auth/invalid-credential', 'auth/wrong-password'].includes(error.code)) {
+          message = 'Incorrect reception code.';
+        } else if (error.code === 'auth/user-not-found' || error.code === 'auth/operation-not-allowed') {
+          message = 'Reception login is not configured yet. Ask the coordinator to enable reception access.';
+        } else if (error.code === 'auth/too-many-requests') {
+          message = 'Too many incorrect attempts. Please wait and try again.';
+        } else if (error.code === 'auth/network-request-failed') {
+          message = 'Could not connect. Check your internet connection and try again.';
+        }
+        showGate(message);
+      }
+    });
+
+    function subscribeToRegistrations() {
+      if (unsubscribe) unsubscribe();
+
+      unsubscribe = db.collection('registrations').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+        registrations = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            ...data,
+            id: doc.id,
+            createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt
+          };
+        });
+        render();
+        refreshInspectorIfOpen('registrations');
+      }, error => {
+        console.error('Firestore subscription failed:', error);
+        if (error.code === 'permission-denied') {
+          pendingGateMessage = 'Reception access was denied or Firestore rules are not updated yet.';
+          auth.signOut();
+        }
+      });
+    }
+
+    function subscribeToVolunteers() {
+      if (unsubscribeVolunteers) unsubscribeVolunteers();
+
+      unsubscribeVolunteers = db.collection('volunteers').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+        volunteers = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            ...data,
+            id: doc.id,
+            createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt
+          };
+        });
+        renderVolunteers();
+        refreshInspectorIfOpen('volunteers');
+      }, error => {
+        console.error('Volunteers subscription failed:', error);
+      });
+    }
+
+    function handleDataError(error) {
+      console.error('Firestore operation failed:', error);
+      let message = 'The update could not be saved. Please try again.';
+      if (error.code === 'permission-denied') {
+        message = 'This action is restricted to coordinators or requires updated Firestore rules.';
+      } else if (error.code === 'unavailable') {
+        message = 'Could not connect to Firestore. Check your internet connection.';
+      }
+      showToast(message, 'error');
+    }
+
+    // ── Quick filters & Search helpers ──────────────────────
+    function setParticipantQuickFilter(val) {
+      participantQuickFilter = val;
+      document.querySelectorAll('#p-quick-chips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === val);
+      });
+      render();
+    }
+
+    function resetParticipantFilters() {
+      participantQuickFilter = '';
+      document.querySelectorAll('#p-quick-chips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === '');
+      });
+      document.getElementById('f-search').value = '';
+      parishFilter.value = '';
+      document.getElementById('f-occ-filter').value = '';
+      document.getElementById('f-pay-filter').value = '';
+      document.getElementById('f-proof-filter').value = '';
+      document.getElementById('f-source-filter').value = '';
+      document.getElementById('f-sort').value = 'newest';
+      setSearchScope('p', 'all', false);
+      render();
+    }
+
+    function setVolunteerQuickFilter(val) {
+      volunteerQuickFilter = val;
+      document.querySelectorAll('#v-quick-chips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === val);
+      });
+      renderVolunteers();
+    }
+
+    function resetVolunteerFilters() {
+      volunteerQuickFilter = '';
+      document.querySelectorAll('#v-quick-chips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === '');
+      });
+      document.getElementById('v-search').value = '';
+      volParishFilter.value = '';
+      document.getElementById('v-team-filter').value = '';
+      document.getElementById('v-pay-filter').value = '';
+      document.getElementById('v-proof-filter').value = '';
+      document.getElementById('v-approval-filter').value = '';
+      document.getElementById('v-sort').value = 'newest';
+      setSearchScope('v', 'all', false);
+      renderVolunteers();
+    }
+
+    const SCOPE_META = {
+      all: { placeholderP: 'Search name, phone, house, parish, or UTR...', placeholderV: 'Search volunteer name, phone, house, ministry, or ID...', inputmode: 'search' },
+      name: { placeholderP: 'Search participant full name...', placeholderV: 'Search volunteer full name...', inputmode: 'search' },
+      phone: { placeholderP: 'Search phone number (e.g. 98470)...', placeholderV: 'Search volunteer phone number...', inputmode: 'tel' },
+      house: { placeholderP: 'Search house name...', placeholderV: 'Search house name...', inputmode: 'search' },
+      parish: { placeholderP: 'Search parish or college name...', placeholderV: 'Search parish or college name...', inputmode: 'search' },
+      utr: { placeholderP: 'Search UPI UTR or ticket ID...', placeholderV: 'Search volunteer ID...', inputmode: 'text' },
+      detail: { placeholderP: 'Search course, job, or occupation...', placeholderV: 'Search ministry...', inputmode: 'search' },
+      team: { placeholderP: 'Search role...', placeholderV: 'Search ministry (Media, Program, Finance...)...', inputmode: 'search' }
+    };
+
+    function setSearchScope(prefix, scope, rerender = true) {
+      const isVol = prefix === 'v';
+      if (isVol) volunteerSearchScope = scope;
+      else participantSearchScope = scope;
+
+      document.querySelectorAll(`#${prefix}-scope-bar .scope-pill`).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.scope === scope);
+      });
+
+      const input = document.getElementById(isVol ? 'v-search' : 'f-search');
+      const meta = SCOPE_META[scope] || SCOPE_META.all;
+      input.placeholder = isVol ? meta.placeholderV : meta.placeholderP;
+      input.setAttribute('inputmode', meta.inputmode);
+
+      if (rerender) {
+        input.focus();
+        if (isVol) renderVolunteers();
+        else render();
+      }
+    }
+
+    function getRecentSearches() {
+      try {
+        const list = JSON.parse(localStorage.getItem(RECENT_SEARCH_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveRecentSearch(raw) {
+      const q = String(raw || '').trim();
+      if (q.length < 2) return;
+      const list = getRecentSearches().filter(item => item.toLowerCase() !== q.toLowerCase());
+      list.unshift(q);
+      try {
+        localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(list.slice(0, 4)));
+      } catch (_) { }
+    }
+
+    function clearRecentSearches(prefix) {
+      try {
+        localStorage.removeItem(RECENT_SEARCH_KEY);
+      } catch (_) { }
+      renderRecentSearches(prefix, false);
+    }
+
+    function applyRecentSearch(prefix, value) {
+      const isVol = prefix === 'v';
+      const input = document.getElementById(isVol ? 'v-search' : 'f-search');
+      input.value = value;
+      renderRecentSearches(prefix, false);
+      if (isVol) renderVolunteers();
+      else render();
+    }
+
+    function renderRecentSearches(prefix, show) {
+      const bar = document.getElementById(prefix === 'v' ? 'v-recent-bar' : 'f-recent-bar');
+      const input = document.getElementById(prefix === 'v' ? 'v-search' : 'f-search');
+      const recent = getRecentSearches();
+      if (!show || !recent.length || input.value.trim().length > 0) {
+        bar.classList.remove('visible');
+        bar.innerHTML = '';
+        return;
+      }
+      bar.innerHTML = `<span>Recent:</span>` +
+        recent.map(term => `<button type="button" class="recent-chip" data-recent="${esc(term)}">${esc(term)}</button>`).join('') +
+        `<button type="button" class="text-action-btn" style="font-size:11.5px;" onclick="clearRecentSearches('${prefix}')">Clear</button>`;
+      bar.querySelectorAll('.recent-chip').forEach(btn => {
+        btn.addEventListener('mousedown', e => e.preventDefault());
+        btn.addEventListener('click', () => applyRecentSearch(prefix, btn.dataset.recent || ''));
+      });
+      bar.classList.add('visible');
+    }
+
+    function clearSearch(inputId, renderFn) {
+      const input = document.getElementById(inputId);
+      input.value = '';
+      input.focus();
+      renderFn();
+    }
+
+    function syncClearButton(inputId, clearBtnId) {
+      const hasVal = document.getElementById(inputId).value.length > 0;
+      document.getElementById(clearBtnId).classList.toggle('visible', hasVal);
+    }
+
+    function toggleMobileFilters(prefix) {
+      const box = document.getElementById(`${prefix}-toolbar-filters`);
+      const btn = document.getElementById(`${prefix}-filters-toggle`);
+      const open = !box.classList.contains('mobile-open');
+      box.classList.toggle('mobile-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    function toggleMobileStats(prefix) {
+      const grid = document.getElementById(`${prefix}-kpi-grid`);
+      const btn = document.getElementById(`${prefix}-stats-toggle`);
+      const open = !grid.classList.contains('mobile-open');
+      grid.classList.toggle('mobile-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide' : 'Stats';
+    }
+
+    function updateFilterBadge(prefix, count) {
+      const badge = document.getElementById(`${prefix}-filters-badge`);
+      if (!badge) return;
+      badge.textContent = String(count);
+      badge.classList.toggle('visible', count > 0);
+    }
+
+    function tokenizeQuery(raw) {
+      return String(raw || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    }
+
+    function matchesRecord(item, tokens, isVol, scope = 'all') {
+      if (!tokens.length) return true;
+      const occText = item.occupation === 'Studing' ? 'Studying Studing' : (item.occupation || '');
+      const phoneDigits = String(item.phone || '').replace(/\D/g, '');
+
+      let fields;
+      if (scope === 'name') fields = [item.fullname];
+      else if (scope === 'phone') fields = [item.phone];
+      else if (scope === 'house') fields = [item.house];
+      else if (scope === 'parish') fields = [item.parish];
+      else if (scope === 'utr') fields = [item.paymentReference, item.id];
+      else if (scope === 'detail') fields = [occText, item.detail];
+      else if (scope === 'team') fields = [item.team, item.experience, item.availability];
+      else {
+        fields = [
+          item.id,
+          item.fullname,
+          item.house,
+          item.phone,
+          item.email,
+          item.parish,
+          item.paymentReference,
+          item.paymentMethod,
+          isVol ? item.team : occText,
+          isVol ? item.experience : item.detail,
+          isVol ? item.availability : ''
+        ];
+      }
+
+      const haystack = fields.filter(Boolean).join(' ').toLowerCase();
+      return tokens.every(tok => {
+        if (haystack.includes(tok)) return true;
+        if (scope === 'all' || scope === 'phone') {
+          const digits = tok.replace(/\D/g, '');
+          return digits.length >= 3 && phoneDigits.includes(digits);
+        }
+        return false;
+      });
+    }
+
+    function scoreRecord(item, rawQuery, tokens) {
+      if (!tokens.length) return 0;
+      const q = rawQuery.toLowerCase();
+      const name = String(item.fullname || '').toLowerCase();
+      const phoneDigits = String(item.phone || '').replace(/\D/g, '');
+      const qDigits = q.replace(/\D/g, '');
+      const id = String(item.id || '').toLowerCase();
+      const utr = String(item.paymentReference || '').toLowerCase();
+      let score = 0;
+
+      if (name === q) score += 120;
+      else if (name.startsWith(q)) score += 80;
+      else if (tokens.every(t => name.includes(t))) score += 50;
+      else if (tokens.some(t => name.split(/\s+/).some(w => w.startsWith(t)))) score += 30;
+
+      if (qDigits.length >= 3) {
+        if (phoneDigits === qDigits) score += 110;
+        else if (phoneDigits.startsWith(qDigits)) score += 70;
+        else if (phoneDigits.includes(qDigits)) score += 45;
+      }
+
+      if (id === q || utr === q) score += 100;
+      else if (utr && tokens.some(t => utr.includes(t))) score += 40;
+
+      return score;
+    }
+
+    function highlightText(value, tokens) {
+      const text = String(value ?? '');
+      if (!text || !tokens.length) return esc(text);
+      const lower = text.toLowerCase();
+      const ranges = [];
+      tokens.forEach(tok => {
+        if (tok.length < 2 && tokens.length > 1) return;
+        let idx = lower.indexOf(tok);
+        while (idx !== -1) {
+          ranges.push([idx, idx + tok.length]);
+          idx = lower.indexOf(tok, idx + tok.length);
+        }
+      });
+      if (!ranges.length) return esc(text);
+      ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+      const merged = [ranges[0]];
+      for (let i = 1; i < ranges.length; i++) {
+        const prev = merged[merged.length - 1];
+        if (ranges[i][0] <= prev[1]) {
+          prev[1] = Math.max(prev[1], ranges[i][1]);
+        } else {
+          merged.push(ranges[i]);
+        }
+      }
+      let out = '';
+      let cursor = 0;
+      merged.forEach(([start, end]) => {
+        if (start > cursor) out += esc(text.slice(cursor, start));
+        out += `<mark class="search-hl">${esc(text.slice(start, end))}</mark>`;
+        cursor = end;
+      });
+      if (cursor < text.length) out += esc(text.slice(cursor));
+      return out;
+    }
+
+    function updateSearchFeedback(inputPrefix, rawQuery, matchCount) {
+      const pill = document.getElementById(`${inputPrefix}-match-pill`);
+      const bar = document.getElementById(`${inputPrefix}-search-status`);
+      const summary = document.getElementById(`${inputPrefix}-search-summary`);
+      const q = rawQuery.trim();
+      if (!q) {
+        pill.classList.remove('visible', 'zero');
+        bar.classList.remove('visible');
+        return;
+      }
+      pill.textContent = `${matchCount} ${matchCount === 1 ? 'match' : 'matches'}`;
+      pill.classList.add('visible');
+      pill.classList.toggle('zero', matchCount === 0);
+
+      bar.classList.add('visible');
+      const noun = matchCount === 1 ? 'match' : 'matches';
+      const enterHint = matchCount === 1 ? ' \u00B7 Press Enter to open' : '';
+      summary.textContent = `${matchCount} ${noun} for \u201C${q}\u201D${enterHint}`;
+    }
+
+    // ── Render Participants ─────────────────────────────────
+    let lastFilteredParticipants = [];
+
+    function render() {
+      const all = registrations;
+      const rawSearch = document.getElementById('f-search').value;
+      const q = rawSearch.trim();
+      const tokens = tokenizeQuery(q);
+      const pf = parishFilter.value;
+      const of = document.getElementById('f-occ-filter').value;
+      const payf = document.getElementById('f-pay-filter').value;
+      const prooff = document.getElementById('f-proof-filter').value;
+      const srcf = document.getElementById('f-source-filter').value;
+      const sf = participantQuickFilter;
+      const sortBy = document.getElementById('f-sort').value;
+
+      syncClearButton('f-search', 'f-search-clear');
+      syncScopeVisibility('p', document.activeElement?.id === 'f-search');
+      updateFilterBadge('p', (pf ? 1 : 0) + (of ? 1 : 0) + (payf ? 1 : 0) + (prooff ? 1 : 0) + (srcf ? 1 : 0) + (sortBy !== 'newest' ? 1 : 0));
+
+      const total = all.length;
+      const checked = all.filter(r => r.checkedIn).length;
+      const notChecked = total - checked;
+      const paidCount = all.filter(r => r.paid).length;
+      const pendingFeeCount = all.filter(r => participantAmount(r) > 0 && !r.paid && r.paymentStatus !== 'not-required').length;
+      const studying = all.filter(r => r.occupation === 'Studing' || r.occupation === 'Studying').length;
+      const working = all.filter(r => r.occupation === 'Working').length;
+      const parishesSet = new Set(all.map(r => r.parish).filter(Boolean));
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+
+      document.getElementById('tab-count-participants').textContent = total;
+      document.getElementById('bnav-count-participants').textContent = total;
+      document.getElementById('kpi-checked').textContent = checked;
+      document.getElementById('kpi-checked-sub').textContent = `${pct}% of ${total} arrived`;
+      document.getElementById('kpi-checked-bar').style.width = `${pct}%`;
+      document.getElementById('kpi-awaiting').textContent = notChecked;
+      document.getElementById('kpi-occ-sub').textContent = `${studying} studying \u00B7 ${working} working`;
+      document.getElementById('kpi-pending-fee').textContent = pendingFeeCount;
+      document.getElementById('kpi-paid-sub').textContent = `${paidCount} of ${total} paid`;
+      document.getElementById('kpi-parishes').textContent = parishesSet.size;
+
+      document.getElementById('p-mob-checked').textContent = `${checked}/${total}`;
+      document.getElementById('p-mob-pending').textContent = pendingFeeCount;
+      document.getElementById('p-mob-parishes').textContent = parishesSet.size;
+      document.getElementById('p-mob-bar').style.width = `${pct}%`;
+
+      document.getElementById('p-chip-all').textContent = total;
+      document.getElementById('p-chip-not-checked').textContent = notChecked;
+      document.getElementById('p-chip-pending').textContent = pendingFeeCount;
+      document.getElementById('p-chip-checked').textContent = checked;
+      document.getElementById('p-chip-paid').textContent = paidCount;
+
+      const hasFilters = Boolean(q || participantSearchScope !== 'all' || pf || of || payf || prooff || srcf || sf || sortBy !== 'newest');
+      document.getElementById('p-reset-filters').hidden = !hasFilters;
+
+      const filtered = all.filter(r => {
+        if (!matchesRecord(r, tokens, false, participantSearchScope)) return false;
+        if (pf && r.parish !== pf) return false;
+        if (of) {
+          if (of === 'Other') {
+            if (r.occupation === 'Studing' || r.occupation === 'Studying' || r.occupation === 'Working') return false;
+          } else if (of === 'Studing') {
+            if (r.occupation !== 'Studing' && r.occupation !== 'Studying') return false;
+          } else if (r.occupation !== of) return false;
+        }
+        if (payf) {
+          if (payf === 'none' && r.paymentMethod) return false;
+          if (payf !== 'none' && r.paymentMethod !== payf) return false;
+        }
+        if (prooff === 'has' && !r.paymentScreenshot) return false;
+        if (prooff === 'none' && r.paymentScreenshot) return false;
+        if (srcf && (r.source || 'web') !== srcf) return false;
+        if (sf === 'paid' && !r.paid) return false;
+        if (sf === 'pending' && (r.paid || participantAmount(r) <= 0 || r.paymentStatus === 'not-required')) return false;
+        if (sf === 'checked' && !r.checkedIn) return false;
+        if (sf === 'not-checked' && r.checkedIn) return false;
+        return true;
+      });
+
+      if (sortBy === 'name') {
+        filtered.sort((a, b) => String(a.fullname || '').localeCompare(String(b.fullname || '')));
+      } else if (sortBy === 'parish') {
+        filtered.sort((a, b) => String(a.parish || '').localeCompare(String(b.parish || '')));
+      } else if (sortBy === 'checkin') {
+        filtered.sort((a, b) => Number(Boolean(a.checkedIn)) - Number(Boolean(b.checkedIn)));
+      } else if (tokens.length) {
+        filtered.sort((a, b) => scoreRecord(b, q, tokens) - scoreRecord(a, q, tokens));
+      }
+
+      lastFilteredParticipants = filtered;
+      updateSearchFeedback('f', rawSearch, filtered.length);
+
+      const tbody = document.getElementById('reg-tbody');
+      const empty = document.getElementById('empty-state');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.style.display = 'block';
+        const emptyTitle = document.getElementById('empty-title');
+        const emptyDesc = document.getElementById('empty-desc');
+        const emptyAction = document.getElementById('empty-action');
+        if (total > 0 && hasFilters) {
+          emptyTitle.textContent = 'No matching participants';
+          emptyDesc.textContent = 'Try a different spelling, phone number, or reset active filters.';
+          emptyAction.textContent = 'Reset Filters';
+          emptyAction.onclick = resetParticipantFilters;
+        } else {
+          emptyTitle.textContent = 'No registrations yet';
+          emptyDesc.textContent = 'New web registrations and walk-ins will appear here automatically.';
+          emptyAction.textContent = 'Add Walk-In';
+          emptyAction.onclick = openWalkinModal;
+        }
+      } else {
+        empty.style.display = 'none';
+        filtered.forEach(r => {
+          const tr = document.createElement('tr');
+          if (inspectedRecord && inspectedRecord.source === 'registrations' && inspectedRecord.id === r.id) {
+            tr.classList.add('selected-row');
+          }
+          tr.addEventListener('click', e => {
+            if (e.target.closest('button, a, select, input')) return;
+            openInspector(r.id, 'registrations');
+          });
+
+          const amount = participantAmount(r);
+          const hasFee = amount > 0;
+          const method = r.paymentMethod === 'upi' ? 'UPI' : r.paymentMethod === 'cash' ? 'Cash at venue' : '';
+          const isPendingPayment = hasFee && !r.paid && r.paymentStatus !== 'not-required';
+          const isNoFee = !hasFee || r.paymentStatus === 'not-required';
+          const sourceLabel = r.source === 'walkin' ? 'Walk-in' : '';
+          if (r.checkedIn) tr.classList.add('row-checked');
+          else if (isPendingPayment) tr.classList.add('row-fee-due');
+
+          const ageText = calcAgeBadge(r.dob);
+          const occLabel = r.occupation === 'Studing' ? 'Studying' : (r.occupation || '-');
+          const roleLine = [occLabel, r.detail].filter(Boolean).join(' \u00B7 ');
+          const phoneDisplay = tokens.length ? highlightText(r.phone || '-', tokens) : esc(formatPhoneDisplay(r.phone));
+
+          tr.innerHTML = `
+          <td data-col="primary">
+            <div class="cell-main">${highlightText(r.fullname, tokens)}</div>
+            <div class="cell-sub-inline">
+              <span>${highlightText(r.house || '', tokens)}${ageText ? ' \u00B7 ' + esc(ageText) : ''}</span>
+              ${sourceLabel ? `<span class="source-tag">${sourceLabel}</span>` : ''}
+            </div>
+          </td>
+          <td data-col="parish" data-label="Parish">${highlightText(r.parish || '-', tokens)}</td>
+          <td data-col="contact" data-label="Phone">
+            <div class="mono" style="font-size:13px; color:var(--ink);">${phoneDisplay}</div>
+            <div class="cell-sub">${highlightText(r.email || '', tokens)}</div>
+          </td>
+          <td data-col="meta" data-label="Role">
+            <div>${highlightText(roleLine, tokens)}</div>
+          </td>
+          <td data-col="payment">
+            <div class="payment-cell">
+              ${isNoFee
+              ? `<span class="status-badge status-muted-badge">No fee</span>`
+              : isPendingPayment
+                ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(r.id)}', 'registrations')">
+                      <span class="status-dot" style="background:var(--warning);"></span>
+                      Collect ${formatINR(amount)}
+                    </button>
+                    <div class="cell-sub">${esc(method || 'Cash at venue')}</div>`
+                : `<span class="status-badge status-paid"><span class="status-dot"></span>Paid \u00B7 ${formatINR(amount)}</span>
+                     <div class="cell-sub">${esc(method || 'Recorded')}${r.paymentReference ? ' \u00B7 <span class="mono">' + highlightText(r.paymentReference, tokens) + '</span>' : ''}</div>`}
+              ${r.paymentScreenshot ? `
+              <div class="payment-links">
+                <button type="button" class="text-action-btn" onclick="viewScreenshot('${esc(r.id)}', 'registrations')">Screenshot</button>
+              </div>` : ''}
+            </div>
+          </td>
+          <td data-col="checkin">
+            <button type="button" class="status-btn ${r.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleCheckIn('${esc(r.id)}')">
+              ${r.checkedIn
+              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Checked In'
+              : 'Check In'}
+            </button>
+          </td>
+          <td data-col="actions">
+            <div class="row-actions">
+              <button type="button" class="icon-btn" title="View details" aria-label="View details for ${esc(r.fullname)}" onclick="openInspector('${esc(r.id)}', 'registrations')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </td>
+        `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      const pCountText = `Showing ${filtered.length} of ${total} participant${total === 1 ? '' : 's'}`;
+      document.getElementById('row-count').textContent = pCountText;
+      document.getElementById('p-mobile-count').textContent = `${filtered.length} of ${total}`;
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function formatINR(amount) {
+      return `\u20B9${Number(amount).toLocaleString('en-IN')}`;
+    }
+
+    function participantAmount(item) {
+      return typeof item.paymentAmount === 'number' ? item.paymentAmount : 100;
+    }
+
+    function formatPhoneDisplay(phone) {
+      const raw = String(phone || '').trim();
+      if (!raw) return '-';
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length === 10) return `${digits.slice(0, 5)} ${digits.slice(5)}`;
+      if (digits.length === 12 && digits.startsWith('91')) return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+      return raw;
+    }
+
+    function calcAgeBadge(dobStr) {
+      if (!dobStr) return '';
+      const d = new Date(dobStr);
+      if (Number.isNaN(d.getTime())) return '';
+      const now = new Date();
+      let age = now.getFullYear() - d.getFullYear();
+      const m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age -= 1;
+      return age > 0 && age < 110 ? `${age} yrs` : '';
+    }
+
+    function syncScopeVisibility(prefix, focused = false) {
+      const isVol = prefix === 'v';
+      const input = document.getElementById(isVol ? 'v-search' : 'f-search');
+      const scope = isVol ? volunteerSearchScope : participantSearchScope;
+      const toolbar = input?.closest('.toolbar');
+      if (!toolbar) return;
+      const open = Boolean(focused || input.value.trim().length > 0 || scope !== 'all');
+      toolbar.classList.toggle('scope-open', open);
+    }
+
+    async function updateRegistration(id, changes, toastMsg = '', undoChanges = null) {
+      try {
+        await db.collection('registrations').doc(id).update({
+          ...changes,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        if (toastMsg) {
+          const undoFn = undoChanges ? () => updateRegistration(id, undoChanges, 'Action undone') : null;
+          showToast(toastMsg, 'success', undoFn);
+        }
+      } catch (error) {
+        handleDataError(error);
+      }
+    }
+
+    // ── Record Inspector Drawer ─────────────────────────────
+    function openInspector(id, source) {
+      inspectedRecord = { id, source };
+      renderInspector();
+      document.getElementById('inspector-drawer').classList.add('open');
+      document.getElementById('inspector-drawer').setAttribute('aria-hidden', 'false');
+      if (source === 'registrations') render(); else renderVolunteers();
+    }
+
+    function closeInspector() {
+      if (!inspectedRecord) return;
+      const prevSource = inspectedRecord.source;
+      inspectedRecord = null;
+      document.getElementById('inspector-drawer').classList.remove('open');
+      document.getElementById('inspector-drawer').setAttribute('aria-hidden', 'true');
+      if (prevSource === 'registrations') render(); else renderVolunteers();
+    }
+
+    function refreshInspectorIfOpen(source) {
+      if (!inspectedRecord || inspectedRecord.source !== source) return;
+      const item = paymentRecord(inspectedRecord.id, source);
+      if (!item) {
+        closeInspector();
+        return;
+      }
+      renderInspector();
+    }
+
+    document.getElementById('inspector-drawer').addEventListener('click', e => {
+      if (e.target.id === 'inspector-drawer') closeInspector();
+    });
+
+    function copyFromDataset(btn, label) {
+      copyText(btn.dataset.copy || '', label);
+    }
+
+    function copyText(text, label) {
+      if (!text) return;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copied`, 'success')).catch(() => showToast('Could not copy', 'error'));
+      } else {
+        showToast(`${label}: ${text}`);
+      }
+    }
+
+    function formatTimestamp(val) {
+      if (!val) return '\u2014';
+      const d = val instanceof Date ? val : new Date(val);
+      if (Number.isNaN(d.getTime())) return '\u2014';
+      return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function buildScreenshotBlobUrl(item) {
+      if (!item?.paymentScreenshot) return null;
+      try {
+        const bytes = typeof item.paymentScreenshot.toUint8Array === 'function'
+          ? item.paymentScreenshot.toUint8Array()
+          : item.paymentScreenshot;
+        const type = item.paymentScreenshotType || 'image/jpeg';
+        return URL.createObjectURL(new Blob([bytes], { type }));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function calcAgeLabel(dobStr) {
+      if (!dobStr) return '';
+      const d = new Date(dobStr);
+      if (Number.isNaN(d.getTime())) return '';
+      const now = new Date();
+      let age = now.getFullYear() - d.getFullYear();
+      const m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age -= 1;
+      return age > 0 && age < 110 ? ` \u00B7 ${age} yrs` : '';
+    }
+
+    function whatsappUrl(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      const num = digits.length === 10 ? `91${digits}` : digits;
+      return `https://wa.me/${num}`;
+    }
+
+    function stepInspector(delta) {
+      if (!inspectedRecord) return;
+      const list = inspectedRecord.source === 'volunteers' ? lastFilteredVolunteers : lastFilteredParticipants;
+      const idx = list.findIndex(item => item.id === inspectedRecord.id);
+      if (idx === -1) return;
+      const next = list[idx + delta];
+      if (!next) return;
+      openInspector(next.id, inspectedRecord.source);
+    }
+
+    async function quickPay(id, source, method, checkInToo = false) {
+      const item = paymentRecord(id, source);
+      if (!item) return;
+      const changes = { paid: true, paymentStatus: 'paid', paymentMethod: method };
+      if (checkInToo) changes.checkedIn = true;
+      const methodLabel = method === 'upi' ? 'UPI' : 'Cash';
+      const msg = checkInToo
+        ? `${item.fullname}: ${methodLabel} paid & checked in`
+        : `${item.fullname}: ${methodLabel} payment recorded`;
+      if (source === 'registrations') {
+        await updateRegistration(id, changes, msg);
+      } else {
+        await updateVolunteer(id, changes, msg);
+      }
+    }
+
+    let drawerScreenshotUrl = null;
+
+    function renderInspector() {
+      if (!inspectedRecord) return;
+      const { id, source } = inspectedRecord;
+      const item = paymentRecord(id, source);
+      if (!item) return;
+
+      const isVol = source === 'volunteers';
+      const list = isVol ? lastFilteredVolunteers : lastFilteredParticipants;
+      const idx = list.findIndex(r => r.id === id);
+      const posEl = document.getElementById('drawer-pos');
+      const prevBtn = document.getElementById('drawer-prev-btn');
+      const nextBtn = document.getElementById('drawer-next-btn');
+      if (idx !== -1 && list.length > 0) {
+        posEl.textContent = `${idx + 1}/${list.length}`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === list.length - 1;
+      } else {
+        posEl.textContent = '';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+      }
+
+      const amount = isVol ? Number(item.paymentAmount || 0) : participantAmount(item);
+      const methodLabel = item.paymentMethod === 'upi' ? 'UPI' : item.paymentMethod === 'cash' ? 'Cash at venue' : 'Not specified';
+      const isPaid = item.paymentStatus === 'paid' || item.paid;
+      const isNoFee = amount === 0 || item.paymentStatus === 'not-required';
+      const waLink = whatsappUrl(item.phone);
+
+      document.getElementById('drawer-title').textContent = item.fullname || 'Unnamed';
+      document.getElementById('drawer-sub').innerHTML = `
+      <span class="source-tag">${isVol ? 'Volunteer' : 'Participant'}</span>
+      <span class="drawer-id-wrap">
+        <span class="mono">${esc(item.id)}</span>
+        <button type="button" class="mini-link" data-copy="${esc(item.id)}" onclick="copyFromDataset(this, 'Ticket ID')">Copy</button>
+      </span>
+    `;
+
+      if (drawerScreenshotUrl) {
+        URL.revokeObjectURL(drawerScreenshotUrl);
+        drawerScreenshotUrl = null;
+      }
+      drawerScreenshotUrl = buildScreenshotBlobUrl(item);
+
+      const hasNext = idx !== -1 && idx < list.length - 1;
+      const checkToggleFn = isVol ? `toggleVolunteerCheckIn('${esc(id)}')` : `toggleCheckIn('${esc(id)}')`;
+      let topActionHtml = '';
+      if (item.checkedIn) {
+        const subStatus = isNoFee
+          ? 'Arrived at venue'
+          : (isPaid ? `Paid ${formatINR(amount)} \u00B7 Ready` : `Fee pending ${formatINR(amount)}`);
+        topActionHtml = `
+          <div class="checkin-win-card">
+            <div class="checkin-win-left">
+              <span class="checkin-win-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <div class="checkin-win-title">Checked In</div>
+                <div class="checkin-win-sub">${esc(subStatus)}</div>
+              </div>
+            </div>
+            <div class="checkin-win-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="${checkToggleFn}">Undo</button>
+              ${hasNext ? `<button type="button" class="btn btn-win btn-sm" onclick="stepInspector(1)">Next \u203A</button>` : ''}
+            </div>
+          </div>
+        `;
+      } else if (!isNoFee && !isPaid) {
+        topActionHtml = `
+          <div class="drawer-action-stack">
+            <div class="drawer-quick-grid">
+              <button type="button" class="btn btn-win drawer-cta-btn" onclick="quickPay('${esc(id)}', '${source}', 'cash', true)">
+                Cash ${formatINR(amount)} + Check In
+              </button>
+              <button type="button" class="btn btn-primary drawer-cta-btn" onclick="quickPay('${esc(id)}', '${source}', 'upi', true)">
+                UPI ${formatINR(amount)} + Check In
+              </button>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%; min-height:42px;" onclick="${checkToggleFn}">
+              Check In Only (Keep Pending)
+            </button>
+          </div>
+        `;
+      } else {
+        topActionHtml = `
+          <div class="drawer-action-stack">
+            <button type="button" class="btn btn-win drawer-cta-btn" onclick="${checkToggleFn}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              ${isVol ? 'Check In Volunteer' : 'Check In Participant'}
+            </button>
+          </div>
+        `;
+      }
+
+      const body = document.getElementById('drawer-body');
+      body.innerHTML = `
+      ${topActionHtml}
+
+      <div class="drawer-section">
+        <div class="drawer-section-head"><span>Profile &amp; Contact</span></div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-key">House Name</span>
+            <span class="kv-val">${esc(item.house || '\u2014')}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Parish</span>
+            <span class="kv-val">${esc(item.parish || '\u2014')}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Date of Birth</span>
+            <span class="kv-val mono">${esc(item.dob || '\u2014')}${esc(calcAgeLabel(item.dob))}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Phone</span>
+            <span class="kv-val mono">${esc(item.phone || '\u2014')}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Email</span>
+            <span class="kv-val">
+              ${item.email ? `<a href="mailto:${esc(item.email)}" style="color:var(--accent); text-decoration:none;">${esc(item.email)}</a>` : '\u2014'}
+            </span>
+          </div>
+          ${isVol ? `
+          <div class="kv-row">
+            <span class="kv-key">Availability</span>
+            <span class="kv-val">${esc(item.availability || '\u2014')}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Experience</span>
+            <span class="kv-val">${esc(item.experience || '\u2014')}</span>
+          </div>` : `
+          <div class="kv-row">
+            <span class="kv-key">Occupation</span>
+            <span class="kv-val">${esc(item.occupation === 'Studing' ? 'Studying' : (item.occupation || '\u2014'))}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Course / Job</span>
+            <span class="kv-val">${esc(item.detail || '\u2014')}</span>
+          </div>`}
+          <div class="kv-row">
+            <span class="kv-key">Registered</span>
+            <span class="kv-val">${esc(formatTimestamp(item.createdAt))}${item.source ? ' \u00B7 ' + esc(item.source) : ''}</span>
+          </div>
+        </div>
+        ${item.phone ? `
+        <div class="drawer-contact-bar">
+          <a class="btn btn-outline" href="tel:${esc(item.phone)}">Call</a>
+          ${waLink ? `<a class="btn btn-outline" href="${esc(waLink)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+          <button type="button" class="btn btn-outline" data-copy="${esc(item.phone)}" onclick="copyFromDataset(this, 'Phone')">Copy</button>
+        </div>` : ''}
+      </div>
+
+      ${isVol ? `
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <span>Ministry &amp; Status</span>
+          <span class="status-badge ${item.status === 'approved' ? 'status-paid' : 'status-pending-badge'}">
+            <span class="status-dot"></span>${item.status === 'approved' ? 'Approved' : 'Pending'}
+          </span>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-key">Allotted Ministry</span>
+            <span class="kv-val">${esc(item.team || '\u2014')}</span>
+          </div>
+        </div>
+      </div>` : ''}
+
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <span>Payment Details</span>
+          ${isNoFee
+          ? '<span class="status-badge status-muted-badge">No fee</span>'
+          : isPaid
+            ? `<span class="status-badge status-paid"><span class="status-dot"></span>Paid</span>`
+            : `<span class="status-badge status-pending-badge"><span class="status-dot"></span>Pending</span>`}
+        </div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-key">Amount</span>
+            <span class="kv-val mono">${formatINR(amount)}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Method</span>
+            <span class="kv-val">${esc(methodLabel)}</span>
+          </div>
+          ${item.paymentReference ? `
+          <div class="kv-row">
+            <span class="kv-key">UTR / Reference</span>
+            <span class="kv-val kv-actions">
+              <span class="mono">${esc(item.paymentReference)}</span>
+              <button type="button" class="mini-link" data-copy="${esc(item.paymentReference)}" onclick="copyFromDataset(this, 'UTR')">Copy</button>
+            </span>
+          </div>` : ''}
+        </div>
+
+        ${drawerScreenshotUrl ? `
+        <div class="drawer-screenshot">
+          <img src="${drawerScreenshotUrl}" alt="Payment screenshot" onclick="viewScreenshot('${esc(id)}', '${source}')" />
+        </div>` : ''}
+
+        <div class="drawer-btn-row">
+          ${!isNoFee && !isPaid ? `
+            <button type="button" class="btn btn-primary btn-sm" onclick="quickPay('${esc(id)}', '${source}', 'cash', false)">Mark Cash Paid</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickPay('${esc(id)}', '${source}', 'upi', false)">Mark UPI Paid</button>
+          ` : ''}
+          ${!isNoFee && isPaid ? `<button type="button" class="btn btn-outline btn-sm" onclick="markPaymentPending('${esc(id)}', '${source}')">Mark Pending</button>` : ''}
+          ${drawerScreenshotUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="viewScreenshot('${esc(id)}', '${source}')">Full Screenshot</button>` : ''}
+        </div>
+      </div>
+    `;
+    }
+
+    async function markPaymentPending(id, source) {
+      const item = paymentRecord(id, source);
+      if (!item) return;
+      const status = item.paymentMethod === 'cash' ? 'cash-pending' : 'pending';
+      const changes = { paid: false, paymentStatus: status };
+      if (source === 'registrations') {
+        await updateRegistration(id, changes, 'Payment marked pending');
+      } else {
+        await updateVolunteer(id, changes, 'Payment marked pending');
+      }
+    }
+
+    // ── Screenshot Lightbox ─────────────────────────────────
+    let screenshotPreviewUrl = null;
+
+    function viewScreenshot(id, source = 'registrations') {
+      const item = paymentRecord(id, source);
+      if (!item || !item.paymentScreenshot) return;
+
+      const url = buildScreenshotBlobUrl(item);
+      if (!url) {
+        showToast('Could not open this payment screenshot.', 'error');
+        return;
+      }
+      if (screenshotPreviewUrl) URL.revokeObjectURL(screenshotPreviewUrl);
+      screenshotPreviewUrl = url;
+
+      const meta = [item.fullname];
+      if (item.paymentMethod) meta.push(item.paymentMethod === 'upi' ? 'UPI' : 'Cash at venue');
+      if (typeof item.paymentAmount === 'number') meta.push(`Amount: ${formatINR(item.paymentAmount)}`);
+      if (item.paymentReference) meta.push(`UTR: ${item.paymentReference}`);
+      if (item.paymentScreenshotTakenAt) meta.push(`Captured: ${new Date(item.paymentScreenshotTakenAt).toLocaleString('en-IN')}`);
+      if (item.paymentScreenshotSize) meta.push(`${Math.round(item.paymentScreenshotSize / 1024)} KB`);
+
+      document.getElementById('screenshot-img').src = screenshotPreviewUrl;
+      document.getElementById('screenshot-meta').textContent = meta.join(' \u00B7 ');
+      document.getElementById('screenshot-modal').classList.add('open');
+    }
+
+    function closeScreenshotModal() {
+      document.getElementById('screenshot-modal').classList.remove('open');
+      document.getElementById('screenshot-img').removeAttribute('src');
+      if (screenshotPreviewUrl) {
+        URL.revokeObjectURL(screenshotPreviewUrl);
+        screenshotPreviewUrl = null;
+      }
+    }
+
+    document.getElementById('screenshot-modal').addEventListener('click', event => {
+      if (event.target.id === 'screenshot-modal') closeScreenshotModal();
+    });
+
+    // ── Record Payment Modal ────────────────────────────────
+    let pendingPayment = null;
+
+    function paymentRecord(id, source) {
+      return source === 'registrations'
+        ? registrations.find(r => r.id === id)
+        : volunteers.find(v => v.id === id);
+    }
+
+    function openPaymentModal(id, source = 'registrations') {
+      const item = paymentRecord(id, source);
+      if (!item) return;
+      pendingPayment = { id, source };
+      const fallback = source === 'registrations' ? 100 : 0;
+      const amount = typeof item.paymentAmount === 'number' ? item.paymentAmount : fallback;
+      document.getElementById('desk-payment-summary').textContent =
+        `${item.fullname} \u00B7 ${source === 'registrations' ? 'Participant' : 'Volunteer'}${amount > 0 ? ' \u00B7 ' + formatINR(amount) : ''}`;
+      document.getElementById('desk-payment-modal').classList.add('open');
+    }
+
+    function closePaymentModal() {
+      pendingPayment = null;
+      document.getElementById('desk-payment-modal').classList.remove('open');
+    }
+
+    async function confirmPayment(method, checkInToo = false) {
+      const state = pendingPayment;
+      if (!state) return;
+      closePaymentModal();
+      const item = paymentRecord(state.id, state.source);
+      const changes = { paid: true, paymentStatus: 'paid', paymentMethod: method };
+      if (checkInToo) changes.checkedIn = true;
+      const label = method === 'upi' ? 'UPI' : 'Cash';
+      const msg = checkInToo
+        ? `${item?.fullname ? item.fullname + ': ' : ''}${label} paid & checked in`
+        : `Payment recorded (${label})`;
+      if (state.source === 'registrations') {
+        await updateRegistration(state.id, changes, msg);
+      } else {
+        await updateVolunteer(state.id, changes, msg);
+      }
+    }
+
+    document.getElementById('desk-payment-modal').addEventListener('click', event => {
+      if (event.target.id === 'desk-payment-modal') closePaymentModal();
+    });
+
+    // ── Parish Breakdown Modal ──────────────────────────────
+    function openParishBreakdown(source) {
+      const list = source === 'volunteers' ? volunteers : registrations;
+      const title = source === 'volunteers' ? 'Volunteer Parish Breakdown' : 'Participant Parish Breakdown';
+      document.getElementById('parish-modal-title').textContent = title;
+
+      const map = new Map();
+      list.forEach(item => {
+        const parish = item.parish || 'Unspecified';
+        if (!map.has(parish)) {
+          map.set(parish, { parish, total: 0, checked: 0, pendingFee: 0 });
+        }
+        const entry = map.get(parish);
+        entry.total += 1;
+        if (item.checkedIn) entry.checked += 1;
+        const amt = source === 'volunteers' ? Number(item.paymentAmount || 0) : participantAmount(item);
+        if (amt > 0 && !item.paid && item.paymentStatus !== 'not-required') {
+          entry.pendingFee += 1;
+        }
+      });
+
+      const rows = Array.from(map.values()).sort((a, b) => b.total - a.total || a.parish.localeCompare(b.parish));
+      const tbody = document.getElementById('parish-breakdown-body');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:24px;">No data available yet.</td></tr>';
+      } else {
+        tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${esc(r.parish)}</td>
+          <td class="num-col">${r.total}</td>
+          <td class="num-col">${r.checked}</td>
+          <td class="num-col">${r.pendingFee}</td>
+        </tr>
+      `).join('');
+      }
+      document.getElementById('parish-modal').classList.add('open');
+    }
+
+    function closeParishModal() {
+      document.getElementById('parish-modal').classList.remove('open');
+    }
+
+    document.getElementById('parish-modal').addEventListener('click', e => {
+      if (e.target.id === 'parish-modal') closeParishModal();
+    });
+
+    // ── Check-In Toggle ─────────────────────────────────────
+    function toggleCheckIn(id) {
+      const item = registrations.find(r => r.id === id);
+      if (!item) return;
+      const prev = Boolean(item.checkedIn);
+      const next = !prev;
+      updateRegistration(
+        id,
+        { checkedIn: next },
+        next ? `${item.fullname} checked in` : `${item.fullname} check-in undone`,
+        { checkedIn: prev }
+      );
+    }
+
+    // Filters
+    ['f-search', 'f-parish-filter', 'f-occ-filter', 'f-pay-filter', 'f-proof-filter', 'f-source-filter', 'f-sort'].forEach(id => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+    document.getElementById('f-search').addEventListener('focus', () => {
+      syncScopeVisibility('p', true);
+      renderRecentSearches('p', true);
+    });
+    document.getElementById('f-search').addEventListener('input', () => {
+      syncScopeVisibility('p', true);
+      renderRecentSearches('p', true);
+    });
+    document.getElementById('f-search').addEventListener('blur', () => {
+      saveRecentSearch(document.getElementById('f-search').value);
+      setTimeout(() => {
+        syncScopeVisibility('p', false);
+        renderRecentSearches('p', false);
+      }, 150);
+    });
+
+    // ── Render Volunteers ───────────────────────────────────
+    let lastFilteredVolunteers = [];
+
+    function renderVolunteers() {
+      const all = volunteers;
+      const rawSearch = document.getElementById('v-search').value;
+      const q = rawSearch.trim();
+      const tokens = tokenizeQuery(q);
+      const pf = volParishFilter.value;
+      const tf = document.getElementById('v-team-filter').value;
+      const payf = document.getElementById('v-pay-filter').value;
+      const prooff = document.getElementById('v-proof-filter').value;
+      const appf = document.getElementById('v-approval-filter').value;
+      const sf = volunteerQuickFilter;
+      const sortBy = document.getElementById('v-sort').value;
+
+      syncClearButton('v-search', 'v-search-clear');
+      syncScopeVisibility('v', document.activeElement?.id === 'v-search');
+      updateFilterBadge('v', (pf ? 1 : 0) + (tf ? 1 : 0) + (payf ? 1 : 0) + (prooff ? 1 : 0) + (appf ? 1 : 0) + (sortBy !== 'newest' ? 1 : 0));
+
+      const total = all.length;
+      const checked = all.filter(v => v.checkedIn).length;
+      const notChecked = total - checked;
+      const paidCount = all.filter(v => v.paymentStatus === 'paid').length;
+      const cashPending = all.filter(v => Number(v.paymentAmount || 0) > 0 && v.paymentStatus !== 'paid' && v.paymentStatus !== 'not-required').length;
+      const parishesSet = new Set(all.map(v => v.parish).filter(Boolean));
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+
+      document.getElementById('tab-count-volunteers').textContent = total;
+      document.getElementById('bnav-count-volunteers').textContent = total;
+      document.getElementById('v-kpi-checked').textContent = checked;
+      document.getElementById('v-kpi-checked-sub').textContent = `${pct}% of ${total} arrived`;
+      document.getElementById('v-kpi-checked-bar').style.width = `${pct}%`;
+      document.getElementById('v-kpi-awaiting').textContent = notChecked;
+      document.getElementById('v-kpi-total-sub').textContent = `${total} total volunteer${total === 1 ? '' : 's'}`;
+      document.getElementById('v-kpi-pending').textContent = cashPending;
+      document.getElementById('v-kpi-paid-sub').textContent = `${paidCount} paid`;
+      document.getElementById('v-kpi-parishes').textContent = parishesSet.size;
+
+      document.getElementById('v-mob-checked').textContent = `${checked}/${total}`;
+      document.getElementById('v-mob-pending').textContent = cashPending;
+      document.getElementById('v-mob-parishes').textContent = parishesSet.size;
+      document.getElementById('v-mob-bar').style.width = `${pct}%`;
+
+      document.getElementById('v-chip-all').textContent = total;
+      document.getElementById('v-chip-not-checked').textContent = notChecked;
+      document.getElementById('v-chip-pending').textContent = cashPending;
+      document.getElementById('v-chip-checked').textContent = checked;
+
+      const hasFilters = Boolean(q || volunteerSearchScope !== 'all' || pf || tf || payf || prooff || appf || sf || sortBy !== 'newest');
+      document.getElementById('v-reset-filters').hidden = !hasFilters;
+
+      const filtered = all.filter(v => {
+        if (!matchesRecord(v, tokens, true, volunteerSearchScope)) return false;
+        if (pf && v.parish !== pf) return false;
+        if (tf && v.team !== tf) return false;
+        if (payf) {
+          if (payf === 'none' && v.paymentMethod) return false;
+          if (payf !== 'none' && v.paymentMethod !== payf) return false;
+        }
+        if (prooff === 'has' && !v.paymentScreenshot) return false;
+        if (prooff === 'none' && v.paymentScreenshot) return false;
+        if (appf) {
+          const st = v.status === 'approved' ? 'approved' : 'pending';
+          if (st !== appf) return false;
+        }
+        if (sf === 'checked' && !v.checkedIn) return false;
+        if (sf === 'not-checked' && v.checkedIn) return false;
+        if (sf === 'pending') {
+          const amt = Number(v.paymentAmount || 0);
+          if (!(amt > 0 && v.paymentStatus !== 'paid' && v.paymentStatus !== 'not-required')) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'name') {
+        filtered.sort((a, b) => String(a.fullname || '').localeCompare(String(b.fullname || '')));
+      } else if (sortBy === 'team') {
+        filtered.sort((a, b) => String(a.team || '').localeCompare(String(b.team || '')));
+      } else if (sortBy === 'checkin') {
+        filtered.sort((a, b) => Number(Boolean(a.checkedIn)) - Number(Boolean(b.checkedIn)));
+      } else if (tokens.length) {
+        filtered.sort((a, b) => scoreRecord(b, q, tokens) - scoreRecord(a, q, tokens));
+      }
+
+      lastFilteredVolunteers = filtered;
+      updateSearchFeedback('v', rawSearch, filtered.length);
+
+      const tbody = document.getElementById('vol-tbody');
+      const empty = document.getElementById('vol-empty-state');
+      document.getElementById('v-row-count').textContent = `Showing ${filtered.length} of ${total} volunteer${total === 1 ? '' : 's'}`;
+      document.getElementById('v-mobile-count').textContent = `${filtered.length} of ${total}`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        const emptyTitle = document.getElementById('vol-empty-title');
+        const emptyDesc = document.getElementById('vol-empty-desc');
+        const emptyLink = document.getElementById('vol-empty-link');
+        const emptyReset = document.getElementById('vol-empty-reset');
+        if (total > 0 && hasFilters) {
+          emptyTitle.textContent = 'No matching volunteers';
+          emptyDesc.textContent = 'Try a different spelling, phone number, or reset active filters.';
+          emptyLink.hidden = true;
+          emptyReset.hidden = false;
+        } else {
+          emptyTitle.textContent = 'No volunteers yet';
+          emptyDesc.textContent = 'Volunteer sign-ups from the Volunteer Form will appear here automatically.';
+          emptyLink.hidden = false;
+          emptyReset.hidden = true;
+        }
+        return;
+      }
+      empty.style.display = 'none';
+
+      tbody.innerHTML = '';
+      filtered.forEach(v => {
+        const tr = document.createElement('tr');
+        if (inspectedRecord && inspectedRecord.source === 'volunteers' && inspectedRecord.id === v.id) {
+          tr.classList.add('selected-row');
+        }
+        tr.addEventListener('click', e => {
+          if (e.target.closest('button, a, select, input')) return;
+          openInspector(v.id, 'volunteers');
+        });
+
+        const amount = Number(v.paymentAmount || 0);
+        const hasAmount = amount > 0;
+        const method = v.paymentMethod === 'upi' ? 'UPI' : v.paymentMethod === 'cash' ? 'Cash at venue' : '';
+        const isPendingPayment = hasAmount && v.paymentStatus !== 'paid' && v.paymentStatus !== 'not-required';
+        const isPaid = v.paymentStatus === 'paid';
+        const isNoContribution = v.paymentStatus === 'not-required' || amount === 0;
+        if (v.checkedIn) tr.classList.add('row-checked');
+        else if (isPendingPayment) tr.classList.add('row-fee-due');
+
+        const ageText = calcAgeBadge(v.dob);
+        const volPhoneDisplay = tokens.length ? highlightText(v.phone || '-', tokens) : esc(formatPhoneDisplay(v.phone));
+
+        tr.innerHTML = `
+        <td data-col="primary">
+          <div class="cell-main">${highlightText(v.fullname, tokens)}</div>
+          <div class="cell-sub">${highlightText(v.house || '', tokens)}${ageText ? ' \u00B7 ' + esc(ageText) : ''}</div>
+        </td>
+        <td data-col="parish" data-label="Parish">${highlightText(v.parish || '-', tokens)}</td>
+        <td data-col="contact" data-label="Phone">
+          <div class="mono" style="font-size:13px; color:var(--ink);">${volPhoneDisplay}</div>
+          <div class="cell-sub">${highlightText(v.email || '', tokens)}</div>
+        </td>
+        <td data-col="meta" data-label="Ministry">
+          <div class="cell-main">${highlightText(v.team || '\u2014', tokens)}</div>
+          <div class="cell-sub">${[v.availability && v.availability !== 'Confirmed' ? esc(v.availability) : '', v.experience ? highlightText(v.experience, tokens) : ''].filter(Boolean).join(' \u00B7 ')}</div>
+        </td>
+        <td data-col="payment">
+          <div class="payment-cell">
+            ${isNoContribution
+            ? `<span class="status-badge status-muted-badge">No fee</span>`
+            : isPendingPayment
+              ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(v.id)}', 'volunteers')">
+                    <span class="status-dot" style="background:var(--warning);"></span>
+                    Collect ${formatINR(amount)}
+                   </button>
+                   <div class="cell-sub">${esc(method || 'Cash at venue')}</div>`
+              : isPaid
+                ? `<span class="status-badge status-paid"><span class="status-dot"></span>Paid${hasAmount ? ' \u00B7 ' + formatINR(amount) : ''}</span>
+                     <div class="cell-sub">${esc(method || 'Recorded')}</div>`
+                : `<span class="status-badge status-muted-badge">${esc(method || '\u2014')}</span>`}
+            ${v.paymentScreenshot ? `
+            <div class="payment-links">
+              <button type="button" class="text-action-btn" onclick="viewScreenshot('${esc(v.id)}', 'volunteers')">Screenshot</button>
+            </div>` : ''}
+          </div>
+        </td>
+        <td data-col="checkin">
+          <button type="button" class="status-btn ${v.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleVolunteerCheckIn('${esc(v.id)}')">
+            ${v.checkedIn
+            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Checked In'
+            : 'Check In'}
+          </button>
+        </td>
+        <td data-col="actions">
+          <div class="row-actions">
+            <button type="button" class="icon-btn" title="View details" aria-label="View details for ${esc(v.fullname)}" onclick="openInspector('${esc(v.id)}', 'volunteers')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </td>
+      `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function updateVolunteer(id, changes, toastMsg = '', undoChanges = null) {
+      try {
+        await db.collection('volunteers').doc(id).update({
+          ...changes,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        if (toastMsg) {
+          const undoFn = undoChanges ? () => updateVolunteer(id, undoChanges, 'Action undone') : null;
+          showToast(toastMsg, 'success', undoFn);
+        }
+      } catch (error) {
+        handleDataError(error);
+      }
+    }
+
+    function toggleVolunteerCheckIn(id) {
+      const item = volunteers.find(v => v.id === id);
+      if (!item) return;
+      const prev = Boolean(item.checkedIn);
+      const next = !prev;
+      updateVolunteer(
+        id,
+        { checkedIn: next },
+        next ? `${item.fullname} checked in` : `${item.fullname} check-in undone`,
+        { checkedIn: prev }
+      );
+    }
+
+    ['v-search', 'v-parish-filter', 'v-team-filter', 'v-pay-filter', 'v-proof-filter', 'v-approval-filter', 'v-sort'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderVolunteers);
+      document.getElementById(id).addEventListener('change', renderVolunteers);
+    });
+    document.getElementById('v-search').addEventListener('focus', () => {
+      syncScopeVisibility('v', true);
+      renderRecentSearches('v', true);
+    });
+    document.getElementById('v-search').addEventListener('input', () => {
+      syncScopeVisibility('v', true);
+      renderRecentSearches('v', true);
+    });
+    document.getElementById('v-search').addEventListener('blur', () => {
+      saveRecentSearch(document.getElementById('v-search').value);
+      setTimeout(() => {
+        syncScopeVisibility('v', false);
+        renderRecentSearches('v', false);
+      }, 150);
+    });
+
+    // ── Walk-In Modal ───────────────────────────────────────
+    const modal = document.getElementById('walkin-modal');
+    function openWalkinModal() {
+      modal.classList.add('open');
+      setTimeout(() => document.getElementById('w-name').focus(), 40);
+    }
+    function closeWalkinModal() { modal.classList.remove('open'); }
+    modal.addEventListener('click', e => {
+      if (e.target.id === 'walkin-modal') closeWalkinModal();
+    });
+
+    document.getElementById('walkin-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+
+      try {
+        const registrationRef = db.collection('registrations').doc();
+        const paymentMethod = document.getElementById('w-pay-method').value || 'cash';
+        const paymentReference = document.getElementById('w-pay-ref').value.trim().toUpperCase();
+        const rawAmount = parseInt(document.getElementById('w-pay-amount').value, 10);
+        const paymentAmount = Number.isInteger(rawAmount) && rawAmount >= 0 && rawAmount <= 100000 ? rawAmount : 100;
+        const isPaid = document.getElementById('w-paid').checked;
+        const fullname = document.getElementById('w-name').value.trim();
+
+        const payload = {
+          id: registrationRef.id,
+          fullname,
+          house: document.getElementById('w-house').value.trim(),
+          dob: document.getElementById('w-dob').value,
+          parish: document.getElementById('w-parish').value,
+          phone: document.getElementById('w-phone').value.trim(),
+          email: document.getElementById('w-email').value.trim().toLowerCase(),
+          occupation: document.getElementById('w-occ').value,
+          detail: document.getElementById('w-detail').value.trim(),
+          paymentMethod,
+          paymentStatus: isPaid ? 'paid' : (paymentMethod === 'cash' ? 'cash-pending' : 'pending'),
+          paymentReference,
+          paymentAmount,
+          paid: isPaid,
+          checkedIn: document.getElementById('w-checked').checked,
+          source: 'walkin',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        await registrationRef.set(payload);
+        e.target.reset();
+        document.getElementById('w-pay-amount').value = '100';
+        closeWalkinModal();
+        showToast(`Added walk-in: ${fullname}`, 'success');
+      } catch (error) {
+        handleDataError(error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Save Walk-In';
+      }
+    });
+
+    // ── Global & Search keyboard shortcuts ──────────────────
+    document.getElementById('f-search').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveRecentSearch(document.getElementById('f-search').value);
+        document.getElementById('f-search').blur();
+        if (lastFilteredParticipants.length === 1) {
+          openInspector(lastFilteredParticipants[0].id, 'registrations');
+        }
+      }
+    });
+
+    document.getElementById('v-search').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveRecentSearch(document.getElementById('v-search').value);
+        document.getElementById('v-search').blur();
+        if (lastFilteredVolunteers.length === 1) {
+          openInspector(lastFilteredVolunteers[0].id, 'volunteers');
+        }
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeAllMenus();
+        if (document.getElementById('screenshot-modal').classList.contains('open')) { closeScreenshotModal(); return; }
+        if (document.getElementById('desk-payment-modal').classList.contains('open')) { closePaymentModal(); return; }
+        if (document.getElementById('parish-modal').classList.contains('open')) { closeParishModal(); return; }
+        if (document.getElementById('walkin-modal').classList.contains('open')) { closeWalkinModal(); return; }
+        if (document.getElementById('inspector-drawer').classList.contains('open')) { closeInspector(); return; }
+      }
+
+      if (document.getElementById('inspector-drawer').classList.contains('open')) {
+        const tag = document.activeElement?.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); stepInspector(-1); return; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); stepInspector(1); return; }
+        }
+      }
+
+      if (e.key === '/' && app.style.display === 'block') {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        const target = document.getElementById(activeTab === 'volunteers' ? 'v-search' : 'f-search');
+        target.focus();
+        target.select();
+      }
+    });
+  </script>
+</body>
+
+</html>
