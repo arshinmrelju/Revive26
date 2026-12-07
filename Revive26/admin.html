@@ -6453,13 +6453,193 @@
       return `${day} ${months[date.getMonth()]} ${date.getFullYear()}, ${time}`;
     }
 
-    function buildPDFReport(source) {
+    // ── Brand assets (site background + logos) for PDF reports ──
+    let pdfBrandAssetsPromise = null;
+
+    function pdfAssetToDataURL(url) {
+      return fetch(url, { cache: 'force-cache' })
+        .then(response => {
+          if (!response.ok) throw new Error(`Could not load ${url}`);
+          return response.blob();
+        })
+        .then(blob => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error || new Error(`Could not read ${url}`));
+          reader.readAsDataURL(blob);
+        }));
+    }
+
+    function pdfCoverCrop(dataURL, width, height, overlayAlpha = 0) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+            const drawW = img.naturalWidth * scale;
+            const drawH = img.naturalHeight * scale;
+            ctx.drawImage(img, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
+            if (overlayAlpha > 0) {
+              ctx.fillStyle = `rgba(9, 38, 43, ${overlayAlpha})`;
+              ctx.fillRect(0, 0, width, height);
+            }
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
+          } catch (error) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataURL;
+      });
+    }
+
+    function pdfBuildPageBackdrop(dataURL, width = 1684, height = 1190) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+            const drawW = img.naturalWidth * scale;
+            const drawH = img.naturalHeight * scale;
+            const drawX = (width - drawW) / 2;
+            const drawY = (height - drawH) / 2;
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+            // Blurred copy for the frosted-glass panel
+            const blurred = document.createElement('canvas');
+            blurred.width = width;
+            blurred.height = height;
+            const blurCtx = blurred.getContext('2d');
+            if ('filter' in blurCtx) blurCtx.filter = 'blur(18px)';
+            blurCtx.drawImage(img, drawX, drawY, drawW, drawH);
+
+            // Dark wash so white text stays readable
+            ctx.fillStyle = 'rgba(7, 30, 34, 0.28)';
+            ctx.fillRect(0, 0, width, height);
+
+            // Header scrim: darker at the top, letting the photo show near the divider
+            const headerScrim = ctx.createLinearGradient(0, 0, 0, 216);
+            headerScrim.addColorStop(0, 'rgba(7, 26, 30, 0.55)');
+            headerScrim.addColorStop(0.6, 'rgba(7, 26, 30, 0.30)');
+            headerScrim.addColorStop(1, 'rgba(7, 26, 30, 0.12)');
+            ctx.fillStyle = headerScrim;
+            ctx.fillRect(0, 0, width, 216);
+
+            // Gold divider
+            ctx.fillStyle = '#f5a623';
+            ctx.fillRect(0, 216, width, 6);
+
+            // Frosted glass panel: blurred backdrop + translucent tint
+            const panelX = 40;
+            const panelY = 236;
+            const panelW = width - 80;
+            const panelH = 902;
+            const radius = 30;
+
+            const panelPath = () => {
+              ctx.beginPath();
+              if (typeof ctx.roundRect === 'function') {
+                ctx.roundRect(panelX, panelY, panelW, panelH, radius);
+              } else {
+                const x = panelX, y = panelY, w = panelW, h = panelH, r = radius;
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+              }
+            };
+
+            ctx.save();
+            panelPath();
+            ctx.clip();
+            ctx.drawImage(blurred, 0, 0);
+            const glass = ctx.createLinearGradient(0, panelY, 0, panelY + panelH);
+            glass.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+            glass.addColorStop(0.55, 'rgba(251, 254, 252, 0.66)');
+            glass.addColorStop(1, 'rgba(240, 247, 244, 0.60)');
+            ctx.fillStyle = glass;
+            ctx.fillRect(panelX, panelY, panelW, panelH);
+            ctx.restore();
+
+            // Glass edge highlight
+            panelPath();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            resolve(canvas.toDataURL('image/jpeg', 0.88));
+          } catch (error) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataURL;
+      });
+    }
+
+    function pdfScaleLogo(dataURL, maxW, maxH) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight, 1);
+            const width = Math.max(1, Math.round(img.naturalWidth * scale));
+            const height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (error) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataURL;
+      });
+    }
+
+    function loadPDFBrandAssets() {
+      if (!pdfBrandAssetsPromise) {
+        pdfBrandAssetsPromise = Promise.allSettled([
+          pdfAssetToDataURL('Assets/background.png'),
+          pdfAssetToDataURL('Assets/revive logo.png'),
+          pdfAssetToDataURL('Assets/Jesus Youth Logo.png'),
+          pdfAssetToDataURL('Assets/Kcym Logo.png')
+        ]).then(async results => {
+          const [background, revive, jesusYouth, kcym] = results.map(result =>
+            result.status === 'fulfilled' ? result.value : null
+          );
+          return {
+            pageBackground: background ? await pdfBuildPageBackdrop(background) : null,
+            revive: revive ? await pdfScaleLogo(revive, 280, 100) : null,
+            jesusYouth: jesusYouth ? await pdfScaleLogo(jesusYouth, 96, 96) : null,
+            kcym: kcym ? await pdfScaleLogo(kcym, 96, 96) : null
+          };
+        });
+      }
+      return pdfBrandAssetsPromise;
+    }
+
+    async function buildPDFReport(source) {
       const JsPDF = window.jspdf?.jsPDF;
       if (!JsPDF) throw new Error('PDF library unavailable');
 
       const isVol = source === 'volunteers';
       const list = isVol ? lastFilteredVolunteers : lastFilteredParticipants;
       const reportTitle = isVol ? 'Volunteer Data Report' : 'Participant Data Report';
+      const brand = await loadPDFBrandAssets();
 
       const doc = new JsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
       const pageW = doc.internal.pageSize.getWidth();
@@ -6467,40 +6647,58 @@
       const margin = 40;
       const contentW = pageW - margin * 2;
 
-      // ── Branded cover band ──
-      doc.setFillColor(13, 47, 53);
-      doc.rect(0, 0, pageW, 94, 'F');
-      doc.setFillColor(245, 166, 35);
-      doc.rect(0, 94, pageW, 3, 'F');
+      // ── Full-page photo backdrop with frosted glass panel ──
+      const paintBackdrop = () => {
+        if (brand.pageBackground) {
+          doc.addImage(brand.pageBackground, 'JPEG', 0, 0, pageW, pageH);
+        } else {
+          doc.setFillColor(13, 47, 53);
+          doc.rect(0, 0, pageW, pageH, 'F');
+        }
+      };
+
+      paintBackdrop();
+
+      let logoX = margin;
+      const logoY = 14;
+      const logoSize = 24;
+      if (brand.jesusYouth) {
+        doc.addImage(brand.jesusYouth, 'PNG', logoX, logoY, logoSize, logoSize);
+      }
+      logoX += logoSize + 8;
+      if (brand.kcym) {
+        doc.addImage(brand.kcym, 'PNG', logoX, logoY, logoSize, logoSize);
+      }
+      logoX += logoSize + 12;
 
       doc.setTextColor(255, 210, 127);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
-      doc.text('JESUS YOUTH PULPALLY  \u00B7  KCYM MULLANKOLLY MEKHALA', margin, 27);
+      doc.setFontSize(7);
+      doc.text('JESUS YOUTH PULPALLY  \u00B7  KCYM MULLANKOLLY MEKHALA', logoX, logoY + 10);
+
+      if (brand.revive) {
+        const logoProps = doc.getImageProperties(brand.revive);
+        const reviveH = 30;
+        const reviveW = reviveH * (logoProps.width / logoProps.height);
+        doc.addImage(brand.revive, 'PNG', pageW - margin - reviveW, 12, reviveW, reviveH);
+      }
 
       doc.setTextColor(255, 255, 255);
-      doc.setFontSize(23);
-      doc.text('REVIVE 26', margin, 55);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(21);
+      doc.text(reportTitle, margin, 65);
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(186, 208, 211);
-      doc.text(reportTitle, margin, 73);
-
       doc.setFontSize(8.5);
-      doc.setTextColor(255, 255, 255);
-      doc.text('12 DEC 2026', pageW - margin, 35, { align: 'right' });
-      doc.setTextColor(186, 208, 211);
-      doc.text('9:00 AM - 3:00 PM', pageW - margin, 50, { align: 'right' });
-      doc.text('Sacred Heart Church, Pulpally', pageW - margin, 65, { align: 'right' });
-      doc.text('Kerala, India', pageW - margin, 80, { align: 'right' });
+      doc.setTextColor(214, 232, 231);
+      doc.text('12 Dec 2026  \u00B7  9:00 AM - 3:00 PM  \u00B7  Sacred Heart Church, Pulpally, Kerala', margin, 84);
 
-      // ── Meta line ──
+      // ── Meta line (sits inside the glass panel) ──
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8);
-      doc.setTextColor(102, 120, 123);
-      doc.text(`Generated ${pdfDateStamp()}  \u00B7  Based on current view`, margin, 114);
-      doc.text(`${list.length} record${list.length === 1 ? '' : 's'}`, pageW - margin, 114, { align: 'right' });
+      doc.setTextColor(92, 116, 118);
+      doc.text(`Generated ${pdfDateStamp()}  \u00B7  Based on current view`, margin, 136);
+      doc.text(`${list.length} record${list.length === 1 ? '' : 's'}`, pageW - margin, 136, { align: 'right' });
 
       // ── Summary cards ──
       const checked = list.filter(item => item.checkedIn).length;
@@ -6526,23 +6724,23 @@
 
       const gap = 10;
       const cardW = (contentW - gap * 3) / 4;
-      const cardY = 124;
-      const cardH = 54;
+      const cardY = 148;
+      const cardH = 52;
       stats.forEach((stat, i) => {
         const x = margin + i * (cardW + gap);
-        doc.setFillColor(247, 249, 247);
-        doc.setDrawColor(226, 232, 233);
+        doc.setFillColor(252, 254, 253);
+        doc.setDrawColor(198, 214, 212);
         doc.setLineWidth(0.6);
         doc.roundedRect(x, cardY, cardW, cardH, 7, 7, 'FD');
         doc.setFillColor(stat.color[0], stat.color[1], stat.color[2]);
         doc.rect(x, cardY, cardW, 3, 'F');
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7);
-        doc.setTextColor(102, 120, 123);
-        doc.text(stat.label.toUpperCase(), x + 12, cardY + 21);
+        doc.setTextColor(92, 116, 118);
+        doc.text(stat.label.toUpperCase(), x + 12, cardY + 20);
         doc.setFontSize(15);
         doc.setTextColor(16, 33, 36);
-        doc.text(stat.value, x + 12, cardY + 43);
+        doc.text(stat.value, x + 12, cardY + 41);
       });
 
       // ── Table ──
@@ -6608,16 +6806,20 @@
       doc.autoTable({
         head,
         body,
-        startY: 192,
-        margin: { left: margin, right: margin, top: 70, bottom: 46 },
+        startY: 214,
+        margin: { left: margin, right: margin, top: 124, bottom: 58 },
         theme: 'grid',
+        willDrawPage: () => {
+          if (doc.internal.getCurrentPageInfo().pageNumber > 1) paintBackdrop();
+        },
         styles: {
           font: 'helvetica',
           fontSize: 8,
           cellPadding: { top: 5.5, right: 6, bottom: 5.5, left: 6 },
-          textColor: [61, 82, 86],
-          lineColor: [232, 236, 237],
-          lineWidth: 0.5,
+          textColor: [46, 70, 74],
+          fillColor: false,
+          lineColor: [188, 205, 203],
+          lineWidth: 0.4,
           overflow: 'linebreak',
           valign: 'middle'
         },
@@ -6629,7 +6831,7 @@
           lineColor: [21, 83, 93],
           lineWidth: 0
         },
-        alternateRowStyles: { fillColor: [248, 250, 248] },
+        alternateRowStyles: { fillColor: false },
         columnStyles,
         didParseCell: data => {
           if (data.section !== 'body') return;
@@ -6658,28 +6860,31 @@
       for (let page = 1; page <= pageCount; page++) {
         doc.setPage(page);
         if (page > 1) {
-          doc.setFillColor(13, 47, 53);
-          doc.rect(0, 0, pageW, 50, 'F');
-          doc.setFillColor(245, 166, 35);
-          doc.rect(0, 50, pageW, 2, 'F');
+          let headX = margin;
+          if (brand.jesusYouth) doc.addImage(brand.jesusYouth, 'PNG', headX, 38, 20, 20);
+          headX += 27;
+          if (brand.kcym) doc.addImage(brand.kcym, 'PNG', headX, 38, 20, 20);
+          headX += 32;
+
           doc.setTextColor(255, 255, 255);
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(11);
-          doc.text('REVIVE 26', margin, 31);
+          doc.text('REVIVE 26', headX, 56);
+
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(8);
-          doc.setTextColor(186, 208, 211);
-          doc.text(`${reportTitle} - continued`, pageW - margin, 31, { align: 'right' });
+          doc.setTextColor(205, 224, 226);
+          doc.text(`${reportTitle} - continued`, pageW - margin, 56, { align: 'right' });
         }
 
-        doc.setDrawColor(226, 232, 233);
+        doc.setDrawColor(198, 214, 212);
         doc.setLineWidth(0.7);
-        doc.line(margin, pageH - 34, pageW - margin, pageH - 34);
+        doc.line(margin, pageH - 44, pageW - margin, pageH - 44);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
-        doc.setTextColor(102, 120, 123);
-        doc.text('Revive 26  \u00B7  Sacred Heart Church, Pulpally  \u00B7  12 Dec 2026', margin, pageH - 21);
-        doc.text(`Page ${page} of ${pageCount}`, pageW - margin, pageH - 21, { align: 'right' });
+        doc.setTextColor(92, 116, 118);
+        doc.text('Revive 26  \u00B7  Jesus Youth Pulpally  \u00B7  KCYM Mullankolly Mekhala  \u00B7  12 Dec 2026', margin, pageH - 31);
+        doc.text(`Page ${page} of ${pageCount}`, pageW - margin, pageH - 31, { align: 'right' });
       }
 
       const filename = isVol ? 'revive26-volunteers-report.pdf' : 'revive26-participants-report.pdf';
@@ -6718,7 +6923,7 @@
 
       setTimeout(async () => {
         try {
-          const result = buildPDFReport(source);
+          const result = await buildPDFReport(source);
           if (!window.pdfjsLib) throw new Error('PDF preview library unavailable');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
