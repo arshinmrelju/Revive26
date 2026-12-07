@@ -20,6 +20,37 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isMediaTeam() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'revive26plpy@gmail.com',
+          'arshinmrelju@gmail.com'
+        ];
+    }
+
+    function validGalleryItem(data, fileId) {
+      return data.keys().hasOnly([
+        'id', 'name', 'mimeType', 'kind', 'size', 'createdTime', 'link', 'publishedAt'
+      ])
+        && data.id == fileId
+        && data.id is string
+        && data.id.size() > 0
+        && data.id.size() <= 128
+        && data.name is string
+        && data.name.size() <= 300
+        && data.mimeType is string
+        && data.mimeType.size() <= 120
+        && data.kind in ['photo', 'video']
+        && data.size is int
+        && data.size >= 0
+        && data.size <= 1073741824
+        && data.createdTime is string
+        && data.createdTime.size() <= 40
+        && data.link is string
+        && data.link.size() <= 400
+        && data.publishedAt is timestamp;
+    }
+
     function validPrayerDate(value) {
       let parts = value.split('-');
       let year = int(parts[0]);
@@ -115,6 +146,13 @@ service cloud.firestore {
 
       allow delete: if isSignedIn()
         && (resource.data.authorId == request.auth.uid || isAdmin());
+    }
+
+    match /gallery/{fileId} {
+      allow read: if true;
+      allow create: if isMediaTeam() && validGalleryItem(request.resource.data, fileId);
+      allow update: if isMediaTeam() && validGalleryItem(request.resource.data, fileId);
+      allow delete: if isMediaTeam();
     }
 
     function validRegistration(data, registrationId) {

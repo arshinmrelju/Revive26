@@ -941,6 +941,358 @@
       text-decoration: underline;
     }
 
+    /* ══ DRIVE LIBRARY ══════════════════════════════════ */
+    .library-section {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .library-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .library-head h2 {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .library-sub {
+      margin-top: 1px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .library-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .library-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-2);
+    }
+
+    .library-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .library-tab span {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .library-tab.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .library-status {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .library-status.is-error {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border-bottom-color: var(--danger-line);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .lib-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lib-thumb {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+      border: 0;
+      background: linear-gradient(135deg, #e7eeea, #f8faf8);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .lib-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 220ms var(--ease);
+    }
+
+    .lib-thumb:hover img {
+      transform: scale(1.04);
+    }
+
+    .lib-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .lib-fallback svg {
+      opacity: 0.55;
+    }
+
+    .lib-fallback span {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .lib-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(13, 47, 53, 0.84);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .lib-body {
+      padding: 9px 10px 4px;
+      min-width: 0;
+    }
+
+    .lib-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lib-meta {
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lib-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px 7px;
+    }
+
+    .lib-actions .btn {
+      flex: 1;
+    }
+
+    .lib-delete {
+      color: var(--danger);
+    }
+
+    .lib-delete:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .library-empty {
+      padding: 42px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .library-empty strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+
+    /* ══ PREVIEW MODAL ══════════════════════════════════ */
+    .media-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .media-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 22, 25, 0.74);
+      backdrop-filter: blur(4px);
+    }
+
+    .media-modal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(940px, 100%);
+      max-height: calc(100svh - 40px);
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .media-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-modal-head h3 {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .media-modal-head p {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .media-modal-stage {
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1a1d;
+      overflow: auto;
+    }
+
+    .media-modal-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100svh - 230px);
+      object-fit: contain;
+    }
+
+    .media-modal-stage iframe {
+      display: block;
+      width: 100%;
+      height: min(70svh, 620px);
+      border: 0;
+      background: #000;
+    }
+
+    .media-modal-note {
+      max-width: 420px;
+      padding: 36px 22px;
+      color: #cfe0e1;
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .media-modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .media-modal-foot a {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .media-modal-foot a:hover {
+      text-decoration: underline;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .lib-thumb:disabled {
+      cursor: progress;
+      opacity: 0.6;
+    }
+
     /* Toasts */
     .toast-stack {
       position: fixed;
@@ -1053,6 +1405,30 @@
       .queue-head {
         padding: 12px 14px;
       }
+
+      .library-head,
+      .library-status {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .library-grid {
+        grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .media-modal {
+        padding: 10px;
+      }
+
+      .media-modal-card {
+        max-height: calc(100svh - 20px);
+      }
+
+      .media-modal-stage iframe {
+        height: 62svh;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1078,6 +1454,33 @@
 
       .stat-sub {
         display: none;
+      }
+
+      .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .lib-actions .btn {
+        min-height: 30px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+
+      .library-tabs {
+        width: 100%;
+      }
+
+      .library-tab {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .library-actions {
+        width: 100%;
+      }
+
+      .library-actions #library-refresh {
+        margin-left: auto;
       }
     }
 
@@ -1110,7 +1513,7 @@
 
       <div class="gate-body">
         <h1>Media Coordinator</h1>
-        <p>Sign in with the media team Google account to upload event photos straight into the shared Revive 26 Drive folder.</p>
+        <p>Sign in with the media team Google account. Firebase Authentication verifies you, then photos and videos upload straight into the shared Revive 26 Drive folder.</p>
 
         <div class="gate-status" id="gate-status" role="status" aria-live="polite">
           <span class="spinner" aria-hidden="true"></span>
@@ -1129,16 +1532,16 @@
           <span id="google-btn-label">Continue with Google</span>
         </button>
 
-        <p class="gate-note" id="gate-note">Photos upload directly from this browser to Google Drive. Nothing is stored on this website.</p>
+        <p class="gate-note" id="gate-note">Sign-in is secured by Firebase Authentication. Photos and videos upload directly from this browser to Google Drive — nothing is stored on this website.</p>
 
         <details class="setup" id="setup-panel" open hidden>
           <summary>First-time setup required</summary>
           <ol>
-            <li>Enable the <strong>Google Drive API</strong> in Google Cloud Console.</li>
-            <li>Create an <strong>OAuth client ID</strong> (Web application) and add this site's origins.</li>
-            <li>Add media team emails as <strong>test users</strong> on the OAuth consent screen.</li>
-            <li>Create a Drive folder, share it with the media team, and copy its folder ID.</li>
-            <li>Paste the client ID, folder ID and emails into <code>MEDIA_CONFIG</code> at the top of this file.</li>
+            <li>Enable the <strong>Google provider</strong> in Firebase Authentication.</li>
+            <li>Add this site's domain under <strong>Authentication → Settings → Authorized domains</strong>.</li>
+            <li>On the Google Cloud <strong>OAuth consent screen</strong>, add the <strong>Google Drive API</strong> scope and any test users.</li>
+            <li>Create a Drive folder, share it with the media team, and copy its folder ID. Photos and Video subfolders are created automatically if missing.</li>
+            <li>Paste the folder ID and allowed emails into <code>MEDIA_CONFIG</code> at the top of this file.</li>
           </ol>
         </details>
 
@@ -1189,8 +1592,8 @@
       <div class="page-head">
         <div>
           <p class="eyebrow">Revive 26 · Media Team</p>
-          <h1>Photo Desk</h1>
-          <p class="page-subtitle">Upload event photos to the shared Google Drive folder.</p>
+          <h1>Media Desk</h1>
+          <p class="page-subtitle">Upload event photos and videos to the shared Google Drive folder.</p>
         </div>
         <div class="head-actions">
           <a class="btn btn-outline" id="folder-link" href="#" target="_blank" rel="noopener">
@@ -1205,7 +1608,7 @@
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
-            Upload photos
+            Upload media
           </button>
         </div>
       </div>
@@ -1233,7 +1636,7 @@
         </div>
       </div>
 
-      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose photos to upload">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose photos or videos to upload">
         <div class="dropzone-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1241,12 +1644,12 @@
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
         </div>
-        <h2>Drop photos here</h2>
+        <h2>Drop photos or videos here</h2>
         <p>or <strong>click to browse</strong> — you can also paste from the clipboard</p>
-        <p class="dropzone-hint">JPG · PNG · WEBP · HEIC · up to <span id="max-size-label">50</span> MB each</p>
+        <p class="dropzone-hint">Photos up to <span id="max-size-label">50</span> MB · videos up to <span id="max-video-size-label">200</span> MB</p>
       </div>
 
-      <input type="file" id="file-input" accept="image/*,.heic,.heif" multiple hidden />
+      <input type="file" id="file-input" accept="image/*,video/*,.heic,.heif,.mov,.mkv,.mts,.m2ts" multiple hidden />
 
       <section class="queue-section" aria-labelledby="queue-title">
         <div class="queue-head">
@@ -1263,19 +1666,72 @@
               <circle cx="8.5" cy="8.5" r="1.5" />
               <polyline points="21 15 16 10 5 21" />
             </svg>
-            No photos yet. Your uploads will appear here.
+            No uploads yet. Your photos and videos will appear here.
           </div>
         </div>
       </section>
 
+      <section class="library-section" aria-labelledby="library-title">
+        <div class="library-head">
+          <div>
+            <h2 id="library-title">Drive library</h2>
+            <p class="library-sub">Browse and manage files. Uploads are published to the public gallery.</p>
+          </div>
+          <div class="library-actions">
+            <div class="library-tabs" role="tablist" aria-label="Library folders">
+              <button type="button" class="library-tab is-active" id="library-tab-photos" data-tab="photos" role="tab" aria-selected="true" aria-controls="library-grid">
+                Photos <span id="library-photo-count">0</span>
+              </button>
+              <button type="button" class="library-tab" id="library-tab-videos" data-tab="videos" role="tab" aria-selected="false" aria-controls="library-grid">
+                Videos <span id="library-video-count">0</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="library-refresh">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="library-status" id="library-status" role="status" aria-live="polite">Loading files…</div>
+        <div class="library-grid" id="library-grid" role="tabpanel" aria-labelledby="library-tab-photos"></div>
+        <div class="library-empty" id="library-empty" hidden></div>
+      </section>
+
       <div class="drive-note">
-        <span>Uploading to <strong id="folder-name">the shared Drive folder</strong> as <strong id="account-email-note">—</strong>.</span>
+        <span>Photos go to <strong>Photos</strong>, videos to <strong>Video</strong> in <strong id="folder-name">the shared Drive folder</strong> as <strong id="account-email-note">—</strong>.</span>
         <a id="folder-link-2" href="#" target="_blank" rel="noopener">View folder in Drive</a>
       </div>
     </main>
   </div>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- ══ FILE PREVIEW ═══════════════════════════════════ -->
+  <div class="media-modal" id="media-modal" hidden>
+    <div class="media-modal-backdrop" data-modal-close></div>
+    <div class="media-modal-card" role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+      <div class="media-modal-head">
+        <div>
+          <h3 id="media-modal-title">Preview</h3>
+          <p id="media-modal-meta"></p>
+        </div>
+        <button type="button" class="icon-btn" data-modal-close aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="media-modal-stage" id="media-modal-stage"></div>
+      <div class="media-modal-foot">
+        <a id="media-modal-open" href="#" target="_blank" rel="noopener">Open in Google Drive</a>
+        <button type="button" class="btn btn-danger btn-sm" id="media-modal-delete">Move to trash</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ══ ITEM TEMPLATE ══════════════════════════════════ -->
   <template id="upload-item-template">
@@ -1321,17 +1777,24 @@
     </article>
   </template>
 
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-init.js"></script>
   <script>
     /* ══════════════════════════════════════════════════════════════
-       MEDIA CONFIG — fill these three values before deploying.
-       1. googleClientId : OAuth 2.0 Web client ID from Google Cloud
-       2. driveFolderId  : ID of the shared "Revive 26 Media" folder
-       3. allowedEmails  : Google accounts allowed to upload
-                           (leave [] to allow any signed-in account)
+       MEDIA CONFIG
+       Sign-in uses Firebase Authentication (Google provider), the same
+       Firebase project as the coordinator portal. The Google provider
+       also requests the Drive scope below, so the signed-in session can
+       upload into the Photos and Video subfolders.
+
+       1. driveFolderId : ID of the shared "Revive 26 Media" folder
+       2. photoFolderName / videoFolderName : subfolders inside it
+       3. allowedEmails : Google accounts allowed to upload
+                          (leave [] to allow any signed-in account)
        ══════════════════════════════════════════════════════════════ */
     const MEDIA_CONFIG = {
-      googleClientId: '403144577344-ff6mv6udqnsi2ec66b3dvbnacvle9mli.apps.googleusercontent.com',
       // Shared folder: https://drive.google.com/drive/folders/1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU
       driveFolderId: '1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU',
       allowedEmails: [
@@ -1341,31 +1804,61 @@
       // Full Drive scope is needed to upload into a shared folder.
       // Use 'https://www.googleapis.com/auth/drive.file' for per-file access only.
       scope: 'https://www.googleapis.com/auth/drive',
+      // Upload targets inside driveFolderId. Created automatically if missing.
+      photoFolderName: 'Photos',
+      videoFolderName: 'Video',
       filePrefix: 'Revive26',
       maxFileSizeMB: 50,
+      maxVideoSizeMB: 200,
       concurrentUploads: 3,
     };
 
-    const SCOPES = 'openid email profile ' + MEDIA_CONFIG.scope;
     const SESSION_KEY = 'revive26_media_session';
     const LOG_KEY = 'revive26_media_uploads';
     const MAX_BYTES = MEDIA_CONFIG.maxFileSizeMB * 1024 * 1024;
+    const MAX_VIDEO_BYTES = (MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB) * 1024 * 1024;
     const MAX_CONCURRENT = Math.max(1, Number(MEDIA_CONFIG.concurrentUploads) || 3);
 
-    const MIME_BY_EXT = {
+    const IMAGE_MIME_BY_EXT = {
       jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
       gif: 'image/gif', avif: 'image/avif', heic: 'image/heic', heif: 'image/heif',
       bmp: 'image/bmp', tif: 'image/tiff', tiff: 'image/tiff'
     };
 
+    const VIDEO_MIME_BY_EXT = {
+      mp4: 'video/mp4', m4v: 'video/x-m4v', mov: 'video/quicktime', webm: 'video/webm',
+      ogv: 'video/ogg', avi: 'video/x-msvideo', mkv: 'video/x-matroska', '3gp': 'video/3gpp',
+      '3g2': 'video/3gpp2', mts: 'video/mp2t', m2ts: 'video/mp2t', mpg: 'video/mpeg',
+      mpeg: 'video/mpeg'
+    };
+
+    const MIME_BY_EXT = Object.assign({}, IMAGE_MIME_BY_EXT, VIDEO_MIME_BY_EXT);
+
     const state = {
       session: null,
+      firebaseUser: null,
+      pendingToken: null,
+      pendingAuthError: null,
       items: [],
       active: 0,
       paused: false,
       signingIn: false,
-      tokenClient: null,
       logRestored: false,
+      library: {
+        photos: [],
+        videos: [],
+        tab: 'photos',
+        loaded: false,
+        loading: false,
+        error: '',
+        deleting: {},
+      },
+      libraryRefreshTimer: null,
+      previewFile: null,
+      galleryKnown: null,
+      galleryPublishing: false,
+      galleryFailed: new Set(),
+      galleryWarned: false,
     };
 
     // ── DOM ────────────────────────────────────────────────────────
@@ -1402,7 +1895,26 @@
     const accountEmailNote = document.getElementById('account-email-note');
     const accountAvatar = document.getElementById('account-avatar');
 
+    const libraryTabs = Array.from(document.querySelectorAll('.library-tab'));
+    const libraryPhotoCount = document.getElementById('library-photo-count');
+    const libraryVideoCount = document.getElementById('library-video-count');
+    const libraryRefresh = document.getElementById('library-refresh');
+    const libraryStatus = document.getElementById('library-status');
+    const libraryGrid = document.getElementById('library-grid');
+    const libraryEmpty = document.getElementById('library-empty');
+
+    const mediaModal = document.getElementById('media-modal');
+    const mediaModalTitle = document.getElementById('media-modal-title');
+    const mediaModalMeta = document.getElementById('media-modal-meta');
+    const mediaModalStage = document.getElementById('media-modal-stage');
+    const mediaModalOpen = document.getElementById('media-modal-open');
+    const mediaModalDelete = document.getElementById('media-modal-delete');
+
     document.getElementById('max-size-label').textContent = MEDIA_CONFIG.maxFileSizeMB;
+    document.getElementById('max-video-size-label').textContent = MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB;
+
+    // Firebase Auth instance created by firebase-init.js
+    const auth = window.reviveAuth;
 
     // ── Helpers ────────────────────────────────────────────────────
     const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2));
@@ -1424,13 +1936,17 @@
     }
 
     function isImageFile(file) {
-      return (file.type && file.type.indexOf('image/') === 0) || Boolean(MIME_BY_EXT[fileExt(file.name)]);
+      return (file.type && file.type.indexOf('image/') === 0) || Boolean(IMAGE_MIME_BY_EXT[fileExt(file.name)]);
+    }
+
+    function isVideoFile(file) {
+      return (file.type && file.type.indexOf('video/') === 0) || Boolean(VIDEO_MIME_BY_EXT[fileExt(file.name)]);
     }
 
     function canPreview(file) {
       const ext = fileExt(file.name);
       if (ext === 'heic' || ext === 'heif') return false;
-      return (file.type && file.type.indexOf('image/') === 0) || Boolean(MIME_BY_EXT[ext]);
+      return (file.type && file.type.indexOf('image/') === 0) || Boolean(IMAGE_MIME_BY_EXT[ext]);
     }
 
     function driveFileName(file) {
@@ -1441,11 +1957,15 @@
       return (MEDIA_CONFIG.filePrefix ? MEDIA_CONFIG.filePrefix + '_' : '') + stamp + '_' + safe;
     }
 
+    function uploadParentId(file) {
+      const session = state.session || {};
+      const target = isVideoFile(file) ? session.videoFolderId : session.photoFolderId;
+      return target || MEDIA_CONFIG.driveFolderId;
+    }
+
     function isConfigured() {
-      const id = String(MEDIA_CONFIG.googleClientId || '');
       const folder = String(MEDIA_CONFIG.driveFolderId || '');
-      return id.indexOf('.apps.googleusercontent.com') > 0 && !/PASTE/i.test(id) &&
-        folder.length > 10 && !/PASTE/i.test(folder);
+      return folder.length > 10 && !/PASTE/i.test(folder);
     }
 
     function isEmailAllowed(email) {
@@ -1519,121 +2039,242 @@
       } catch (e) { /* ignore */ }
     }
 
-    // ── Google sign-in ─────────────────────────────────────────────
-    function whenGoogleReady(callback) {
-      let tries = 0;
-      (function check() {
-        if (window.google && google.accounts && google.accounts.oauth2) return callback(null);
-        if (++tries > 120) return callback(new Error('Google sign-in could not load. Check your connection and refresh.'));
-        setTimeout(check, 100);
-      })();
-    }
-
-    function ensureTokenClient() {
-      if (state.tokenClient) return state.tokenClient;
-      state.tokenClient = google.accounts.oauth2.initTokenClient({
-        client_id: MEDIA_CONFIG.googleClientId,
-        scope: SCOPES,
-        callback: handleTokenResponse,
-        error_callback: handleTokenError,
-      });
-      return state.tokenClient;
-    }
-
-    function requestGoogleToken() {
-      if (!isConfigured()) return;
-      if (state.signingIn) return;
-      clearGateError();
-      setGateBusy(true);
-      try {
-        ensureTokenClient().requestAccessToken({ prompt: 'select_account' });
-      } catch (err) {
-        setGateBusy(false);
-        const message = 'Google sign-in is not available right now. Refresh and try again.';
-        if (app.hidden) showGateError(message); else toast(message, 'error');
+    // ── Firebase Google sign-in ────────────────────────────────────
+    function authErrorText(error) {
+      const code = error && error.code ? error.code : '';
+      if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'].indexOf(code) !== -1) {
+        return 'Sign-in was cancelled. Tap the button to try again.';
       }
+      if (code === 'auth/popup-blocked') {
+        return 'Your browser blocked the sign-in window. Allow popups for this site and try again.';
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return 'This website is not authorised for sign-in yet. Add it under Firebase Authentication \u2192 Settings \u2192 Authorized domains.';
+      }
+      if (code === 'auth/operation-not-allowed') {
+        return 'Google sign-in is not enabled for this project. Enable it in Firebase Authentication.';
+      }
+      if (code === 'auth/network-request-failed') {
+        return 'Could not reach Google. Check your internet connection and try again.';
+      }
+      if (code === 'auth/account-exists-with-different-credential') {
+        return 'This email is already linked with a different sign-in method.';
+      }
+      if (code === 'auth/web-storage-unsupported') {
+        return 'Cookies or site storage are blocked. Allow them for this site and try again.';
+      }
+      return error && error.message ? error.message : 'Google sign-in failed. Please try again.';
     }
 
-    function handleTokenError(error) {
+    function googleProvider(selectAccount) {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.addScope(MEDIA_CONFIG.scope);
+      if (selectAccount) provider.setCustomParameters({ prompt: 'select_account' });
+      return provider;
+    }
+
+    async function inspectToken(token) {
+      const res = await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(token))
+        .catch(() => {
+          throw new Error('Could not reach Google. Check your connection and try again.');
+        });
+      if (res.status === 400 || res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error('Google sign-in could not be verified. Please try again.');
+      const info = await res.json();
+      const scope = String(info.scope || '');
+      if (scope && scope.indexOf(MEDIA_CONFIG.scope) === -1 && scope.indexOf('https://www.googleapis.com/auth/drive') === -1) {
+        throw new Error('Google Drive permission was not granted. Sign in again and allow access to Drive.');
+      }
+      return info;
+    }
+
+    async function completeSignIn(user, token) {
+      const info = await inspectToken(token);
+      const email = user && user.email ? user.email : info.email;
+
+      if (!isEmailAllowed(email)) {
+        try { await auth.signOut(); } catch (e) { /* ignore */ }
+        throw new Error('This Google account is not on the media team list.');
+      }
+
+      const folder = await verifyFolder(token);
+      const uploadFolders = await resolveUploadFolders(token);
+      const expiresIn = Number(info.expires_in) || 3600;
+      const session = {
+        token: token,
+        expiresAt: Date.now() + Math.max(60, expiresIn - 120) * 1000,
+        uid: user ? user.uid : '',
+        email: email,
+        name: (user && user.displayName) || email,
+        folderId: folder.id,
+        folderName: folder.name || 'Revive 26 Media',
+        folderLink: 'https://drive.google.com/drive/folders/' + folder.id,
+        photoFolderId: uploadFolders.photoFolderId,
+        videoFolderId: uploadFolders.videoFolderId,
+        photoFolderName: uploadFolders.photoFolderName,
+        videoFolderName: uploadFolders.videoFolderName,
+      };
+
+      state.session = session;
+      saveSession(session);
       setGateBusy(false);
-      const message = error && error.type === 'popup_closed'
-        ? 'Sign-in was cancelled. Tap the button to try again.'
-        : 'Google sign-in failed. Please try again.';
-      if (app.hidden) showGateError(message); else toast(message, 'error');
-      restoreAuthBanner();
+      hideGateStatus();
+      clearGateError();
+      enterApp();
+      resumePausedUploads();
     }
 
-    async function handleTokenResponse(response) {
-      if (!response || response.error) {
-        setGateBusy(false);
-        const message = 'Google sign-in was cancelled or did not complete.';
+    function resumePausedUploads() {
+      if (!state.paused) return;
+      state.paused = false;
+      hideAuthBanner();
+      state.items.forEach(item => {
+        if (item.status === 'error' && item.error === 'Reconnect to continue.') {
+          item.status = 'queued';
+          item.progress = 0;
+          item.error = '';
+        }
+      });
+      renderQueue();
+      updateStats();
+      pump();
+    }
+
+    async function requestGoogleToken() {
+      if (!isConfigured() || state.signingIn) return;
+      if (!auth) {
+        const message = 'Firebase Authentication could not load. Check your connection and refresh.';
         if (app.hidden) showGateError(message); else toast(message, 'error');
-        restoreAuthBanner();
         return;
       }
 
-      const token = response.access_token;
+      clearGateError();
+      setGateBusy(true);
+      if (app.hidden) hideGateStatus();
+      else showAuthBanner('Opening Google sign-in\u2026');
+
+      const provider = googleProvider(!auth.currentUser);
       try {
-        const profile = await fetchProfile(token);
-        if (!isEmailAllowed(profile.email)) {
-          revokeToken(token);
-          throw new Error('This Google account is not on the media team list.');
-        }
+        const credential = auth.currentUser
+          ? await auth.currentUser.reauthenticateWithPopup(provider)
+          : await auth.signInWithPopup(provider);
 
-        const folder = await verifyFolder(token);
-        const expiresAt = Date.now() + Math.max(60, (Number(response.expires_in) || 3600) - 120) * 1000;
-        const session = {
-          token: token,
-          expiresAt: expiresAt,
-          email: profile.email,
-          name: profile.name || profile.email,
-          folderId: folder.id,
-          folderName: folder.name || 'Revive 26 Media',
-          folderLink: 'https://drive.google.com/drive/folders/' + folder.id,
-        };
+        const token = credential && credential.credential && credential.credential.accessToken;
+        if (!token) throw new Error('Google Drive access was not granted. Sign in again and allow access to Drive.');
 
-        state.session = session;
-        saveSession(session);
+        await completeSignIn(credential.user, token);
+      } catch (error) {
         setGateBusy(false);
         hideGateStatus();
-        enterApp();
+        if (auth && !auth.currentUser) state.firebaseUser = null;
 
-        if (state.paused) {
-          state.paused = false;
-          hideAuthBanner();
-          state.items.forEach(item => {
-            if (item.status === 'error' && item.error === 'Reconnect to continue.') {
-              item.status = 'queued';
-              item.progress = 0;
-              item.error = '';
-            }
-          });
-          renderQueue();
-          updateStats();
-          pump();
+        if (error && (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment')) {
+          // Mobile browsers often block popups; fall back to the redirect flow.
+          try {
+            await auth.signInWithRedirect(provider);
+            return;
+          } catch (redirectError) {
+            error = redirectError;
+          }
         }
-      } catch (err) {
-        setGateBusy(false);
-        hideGateStatus();
-        if (err && err.code === 'AUTH') {
+
+        if (error && error.code === 'AUTH') {
           clearStoredSession();
           state.session = null;
-          if (app.hidden) showGateError('Your Drive session expired. Sign in again.'); else showAuthBanner('Your Drive session expired. Reconnect to continue.');
+          if (app.hidden) showGateError('Your Drive session expired. Sign in again.');
+          else showAuthBanner('Your Drive session expired. Reconnect to continue.');
         } else {
-          const message = err && err.message ? err.message : 'Could not connect to Google Drive.';
+          const message = authErrorText(error);
           if (app.hidden) showGateError(message); else toast(message, 'error');
           restoreAuthBanner();
         }
       }
     }
 
-    async function fetchProfile(token) {
-      const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-        headers: { Authorization: 'Bearer ' + token }
-      });
-      if (res.status === 401) throw new DriveAuthError();
-      if (!res.ok) throw new Error('Could not verify the Google account. Try again.');
-      return res.json();
+    async function handleAuthState(user) {
+      state.firebaseUser = user || null;
+      if (state.signingIn && user) return;
+
+      if (!user) {
+        clearStoredSession();
+        state.session = null;
+        resetToGate();
+        const pendingError = state.pendingAuthError;
+        state.pendingAuthError = null;
+        if (pendingError) showGateError(authErrorText(pendingError));
+        return;
+      }
+
+      if (state.session && state.session.uid === user.uid) {
+        if (app.hidden) enterApp();
+        return;
+      }
+
+      if (!isEmailAllowed(user.email)) {
+        googleBtn.disabled = true;
+        showGateStatus('Checking media access\u2026');
+        try { await auth.signOut(); } catch (e) { /* ignore */ }
+        googleBtn.disabled = false;
+        showGateError('This Google account is not on the media team list.');
+        return;
+      }
+
+      const stored = readStoredSession();
+      if (stored && (!stored.email || String(stored.email).toLowerCase() === String(user.email || '').toLowerCase())) {
+        state.session = stored;
+        if (app.hidden) showGateStatus('Restoring your Drive session\u2026');
+        try {
+          const folder = await verifyFolder(stored.token);
+          const uploadFolders = await resolveUploadFolders(stored.token);
+          stored.folderId = folder.id;
+          stored.folderName = folder.name || stored.folderName;
+          stored.folderLink = 'https://drive.google.com/drive/folders/' + folder.id;
+          stored.photoFolderId = uploadFolders.photoFolderId;
+          stored.videoFolderId = uploadFolders.videoFolderId;
+          stored.photoFolderName = uploadFolders.photoFolderName;
+          stored.videoFolderName = uploadFolders.videoFolderName;
+          stored.uid = stored.uid || user.uid;
+          saveSession(stored);
+          hideGateStatus();
+          enterApp();
+          return;
+        } catch (error) {
+          hideGateStatus();
+          clearStoredSession();
+          state.session = null;
+          if (!(error && error.code === 'AUTH')) {
+            googleBtn.disabled = false;
+            googleBtnLabel.textContent = 'Continue with Google';
+            const message = error && error.message ? error.message : 'Could not restore the Drive session.';
+            if (app.hidden) showGateError(message); else toast(message, 'error');
+            return;
+          }
+        }
+      }
+
+      // Returning from the redirect sign-in flow.
+      if (state.pendingToken) {
+        const token = state.pendingToken;
+        state.pendingToken = null;
+        setGateBusy(true);
+        if (app.hidden) showGateStatus('Preparing your Drive session\u2026');
+        try {
+          await completeSignIn(user, token);
+        } catch (error) {
+          setGateBusy(false);
+          hideGateStatus();
+          const message = error && error.message ? error.message : 'Could not connect to Google Drive.';
+          if (app.hidden) showGateError(message); else toast(message, 'error');
+        }
+        return;
+      }
+
+      // Signed in, but the Drive token is gone (for example after it expired).
+      hideGateStatus();
+      setGateBusy(false);
+      googleBtn.disabled = false;
+      googleBtnLabel.textContent = 'Reconnect Google Drive';
+      showGateError('Google Drive access has expired. Reconnect to keep uploading.');
     }
 
     async function verifyFolder(token) {
@@ -1652,15 +2293,563 @@
       return folder;
     }
 
-    function revokeToken(token) {
-      try {
-        if (window.google && google.accounts && google.accounts.oauth2) {
-          google.accounts.oauth2.revoke(token, () => { });
+    function escapeDriveQuery(value) {
+      return String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    async function resolveUploadFolder(token, name, parentId) {
+      const q = "name = '" + escapeDriveQuery(name) + "' and mimeType = 'application/vnd.google-apps.folder' " +
+        "and trashed = false and '" + parentId + "' in parents";
+      const listRes = await fetch(
+        'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(q) +
+        '&fields=files(id,name)&pageSize=10&supportsAllDrives=true&includeItemsFromAllDrives=true',
+        { headers: { Authorization: 'Bearer ' + token } }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (listRes.status === 401) throw new DriveAuthError();
+      if (!listRes.ok) throw new Error(await readDriveError(listRes));
+      const list = await listRes.json();
+      if (list.files && list.files.length) return list.files[0];
+
+      // Folder is missing — create it inside the shared root so uploads never
+      // land loose in the parent folder.
+      const createRes = await fetch(
+        'https://www.googleapis.com/drive/v3/files?fields=id,name&supportsAllDrives=true',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: JSON.stringify({
+            name: name,
+            mimeType: 'application/vnd.google-apps.folder',
+            parents: [parentId],
+          }),
         }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (createRes.status === 401) throw new DriveAuthError();
+      if (!createRes.ok) throw new Error(await readDriveError(createRes));
+      return createRes.json();
+    }
+
+    async function resolveUploadFolders(token) {
+      const parentId = MEDIA_CONFIG.driveFolderId;
+      const [photo, video] = await Promise.all([
+        resolveUploadFolder(token, MEDIA_CONFIG.photoFolderName || 'Photos', parentId),
+        resolveUploadFolder(token, MEDIA_CONFIG.videoFolderName || 'Video', parentId),
+      ]);
+      return {
+        photoFolderId: photo.id,
+        videoFolderId: video.id,
+        photoFolderName: photo.name || 'Photos',
+        videoFolderName: video.name || 'Video',
+      };
+    }
+
+    // ── Public gallery publishing ──────────────────────────────────
+    // Uploaded media is shared "anyone with the link" and listed in the
+    // Firestore "gallery" collection, which Revive26/gallery.html reads.
+    const GALLERY_IDS_KEY = 'revive26_gallery_ids';
+    const GALLERY_IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'bmp'];
+
+    function readGalleryKnown() {
+      if (state.galleryKnown) return state.galleryKnown;
+      let ids = [];
+      try {
+        const raw = sessionStorage.getItem(GALLERY_IDS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        ids = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        ids = [];
+      }
+      state.galleryKnown = new Set(ids);
+      return state.galleryKnown;
+    }
+
+    function saveGalleryKnown() {
+      try {
+        sessionStorage.setItem(GALLERY_IDS_KEY, JSON.stringify(Array.from(readGalleryKnown())));
       } catch (e) { /* ignore */ }
     }
 
+    function isGalleryPhoto(file) {
+      const mime = (file && file.mimeType) || '';
+      const ext = fileExt((file && file.name) || '');
+      const okMime = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/bmp'].indexOf(mime) !== -1;
+      return okMime || GALLERY_IMAGE_EXT.indexOf(ext) !== -1;
+    }
+
+    async function makeFilePublic(token, fileId) {
+      const res = await fetch(
+        'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(fileId) +
+        '/permissions?supportsAllDrives=true&fields=id',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: JSON.stringify({ role: 'reader', type: 'anyone' }),
+        }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (res.status === 401) throw new DriveAuthError();
+      return res.ok;
+    }
+
+    async function publishToGallery(token, file) {
+      if (!window.reviveDb) return false;
+      const kind = driveFileIsVideo(file) ? 'video' : 'photo';
+      if (kind === 'photo' && !isGalleryPhoto(file)) return false;
+
+      const shared = await makeFilePublic(token, file.id);
+      if (!shared) return false;
+
+      await window.reviveDb.collection('gallery').doc(file.id).set({
+        id: file.id,
+        name: file.name || '',
+        mimeType: file.mimeType || '',
+        kind: kind,
+        size: Number(file.size) || 0,
+        createdTime: file.createdTime || '',
+        link: file.webViewLink || ('https://drive.google.com/file/d/' + file.id + '/view'),
+        publishedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      });
+      return true;
+    }
+
+    async function syncGalleryFiles(token, files) {
+      if (!state.session || !window.reviveDb || state.galleryPublishing) return;
+      const known = readGalleryKnown();
+      const pending = (files || []).filter(file =>
+        file && file.id && !known.has(file.id) && !state.galleryFailed.has(file.id)
+      );
+      if (!pending.length) return;
+
+      state.galleryPublishing = true;
+      let published = 0;
+      let blocked = 0;
+      try {
+        for (const file of pending) {
+          try {
+            const ok = await publishToGallery(token, file);
+            if (ok) {
+              known.add(file.id);
+              published++;
+            } else {
+              blocked++;
+              state.galleryFailed.add(file.id);
+            }
+          } catch (error) {
+            if (error && error.code === 'AUTH') throw error;
+            blocked++;
+            state.galleryFailed.add(file.id);
+          }
+        }
+        if (published) {
+          saveGalleryKnown();
+          toast(published + (published === 1 ? ' file is' : ' files are') + ' now live in the gallery.', 'success');
+        } else if (blocked && !state.galleryWarned) {
+          state.galleryWarned = true;
+          toast('Uploads are saved, but could not be published to the public gallery — allow link sharing in Drive.', 'error');
+        }
+      } finally {
+        state.galleryPublishing = false;
+      }
+    }
+
+    function unpublishFromGallery(fileId) {
+      if (!fileId) return;
+      try {
+        const known = readGalleryKnown();
+        if (known.delete(fileId)) saveGalleryKnown();
+      } catch (e) { /* ignore */ }
+      if (window.reviveDb) {
+        window.reviveDb.collection('gallery').doc(fileId).delete().catch(() => { /* ignore */ });
+      }
+    }
+
+    // ── Drive library ──────────────────────────────────────────────
+    async function listFolderFiles(token, folderId) {
+      if (!folderId) return [];
+      const params = new URLSearchParams();
+      params.set('q', "'" + folderId + "' in parents and trashed = false");
+      params.set('fields', 'files(id,name,mimeType,size,thumbnailLink,webViewLink,createdTime,modifiedTime,imageMediaMetadata(width,height),videoMediaMetadata(width,height,durationMillis))');
+      params.set('orderBy', 'createdTime desc');
+      params.set('pageSize', '1000');
+      params.set('supportsAllDrives', 'true');
+      params.set('includeItemsFromAllDrives', 'true');
+
+      const res = await fetch('https://www.googleapis.com/drive/v3/files?' + params.toString(), {
+        headers: { Authorization: 'Bearer ' + token },
+      }).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error(await readDriveError(res));
+      const data = await res.json();
+      return (data.files || []).filter(file => file.mimeType !== 'application/vnd.google-apps.folder');
+    }
+
+    function driveFileIsVideo(file) {
+      return (file.mimeType && file.mimeType.indexOf('video/') === 0) || Boolean(VIDEO_MIME_BY_EXT[fileExt(file.name)]);
+    }
+
+    function driveFileIsImage(file) {
+      return (file.mimeType && file.mimeType.indexOf('image/') === 0) || Boolean(IMAGE_MIME_BY_EXT[fileExt(file.name)]);
+    }
+
+    function libraryThumbUrl(file, size) {
+      if (file.thumbnailLink) {
+        return /=s\d+/.test(file.thumbnailLink)
+          ? file.thumbnailLink.replace(/=s\d+(-c)?/, '=s' + size)
+          : file.thumbnailLink;
+      }
+      if (driveFileIsImage(file)) {
+        return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w' + size;
+      }
+      return '';
+    }
+
+    function libraryDate(value) {
+      if (!value) return '';
+      const date = new Date(value);
+      if (isNaN(date.getTime())) return '';
+      return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatVideoDuration(ms) {
+      const total = Math.round((Number(ms) || 0) / 1000);
+      if (!total) return '';
+      const minutes = Math.floor(total / 60);
+      const seconds = total % 60;
+      return minutes + ':' + String(seconds).padStart(2, '0');
+    }
+
+    function buildLibraryFallback(file) {
+      const fallback = document.createElement('span');
+      fallback.className = 'lib-fallback';
+      fallback.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+      const label = document.createElement('span');
+      label.textContent = (fileExt(file.name) || 'FILE').toUpperCase();
+      fallback.appendChild(label);
+      return fallback;
+    }
+
+    function buildLibraryCard(file) {
+      const video = driveFileIsVideo(file);
+      const card = document.createElement('article');
+      card.className = 'lib-card';
+
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'lib-thumb';
+      thumb.title = 'Preview ' + (file.name || 'file');
+      thumb.setAttribute('aria-label', 'Preview ' + (file.name || 'file'));
+
+      const thumbUrl = libraryThumbUrl(file, 480);
+      if (thumbUrl) {
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = '';
+        img.src = thumbUrl;
+        img.onerror = () => {
+          img.remove();
+          thumb.appendChild(buildLibraryFallback(file));
+        };
+        thumb.appendChild(img);
+      } else {
+        thumb.appendChild(buildLibraryFallback(file));
+      }
+
+      if (video || !driveFileIsImage(file)) {
+        const badge = document.createElement('span');
+        badge.className = 'lib-badge';
+        badge.textContent = video ? 'Video' : (fileExt(file.name) || 'File').toUpperCase();
+        thumb.appendChild(badge);
+      }
+
+      thumb.addEventListener('click', () => openPreview(file));
+
+      const body = document.createElement('div');
+      body.className = 'lib-body';
+      const name = document.createElement('p');
+      name.className = 'lib-name';
+      name.textContent = file.name || 'Untitled';
+      name.title = file.name || '';
+      const meta = document.createElement('p');
+      meta.className = 'lib-meta';
+      const bits = [formatBytes(Number(file.size) || 0), libraryDate(file.createdTime)];
+      if (video) {
+        const duration = formatVideoDuration(file.videoMediaMetadata && file.videoMediaMetadata.durationMillis);
+        if (duration) bits.unshift(duration);
+      }
+      meta.textContent = bits.filter(Boolean).join(' \u00B7 ');
+      body.appendChild(name);
+      body.appendChild(meta);
+
+      const actions = document.createElement('div');
+      actions.className = 'lib-actions';
+      const view = document.createElement('button');
+      view.type = 'button';
+      view.className = 'btn btn-ghost btn-sm';
+      view.textContent = 'View';
+      view.addEventListener('click', () => openPreview(file));
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn-ghost btn-sm lib-delete';
+      remove.textContent = state.library.deleting[file.id] ? 'Deleting\u2026' : 'Delete';
+      remove.disabled = Boolean(state.library.deleting[file.id]);
+      remove.addEventListener('click', () => trashLibraryFile(file));
+      actions.appendChild(view);
+      actions.appendChild(remove);
+
+      card.appendChild(thumb);
+      card.appendChild(body);
+      card.appendChild(actions);
+      return card;
+    }
+
+    function setLibraryStatus(text, isError) {
+      if (!text) {
+        libraryStatus.hidden = true;
+        libraryStatus.textContent = '';
+        libraryStatus.classList.remove('is-error');
+        return;
+      }
+      libraryStatus.hidden = false;
+      libraryStatus.textContent = text;
+      libraryStatus.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function renderLibrary() {
+      const lib = state.library;
+      const items = lib.tab === 'videos' ? lib.videos : lib.photos;
+      libraryPhotoCount.textContent = lib.photos.length;
+      libraryVideoCount.textContent = lib.videos.length;
+
+      libraryTabs.forEach(tab => {
+        const active = tab.dataset.tab === lib.tab;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const activeTab = document.getElementById(lib.tab === 'videos' ? 'library-tab-videos' : 'library-tab-photos');
+      if (activeTab) libraryGrid.setAttribute('aria-labelledby', activeTab.id);
+
+      libraryGrid.innerHTML = '';
+
+      if (lib.loading && !lib.loaded) {
+        setLibraryStatus(lib.tab === 'videos' ? 'Loading videos\u2026' : 'Loading photos\u2026');
+        libraryGrid.hidden = true;
+        libraryEmpty.hidden = true;
+        libraryRefresh.disabled = true;
+        return;
+      }
+
+      libraryRefresh.disabled = false;
+
+      if (lib.error) setLibraryStatus(lib.error, true);
+      else if (lib.loaded) setLibraryStatus('Newest first \u00B7 click any file to preview');
+      else setLibraryStatus('');
+
+      if (!items.length) {
+        libraryGrid.hidden = true;
+        libraryEmpty.hidden = false;
+        libraryEmpty.innerHTML = '';
+        const title = document.createElement('strong');
+        title.textContent = lib.tab === 'videos' ? 'No videos yet' : 'No photos yet';
+        libraryEmpty.appendChild(title);
+        libraryEmpty.appendChild(document.createTextNode(
+          lib.tab === 'videos'
+            ? 'Videos uploaded from this desk will appear here.'
+            : 'Photos uploaded from this desk will appear here.'
+        ));
+        return;
+      }
+
+      libraryEmpty.hidden = true;
+      libraryGrid.hidden = false;
+      const fragment = document.createDocumentFragment();
+      items.forEach(file => fragment.appendChild(buildLibraryCard(file)));
+      libraryGrid.appendChild(fragment);
+    }
+
+    async function loadLibrary() {
+      if (!state.session || state.library.loading) return;
+      state.library.loading = true;
+      state.library.error = '';
+      renderLibrary();
+
+      try {
+        const [photos, videos] = await Promise.all([
+          listFolderFiles(state.session.token, state.session.photoFolderId),
+          listFolderFiles(state.session.token, state.session.videoFolderId),
+        ]);
+        if (!state.session) return;
+        state.library.photos = photos;
+        state.library.videos = videos;
+        state.library.loaded = true;
+
+        const token = state.session.token;
+        syncGalleryFiles(token, photos.concat(videos)).catch(error => {
+          if (error && error.code === 'AUTH' && state.session) pauseForAuth();
+        });
+      } catch (error) {
+        if (!state.session) return;
+        if (error && error.code === 'AUTH') {
+          state.library.error = 'Reconnect to load the Drive library.';
+          pauseForAuth();
+        } else {
+          state.library.error = error && error.message ? error.message : 'Could not load the Drive library.';
+          toast(state.library.error, 'error');
+        }
+      } finally {
+        state.library.loading = false;
+        if (state.session) renderLibrary();
+      }
+    }
+
+    function scheduleLibraryRefresh() {
+      if (state.libraryRefreshTimer) clearTimeout(state.libraryRefreshTimer);
+      state.libraryRefreshTimer = setTimeout(() => {
+        state.libraryRefreshTimer = null;
+        loadLibrary();
+      }, 900);
+    }
+
+    function buildDriveIframe(file) {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://drive.google.com/file/d/' + encodeURIComponent(file.id) + '/preview';
+      iframe.title = file.name || 'Drive preview';
+      iframe.allow = 'autoplay; fullscreen';
+      iframe.setAttribute('allowfullscreen', '');
+      return iframe;
+    }
+
+    function openPreview(file) {
+      state.previewFile = file;
+      mediaModalTitle.textContent = file.name || 'Preview';
+      const bits = [formatBytes(Number(file.size) || 0), libraryDate(file.createdTime)];
+      bits.push(driveFileIsVideo(file) ? 'Video' : driveFileIsImage(file) ? 'Photo' : 'File');
+      mediaModalMeta.textContent = bits.filter(Boolean).join(' \u00B7 ');
+      mediaModalOpen.href = file.webViewLink || ('https://drive.google.com/file/d/' + encodeURIComponent(file.id) + '/view');
+      mediaModalStage.innerHTML = '';
+
+      if (driveFileIsImage(file)) {
+        const img = document.createElement('img');
+        img.alt = file.name || '';
+        img.src = libraryThumbUrl(file, 1600) || ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w1600');
+        img.onerror = () => {
+          img.remove();
+          mediaModalStage.appendChild(buildDriveIframe(file));
+        };
+        mediaModalStage.appendChild(img);
+      } else {
+        mediaModalStage.appendChild(buildDriveIframe(file));
+      }
+
+      const deleting = Boolean(state.library.deleting[file.id]);
+      mediaModalDelete.disabled = deleting;
+      mediaModalDelete.textContent = deleting ? 'Deleting\u2026' : 'Move to trash';
+
+      mediaModal.hidden = false;
+      document.body.classList.add('modal-open');
+      const closeBtn = mediaModal.querySelector('.icon-btn[data-modal-close]');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closePreview() {
+      if (mediaModal.hidden) return;
+      mediaModal.hidden = true;
+      mediaModalStage.innerHTML = '';
+      state.previewFile = null;
+      document.body.classList.remove('modal-open');
+    }
+
+    async function trashDriveFile(id) {
+      const res = await fetch(
+        'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?supportsAllDrives=true',
+        {
+          method: 'PATCH',
+          headers: {
+            Authorization: 'Bearer ' + state.session.token,
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: JSON.stringify({ trashed: true }),
+        }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error(await readDriveError(res));
+    }
+
+    function removeUploadById(id) {
+      if (!id) return;
+      state.items = state.items.filter(item => {
+        if (item.id !== id) return true;
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+        return false;
+      });
+      removeFromLog(id);
+      renderQueue();
+      updateStats();
+    }
+
+    async function trashLibraryFile(file) {
+      if (!state.session || !file || state.library.deleting[file.id]) return;
+      if (!window.confirm('Move "' + (file.name || 'this file') + '" to the Google Drive trash?')) return;
+
+      if (state.previewFile && state.previewFile.id === file.id) closePreview();
+      state.library.deleting[file.id] = true;
+      renderLibrary();
+
+      try {
+        await trashDriveFile(file.id);
+        state.library.photos = state.library.photos.filter(item => item.id !== file.id);
+        state.library.videos = state.library.videos.filter(item => item.id !== file.id);
+        state.items = state.items.filter(item => {
+          const match = item.id === file.id || (item.link && item.link.indexOf(file.id) !== -1);
+          if (match && item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          return !match;
+        });
+        writeUploadLog(readUploadLog().filter(entry =>
+          entry.id !== file.id && !(entry.link && entry.link.indexOf(file.id) !== -1)
+        ));
+        unpublishFromGallery(file.id);
+        renderQueue();
+        updateStats();
+        renderLibrary();
+        toast((file.name || 'File') + ' moved to trash.', 'success');
+      } catch (error) {
+        if (error && error.code === 'AUTH') {
+          pauseForAuth();
+          toast('Reconnect to delete files.', 'error');
+        } else {
+          toast(error && error.message ? error.message : 'Could not delete the file.', 'error');
+        }
+      } finally {
+        delete state.library.deleting[file.id];
+        renderLibrary();
+      }
+    }
+
     // ── Enter / leave app ──────────────────────────────────────────
+    function resetToGate() {
+      app.hidden = true;
+      gate.hidden = false;
+      hideAuthBanner();
+      hideGateStatus();
+      setGateBusy(false);
+      googleBtn.disabled = !isConfigured();
+      googleBtnLabel.textContent = 'Continue with Google';
+    }
+
     function enterApp() {
       gate.hidden = true;
       app.hidden = false;
@@ -1685,6 +2874,7 @@
       if (state.paused) showAuthBanner('Your Google Drive session expired. Reconnect to continue.');
       else hideAuthBanner();
 
+      if (!state.library.loaded) loadLibrary();
       pump();
     }
 
@@ -1699,26 +2889,38 @@
         if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
       });
 
-      if (state.session && state.session.token) revokeToken(state.session.token);
-
       clearStoredSession();
       try { sessionStorage.removeItem(LOG_KEY); } catch (e) { /* ignore */ }
 
       state.session = null;
+      state.firebaseUser = null;
+      state.pendingToken = null;
       state.items = [];
       state.active = 0;
       state.paused = false;
       state.logRestored = false;
-      state.tokenClient = null;
+      state.library = { photos: [], videos: [], tab: state.library.tab, loaded: false, loading: false, error: '', deleting: {} };
+      state.galleryKnown = null;
+      state.galleryPublishing = false;
+      state.galleryFailed = new Set();
+      state.galleryWarned = false;
+      if (state.libraryRefreshTimer) {
+        clearTimeout(state.libraryRefreshTimer);
+        state.libraryRefreshTimer = null;
+      }
+      closePreview();
+      libraryGrid.innerHTML = '';
 
-      app.hidden = true;
-      gate.hidden = false;
-      hideAuthBanner();
-      hideGateStatus();
-      clearGateError();
-      setGateBusy(false);
       renderQueue();
       updateStats();
+      clearGateError();
+      resetToGate();
+
+      try {
+        if (auth) await auth.signOut();
+      } catch (error) {
+        console.error('Sign out failed:', error);
+      }
     }
 
     // ── Upload log (survives refresh in this tab) ──────────────────
@@ -1745,6 +2947,7 @@
         id: item.id,
         name: item.name,
         size: item.size,
+        type: item.type || '',
         link: item.link || '',
         time: Date.now(),
       });
@@ -1763,9 +2966,9 @@
         state.items.push({
           key: 'log-' + entry.id,
           id: entry.id,
-          name: entry.name || 'Photo',
+          name: entry.name || 'File',
           size: Number(entry.size) || 0,
-          type: '',
+          type: entry.type || '',
           status: 'done',
           progress: 100,
           error: '',
@@ -1812,7 +3015,10 @@
 
       el.querySelector('.upload-name').textContent = item.name;
       el.querySelector('.upload-name').title = item.name;
-      el.querySelector('.upload-size').textContent = formatBytes(item.size);
+      const destination = isVideoFile(item.file || { name: item.name, type: item.type || '' })
+        ? (state.session && state.session.videoFolderName) || 'Video'
+        : (state.session && state.session.photoFolderName) || 'Photos';
+      el.querySelector('.upload-size').textContent = formatBytes(item.size) + ' \u00B7 ' + destination;
 
       const track = el.querySelector('.progress-track');
       const fill = el.querySelector('.progress-fill');
@@ -1954,14 +3160,17 @@
       let skipped = 0;
 
       files.forEach(file => {
-        if (!isImageFile(file)) {
+        const video = isVideoFile(file);
+        if (!video && !isImageFile(file)) {
           skipped++;
-          toast(file.name + ' is not a photo.', 'error');
+          toast(file.name + ' is not a photo or video.', 'error');
           return;
         }
-        if (file.size > MAX_BYTES) {
+        const limitMB = video ? (MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB) : MEDIA_CONFIG.maxFileSizeMB;
+        const limitBytes = video ? MAX_VIDEO_BYTES : MAX_BYTES;
+        if (file.size > limitBytes) {
           skipped++;
-          toast(file.name + ' is larger than ' + MEDIA_CONFIG.maxFileSizeMB + ' MB.', 'error');
+          toast(file.name + ' is larger than ' + limitMB + ' MB.', 'error');
           return;
         }
         const duplicate = state.items.some(item =>
@@ -2037,6 +3246,7 @@
         item.error = '';
         addToLog(item);
         toast(item.name + ' uploaded.', 'success');
+        scheduleLibraryRefresh();
       } catch (err) {
         if (item.removed) return;
 
@@ -2064,7 +3274,7 @@
       const metadata = {
         name: driveFileName(item.file),
         mimeType: item.type,
-        parents: [MEDIA_CONFIG.driveFolderId],
+        parents: [uploadParentId(item.file)],
         description: 'Uploaded from the Revive 26 Media Desk',
       };
 
@@ -2245,6 +3455,30 @@
         updateStats();
         pump();
       });
+
+      // ── Drive library ──────────────────────────────────────────
+      libraryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const nextTab = tab.dataset.tab === 'videos' ? 'videos' : 'photos';
+          if (state.library.tab === nextTab) return;
+          state.library.tab = nextTab;
+          renderLibrary();
+        });
+      });
+
+      libraryRefresh.addEventListener('click', () => loadLibrary());
+
+      mediaModal.addEventListener('click', event => {
+        if (event.target.closest('[data-modal-close]')) closePreview();
+      });
+
+      mediaModalDelete.addEventListener('click', () => {
+        if (state.previewFile) trashLibraryFile(state.previewFile);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !mediaModal.hidden) closePreview();
+      });
     }
 
     // ── Boot ───────────────────────────────────────────────────────
@@ -2255,43 +3489,36 @@
         setupPanel.hidden = false;
         googleBtn.disabled = true;
         googleBtnLabel.textContent = 'Setup required';
-        gateNote.textContent = 'Add your Google OAuth client ID and Drive folder ID in MEDIA_CONFIG to activate uploads.';
+        gateNote.textContent = 'Add the shared Drive folder ID in MEDIA_CONFIG to activate uploads.';
         return;
       }
 
-      whenGoogleReady(error => {
-        if (error) {
-          showGateError(error.message);
-          googleBtnLabel.textContent = 'Google unavailable';
-          return;
-        }
-        googleBtn.disabled = false;
-      });
-
-      const stored = readStoredSession();
-      if (stored) {
-        state.session = stored;
-        showGateStatus('Restoring your Drive session…');
-        verifyFolder(stored.token)
-          .then(folder => {
-            state.session.folderId = folder.id;
-            state.session.folderName = folder.name || state.session.folderName;
-            state.session.folderLink = 'https://drive.google.com/drive/folders/' + folder.id;
-            saveSession(state.session);
-            hideGateStatus();
-            enterApp();
-          })
-          .catch(err => {
-            hideGateStatus();
-            clearStoredSession();
-            state.session = null;
-            if (err && err.code === 'AUTH') {
-              showGateError('Your Drive session expired. Sign in again to continue.');
-            } else {
-              showGateError(err && err.message ? err.message : 'Could not restore the Drive session.');
-            }
-          });
+      if (!auth) {
+        showGateError('Firebase Authentication could not load. Check your connection and refresh.');
+        googleBtn.disabled = true;
+        googleBtnLabel.textContent = 'Sign-in unavailable';
+        return;
       }
+
+      googleBtn.disabled = true;
+      showGateStatus('Checking sign-in\u2026');
+
+      auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
+        .catch(error => {
+          console.error('Could not set auth persistence:', error);
+        })
+        .then(() => auth.getRedirectResult())
+        .then(result => {
+          if (result && result.credential && result.credential.accessToken) {
+            state.pendingToken = result.credential.accessToken;
+          }
+        })
+        .catch(error => {
+          state.pendingAuthError = error;
+        })
+        .then(() => {
+          auth.onAuthStateChanged(handleAuthState);
+        });
     }
 
     boot();

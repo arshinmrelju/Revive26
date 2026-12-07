@@ -26,6 +26,7 @@
     }
     img { display: block; max-width: 100%; height: auto; }
     a { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
 
     /* ══ TOKENS ═════════════════════════════════════════ */
     :root {
@@ -203,8 +204,7 @@
     .gallery-download {
       display: flex; flex-direction: column; align-items: center; gap: 12px;
       margin-top: 34px; text-align: center;
-    }
-    .download-btn {
+    }    .download-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       background: linear-gradient(135deg, var(--gold), #d07a00);
       color: #111; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.07em;
@@ -217,6 +217,87 @@
     .download-note {
       color: rgba(255,255,255,0.42); font-size: 0.62rem; font-weight: 600;
       letter-spacing: 0.09em; text-transform: uppercase;
+    }
+
+    /* ══ LIVE GALLERY ═══════════════════════════════════ */
+    .live-gallery {
+      margin-top: 58px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      scroll-margin-top: 110px;
+    }
+
+    .live-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+
+    .live-eyebrow {
+      display: flex; align-items: center; gap: 9px; margin-bottom: 8px;
+      color: var(--sage); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .live-eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+    .live-title {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: clamp(1.5rem, 5vw, 2.15rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.02; text-transform: uppercase;
+    }
+
+    .live-tabs {
+      display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+      border-radius: 999px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border);
+    }
+    .live-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: transparent; color: rgba(255,255,255,0.6);
+      font: inherit; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .live-tab span {
+      font-size: 0.62rem; opacity: 0.65; font-variant-numeric: tabular-nums;
+    }
+    .live-tab.is-active {
+      background: rgba(245,166,35,0.16); color: var(--gold-light);
+      box-shadow: inset 0 0 0 1px rgba(245,166,35,0.3);
+    }
+
+    .live-status {
+      margin-bottom: 16px;
+      color: rgba(255,255,255,0.42); font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+    .live-status.is-error { color: #ffb4a2; }
+
+    .live-grid { max-width: none; }
+    .live-grid .gallery-item { cursor: pointer; }
+
+    .gallery-item-play {
+      position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
+      pointer-events: none;
+    }
+    .gallery-item-play span {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 50%; color: var(--cream);
+      background: rgba(13,47,53,0.62); border: 1px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .gallery-item-play svg { width: 20px; height: 20px; margin-left: 2px; }
+
+    .gallery-item.is-missing {
+      background:
+        linear-gradient(135deg, rgba(21,83,93,0.42), rgba(217,139,20,0.24));
+    }
+    .gallery-item.is-missing::before {
+      content: 'Preview unavailable'; position: absolute; inset: 0; z-index: 1;
+      display: grid; place-items: center; padding: 16px; text-align: center;
+      color: rgba(255,255,255,0.6); font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
     }
 
     /* ══ LIGHTBOX ═══════════════════════════════════════ */
@@ -237,6 +318,15 @@
       width: auto; object-fit: contain; border-radius: 14px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.55);
       border: 1px solid rgba(255,255,255,0.12);
+    }
+    .lightbox-media {
+      display: flex; align-items: center; justify-content: center;
+      max-width: 100%; min-width: 0;
+    }
+    .lightbox-media iframe {
+      display: block; width: min(92vw, 960px); height: min(68svh, 600px);
+      border: 0; border-radius: 14px; background: #000;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
     }
     .lightbox-caption {
       font-family: 'Chakra Petch', sans-serif; color: var(--cream);
@@ -298,6 +388,7 @@
       .gallery-download { margin-top: 44px; }
       .download-btn { width: auto; padding: 16px 40px; }
       .footer-links { gap: 32px; }
+      .live-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -378,6 +469,25 @@
       </button>
     </div>
 
+    <section class="live-gallery" id="live-gallery" aria-labelledby="live-title" hidden>
+      <div class="live-head">
+        <div>
+          <p class="live-eyebrow">From the event</p>
+          <h2 class="live-title" id="live-title">Photos &amp; videos</h2>
+        </div>
+        <div class="live-tabs" role="tablist" aria-label="Gallery media">
+          <button type="button" class="live-tab is-active" id="live-tab-photos" data-tab="photos" role="tab" aria-selected="true" aria-controls="live-grid">
+            Photos <span id="live-photo-count">0</span>
+          </button>
+          <button type="button" class="live-tab" id="live-tab-videos" data-tab="videos" role="tab" aria-selected="false" aria-controls="live-grid">
+            Videos <span id="live-video-count">0</span>
+          </button>
+        </div>
+      </div>
+      <p class="live-status" id="live-status" role="status" aria-live="polite"></p>
+      <div class="gallery-grid live-grid" id="live-grid" role="tabpanel" aria-labelledby="live-tab-photos"></div>
+    </section>
+
     <div class="gallery-download">
       <a href="Assets/Revive (A4).pdf" download class="download-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -417,36 +527,41 @@
 </footer>
 
 <!-- ════════════ LIGHTBOX ══════════════════════════════ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media preview" hidden>
   <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
-  <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+  <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous item">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
   </button>
   <figure class="lightbox-figure">
-    <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+    <div class="lightbox-media" id="lightbox-media"></div>
     <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
   </figure>
-  <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next image">
+  <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next item">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
   </button>
   <span class="lightbox-counter" id="lightbox-counter"></span>
 </div>
 
 <!-- ════════════ SCRIPTS ════════════════════════════════ -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+
 <script>
   // ── Navbar darken on scroll ──
   window.addEventListener('scroll', () => {
-    document.querySelector('.nav-shell').style.background =
+    const shell = document.querySelector('.nav-shell');
+    if (!shell) return;
+    shell.style.background =
       scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'rgba(13,47,53,0.96)';
   }, { passive: true });
 
   // ── Gallery lightbox ──
   (function () {
-    const items = Array.from(document.querySelectorAll('.gallery-item'));
     const box = document.getElementById('lightbox');
-    const img = document.getElementById('lightbox-img');
+    const media = document.getElementById('lightbox-media');
     const caption = document.getElementById('lightbox-caption');
     const counter = document.getElementById('lightbox-counter');
     const closeBtn = document.getElementById('lightbox-close');
@@ -455,14 +570,37 @@
     let index = 0;
     let lastFocused = null;
 
+    function allItems() {
+      return Array.from(document.querySelectorAll('.gallery-item'));
+    }
+
     function render(i) {
-      index = (i + items.length) % items.length;
-      const item = items[index];
-      const source = item.querySelector('img');
-      img.src = item.dataset.src;
-      img.alt = source ? source.alt : '';
+      const list = allItems();
+      if (!list.length) return;
+      index = (i + list.length) % list.length;
+      const item = list[index];
+      const kind = item.dataset.kind === 'video' ? 'video' : 'photo';
+      media.innerHTML = '';
+
+      if (kind === 'video' && item.dataset.id) {
+        const frame = document.createElement('iframe');
+        frame.src = 'https://drive.google.com/file/d/' + encodeURIComponent(item.dataset.id) + '/preview';
+        frame.title = item.dataset.caption || 'Video';
+        frame.allow = 'autoplay; fullscreen';
+        frame.setAttribute('allowfullscreen', '');
+        media.appendChild(frame);
+      } else {
+        const img = document.createElement('img');
+        img.className = 'lightbox-img';
+        img.src = item.dataset.src || '';
+        img.alt = item.dataset.caption || '';
+        media.appendChild(img);
+      }
+
       caption.textContent = item.dataset.caption || '';
-      counter.textContent = (index + 1) + ' / ' + items.length;
+      counter.textContent = (index + 1) + ' / ' + list.length;
+      prevBtn.hidden = list.length < 2;
+      nextBtn.hidden = list.length < 2;
     }
 
     function open(i) {
@@ -478,12 +616,17 @@
       box.classList.remove('is-open');
       box.hidden = true;
       document.body.style.overflow = '';
-      img.src = '';
-      if (lastFocused) lastFocused.focus();
+      media.innerHTML = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
     }
 
-    items.forEach((item, i) => {
-      item.addEventListener('click', () => open(i));
+    // Delegated so dynamically loaded photos and videos work too.
+    document.addEventListener('click', (event) => {
+      const item = event.target.closest('.gallery-item');
+      if (!item) return;
+      const list = allItems();
+      const i = list.indexOf(item);
+      if (i !== -1) open(i);
     });
 
     closeBtn.addEventListener('click', close);
@@ -500,6 +643,176 @@
       if (e.key === 'ArrowLeft') render(index - 1);
       if (e.key === 'ArrowRight') render(index + 1);
     });
+
+    window.reviveLightbox = { open, close };
+  })();
+
+  // ── Live gallery (photos & videos published from the media desk) ──
+  (function () {
+    const section = document.getElementById('live-gallery');
+    const grid = document.getElementById('live-grid');
+    const status = document.getElementById('live-status');
+    const tabs = Array.from(document.querySelectorAll('.live-tab'));
+    const photoCount = document.getElementById('live-photo-count');
+    const videoCount = document.getElementById('live-video-count');
+    const db = window.reviveDb || null;
+
+    const state = { photos: [], videos: [], tab: 'photos', loaded: false };
+
+    const PHOTO_SIZES = { thumb: 800, full: 2000 };
+
+    function photoUrl(id, size) {
+      return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + size;
+    }
+
+    function videoThumbUrl(id, size) {
+      return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + size;
+    }
+
+    function prettyName(name) {
+      const cleaned = String(name || '')
+        .replace(/^Revive26_\d{8}_\d{6}_/, '')
+        .replace(/\.[a-z0-9]+$/i, '')
+        .replace(/[_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return cleaned || 'Revive 26';
+    }
+
+    function zoomIcon() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+    }
+
+    function playIcon() {
+      return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.29-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z"/></svg>';
+    }
+
+    function buildCard(file) {
+      const video = file.kind === 'video';
+      const name = prettyName(file.name);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'gallery-item';
+      card.dataset.kind = video ? 'video' : 'photo';
+      card.dataset.caption = name;
+      card.setAttribute('aria-label', (video ? 'Play video: ' : 'View photo: ') + name);
+      if (video) card.dataset.id = file.id;
+      else card.dataset.src = photoUrl(file.id, PHOTO_SIZES.full);
+
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = '';
+      img.src = video ? videoThumbUrl(file.id, PHOTO_SIZES.thumb) : photoUrl(file.id, PHOTO_SIZES.thumb);
+      img.addEventListener('error', () => {
+        img.remove();
+        card.classList.add('is-missing');
+      });
+      card.appendChild(img);
+
+      const caption = document.createElement('span');
+      caption.className = 'gallery-item-caption';
+      const text = document.createElement('span');
+      const label = document.createElement('span');
+      label.className = 'gallery-item-label';
+      label.textContent = video ? 'Video' : 'Photo';
+      const title = document.createElement('span');
+      title.className = 'gallery-item-name';
+      title.textContent = name;
+      text.appendChild(label);
+      text.appendChild(title);
+      const zoom = document.createElement('span');
+      zoom.className = 'gallery-item-zoom';
+      zoom.setAttribute('aria-hidden', 'true');
+      zoom.innerHTML = zoomIcon();
+      caption.appendChild(text);
+      caption.appendChild(zoom);
+      card.appendChild(caption);
+
+      if (video) {
+        const overlay = document.createElement('span');
+        overlay.className = 'gallery-item-play';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.innerHTML = '<span>' + playIcon() + '</span>';
+        card.appendChild(overlay);
+      }
+
+      return card;
+    }
+
+    function setStatus(text, isError) {
+      status.textContent = text;
+      status.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function render() {
+      const items = state.tab === 'videos' ? state.videos : state.photos;
+      photoCount.textContent = state.photos.length;
+      videoCount.textContent = state.videos.length;
+
+      tabs.forEach(tab => {
+        const active = tab.dataset.tab === state.tab;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const activeTab = document.getElementById(state.tab === 'videos' ? 'live-tab-videos' : 'live-tab-photos');
+      if (activeTab) grid.setAttribute('aria-labelledby', activeTab.id);
+
+      grid.innerHTML = '';
+      grid.hidden = !items.length;
+
+      if (!items.length) {
+        setStatus(state.tab === 'videos'
+          ? 'No videos yet — the media team will add them here.'
+          : 'No photos yet — the media team will add them here.');
+        return;
+      }
+
+      setStatus(state.tab === 'videos'
+        ? 'Tap a video to play it here'
+        : 'Newest first · tap a photo to view');
+
+      const fragment = document.createDocumentFragment();
+      items.forEach(file => fragment.appendChild(buildCard(file)));
+      grid.appendChild(fragment);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const next = tab.dataset.tab === 'videos' ? 'videos' : 'photos';
+        if (next === state.tab) return;
+        state.tab = next;
+        render();
+      });
+    });
+
+    async function load() {
+      if (!db) return;
+      try {
+        const snapshot = await db.collection('gallery').orderBy('publishedAt', 'desc').limit(400).get();
+        const photos = [];
+        const videos = [];
+        snapshot.forEach(doc => {
+          const data = doc.data() || {};
+          if (!data.id) return;
+          const entry = {
+            id: data.id,
+            name: data.name || '',
+            kind: data.kind === 'video' ? 'video' : 'photo',
+          };
+          if (entry.kind === 'video') videos.push(entry);
+          else photos.push(entry);
+        });
+        state.photos = photos;
+        state.videos = videos;
+        state.loaded = true;
+        section.hidden = false;
+        render();
+      } catch (error) {
+        console.warn('Gallery media could not be loaded:', error);
+      }
+    }
+
+    load();
   })();
 </script>
 </body>
