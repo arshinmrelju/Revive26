@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2f35" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Revive 26 — Media Coordinator</title>
+  <link rel="icon" href="Assets/Jesus Youth Logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="Assets/Jesus Youth Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #f3f5f3;
+      --surface: #ffffff;
+      --surface-2: #eaeeeb;
+      --surface-hover: #f7f9f7;
+      --ink: #102124;
+      --ink-2: #3d5256;
+      --muted: #66787b;
+      --border: rgba(16, 33, 36, 0.09);
+      --border-strong: rgba(16, 33, 36, 0.16);
+
+      --accent-deep: #0d2f35;
+      --accent: #15535d;
+      --accent-hover: #0f3f47;
+      --accent-soft: rgba(21, 83, 93, 0.09);
+      --accent-line: rgba(21, 83, 93, 0.24);
+      --gold: #d98b14;
+      --gold-soft: rgba(245, 166, 35, 0.14);
+
+      --positive: #15803d;
+      --positive-bg: #ecfdf5;
+      --positive-line: #bbf7d0;
+      --warning: #a16207;
+      --warning-bg: #fef9ec;
+      --warning-line: #f3d796;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-line: #fecaca;
+
+      --radius-sm: 7px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+
+      --shadow-sm: 0 1px 2px rgba(16, 33, 36, 0.04);
+      --shadow-md: 0 8px 24px rgba(16, 33, 36, 0.08);
+      --shadow-lg: 0 20px 48px rgba(16, 33, 36, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --display: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100svh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ══ BUTTONS ════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .btn svg {
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5a623, var(--gold));
+      color: #241704;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-line);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-2);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 0 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    /* ══ GATE ═══════════════════════════════════════════ */
+    .gate {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(42, 127, 143, 0.3), transparent 62%), var(--accent-deep);
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.38);
+    }
+
+    .gate-hero {
+      background: linear-gradient(135deg, #0d2f35 0%, #144852 100%);
+      padding: 18px 24px;
+      border-bottom: 2px solid rgba(245, 166, 35, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gate-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .gate-revive-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .gate-org-logos {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .gate-org-logos img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      padding: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .gate-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffd27f;
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .gate-body {
+      padding: 26px 28px 28px;
+    }
+
+    .gate-body h1 {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .gate-body > p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .google-btn {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .google-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent-line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .google-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .gate-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .gate-error {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-line);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .gate-error.show {
+      display: block;
+    }
+
+    .gate-status {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+    }
+
+    .gate-status.show {
+      display: flex;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--surface-2);
+      border-top-color: var(--accent);
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .gate-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .gate-foot a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .gate-foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* Setup panel */
+    .setup {
+      margin-top: 18px;
+      border: 1px solid var(--warning-line);
+      background: var(--warning-bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #7a4d05;
+    }
+
+    .setup summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #8a5706;
+    }
+
+    .setup ol {
+      margin: 10px 0 0 18px;
+      display: grid;
+      gap: 7px;
+      line-height: 1.5;
+    }
+
+    .setup code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(161, 98, 7, 0.18);
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    /* ══ APP TOPBAR ═════════════════════════════════════ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, #0f363d 0%, #0d2f35 100%);
+      color: #fff;
+      border-bottom: 2px solid rgba(245, 166, 35, 0.45);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 9px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .top-brand-logo {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .top-org-logos {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .top-org-logos img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      padding: 3px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .top-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffd27f;
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.34);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .top-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .account-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 10px 3px 3px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      max-width: 210px;
+    }
+
+    .account-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #241704;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .account-email {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ══ MAIN ═══════════════════════════════════════════ */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 22px 80px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .page-head h1 {
+      font-family: var(--display);
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .page-subtitle {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Banner */
+    .auth-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-line);
+      color: #7a4d05;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      display: block;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, #ffffff, #f7faf8);
+      padding: 34px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragging {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent-line);
+    }
+
+    .dropzone-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+    }
+
+    .dropzone h2 {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .dropzone p {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .dropzone p strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .dropzone-hint {
+      margin-top: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #8a9a9c;
+    }
+
+    /* Queue */
+    .queue-section {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .queue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .queue-head h2 {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .queue-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .queue-empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .queue-empty svg {
+      display: block;
+      margin: 0 auto 10px;
+      opacity: 0.5;
+    }
+
+    .upload-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .upload-item:last-child {
+      border-bottom: none;
+    }
+
+    .upload-thumb {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+
+    .upload-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-ext {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .upload-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .upload-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .upload-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upload-size {
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 5px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #2a7f8f);
+      transition: width 150ms linear;
+    }
+
+    .upload-item.is-done .progress-fill {
+      background: var(--positive);
+    }
+
+    .upload-item.is-error .progress-fill {
+      background: var(--danger);
+    }
+
+    .upload-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .upload-status {
+      font-weight: 600;
+    }
+
+    .upload-item.is-done .upload-status {
+      color: var(--positive);
+    }
+
+    .upload-item.is-error .upload-status {
+      color: var(--danger);
+    }
+
+    .upload-percent {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .upload-error {
+      margin-top: 4px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--danger);
+    }
+
+    .upload-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .icon-btn.is-danger:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .drive-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drive-note strong {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .drive-note a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .drive-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Toasts */
+    .toast-stack {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+
+    .toast {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 12.5px;
+      line-height: 1.45;
+      animation: toast-in 180ms var(--ease);
+    }
+
+    .toast.success {
+      background: #0f5132;
+    }
+
+    .toast.error {
+      background: #7f1d1d;
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    /* ══ RESPONSIVE ═════════════════════════════════════ */
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 8px 14px;
+        gap: 8px;
+      }
+
+      .top-org-logos {
+        display: none;
+      }
+
+      .top-badge {
+        display: none;
+      }
+
+      .top-link-hide-sm {
+        display: none;
+      }
+
+      .account-chip {
+        max-width: 40px;
+        padding: 3px;
+        border-color: transparent;
+        background: transparent;
+      }
+
+      .account-email {
+        display: none;
+      }
+
+      .main {
+        padding: 22px 14px 64px;
+      }
+
+      .stats {
+        gap: 8px;
+      }
+
+      .stat {
+        padding: 11px 12px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+      }
+
+      .stat-sub {
+        font-size: 10px;
+      }
+
+      .dropzone {
+        padding: 28px 14px;
+      }
+
+      .upload-item {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .upload-thumb {
+        width: 44px;
+        height: 44px;
+      }
+
+      .upload-name {
+        font-size: 12.5px;
+      }
+
+      .queue-head {
+        padding: 12px 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gate-body {
+        padding: 22px 20px 24px;
+      }
+
+      .gate-hero {
+        padding: 15px 20px;
+      }
+
+      .page-head {
+        align-items: flex-start;
+      }
+
+      .head-actions {
+        width: 100%;
+      }
+
+      .head-actions .btn {
+        flex: 1;
+      }
+
+      .stat-sub {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ SIGN-IN GATE ═══════════════════════════════════ -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="gate-hero">
+        <div class="gate-logos">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="gate-revive-logo" />
+          <div class="gate-org-logos" aria-label="Organizers">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          </div>
+        </div>
+        <span class="gate-pill">Media Desk</span>
+      </div>
+
+      <div class="gate-body">
+        <h1>Media Coordinator</h1>
+        <p>Sign in with the media team Google account to upload event photos straight into the shared Revive 26 Drive folder.</p>
+
+        <div class="gate-status" id="gate-status" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="gate-status-text">Connecting…</span>
+        </div>
+
+        <div class="gate-error" id="gate-error" role="alert"></div>
+
+        <button type="button" class="google-btn" id="google-btn" disabled>
+          <svg viewBox="0 0 48 48" width="19" height="19" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+          </svg>
+          <span id="google-btn-label">Continue with Google</span>
+        </button>
+
+        <p class="gate-note" id="gate-note">Photos upload directly from this browser to Google Drive. Nothing is stored on this website.</p>
+
+        <details class="setup" id="setup-panel" open hidden>
+          <summary>First-time setup required</summary>
+          <ol>
+            <li>Enable the <strong>Google Drive API</strong> in Google Cloud Console.</li>
+            <li>Create an <strong>OAuth client ID</strong> (Web application) and add this site's origins.</li>
+            <li>Add media team emails as <strong>test users</strong> on the OAuth consent screen.</li>
+            <li>Create a Drive folder, share it with the media team, and copy its folder ID.</li>
+            <li>Paste the client ID, folder ID and emails into <code>MEDIA_CONFIG</code> at the top of this file.</li>
+          </ol>
+        </details>
+
+        <div class="gate-foot">
+          <a href="admin">Coordinator Portal</a>
+          <a href="./">Event Page</a>
+          <a href="privacy">Privacy Policy</a>
+          <a href="terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ APP ════════════════════════════════════════════ -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-left">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="top-brand-logo" />
+          <div class="top-org-logos" role="group" aria-label="Organizers">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          </div>
+          <span class="top-badge">Media Desk</span>
+        </div>
+
+        <nav class="top-actions" aria-label="Portal links">
+          <a href="./" class="top-link top-link-hide-sm">Event Page</a>
+          <a href="gallery" class="top-link top-link-hide-sm">Gallery</a>
+          <a href="admin" class="top-link top-link-hide-sm">Coordinator</a>
+          <span class="account-chip" title="Signed in">
+            <span class="account-avatar" id="account-avatar" aria-hidden="true">M</span>
+            <span class="account-email" id="account-email"></span>
+          </span>
+          <button type="button" class="top-link" id="signout-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span class="top-link-hide-sm">Sign out</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Revive 26 · Media Team</p>
+          <h1>Photo Desk</h1>
+          <p class="page-subtitle">Upload event photos to the shared Google Drive folder.</p>
+        </div>
+        <div class="head-actions">
+          <a class="btn btn-outline" id="folder-link" href="#" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+            </svg>
+            Open Drive folder
+          </a>
+          <button type="button" class="btn btn-primary" id="browse-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Upload photos
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-banner" id="auth-banner" role="alert" hidden>
+        <span id="auth-banner-text">Your Google Drive session expired. Reconnect to keep uploading.</span>
+        <button type="button" class="btn btn-gold btn-sm" id="reconnect-btn">Reconnect</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Uploaded</span>
+          <strong class="stat-value" id="stat-uploaded">0</strong>
+          <span class="stat-sub" id="stat-size">0 MB sent</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">In queue</span>
+          <strong class="stat-value" id="stat-queue">0</strong>
+          <span class="stat-sub">waiting or uploading</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Failed</span>
+          <strong class="stat-value" id="stat-failed">0</strong>
+          <span class="stat-sub">uploads to retry</span>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose photos to upload">
+        <div class="dropzone-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <h2>Drop photos here</h2>
+        <p>or <strong>click to browse</strong> — you can also paste from the clipboard</p>
+        <p class="dropzone-hint">JPG · PNG · WEBP · HEIC · up to <span id="max-size-label">50</span> MB each</p>
+      </div>
+
+      <input type="file" id="file-input" accept="image/*,.heic,.heif" multiple hidden />
+
+      <section class="queue-section" aria-labelledby="queue-title">
+        <div class="queue-head">
+          <h2 id="queue-title">Upload queue</h2>
+          <div class="queue-head-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="retry-failed-btn" hidden>Retry failed</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-finished-btn" hidden>Clear finished</button>
+          </div>
+        </div>
+        <div id="queue-list">
+          <div class="queue-empty" id="queue-empty">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            No photos yet. Your uploads will appear here.
+          </div>
+        </div>
+      </section>
+
+      <div class="drive-note">
+        <span>Uploading to <strong id="folder-name">the shared Drive folder</strong> as <strong id="account-email-note">—</strong>.</span>
+        <a id="folder-link-2" href="#" target="_blank" rel="noopener">View folder in Drive</a>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- ══ ITEM TEMPLATE ══════════════════════════════════ -->
+  <template id="upload-item-template">
+    <article class="upload-item">
+      <div class="upload-thumb">
+        <img alt="" hidden />
+        <span class="thumb-ext"></span>
+      </div>
+      <div class="upload-body">
+        <div class="upload-head">
+          <span class="upload-name"></span>
+          <span class="upload-size"></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress-fill"></span>
+        </div>
+        <div class="upload-foot">
+          <span class="upload-status"></span>
+          <span class="upload-percent"></span>
+        </div>
+        <p class="upload-error" hidden></p>
+      </div>
+      <div class="upload-actions">
+        <a class="icon-btn upload-open" target="_blank" rel="noopener" title="Open in Google Drive" aria-label="Open in Google Drive" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+        <button type="button" class="icon-btn upload-retry" title="Retry upload" aria-label="Retry upload" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn is-danger upload-remove" title="Remove from list" aria-label="Remove from list">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    /* ══════════════════════════════════════════════════════════════
+       MEDIA CONFIG — fill these three values before deploying.
+       1. googleClientId : OAuth 2.0 Web client ID from Google Cloud
+       2. driveFolderId  : ID of the shared "Revive 26 Media" folder
+       3. allowedEmails  : Google accounts allowed to upload
+                           (leave [] to allow any signed-in account)
+       ══════════════════════════════════════════════════════════════ */
+    const MEDIA_CONFIG = {
+      googleClientId: '403144577344-ff6mv6udqnsi2ec66b3dvbnacvle9mli.apps.googleusercontent.com',
+      // Shared folder: https://drive.google.com/drive/folders/1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU
+      driveFolderId: '1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU',
+      allowedEmails: [
+        'revive26plpy@gmail.com',
+        'arshinmrelju@gmail.com',
+      ],
+      // Full Drive scope is needed to upload into a shared folder.
+      // Use 'https://www.googleapis.com/auth/drive.file' for per-file access only.
+      scope: 'https://www.googleapis.com/auth/drive',
+      filePrefix: 'Revive26',
+      maxFileSizeMB: 50,
+      concurrentUploads: 3,
+    };
+
+    const SCOPES = 'openid email profile ' + MEDIA_CONFIG.scope;
+    const SESSION_KEY = 'revive26_media_session';
+    const LOG_KEY = 'revive26_media_uploads';
+    const MAX_BYTES = MEDIA_CONFIG.maxFileSizeMB * 1024 * 1024;
+    const MAX_CONCURRENT = Math.max(1, Number(MEDIA_CONFIG.concurrentUploads) || 3);
+
+    const MIME_BY_EXT = {
+      jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+      gif: 'image/gif', avif: 'image/avif', heic: 'image/heic', heif: 'image/heif',
+      bmp: 'image/bmp', tif: 'image/tiff', tiff: 'image/tiff'
+    };
+
+    const state = {
+      session: null,
+      items: [],
+      active: 0,
+      paused: false,
+      signingIn: false,
+      tokenClient: null,
+      logRestored: false,
+    };
+
+    // ── DOM ────────────────────────────────────────────────────────
+    const gate = document.getElementById('gate');
+    const app = document.getElementById('app');
+    const gateStatus = document.getElementById('gate-status');
+    const gateStatusText = document.getElementById('gate-status-text');
+    const gateError = document.getElementById('gate-error');
+    const googleBtn = document.getElementById('google-btn');
+    const googleBtnLabel = document.getElementById('google-btn-label');
+    const setupPanel = document.getElementById('setup-panel');
+    const gateNote = document.getElementById('gate-note');
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const queueList = document.getElementById('queue-list');
+    const queueEmpty = document.getElementById('queue-empty');
+    const retryFailedBtn = document.getElementById('retry-failed-btn');
+    const clearFinishedBtn = document.getElementById('clear-finished-btn');
+    const authBanner = document.getElementById('auth-banner');
+    const authBannerText = document.getElementById('auth-banner-text');
+    const reconnectBtn = document.getElementById('reconnect-btn');
+    const toastStack = document.getElementById('toast-stack');
+    const itemTemplate = document.getElementById('upload-item-template');
+
+    const statUploaded = document.getElementById('stat-uploaded');
+    const statQueue = document.getElementById('stat-queue');
+    const statFailed = document.getElementById('stat-failed');
+    const statSize = document.getElementById('stat-size');
+    const folderLink = document.getElementById('folder-link');
+    const folderLink2 = document.getElementById('folder-link-2');
+    const folderName = document.getElementById('folder-name');
+    const accountEmail = document.getElementById('account-email');
+    const accountEmailNote = document.getElementById('account-email-note');
+    const accountAvatar = document.getElementById('account-avatar');
+
+    document.getElementById('max-size-label').textContent = MEDIA_CONFIG.maxFileSizeMB;
+
+    // ── Helpers ────────────────────────────────────────────────────
+    const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function fileExt(name) {
+      const m = /\.([a-z0-9]+)$/i.exec(name || '');
+      return m ? m[1].toLowerCase() : '';
+    }
+
+    function mimeFor(file) {
+      return file.type || MIME_BY_EXT[fileExt(file.name)] || 'application/octet-stream';
+    }
+
+    function isImageFile(file) {
+      return (file.type && file.type.indexOf('image/') === 0) || Boolean(MIME_BY_EXT[fileExt(file.name)]);
+    }
+
+    function canPreview(file) {
+      const ext = fileExt(file.name);
+      if (ext === 'heic' || ext === 'heif') return false;
+      return (file.type && file.type.indexOf('image/') === 0) || Boolean(MIME_BY_EXT[ext]);
+    }
+
+    function driveFileName(file) {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+      const safe = (file.name || 'photo').replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, ' ').trim();
+      return (MEDIA_CONFIG.filePrefix ? MEDIA_CONFIG.filePrefix + '_' : '') + stamp + '_' + safe;
+    }
+
+    function isConfigured() {
+      const id = String(MEDIA_CONFIG.googleClientId || '');
+      const folder = String(MEDIA_CONFIG.driveFolderId || '');
+      return id.indexOf('.apps.googleusercontent.com') > 0 && !/PASTE/i.test(id) &&
+        folder.length > 10 && !/PASTE/i.test(folder);
+    }
+
+    function isEmailAllowed(email) {
+      const list = (MEDIA_CONFIG.allowedEmails || []).map(e => String(e).toLowerCase().trim()).filter(Boolean);
+      if (!list.length) return true;
+      return list.indexOf(String(email).toLowerCase()) !== -1;
+    }
+
+    function toast(message, type) {
+      const el = document.createElement('div');
+      el.className = 'toast' + (type ? ' ' + type : '');
+      el.textContent = message;
+      toastStack.appendChild(el);
+      setTimeout(() => el.remove(), 4600);
+    }
+
+    function showGateError(message) {
+      gateError.textContent = message;
+      gateError.classList.add('show');
+    }
+
+    function clearGateError() {
+      gateError.textContent = '';
+      gateError.classList.remove('show');
+    }
+
+    function showGateStatus(text) {
+      gateStatusText.textContent = text;
+      gateStatus.classList.add('show');
+    }
+
+    function hideGateStatus() {
+      gateStatus.classList.remove('show');
+    }
+
+    function setGateBusy(busy) {
+      state.signingIn = busy;
+      googleBtn.disabled = busy || !isConfigured();
+      googleBtnLabel.textContent = busy ? 'Connecting to Google…' : 'Continue with Google';
+    }
+
+    class DriveAuthError extends Error {
+      constructor() {
+        super('Google Drive session expired.');
+        this.code = 'AUTH';
+      }
+    }
+
+    // ── Session persistence ────────────────────────────────────────
+    function readStoredSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const s = JSON.parse(raw);
+        if (!s || !s.token || !s.expiresAt || Date.now() > s.expiresAt) return null;
+        return s;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSession(session) {
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      } catch (e) { /* storage unavailable */ }
+    }
+
+    function clearStoredSession() {
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch (e) { /* ignore */ }
+    }
+
+    // ── Google sign-in ─────────────────────────────────────────────
+    function whenGoogleReady(callback) {
+      let tries = 0;
+      (function check() {
+        if (window.google && google.accounts && google.accounts.oauth2) return callback(null);
+        if (++tries > 120) return callback(new Error('Google sign-in could not load. Check your connection and refresh.'));
+        setTimeout(check, 100);
+      })();
+    }
+
+    function ensureTokenClient() {
+      if (state.tokenClient) return state.tokenClient;
+      state.tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: MEDIA_CONFIG.googleClientId,
+        scope: SCOPES,
+        callback: handleTokenResponse,
+        error_callback: handleTokenError,
+      });
+      return state.tokenClient;
+    }
+
+    function requestGoogleToken() {
+      if (!isConfigured()) return;
+      if (state.signingIn) return;
+      clearGateError();
+      setGateBusy(true);
+      try {
+        ensureTokenClient().requestAccessToken({ prompt: 'select_account' });
+      } catch (err) {
+        setGateBusy(false);
+        const message = 'Google sign-in is not available right now. Refresh and try again.';
+        if (app.hidden) showGateError(message); else toast(message, 'error');
+      }
+    }
+
+    function handleTokenError(error) {
+      setGateBusy(false);
+      const message = error && error.type === 'popup_closed'
+        ? 'Sign-in was cancelled. Tap the button to try again.'
+        : 'Google sign-in failed. Please try again.';
+      if (app.hidden) showGateError(message); else toast(message, 'error');
+      restoreAuthBanner();
+    }
+
+    async function handleTokenResponse(response) {
+      if (!response || response.error) {
+        setGateBusy(false);
+        const message = 'Google sign-in was cancelled or did not complete.';
+        if (app.hidden) showGateError(message); else toast(message, 'error');
+        restoreAuthBanner();
+        return;
+      }
+
+      const token = response.access_token;
+      try {
+        const profile = await fetchProfile(token);
+        if (!isEmailAllowed(profile.email)) {
+          revokeToken(token);
+          throw new Error('This Google account is not on the media team list.');
+        }
+
+        const folder = await verifyFolder(token);
+        const expiresAt = Date.now() + Math.max(60, (Number(response.expires_in) || 3600) - 120) * 1000;
+        const session = {
+          token: token,
+          expiresAt: expiresAt,
+          email: profile.email,
+          name: profile.name || profile.email,
+          folderId: folder.id,
+          folderName: folder.name || 'Revive 26 Media',
+          folderLink: 'https://drive.google.com/drive/folders/' + folder.id,
+        };
+
+        state.session = session;
+        saveSession(session);
+        setGateBusy(false);
+        hideGateStatus();
+        enterApp();
+
+        if (state.paused) {
+          state.paused = false;
+          hideAuthBanner();
+          state.items.forEach(item => {
+            if (item.status === 'error' && item.error === 'Reconnect to continue.') {
+              item.status = 'queued';
+              item.progress = 0;
+              item.error = '';
+            }
+          });
+          renderQueue();
+          updateStats();
+          pump();
+        }
+      } catch (err) {
+        setGateBusy(false);
+        hideGateStatus();
+        if (err && err.code === 'AUTH') {
+          clearStoredSession();
+          state.session = null;
+          if (app.hidden) showGateError('Your Drive session expired. Sign in again.'); else showAuthBanner('Your Drive session expired. Reconnect to continue.');
+        } else {
+          const message = err && err.message ? err.message : 'Could not connect to Google Drive.';
+          if (app.hidden) showGateError(message); else toast(message, 'error');
+          restoreAuthBanner();
+        }
+      }
+    }
+
+    async function fetchProfile(token) {
+      const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      if (res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error('Could not verify the Google account. Try again.');
+      return res.json();
+    }
+
+    async function verifyFolder(token) {
+      const res = await fetch(
+        'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(MEDIA_CONFIG.driveFolderId) +
+        '?fields=id,name,mimeType&supportsAllDrives=true',
+        { headers: { Authorization: 'Bearer ' + token } }
+      );
+      if (res.status === 401) throw new DriveAuthError();
+      if (res.status === 404) throw new Error('Drive folder not found. Check the folder ID and that it is shared with this account.');
+      if (!res.ok) throw new Error(await readDriveError(res));
+      const folder = await res.json();
+      if (folder.mimeType !== 'application/vnd.google-apps.folder') {
+        throw new Error('The configured Drive ID is not a folder.');
+      }
+      return folder;
+    }
+
+    function revokeToken(token) {
+      try {
+        if (window.google && google.accounts && google.accounts.oauth2) {
+          google.accounts.oauth2.revoke(token, () => { });
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    // ── Enter / leave app ──────────────────────────────────────────
+    function enterApp() {
+      gate.hidden = true;
+      app.hidden = false;
+      const session = state.session;
+      if (!session) return;
+
+      accountEmail.textContent = session.email;
+      accountEmailNote.textContent = session.email;
+      accountAvatar.textContent = (session.name || session.email).charAt(0).toUpperCase();
+      folderName.textContent = session.folderName || 'the shared Drive folder';
+      folderLink.href = session.folderLink;
+      folderLink2.href = session.folderLink;
+
+      if (!state.logRestored) {
+        restoreUploadLog();
+        state.logRestored = true;
+      }
+
+      renderQueue();
+      updateStats();
+
+      if (state.paused) showAuthBanner('Your Google Drive session expired. Reconnect to continue.');
+      else hideAuthBanner();
+
+      pump();
+    }
+
+    async function signOut() {
+      if (state.active > 0 && !window.confirm('Uploads are still running. Sign out anyway?')) return;
+
+      state.items.forEach(item => {
+        item.removed = true;
+        if (item.xhr) {
+          try { item.xhr.abort(); } catch (e) { /* ignore */ }
+        }
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      });
+
+      if (state.session && state.session.token) revokeToken(state.session.token);
+
+      clearStoredSession();
+      try { sessionStorage.removeItem(LOG_KEY); } catch (e) { /* ignore */ }
+
+      state.session = null;
+      state.items = [];
+      state.active = 0;
+      state.paused = false;
+      state.logRestored = false;
+      state.tokenClient = null;
+
+      app.hidden = true;
+      gate.hidden = false;
+      hideAuthBanner();
+      hideGateStatus();
+      clearGateError();
+      setGateBusy(false);
+      renderQueue();
+      updateStats();
+    }
+
+    // ── Upload log (survives refresh in this tab) ──────────────────
+    function readUploadLog() {
+      try {
+        const raw = sessionStorage.getItem(LOG_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeUploadLog(log) {
+      try {
+        sessionStorage.setItem(LOG_KEY, JSON.stringify(log.slice(0, 200)));
+      } catch (e) { /* ignore */ }
+    }
+
+    function addToLog(item) {
+      if (!item.id) return;
+      const log = readUploadLog().filter(entry => entry.id !== item.id);
+      log.unshift({
+        id: item.id,
+        name: item.name,
+        size: item.size,
+        link: item.link || '',
+        time: Date.now(),
+      });
+      writeUploadLog(log);
+    }
+
+    function removeFromLog(id) {
+      if (!id) return;
+      writeUploadLog(readUploadLog().filter(entry => entry.id !== id));
+    }
+
+    function restoreUploadLog() {
+      readUploadLog().forEach(entry => {
+        if (!entry || !entry.id) return;
+        if (state.items.some(item => item.id === entry.id)) return;
+        state.items.push({
+          key: 'log-' + entry.id,
+          id: entry.id,
+          name: entry.name || 'Photo',
+          size: Number(entry.size) || 0,
+          type: '',
+          status: 'done',
+          progress: 100,
+          error: '',
+          link: entry.link || ('https://drive.google.com/file/d/' + entry.id + '/view'),
+          file: null,
+          previewUrl: '',
+          restored: true,
+        });
+      });
+    }
+
+    // ── Queue rendering ────────────────────────────────────────────
+    function statusLabel(item) {
+      if (item.status === 'uploading') return 'Uploading';
+      if (item.status === 'done') return 'Uploaded';
+      if (item.status === 'error') return 'Failed';
+      return 'Waiting';
+    }
+
+    function syncItemElement(el, item) {
+      el.dataset.key = item.key;
+      el.classList.toggle('is-done', item.status === 'done');
+      el.classList.toggle('is-error', item.status === 'error');
+
+      const img = el.querySelector('.upload-thumb img');
+      const ext = el.querySelector('.thumb-ext');
+      if (item.previewUrl) {
+        img.onerror = () => {
+          img.hidden = true;
+          img.removeAttribute('src');
+          ext.hidden = false;
+          ext.textContent = fileExt(item.name).toUpperCase() || 'IMG';
+        };
+        img.src = item.previewUrl;
+        img.hidden = false;
+        ext.hidden = true;
+      } else {
+        img.onerror = null;
+        img.hidden = true;
+        img.removeAttribute('src');
+        ext.hidden = false;
+        ext.textContent = fileExt(item.name).toUpperCase() || 'IMG';
+      }
+
+      el.querySelector('.upload-name').textContent = item.name;
+      el.querySelector('.upload-name').title = item.name;
+      el.querySelector('.upload-size').textContent = formatBytes(item.size);
+
+      const track = el.querySelector('.progress-track');
+      const fill = el.querySelector('.progress-fill');
+      const percent = item.status === 'done' ? 100 : (item.status === 'error' ? item.progress : item.progress || 0);
+      fill.style.width = percent + '%';
+      track.setAttribute('aria-valuenow', String(percent));
+
+      const status = el.querySelector('.upload-status');
+      status.textContent = statusLabel(item);
+      el.querySelector('.upload-percent').textContent =
+        item.status === 'uploading' ? (item.progress || 0) + '%' :
+          item.status === 'done' ? 'Done' :
+            item.status === 'error' ? 'Retry' : '—';
+
+      const errorEl = el.querySelector('.upload-error');
+      if (item.error) {
+        errorEl.textContent = item.error;
+        errorEl.hidden = false;
+      } else {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+
+      const open = el.querySelector('.upload-open');
+      if (item.link) {
+        open.href = item.link;
+        open.hidden = false;
+      } else {
+        open.removeAttribute('href');
+        open.hidden = true;
+      }
+
+      const retry = el.querySelector('.upload-retry');
+      retry.hidden = !(item.status === 'error' && item.file);
+
+      const remove = el.querySelector('.upload-remove');
+      remove.setAttribute('aria-label', 'Remove ' + item.name + ' from list');
+      remove.title = 'Remove from list';
+    }
+
+    function buildItemElement(item) {
+      const el = itemTemplate.content.firstElementChild.cloneNode(true);
+      syncItemElement(el, item);
+
+      el.querySelector('.upload-remove').addEventListener('click', () => removeItem(item));
+      el.querySelector('.upload-retry').addEventListener('click', () => retryItem(item));
+      return el;
+    }
+
+    function renderQueue() {
+      Array.from(queueList.querySelectorAll('.upload-item')).forEach(el => el.remove());
+
+      if (!state.items.length) {
+        queueEmpty.hidden = false;
+        return;
+      }
+
+      queueEmpty.hidden = true;
+      const fragment = document.createDocumentFragment();
+      state.items.forEach(item => fragment.appendChild(buildItemElement(item)));
+      queueList.appendChild(fragment);
+    }
+
+    function patchItem(item) {
+      if (item.removed) return;
+      const el = Array.from(queueList.querySelectorAll('.upload-item')).find(node => node.dataset.key === item.key);
+      if (el) syncItemElement(el, item);
+    }
+
+    const pendingPatches = new Set();
+    let patchFrame = 0;
+
+    function schedulePatch(item) {
+      pendingPatches.add(item);
+      if (patchFrame) return;
+      patchFrame = requestAnimationFrame(() => {
+        patchFrame = 0;
+        pendingPatches.forEach(entry => {
+          pendingPatches.delete(entry);
+          patchItem(entry);
+        });
+      });
+    }
+
+    function updateStats() {
+      const done = state.items.filter(item => item.status === 'done');
+      const queued = state.items.filter(item => item.status === 'queued' || item.status === 'uploading');
+      const failed = state.items.filter(item => item.status === 'error');
+
+      statUploaded.textContent = String(done.length);
+      statQueue.textContent = String(queued.length);
+      statFailed.textContent = String(failed.length);
+      statSize.textContent = formatBytes(done.reduce((sum, item) => sum + (item.size || 0), 0)) + ' sent';
+
+      clearFinishedBtn.hidden = done.length === 0;
+      retryFailedBtn.hidden = failed.length === 0;
+    }
+
+    function removeItem(item) {
+      item.removed = true;
+      if (item.xhr) {
+        try { item.xhr.abort(); } catch (e) { /* ignore */ }
+      }
+      if (item.previewUrl) {
+        URL.revokeObjectURL(item.previewUrl);
+        item.previewUrl = '';
+      }
+      if (item.id) removeFromLog(item.id);
+
+      state.items = state.items.filter(entry => entry.key !== item.key);
+      renderQueue();
+      updateStats();
+      pump();
+    }
+
+    function retryItem(item) {
+      if (!item.file) {
+        toast('This item was restored from a previous session and cannot be retried.', 'error');
+        return;
+      }
+      item.status = 'queued';
+      item.progress = 0;
+      item.error = '';
+      renderQueue();
+      updateStats();
+      pump();
+    }
+
+    // ── Add files ──────────────────────────────────────────────────
+    function addFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      if (!state.session) {
+        toast('Sign in with Google Drive first.', 'error');
+        return;
+      }
+
+      let added = 0;
+      let skipped = 0;
+
+      files.forEach(file => {
+        if (!isImageFile(file)) {
+          skipped++;
+          toast(file.name + ' is not a photo.', 'error');
+          return;
+        }
+        if (file.size > MAX_BYTES) {
+          skipped++;
+          toast(file.name + ' is larger than ' + MEDIA_CONFIG.maxFileSizeMB + ' MB.', 'error');
+          return;
+        }
+        const duplicate = state.items.some(item =>
+          item.file &&
+          item.file.name === file.name &&
+          item.file.size === file.size &&
+          item.file.lastModified === file.lastModified
+        );
+        if (duplicate) {
+          skipped++;
+          return;
+        }
+
+        state.items.push({
+          key: uid(),
+          id: '',
+          name: file.name,
+          size: file.size,
+          type: mimeFor(file),
+          status: 'queued',
+          progress: 0,
+          error: '',
+          link: '',
+          file: file,
+          previewUrl: canPreview(file) ? URL.createObjectURL(file) : '',
+          restored: false,
+        });
+        added++;
+      });
+
+      if (added) {
+        renderQueue();
+        updateStats();
+        pump();
+      }
+      if (skipped && !added) {
+        // Individual toasts already explain why.
+      }
+    }
+
+    // ── Upload pipeline ────────────────────────────────────────────
+    function pump() {
+      if (!state.session || state.paused) return;
+
+      if (Date.now() > state.session.expiresAt - 60000) {
+        pauseForAuth();
+        return;
+      }
+
+      while (state.active < MAX_CONCURRENT) {
+        const next = state.items.find(item => item.status === 'queued' && !item.removed);
+        if (!next) break;
+
+        state.active++;
+        next.status = 'uploading';
+        next.progress = 0;
+        next.error = '';
+        renderQueue();
+        updateStats();
+        startUpload(next);
+      }
+    }
+
+    async function startUpload(item) {
+      try {
+        const sessionUrl = await createResumableSession(item);
+        if (item.removed) return;
+        await putFile(sessionUrl, item);
+        if (item.removed) return;
+
+        item.status = 'done';
+        item.progress = 100;
+        item.error = '';
+        addToLog(item);
+        toast(item.name + ' uploaded.', 'success');
+      } catch (err) {
+        if (item.removed) return;
+
+        if (err && err.code === 'AUTH') {
+          item.status = 'queued';
+          item.progress = 0;
+          item.error = 'Reconnect to continue.';
+          pauseForAuth();
+        } else {
+          item.status = 'error';
+          item.error = err && err.message ? err.message : 'Upload failed.';
+          toast(item.name + ' failed to upload.', 'error');
+        }
+      } finally {
+        state.active = Math.max(0, state.active - 1);
+        if (!item.removed) {
+          renderQueue();
+          updateStats();
+        }
+        pump();
+      }
+    }
+
+    async function createResumableSession(item) {
+      const metadata = {
+        name: driveFileName(item.file),
+        mimeType: item.type,
+        parents: [MEDIA_CONFIG.driveFolderId],
+        description: 'Uploaded from the Revive 26 Media Desk',
+      };
+
+      const res = await fetch(
+        'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,name,webViewLink,size',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + state.session.token,
+            'Content-Type': 'application/json; charset=UTF-8',
+            'X-Upload-Content-Type': item.type,
+            'X-Upload-Content-Length': String(item.size),
+          },
+          body: JSON.stringify(metadata),
+        }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+
+      if (res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error(await readDriveError(res));
+
+      const location = res.headers.get('Location');
+      if (!location) throw new Error('Google Drive did not return an upload session.');
+      return location;
+    }
+
+    function putFile(uploadUrl, item) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        item.xhr = xhr;
+        xhr.open('PUT', uploadUrl, true);
+        xhr.setRequestHeader('Content-Type', item.type);
+
+        xhr.upload.onprogress = event => {
+          if (!event.lengthComputable || item.removed) return;
+          const percent = Math.max(0, Math.min(100, Math.round((event.loaded / event.total) * 100)));
+          if (percent !== item.progress) {
+            item.progress = percent;
+            schedulePatch(item);
+          }
+        };
+
+        xhr.onload = () => {
+          item.xhr = null;
+          if (xhr.status >= 200 && xhr.status < 300) {
+            let data = {};
+            try { data = JSON.parse(xhr.responseText || '{}'); } catch (e) { /* ignore */ }
+            item.id = data.id || '';
+            item.link = data.webViewLink || (data.id ? 'https://drive.google.com/file/d/' + data.id + '/view' : '');
+            resolve(data);
+          } else if (xhr.status === 401) {
+            reject(new DriveAuthError());
+          } else {
+            reject(new Error(readDriveErrorText(xhr.responseText, xhr.status)));
+          }
+        };
+
+        xhr.onerror = () => {
+          item.xhr = null;
+          reject(new Error('Network error during upload. Check your connection and retry.'));
+        };
+
+        xhr.onabort = () => {
+          item.xhr = null;
+          reject(new Error('Upload cancelled.'));
+        };
+
+        xhr.send(item.file);
+      });
+    }
+
+    function readDriveErrorText(text, status) {
+      try {
+        const data = JSON.parse(text);
+        if (data && data.error && data.error.message) return data.error.message;
+      } catch (e) { /* ignore */ }
+      if (status === 403) return 'This account does not have permission to upload to that folder.';
+      if (status === 404) return 'The Drive folder could not be found.';
+      if (status === 429) return 'Too many uploads at once. Wait a moment and retry.';
+      return 'Google Drive request failed (' + status + ').';
+    }
+
+    async function readDriveError(res) {
+      let text = '';
+      try { text = await res.text(); } catch (e) { /* ignore */ }
+      return readDriveErrorText(text, res.status);
+    }
+
+    function pauseForAuth() {
+      state.paused = true;
+      showAuthBanner('Your Google Drive session expired. Reconnect to continue uploading.');
+    }
+
+    function showAuthBanner(message) {
+      authBannerText.textContent = message;
+      authBanner.hidden = false;
+    }
+
+    function hideAuthBanner() {
+      authBanner.hidden = true;
+    }
+
+    function restoreAuthBanner() {
+      if (state.paused) {
+        showAuthBanner('Your Google Drive session expired. Reconnect to continue uploading.');
+      }
+    }
+
+    // ── Events ─────────────────────────────────────────────────────
+    function bindEvents() {
+      googleBtn.addEventListener('click', requestGoogleToken);
+      reconnectBtn.addEventListener('click', () => {
+        if (state.signingIn) return;
+        showAuthBanner('Opening Google sign-in…');
+        requestGoogleToken();
+      });
+
+      document.getElementById('browse-btn').addEventListener('click', () => fileInput.click());
+      document.getElementById('signout-btn').addEventListener('click', signOut);
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach(name => {
+        dropzone.addEventListener(name, event => {
+          event.preventDefault();
+          dropzone.classList.add('dragging');
+        });
+      });
+
+      ['dragleave', 'dragend', 'drop'].forEach(name => {
+        dropzone.addEventListener(name, event => {
+          event.preventDefault();
+          dropzone.classList.remove('dragging');
+        });
+      });
+
+      dropzone.addEventListener('drop', event => {
+        if (event.dataTransfer && event.dataTransfer.files) addFiles(event.dataTransfer.files);
+      });
+
+      // Prevent the browser from opening dropped photos outside the dropzone.
+      window.addEventListener('dragover', event => event.preventDefault());
+      window.addEventListener('drop', event => event.preventDefault());
+
+      document.addEventListener('paste', event => {
+        const files = event.clipboardData && event.clipboardData.files;
+        if (files && files.length) addFiles(files);
+      });
+
+      fileInput.addEventListener('change', () => {
+        addFiles(fileInput.files);
+        fileInput.value = '';
+      });
+
+      clearFinishedBtn.addEventListener('click', () => {
+        state.items = state.items.filter(item => item.status !== 'done');
+        try { sessionStorage.removeItem(LOG_KEY); } catch (e) { /* ignore */ }
+        renderQueue();
+        updateStats();
+      });
+
+      retryFailedBtn.addEventListener('click', () => {
+        state.items.forEach(item => {
+          if (item.status === 'error' && item.file) {
+            item.status = 'queued';
+            item.progress = 0;
+            item.error = '';
+          }
+        });
+        renderQueue();
+        updateStats();
+        pump();
+      });
+    }
+
+    // ── Boot ───────────────────────────────────────────────────────
+    function boot() {
+      bindEvents();
+
+      if (!isConfigured()) {
+        setupPanel.hidden = false;
+        googleBtn.disabled = true;
+        googleBtnLabel.textContent = 'Setup required';
+        gateNote.textContent = 'Add your Google OAuth client ID and Drive folder ID in MEDIA_CONFIG to activate uploads.';
+        return;
+      }
+
+      whenGoogleReady(error => {
+        if (error) {
+          showGateError(error.message);
+          googleBtnLabel.textContent = 'Google unavailable';
+          return;
+        }
+        googleBtn.disabled = false;
+      });
+
+      const stored = readStoredSession();
+      if (stored) {
+        state.session = stored;
+        showGateStatus('Restoring your Drive session…');
+        verifyFolder(stored.token)
+          .then(folder => {
+            state.session.folderId = folder.id;
+            state.session.folderName = folder.name || state.session.folderName;
+            state.session.folderLink = 'https://drive.google.com/drive/folders/' + folder.id;
+            saveSession(state.session);
+            hideGateStatus();
+            enterApp();
+          })
+          .catch(err => {
+            hideGateStatus();
+            clearStoredSession();
+            state.session = null;
+            if (err && err.code === 'AUTH') {
+              showGateError('Your Drive session expired. Sign in again to continue.');
+            } else {
+              showGateError(err && err.message ? err.message : 'Could not restore the Drive session.');
+            }
+          });
+      }
+    }
+
+    boot();
+  </script>
+</body>
+
+</html>

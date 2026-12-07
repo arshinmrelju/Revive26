@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2f35" />
+  <meta name="description" content="The Revive 26 gallery — event posters, flyers and moments from Renew. Rejoice. Reignite." />
+  <title>Revive 26 — Gallery</title>
+  <link rel="icon" href="Assets/Jesus Youth Logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="Assets/Jesus Youth Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══ RESET ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0d2f35;
+      color: #fff;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { -webkit-tap-highlight-color: transparent; }
+
+    /* ══ TOKENS ═════════════════════════════════════════ */
+    :root {
+      --teal-dark:    #0d2f35;
+      --teal:         #1a5f6b;
+      --teal-mid:     #2a7f8f;
+      --teal-light:   #4aa8b5;
+      --gold:         #f5a623;
+      --gold-light:   #ffd27f;
+      --cream:        #f5e9c8;
+      --sage:         #b8c9bf;
+      --glass:        rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.14);
+      --radius:       18px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* ══ NAVBAR ═════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+    .nav-shell {
+      max-width: 1200px; min-height: 56px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 9px 8px 14px;
+      background: rgba(13,47,53,0.96);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.24);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      pointer-events: auto;
+      transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .nav-brand { display: flex; align-items: center; flex-shrink: 0; }
+    .nav-logo { height: 27px; width: auto; object-fit: contain; }
+    .nav-org-logos {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+      padding-left: 12px; border-left: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-org-logos img {
+      width: 28px; height: 28px; object-fit: contain; padding: 3px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+    }
+    .nav-org-logos img:first-child { background: rgba(245,166,35,0.94); border-color: rgba(245,166,35,0.5); }
+    .nav-org-logos img:last-child { background: rgba(255,255,255,0.95); }
+    .nav-link {
+      display: none; align-items: center; min-height: 38px; padding: 0 10px;
+      color: var(--cream); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--gold-light); }
+    .nav-link.is-active { color: var(--gold-light); }
+    .nav-cta {
+      min-height: 38px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--gold); color: #111;
+      font-weight: 700; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0 14px; border-radius: 12px;
+      text-decoration: none; white-space: nowrap; touch-action: manipulation;
+      transition: transform 0.2s;
+    }
+    .nav-cta svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .nav-cta:hover svg { transform: translateX(2px); }
+    .nav-cta:active { transform: scale(0.96); }
+    .nav-cta-compact { display: none; }
+    @media (min-width: 820px) {
+      .nav-link { display: inline-flex; }
+    }
+    @media (max-width: 600px) {
+      .nav-shell { gap: 8px; padding: 7px 8px 7px 10px; }
+      .nav-left { gap: 8px; }
+      .nav-logo { height: 24px; }
+      .nav-org-logos { gap: 4px; padding-left: 8px; }
+      .nav-org-logos img { width: 23px; height: 23px; padding: 2px; }
+      .nav-cta { min-height: 36px; padding: 0 11px; font-size: 0.61rem; }
+      .nav-cta-full { display: none; }
+      .nav-cta-compact { display: inline; }
+    }
+
+    /* ══ PAGE HEADER ════════════════════════════════════ */
+    .gallery-hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: calc(130px + env(safe-area-inset-top, 0px)) 20px 46px;
+      border-bottom: 1px solid rgba(245,166,35,0.2);
+      background: var(--teal-dark);
+    }
+    .gallery-hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(115deg, rgba(13,47,53,0.97), rgba(13,47,53,0.78) 58%, rgba(13,47,53,0.94)),
+        url('Assets/background.png') center 40% / cover no-repeat;
+    }
+    .gallery-hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+    .gallery-eyebrow {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+      color: var(--sage); font-size: 0.64rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .gallery-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+    .gallery-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.4rem, 9vw, 4.4rem);
+      font-weight: 700; line-height: 0.98; letter-spacing: -0.04em;
+      text-transform: uppercase; color: var(--cream);
+    }
+    .gallery-title em { display: inline-block; color: var(--gold-light); font-style: normal; }
+    .gallery-intro {
+      max-width: 52ch; margin-top: 18px;
+      color: rgba(255,255,255,0.66); font-size: 0.92rem; line-height: 1.7;
+    }
+
+    /* ══ GALLERY ════════════════════════════════════════ */
+    .gallery-main { padding: 46px 20px 64px; }
+    .gallery-inner { max-width: 1100px; margin: 0 auto; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 860px; margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative; display: block; width: 100%;
+      padding: 0; border: 1px solid var(--glass-border); border-radius: 16px;
+      background: rgba(255,255,255,0.04); overflow: hidden;
+      aspect-ratio: 4/5; cursor: zoom-in; touch-action: manipulation;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .gallery-item:active { transform: scale(0.98); }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,28,32,0) 52%, rgba(7,28,32,0.86) 100%);
+      pointer-events: none;
+    }
+    .gallery-item-caption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+      padding: 16px 15px; text-align: left;
+    }
+    .gallery-item-caption span { display: block; }
+    .gallery-item-label {
+      color: var(--gold); font-size: 0.54rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 3px;
+    }
+    .gallery-item-name {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: clamp(0.95rem, 3.4vw, 1.2rem); font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase;
+    }
+    .gallery-item-zoom {
+      width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center;
+      border-radius: 50%; color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(13,47,53,0.55);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .gallery-item-zoom svg { width: 15px; height: 15px; }
+
+    /* ══ DOWNLOAD CTA ═══════════════════════════════════ */
+    .gallery-download {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      margin-top: 34px; text-align: center;
+    }
+    .download-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold), #d07a00);
+      color: #111; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.07em;
+      text-transform: uppercase; padding: 15px 28px; width: 100%;
+      border-radius: 50px; text-decoration: none; touch-action: manipulation;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .download-btn svg { width: 16px; height: 16px; }
+    .download-btn:active { transform: scale(0.97); }
+    .download-note {
+      color: rgba(255,255,255,0.42); font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+
+    /* ══ LIGHTBOX ═══════════════════════════════════════ */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500;
+      display: none; align-items: center; justify-content: center;
+      padding: max(18px, env(safe-area-inset-top, 18px)) 16px max(18px, env(safe-area-inset-bottom, 18px));
+      background: rgba(5,22,26,0.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox-figure {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      max-width: 760px; max-height: 100%; margin: 0;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100svh - 150px);
+      width: auto; object-fit: contain; border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .lightbox-caption {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; text-align: center;
+    }
+    .lightbox-btn {
+      position: absolute; z-index: 2; width: 44px; height: 44px;
+      display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+      color: var(--cream); border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(13,47,53,0.72);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lightbox-btn:hover { background: rgba(26,95,107,0.9); }
+    .lightbox-btn:active { transform: scale(0.94); }
+    .lightbox-btn svg { width: 20px; height: 20px; }
+    .lightbox-close { top: max(16px, env(safe-area-inset-top, 16px)); right: 16px; }
+    .lightbox-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    .lightbox-prev:active, .lightbox-next:active { transform: translateY(-50%) scale(0.94); }
+    .lightbox-counter {
+      position: absolute; bottom: max(16px, env(safe-area-inset-bottom, 16px)); left: 50%;
+      transform: translateX(-50%); color: rgba(255,255,255,0.5);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+
+    /* ══ FOOTER ═════════════════════════════════════════ */
+    footer {
+      background: #071c20;
+      border-top: 1px solid var(--glass-border);
+      padding: 48px 20px max(28px, env(safe-area-inset-bottom, 28px));
+      text-align: center;
+    }
+    .footer-logo { height: 36px; object-fit: contain; margin: 0 auto 16px; }
+    .footer-tagline {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    }
+    .footer-org-logos { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .footer-org-logos img { height: 32px; object-fit: contain; opacity: 0.75; }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .footer-links a {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      text-decoration: none; padding: 6px 2px;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-links a[aria-current="page"] { color: var(--gold-light); }
+    .footer-copy { font-size: 0.74rem; color: rgba(255,255,255,0.28); line-height: 1.6; }
+
+    /* ══ DESKTOP UPGRADES (≥ 700px) ═════════════════════ */
+    @media (min-width: 700px) {
+      nav { padding-left: 24px; padding-right: 24px; }
+      .gallery-hero { padding: 150px 32px 64px; }
+      .gallery-main { padding: 64px 32px 88px; }
+      .gallery-grid { gap: 20px; }
+      .gallery-item:hover { transform: translateY(-3px); border-color: rgba(245,166,35,0.32); box-shadow: 0 16px 44px rgba(0,0,0,0.45); }
+      .gallery-item:hover img { transform: scale(1.04); }
+      .gallery-download { margin-top: 44px; }
+      .download-btn { width: auto; padding: 16px 40px; }
+      .footer-links { gap: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ NAVBAR ════════════════════════════════ -->
+<nav id="topnav" aria-label="Primary navigation">
+  <div class="nav-shell">
+    <div class="nav-left">
+      <a href="./" class="nav-brand" aria-label="Revive 26 home">
+        <img src="Assets/revive logo.png" alt="Revive 26" class="nav-logo" />
+      </a>
+      <div class="nav-org-logos" role="group" aria-label="Organizers">
+        <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+        <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+      </div>
+    </div>
+    <a href="./" class="nav-link">Event</a>
+    <a href="prayer" class="nav-link">Prayer Tree</a>
+    <a href="gallery" class="nav-link is-active" aria-current="page">Gallery</a>
+    <a href="register" class="nav-cta" aria-label="Register for Revive 26">
+      <span class="nav-cta-full">Register Now</span>
+      <span class="nav-cta-compact">Register</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ════════════ PAGE HEADER ═══════════════════════════ -->
+<header class="gallery-hero">
+  <div class="gallery-hero-inner">
+    <p class="gallery-eyebrow">Revive 26 · Moments &amp; memories</p>
+    <h1 class="gallery-title">Captured<br /><em>grace.</em></h1>
+    <p class="gallery-intro">
+      A collection of posters, flyers and moments from Revive 26 — one day of renewal,
+      rejoicing and reigniting hearts at Sacred Heart Church, Pulpally.
+    </p>
+  </div>
+</header>
+
+<!-- ════════════ GALLERY ═══════════════════════════════ -->
+<main class="gallery-main">
+  <div class="gallery-inner">
+    <div class="gallery-grid" id="gallery-grid">
+      <button type="button" class="gallery-item" data-src="Assets/Revive (2).png" data-caption="Revive 26 · Official Poster">
+        <img src="Assets/Revive (2).png" alt="Revive 26 official event poster" loading="lazy" />
+        <span class="gallery-item-caption">
+          <span>
+            <span class="gallery-item-label">Poster</span>
+            <span class="gallery-item-name">Revive 26</span>
+          </span>
+          <span class="gallery-item-zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="gallery-item" data-src="Assets/Revive (3).png" data-caption="Revive 26 · Sr. Christy MSMI">
+        <img src="Assets/Revive (3).png" alt="Revive 26 poster featuring Sr. Christy MSMI" loading="lazy" />
+        <span class="gallery-item-caption">
+          <span>
+            <span class="gallery-item-label">Lead Speaker</span>
+            <span class="gallery-item-name">Sr. Christy</span>
+          </span>
+          <span class="gallery-item-zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="gallery-download">
+      <a href="Assets/Revive (A4).pdf" download class="download-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Flyer (PDF)
+      </a>
+      <span class="download-note">Print-ready A4 · Share the invitation</span>
+    </div>
+  </div>
+</main>
+
+<!-- ════════════ FOOTER ════════════════════════════════ -->
+<footer>
+  <img src="Assets/revive logo.png" alt="Revive 26" class="footer-logo" />
+  <p class="footer-tagline">Renew &nbsp;·&nbsp; Rejoice &nbsp;·&nbsp; Reignite</p>
+
+  <div class="footer-org-logos">
+    <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+    <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+  </div>
+
+  <div class="footer-links">
+    <a href="./">Home</a>
+    <a href="./#about">About</a>
+    <a href="./#speaker">Speaker</a>
+    <a href="./#details">Details</a>
+    <a href="./#organizers">Organizers</a>
+    <a href="prayer">Prayer Tree</a>
+    <a href="gallery" aria-current="page">Gallery</a>
+    <a href="privacy">Privacy Policy</a>
+    <a href="terms">Terms of Service</a>
+  </div>
+
+  <p class="footer-copy">
+    © 2026 Revive 26 &nbsp;·&nbsp; Jesus Youth Pulpally · KCYM Mullankolly Mekhala<br />
+    Sacred Heart Church, Pulpally, Kerala
+  </p>
+</footer>
+
+<!-- ════════════ LIGHTBOX ══════════════════════════════ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <figure class="lightbox-figure">
+    <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <span class="lightbox-counter" id="lightbox-counter"></span>
+</div>
+
+<!-- ════════════ SCRIPTS ════════════════════════════════ -->
+<script>
+  // ── Navbar darken on scroll ──
+  window.addEventListener('scroll', () => {
+    document.querySelector('.nav-shell').style.background =
+      scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'rgba(13,47,53,0.96)';
+  }, { passive: true });
+
+  // ── Gallery lightbox ──
+  (function () {
+    const items = Array.from(document.querySelectorAll('.gallery-item'));
+    const box = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    const caption = document.getElementById('lightbox-caption');
+    const counter = document.getElementById('lightbox-counter');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    let index = 0;
+    let lastFocused = null;
+
+    function render(i) {
+      index = (i + items.length) % items.length;
+      const item = items[index];
+      const source = item.querySelector('img');
+      img.src = item.dataset.src;
+      img.alt = source ? source.alt : '';
+      caption.textContent = item.dataset.caption || '';
+      counter.textContent = (index + 1) + ' / ' + items.length;
+    }
+
+    function open(i) {
+      lastFocused = document.activeElement;
+      render(i);
+      box.hidden = false;
+      box.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function close() {
+      box.classList.remove('is-open');
+      box.hidden = true;
+      document.body.style.overflow = '';
+      img.src = '';
+      if (lastFocused) lastFocused.focus();
+    }
+
+    items.forEach((item, i) => {
+      item.addEventListener('click', () => open(i));
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => render(index - 1));
+    nextBtn.addEventListener('click', () => render(index + 1));
+
+    box.addEventListener('click', (e) => {
+      if (e.target === box) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') render(index - 1);
+      if (e.key === 'ArrowRight') render(index + 1);
+    });
+  })();
+</script>
+</body>
+</html>
