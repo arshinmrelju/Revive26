@@ -2583,6 +2583,19 @@
       }
     }
 
+    function deleteFaceIndexEntry(fileId) {
+      if (!fileId || !window.reviveDb) return Promise.resolve();
+      return window.reviveDb.collection('galleryFaces').doc(fileId).delete()
+        .then(() => {
+          // Keep the local status cache in step with the deleted document so
+          // the desk never claims a removed photo is still searchable.
+          faceIndexDocsCache.ids.delete(fileId);
+          faceIndexDocsCache.at = Date.now();
+          scheduleFaceIndexStatus();
+        })
+        .catch(() => { /* the face index is best-effort */ });
+    }
+
     // ── Drive library ──────────────────────────────────────────────
     async function listFolderFiles(token, folderId) {
       if (!folderId) return [];
@@ -2956,7 +2969,7 @@
             if (state.faceIndex.stop || permissionError) return;
             const file = queue.shift();
             try {
-              const faces = await Face.fromUrl(faceIndexThumbUrl(file, 640), { inputSize: 512, scoreThreshold: 0.35 });
+              const faces = await Face.fromUrl(faceIndexThumbUrl(file, 512), { inputSize: 512, scoreThreshold: 0.35 });
               const storedFaces = faces.slice(0, 60);
               await window.reviveDb.collection('galleryFaces').doc(file.id).set({
                 id: file.id,
@@ -2970,6 +2983,10 @@
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
               });
               facesFound += storedFaces.length;
+              // Remember the result immediately so the status check never
+              // has to re-read the whole (large) descriptor collection.
+              faceIndexDocsCache.ids.add(file.id);
+              faceIndexDocsCache.at = Date.now();
             } catch (error) {
               if (error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''))) {
                 permissionError = error;
@@ -2981,6 +2998,11 @@
             setFaceIndexStatus('Indexed ' + done.toLocaleString() + ' of ' + total.toLocaleString() +
               ' · ' + facesFound.toLocaleString() + ' faces found');
             setFaceIndexProgress(0.08 + (done / total) * 0.92);
+            // Give the browser a frame to paint the progress updates.
+            await new Promise(resolve => {
+              if (window.requestAnimationFrame) window.requestAnimationFrame(() => resolve());
+              else setTimeout(resolve, 0);
+            });
           }
         });
         await Promise.all(workers);
@@ -2994,8 +3016,8 @@
             facesFound.toLocaleString() + ' faces found' + (skipped ? ' · ' + skipped + ' skipped' : '') + '.');
           toast('Photo finder index updated.', 'success');
         }
-        faceIndexDocsCache.at = 0;
-        await refreshFaceIndexStatus(true);
+        faceIndexDocsCache.at = Date.now();
+        await refreshFaceIndexStatus();
       } catch (error) {
         const permission = error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''));
         const message = permission
@@ -3102,32 +3124,66 @@
       updateStats();
     }
 
+    function removeLibraryFileLocally(fileId) {
+      if (!fileId) return;
+      state.library.photos = state.library.photos.filter(item => item.id !== fileId);
+      state.library.videos = state.library.videos.filter(item => item.id !== fileId);
+      // Keep preview URLs alive until the Drive delete succeeds; if it fails
+      // the card is restored and its thumbnail still needs to render.
+      state.items = state.items.filter(item =>
+        item.id !== fileId && !(item.link && item.link.indexOf(fileId) !== -1)
+      );
+      writeUploadLog(readUploadLog().filter(entry =>
+        entry.id !== fileId && !(entry.link && entry.link.indexOf(fileId) !== -1)
+      ));
+      renderQueue();
+      updateStats();
+      renderLibrary();
+    }
+
     async function trashLibraryFile(file) {
       if (!state.session || !file || state.library.deleting[file.id]) return;
       if (!window.confirm('Move "' + (file.name || 'this file') + '" to the Google Drive trash?')) return;
 
       if (state.previewFile && state.previewFile.id === file.id) closePreview();
+
+      // Delete from the desk and the public gallery right away. Drive is
+      // asked to trash the file in the background; if that fails we put the
+      // card back and re-publish it.
       state.library.deleting[file.id] = true;
-      renderLibrary();
+      const photosBefore = state.library.photos;
+      const videosBefore = state.library.videos;
+      const itemsBefore = state.items;
+      const logBefore = readUploadLog();
+
+      removeLibraryFileLocally(file.id);
+      unpublishFromGallery(file.id);
 
       try {
         await trashDriveFile(file.id);
-        state.library.photos = state.library.photos.filter(item => item.id !== file.id);
-        state.library.videos = state.library.videos.filter(item => item.id !== file.id);
-        state.items = state.items.filter(item => {
-          const match = item.id === file.id || (item.link && item.link.indexOf(file.id) !== -1);
-          if (match && item.previewUrl) URL.revokeObjectURL(item.previewUrl);
-          return !match;
+        (itemsBefore || []).forEach(item => {
+          if (item.id === file.id && item.previewUrl) URL.revokeObjectURL(item.previewUrl);
         });
-        writeUploadLog(readUploadLog().filter(entry =>
-          entry.id !== file.id && !(entry.link && entry.link.indexOf(file.id) !== -1)
-        ));
-        unpublishFromGallery(file.id);
+        deleteFaceIndexEntry(file.id);
+        toast((file.name || 'File') + ' moved to trash.', 'success');
+      } catch (error) {
+        state.library.photos = photosBefore;
+        state.library.videos = videosBefore;
+        state.items = itemsBefore;
+        writeUploadLog(logBefore);
         renderQueue();
         updateStats();
         renderLibrary();
-        toast((file.name || 'File') + ' moved to trash.', 'success');
-      } catch (error) {
+
+        if (state.session) {
+          publishToGallery(state.session.token, file).then(ok => {
+            if (!ok) return;
+            const known = readGalleryKnown();
+            known.add(file.id);
+            saveGalleryKnown();
+          }).catch(() => { /* ignore */ });
+        }
+
         if (error && error.code === 'AUTH') {
           pauseForAuth();
           toast('Reconnect to delete files.', 'error');

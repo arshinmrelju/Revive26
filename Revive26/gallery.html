@@ -1917,14 +1917,119 @@
       return { photos: photos, videos: videos };
     }
 
+    // ── Live gallery sync ──────────────────────────────────────
+    // The media desk keeps the Firestore "gallery" collection in step with
+    // Drive. Listening to it lets an open gallery remove a deleted file (or
+    // reveal a new one) immediately, without waiting for a refresh.
+    let mediaLoadedAt = 0;
+    let galleryLiveStarted = false;
+
+    function removeMediaById(id) {
+      if (!id) return;
+      const hasPhoto = state.photos.some(item => item.id === id);
+      const hasVideo = state.videos.some(item => item.id === id);
+      if (!hasPhoto && !hasVideo) return;
+
+      state.photos = state.photos.filter(item => item.id !== id);
+      state.videos = state.videos.filter(item => item.id !== id);
+
+      if (state.face.active) {
+        state.face.items = state.face.items.filter(photo => photo.id !== id);
+        state.face.matches = state.face.matches.filter(entry => entry.photo.id !== id);
+        state.face.ids.delete(id);
+      }
+
+      const card = Array.from(grid.querySelectorAll('.gallery-item'))
+        .find(node => node.dataset.id === id);
+      if (card) {
+        card.remove();
+        state.shown = Math.max(0, state.shown - 1);
+      }
+
+      state.items = itemsForTab();
+      state.shown = Math.min(state.shown, state.items.length);
+      photoCount.textContent = state.photos.length.toLocaleString();
+      videoCount.textContent = state.videos.length.toLocaleString();
+      if (findWrap) findWrap.hidden = state.photos.length === 0 || state.tab === 'videos';
+
+      if (state.face.active && facebar && !facebar.hidden && facebarText) {
+        const count = state.face.matches.length;
+        const stats = state.face.stats || {};
+        const searched = Math.min(Number(stats.indexed) || 0, state.photos.length);
+        facebarText.textContent = count.toLocaleString() + ' photo' + (count === 1 ? '' : 's') +
+          ' with you · searched ' + searched.toLocaleString() + ' of ' + state.photos.length.toLocaleString();
+      }
+
+      if (!state.items.length) {
+        render();
+        return;
+      }
+      setStatus(state.face.active
+        ? 'Closest matches first · tap a photo to view'
+        : state.tab === 'videos'
+          ? state.items.length.toLocaleString() + ' video' + (state.items.length === 1 ? '' : 's') + ' · newest first · tap to play'
+          : state.items.length.toLocaleString() + ' photo' + (state.items.length === 1 ? '' : 's') + ' · newest first · tap to view');
+      updateMore();
+    }
+
+    function addGalleryDoc(doc) {
+      const data = doc.data() || {};
+      if (!data.id) return;
+      const id = data.id;
+      if (state.photos.some(item => item.id === id) || state.videos.some(item => item.id === id)) return;
+      const kind = data.kind === 'video' ? 'video' : 'photo';
+      const list = kind === 'video' ? state.videos : state.photos;
+      list.unshift({ id: id, name: data.name || '', kind: kind });
+      if (state.loaded) render();
+    }
+
+    function startGalleryLiveSync() {
+      if (galleryLiveStarted || !db) return;
+      galleryLiveStarted = true;
+      try {
+        db.collection('gallery').onSnapshot(snapshot => {
+          snapshot.docChanges().forEach(change => {
+            const id = change.doc.id;
+            if (change.type === 'removed') {
+              removeMediaById(id);
+              return;
+            }
+            if (change.type === 'added' && state.loaded) {
+              const data = change.doc.data() || {};
+              const published = data.publishedAt && typeof data.publishedAt.toMillis === 'function'
+                ? data.publishedAt.toMillis()
+                : 0;
+              // Ignore the initial snapshot of older files; only surface
+              // uploads that happened around the time this page loaded.
+              if (!published || published < mediaLoadedAt - 60000) return;
+              addGalleryDoc(change.doc);
+            }
+          });
+        }, error => {
+          console.info('Gallery live sync unavailable.', error && error.code);
+        });
+      } catch (error) {
+        console.info('Gallery live sync unavailable.', error && error.message);
+      }
+    }
+
     function applyMedia(photos, videos) {
       state.photos = photos;
       state.videos = videos;
       state.loaded = true;
+      mediaLoadedAt = Date.now();
       section.hidden = false;
       if (state.face.active) faceFinder.clear(false);
       render();
       scheduleSplashHide();
+      startGalleryLiveSync();
+      try {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(() => faceFinder.prefetch(), { timeout: 4000 });
+        } else {
+          setTimeout(() => faceFinder.prefetch(), 1500);
+        }
+      } catch (error) { /* ignore */ }
     }
 
     function showSkeletons() {
@@ -1980,7 +2085,7 @@
       const chips = sensitivity ? Array.from(sensitivity.querySelectorAll('.face-chip')) : [];
 
       if (!Face || !modal || !closeBtn) {
-        return { open: function () {}, search: function () {}, clear: function () {} };
+        return { open: function () {}, search: function () {}, clear: function () {}, prefetch: function () {} };
       }
 
       let stream = null;
@@ -2079,8 +2184,9 @@
         setStep('intro');
         modal.hidden = false;
         document.documentElement.classList.add('face-locked');
-        // Warm the model while the visitor reads the intro, so the search
-        // itself starts matching sooner.
+        // Warm the model and the shared face index while the visitor reads
+        // the intro, so the search itself starts matching immediately.
+        startSharedFaceSync();
         try { Face.load().catch(() => {}); } catch (error) { /* ignore */ }
         setTimeout(() => { try { closeBtn.focus(); } catch (error) { /* ignore */ } }, 40);
       }
@@ -2168,27 +2274,91 @@
         }).filter(Boolean);
       }
 
-      async function loadSharedIndex() {
-        const map = new Map();
-        if (!db) return map;
+      // Keep one live copy of the shared face index. The media desk writes
+      // descriptors there, and this listener streams changes in as they
+      // happen — searches never have to re-download the whole collection.
+      const sharedFaceIndex = {
+        map: new Map(),
+        started: false,
+        ready: false,
+        waiters: [],
+      };
+
+      function normalizeFaceDoc(doc) {
+        const data = doc.data() || {};
+        if (data.model && data.model !== Face.MODEL_VERSION) return null;
+        if (!Array.isArray(data.faces)) return null;
+        const id = data.id || doc.id;
+        if (!id) return null;
+        return { fileId: id, faces: normalizeFaces(data.faces), model: data.model || '' };
+      }
+
+      function startSharedFaceSync() {
+        if (sharedFaceIndex.started || !db) return;
+        sharedFaceIndex.started = true;
+        const finishWaiting = () => {
+          if (sharedFaceIndex.ready) return;
+          sharedFaceIndex.ready = true;
+          const waiters = sharedFaceIndex.waiters.splice(0);
+          waiters.forEach(resolve => resolve(sharedFaceIndex.map));
+        };
         try {
-          const snapshot = await Promise.race([
-            db.collection('galleryFaces').get(),
-            new Promise((resolve, reject) => setTimeout(() => reject(new Error('Face index timed out')), 8000)),
-          ]);
-          snapshot.forEach(doc => {
-            const data = doc.data() || {};
-            if (data.model && data.model !== Face.MODEL_VERSION) return;
-            if (!Array.isArray(data.faces)) return;
-            const id = data.id || doc.id;
-            if (!id) return;
-            map.set(id, { fileId: id, faces: normalizeFaces(data.faces), model: data.model || '' });
+          db.collection('galleryFaces').onSnapshot(snapshot => {
+            const records = [];
+            snapshot.docChanges().forEach(change => {
+              if (change.type === 'removed') {
+                const data = change.doc.data() || {};
+                sharedFaceIndex.map.delete(change.doc.id);
+                if (data.id) sharedFaceIndex.map.delete(data.id);
+                if (indexMap) {
+                  indexMap.delete(change.doc.id);
+                  if (data.id) indexMap.delete(data.id);
+                }
+                return;
+              }
+              const record = normalizeFaceDoc(change.doc);
+              if (!record) return;
+              sharedFaceIndex.map.set(record.fileId, record);
+              if (indexMap) indexMap.set(record.fileId, record);
+              records.push({
+                key: Face.cacheKey(record.fileId),
+                fileId: record.fileId,
+                model: Face.MODEL_VERSION,
+                faces: record.faces,
+                updatedAt: Date.now(),
+              });
+            });
+            if (records.length) Face.cachePutMany(records).catch(() => { /* cache is best-effort */ });
+            finishWaiting();
+          }, error => {
+            console.info('Shared face index unavailable; using this device instead.', error && error.code);
+            finishWaiting();
           });
         } catch (error) {
-          if (!error || !/timed out/i.test(String(error.message || ''))) {
-            console.info('Shared face index unavailable; using this device instead.', error && error.code);
-          }
+          console.info('Shared face index unavailable; using this device instead.', error && error.message);
+          finishWaiting();
         }
+      }
+
+      function waitForSharedFaces(timeout) {
+        startSharedFaceSync();
+        if (sharedFaceIndex.ready) return Promise.resolve(sharedFaceIndex.map);
+        return new Promise(resolve => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            resolve(sharedFaceIndex.map);
+          };
+          sharedFaceIndex.waiters.push(finish);
+          setTimeout(finish, timeout || 6000);
+        });
+      }
+
+      async function loadSharedIndex() {
+        const shared = await waitForSharedFaces(6000);
+        const map = new Map();
+        shared.forEach((record, id) => map.set(id, record));
         return map;
       }
 
@@ -2202,7 +2372,7 @@
             const photo = queue.shift();
             let faces = null;
             try {
-              faces = await Face.fromUrl(faceImageUrl(photo, 640), { inputSize: 512, scoreThreshold: 0.35 });
+              faces = await Face.fromUrl(faceImageUrl(photo, 512), { inputSize: 512, scoreThreshold: 0.35 });
             } catch (error) {
               // Leave failed photos out of the cache so a later scan can retry them.
               faces = null;
@@ -2241,7 +2411,10 @@
 
         const photos = state.photos;
         const missing = photos.filter(photo => !map.has(photo.id));
-        const limit = shared.size ? 12 : 30;
+        // Once the shared index exists, search it immediately. Any photos
+        // that are not indexed yet stay available through the "Scan more
+        // photos on this device" action instead of delaying every search.
+        const limit = shared.size ? 0 : 30;
         const toScan = missing.slice(0, limit);
 
         if (toScan.length) {
@@ -2447,7 +2620,11 @@
       }
 
       const openBtn = document.getElementById('face-open');
-      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (openBtn) {
+        openBtn.addEventListener('click', openModal);
+        openBtn.addEventListener('pointerenter', startSharedFaceSync);
+        openBtn.addEventListener('focus', startSharedFaceSync);
+      }
       closeBtn.addEventListener('click', closeModal);
       if (cameraStart) cameraStart.addEventListener('click', startCamera);
       if (captureBtn) captureBtn.addEventListener('click', capturePhoto);
@@ -2590,6 +2767,7 @@
         open: openModal,
         search: startSearch,
         clear: clearFilter,
+        prefetch: startSharedFaceSync,
       };
     })();
 
