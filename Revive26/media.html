@@ -951,6 +951,89 @@
       overflow: hidden;
     }
 
+    /* ══ FACE INDEX ═════════════════════════════════════ */
+    .face-index {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .face-index-copy {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .face-index-copy h2 {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .face-index-copy p {
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .face-index-status {
+      font-weight: 600;
+    }
+
+    .face-index-status.is-error {
+      color: var(--danger);
+    }
+
+    .face-index-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .face-index-progress {
+      flex-basis: 100%;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .face-index-progress[hidden] {
+      display: none;
+    }
+
+    .face-index-progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #2a7f8f);
+      transition: width 220ms ease;
+    }
+
+    @media (max-width: 640px) {
+      .face-index {
+        padding: 14px;
+      }
+
+      .face-index-actions {
+        width: 100%;
+      }
+
+      .face-index-actions .btn {
+        flex: 1;
+      }
+    }
+
     .library-head {
       display: flex;
       align-items: center;
@@ -1700,6 +1783,21 @@
         <div class="library-empty" id="library-empty" hidden></div>
       </section>
 
+      <section class="face-index" aria-labelledby="face-index-title">
+        <div class="face-index-copy">
+          <h2 id="face-index-title">Selfie photo finder</h2>
+          <p>Visitors can take a selfie in the gallery to find their photos. Faces are measured on this device; only numeric face templates are saved — never a selfie or a face image.</p>
+          <p class="face-index-status" id="face-index-status" role="status" aria-live="polite">Checking the photo index…</p>
+        </div>
+        <div class="face-index-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="face-index-build">Index new photos</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="face-index-stop" hidden>Stop</button>
+        </div>
+        <div class="face-index-progress" id="face-index-progress" hidden>
+          <span id="face-index-bar"></span>
+        </div>
+      </section>
+
       <div class="drive-note">
         <span>Photos go to <strong>Photos</strong>, videos to <strong>Video</strong> in <strong id="folder-name">the shared Drive folder</strong> as <strong id="account-email-note">—</strong>.</span>
         <a id="folder-link-2" href="#" target="_blank" rel="noopener">View folder in Drive</a>
@@ -1781,6 +1879,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="firebase-init.js"></script>
+  <script src="face-lib.js"></script>
   <script>
     /* ══════════════════════════════════════════════════════════════
        MEDIA CONFIG
@@ -1859,6 +1958,10 @@
       galleryPublishing: false,
       galleryFailed: new Set(),
       galleryWarned: false,
+      faceIndex: {
+        running: false,
+        stop: false,
+      },
     };
 
     // ── DOM ────────────────────────────────────────────────────────
@@ -1902,6 +2005,12 @@
     const libraryStatus = document.getElementById('library-status');
     const libraryGrid = document.getElementById('library-grid');
     const libraryEmpty = document.getElementById('library-empty');
+
+    const faceIndexStatus = document.getElementById('face-index-status');
+    const faceIndexBuild = document.getElementById('face-index-build');
+    const faceIndexStop = document.getElementById('face-index-stop');
+    const faceIndexProgress = document.getElementById('face-index-progress');
+    const faceIndexBar = document.getElementById('face-index-bar');
 
     const mediaModal = document.getElementById('media-modal');
     const mediaModalTitle = document.getElementById('media-modal-title');
@@ -2694,6 +2803,7 @@
         state.library.photos = photos;
         state.library.videos = videos;
         state.library.loaded = true;
+        scheduleFaceIndexStatus();
 
         const token = state.session.token;
         syncGalleryFiles(token, photos.concat(videos)).catch(error => {
@@ -2720,6 +2830,198 @@
         state.libraryRefreshTimer = null;
         loadLibrary();
       }, 900);
+    }
+
+    // ── Selfie photo finder index ─────────────────────────────────
+    let faceIndexStatusTimer = null;
+    let faceIndexDocsCache = { at: 0, ids: new Set() };
+
+    function setFaceIndexStatus(text, isError) {
+      if (!faceIndexStatus) return;
+      faceIndexStatus.textContent = text;
+      faceIndexStatus.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function setFaceIndexProgress(ratio) {
+      if (faceIndexProgress) faceIndexProgress.hidden = false;
+      if (faceIndexBar) faceIndexBar.style.width = Math.max(0, Math.min(100, ratio * 100)) + '%';
+    }
+
+    function faceIndexThumbUrl(file, size) {
+      if (file && file.thumbnailLink) {
+        return /=s\d+(-c)?$/.test(file.thumbnailLink)
+          ? file.thumbnailLink.replace(/=s\d+(-c)?$/, '=s' + size)
+          : file.thumbnailLink;
+      }
+      return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w' + size;
+    }
+
+    async function loadFaceIndexDocs(force) {
+      const now = Date.now();
+      if (!force && now - faceIndexDocsCache.at < 30000) return faceIndexDocsCache.ids;
+      const ids = new Set();
+      if (!window.reviveDb) return ids;
+      const snapshot = await window.reviveDb.collection('galleryFaces').select('id', 'model').get();
+      snapshot.forEach(doc => {
+        const data = doc.data() || {};
+        if (data.model && window.ReviveFace && data.model !== window.ReviveFace.MODEL_VERSION) return;
+        ids.add(data.id || doc.id);
+      });
+      faceIndexDocsCache = { at: now, ids: ids };
+      return ids;
+    }
+
+    async function refreshFaceIndexStatus(force) {
+      if (!faceIndexStatus) return;
+      if (!state.session || !window.reviveDb) {
+        setFaceIndexStatus('Sign in to build the photo finder index.');
+        return;
+      }
+      if (!state.library.loaded) {
+        setFaceIndexStatus('Open the Drive library to check the index.');
+        return;
+      }
+      const photos = state.library.photos || [];
+      if (!photos.length) {
+        setFaceIndexStatus('No photos in Drive yet — upload a few, then index them.');
+        return;
+      }
+      setFaceIndexStatus('Checking the photo index…');
+      try {
+        const ids = await loadFaceIndexDocs(force);
+        const indexed = photos.filter(file => ids.has(file.id)).length;
+        const remaining = photos.length - indexed;
+        setFaceIndexStatus(remaining
+          ? indexed.toLocaleString() + ' of ' + photos.length.toLocaleString() + ' photos indexed · ' + remaining.toLocaleString() + ' new.'
+          : 'All ' + photos.length.toLocaleString() + ' photos are indexed and ready for selfie search.');
+      } catch (error) {
+        const permission = error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''));
+        setFaceIndexStatus(permission
+          ? 'Index storage is not enabled yet. Deploy the updated Firestore rules to turn it on.'
+          : 'Could not check the photo index. ' + (error && error.message ? error.message : ''), true);
+      }
+    }
+
+    function scheduleFaceIndexStatus() {
+      if (faceIndexStatusTimer) clearTimeout(faceIndexStatusTimer);
+      faceIndexStatusTimer = setTimeout(() => {
+        faceIndexStatusTimer = null;
+        refreshFaceIndexStatus().catch(() => {});
+      }, 400);
+    }
+
+    async function startFaceIndex() {
+      if (state.faceIndex.running) return;
+      const Face = window.ReviveFace;
+      if (!state.session || !window.reviveDb || !Face) {
+        toast('Sign in and load the Drive library first.', 'error');
+        return;
+      }
+      if (!state.library.loaded) await loadLibrary();
+
+      const photos = (state.library.photos || []).filter(file => file && file.id);
+      if (!photos.length) {
+        toast('No photos to index yet.', 'error');
+        return;
+      }
+
+      state.faceIndex.running = true;
+      state.faceIndex.stop = false;
+      if (faceIndexBuild) faceIndexBuild.disabled = true;
+      if (faceIndexStop) faceIndexStop.hidden = false;
+      setFaceIndexProgress(0);
+      setFaceIndexStatus('Preparing the face engine…');
+
+      try {
+        const existing = await loadFaceIndexDocs(true);
+        const pending = photos.filter(file => !existing.has(file.id));
+        if (!pending.length) {
+          setFaceIndexStatus('All ' + photos.length.toLocaleString() + ' photos are already indexed.');
+          toast('The photo finder index is up to date.', 'success');
+          return;
+        }
+
+        await Face.load(info => {
+          setFaceIndexStatus(info.label);
+          setFaceIndexProgress(info.ratio * 0.08);
+        });
+
+        const total = pending.length;
+        let done = 0;
+        let facesFound = 0;
+        let skipped = 0;
+        let permissionError = null;
+        const queue = pending.slice();
+
+        const workers = Array.from({ length: Math.min(2, total) }, async () => {
+          while (queue.length) {
+            if (state.faceIndex.stop || permissionError) return;
+            const file = queue.shift();
+            try {
+              const faces = await Face.fromUrl(faceIndexThumbUrl(file, 640), { inputSize: 512, scoreThreshold: 0.35 });
+              await window.reviveDb.collection('galleryFaces').doc(file.id).set({
+                id: file.id,
+                kind: 'photo',
+                faces: faces.map(face => ({
+                  d: face.descriptor,
+                  b: [face.box.x, face.box.y, face.box.width, face.box.height],
+                  s: Number(face.score) || 0,
+                })),
+                model: Face.MODEL_VERSION,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+              });
+              facesFound += faces.length;
+            } catch (error) {
+              if (error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''))) {
+                permissionError = error;
+                return;
+              }
+              skipped += 1;
+            }
+            done += 1;
+            setFaceIndexStatus('Indexed ' + done.toLocaleString() + ' of ' + total.toLocaleString() +
+              ' · ' + facesFound.toLocaleString() + ' faces found');
+            setFaceIndexProgress(0.08 + (done / total) * 0.92);
+          }
+        });
+        await Promise.all(workers);
+
+        if (permissionError) throw permissionError;
+
+        if (state.faceIndex.stop) {
+          setFaceIndexStatus('Stopped · ' + done.toLocaleString() + ' of ' + total.toLocaleString() + ' new photos indexed.');
+        } else {
+          setFaceIndexStatus('Done · ' + done.toLocaleString() + ' new photos indexed · ' +
+            facesFound.toLocaleString() + ' faces found' + (skipped ? ' · ' + skipped + ' skipped' : '') + '.');
+          toast('Photo finder index updated.', 'success');
+        }
+        faceIndexDocsCache.at = 0;
+        await refreshFaceIndexStatus(true);
+      } catch (error) {
+        const permission = error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''));
+        const message = permission
+          ? 'The index could not be saved. Deploy the updated Firestore rules, then try again.'
+          : (error && error.message) || 'The photo index could not be built.';
+        setFaceIndexStatus(message, true);
+        toast(message, 'error');
+      } finally {
+        state.faceIndex.running = false;
+        if (faceIndexBuild) faceIndexBuild.disabled = false;
+        if (faceIndexStop) faceIndexStop.hidden = true;
+        if (faceIndexProgress) faceIndexProgress.hidden = true;
+      }
+    }
+
+    if (faceIndexBuild) {
+      faceIndexBuild.addEventListener('click', () => {
+        startFaceIndex().catch(() => {});
+      });
+    }
+    if (faceIndexStop) {
+      faceIndexStop.addEventListener('click', () => {
+        state.faceIndex.stop = true;
+        setFaceIndexStatus('Stopping after the current photo…');
+      });
     }
 
     function buildDriveIframe(file) {

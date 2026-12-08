@@ -128,6 +128,14 @@
           <li><strong>OAuth access token</strong> — held only in your browser's memory for the current session and never saved by us. It expires automatically and can be revoked at any time.</li>
         </ul>
 
+        <h3 id="face-search">Selfie photo finder (optional)</h3>
+        <ul>
+          <li><strong>Your selfie</strong> — if you use the gallery's selfie search, the photo is processed entirely in your browser. It is never uploaded, stored or shared by us.</li>
+          <li><strong>Numeric face templates</strong> — to make matching possible, the media team runs a face detector over event photos and saves a numeric template (a list of numbers, not an image) for each detected face. Your browser downloads these templates and compares them with your selfie locally. Each template is linked only to the photo's file ID.</li>
+          <li><strong>Device cache</strong> — your browser may keep the templates in local storage so repeat searches are faster. Clearing site data removes this cache.</li>
+        </ul>
+        <p>The selfie finder is optional — you can browse and download the gallery without using it. To ask for a face template to be removed from a photo, contact us using the details at the end of this policy.</p>
+
         <h3>Technical information</h3>
         <ul>
           <li>Standard request data processed by our hosting provider (Google Firebase Hosting), such as IP address, browser type, device type and the pages requested. This is used for security and to keep the site working.</li>
@@ -188,6 +196,7 @@
           <li>Verify payments and reconcile cash registrations with parish coordinators.</li>
           <li>Operate the Prayer Tree and show the shared prayer count.</li>
           <li>Let the media team collect and organise event photos in the shared Drive folder.</li>
+          <li>Let visitors optionally find their own photos using an on-device selfie search.</li>
           <li>Keep the site secure, prevent duplicate or fraudulent registrations, and troubleshoot problems.</li>
           <li>Meet legal, accounting and safety obligations.</li>
         </ul>
@@ -216,8 +225,8 @@
             <tbody>
               <tr>
                 <td>Google Firebase (Firestore &amp; Hosting)</td>
-                <td>Registration details and payment screenshots; site request logs</td>
-                <td>Secure storage and hosting of the website</td>
+                <td>Registration details and payment screenshots; numeric face templates for the optional selfie finder; site request logs</td>
+                <td>Secure storage, hosting, and on-device photo matching</td>
               </tr>
               <tr>
                 <td>Google Drive</td>
