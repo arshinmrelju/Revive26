@@ -1,0 +1,3172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2f35" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Revive 26 — Finance Desk</title>
+  <link rel="icon" href="Assets/Jesus Youth Logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="Assets/Jesus Youth Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #f3f5f3; --surface: #fff; --surface-2: #eaeeeb; --surface-hover: #f7f9f7;
+      --ink: #102124; --ink-2: #3d5256; --muted: #66787b;
+      --border: rgba(16, 33, 36, .09); --border-strong: rgba(16, 33, 36, .16);
+      --accent-deep: #0d2f35; --accent: #15535d; --accent-hover: #0f3f47;
+      --accent-soft: rgba(21, 83, 93, .09); --accent-line: rgba(21, 83, 93, .24);
+      --gold: #d98b14; --gold-bright: #f5a623; --gold-soft: rgba(245, 166, 35, .14);
+      --positive: #15803d; --positive-bg: #ecfdf5; --positive-line: #bbf7d0;
+      --warning: #a16207; --warning-bg: #fef9ec; --warning-line: #f3d796;
+      --danger: #dc2626; --danger-bg: #fef2f2; --danger-line: #fecaca;
+      --blue: #2563eb; --blue-bg: #eff6ff; --blue-line: #bfdbfe;
+      --r-sm: 7px; --r-md: 10px; --r-lg: 14px; --r-xl: 18px;
+      --sh-sm: 0 1px 2px rgba(16, 33, 36, .04);
+      --sh-md: 0 8px 24px rgba(16, 33, 36, .08);
+      --sh-lg: 0 20px 48px rgba(16, 33, 36, .16);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --display: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; min-height: 100svh; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
+    button { user-select: none; -webkit-user-select: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .mono { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+    /* Gate */
+    .gate-wrap { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at 50% 0%, rgba(42, 127, 143, .28), transparent 62%), var(--accent-deep); }
+    .gate-card { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px; overflow: hidden; box-shadow: var(--sh-lg); }
+    .gate-hero { background: linear-gradient(135deg, #0d2f35 0%, #144852 100%); padding: 18px 24px; border-bottom: 2px solid rgba(245, 166, 35, .55); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .gate-logos { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .gate-revive-logo { height: 28px; width: auto; display: block; }
+    .gate-body { padding: 26px 28px 28px; }
+    .gate-pill { font-size: 11.5px; font-weight: 600; color: #ffd27f; background: rgba(245, 166, 35, .14); border: 1px solid rgba(245, 166, 35, .34); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .gate-card h1 { font-family: var(--display); font-size: 23px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; }
+    .gate-card p { font-size: 14px; color: var(--ink-2); margin-bottom: 20px; }
+    .field-label { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); margin-bottom: 6px; }
+    .password-wrap { position: relative; }
+    .password-wrap .input { padding-right: 44px; }
+    .pw-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: var(--muted); border-radius: var(--r-sm); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .pw-toggle:hover { color: var(--ink); background: var(--surface-2); }
+    .gate-error { display: none; font-size: 13px; color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-line); border-radius: var(--r-md); padding: 10px 12px; margin-top: 12px; font-weight: 500; }
+    .gate-submit { width: 100%; margin-top: 16px; }
+
+    /* Controls */
+    .input, .select, .textarea { width: 100%; min-height: 42px; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: var(--r-md); font-size: 14px; color: var(--ink); background: var(--surface); outline: none; transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease); }
+    .textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+    .input::placeholder, .textarea::placeholder { color: var(--muted); }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 15px; border-radius: var(--r-md); font-size: 13.5px; font-weight: 600; letter-spacing: -.005em; cursor: pointer; border: 1px solid transparent; text-decoration: none; white-space: nowrap; transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease); }
+    .btn:active:not(:disabled) { transform: scale(.97); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-lg { height: 44px; padding: 0 18px; font-size: 14.5px; }
+    .btn-sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 1px 2px rgba(13, 47, 53, .18); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-gold { background: var(--gold-bright); color: var(--ink); font-weight: 700; border-color: rgba(16, 33, 36, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 1px 3px rgba(13, 47, 53, .18); }
+    .btn-gold:hover:not(:disabled) { background: #e59612; }
+    .btn-win { background: var(--positive); color: #fff; }
+    .btn-win:hover:not(:disabled) { background: #166534; }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); box-shadow: var(--sh-sm); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-danger-outline { background: var(--surface); border-color: var(--danger-line); color: var(--danger); }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+    .icon-btn { background: transparent; border: 1px solid transparent; color: var(--muted); width: 32px; height: 32px; border-radius: var(--r-md); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .icon-btn.danger:hover { background: var(--danger-bg); color: var(--danger); }
+
+    /* Shell */
+    #app { display: none; padding-bottom: 56px; }
+    .topbar { background: linear-gradient(180deg, #0f363d 0%, #0d2f35 100%); color: #fff; border-bottom: 2px solid rgba(245, 166, 35, .45); position: sticky; top: 0; z-index: 40; }
+    .topbar-inner { max-width: 1360px; margin: 0 auto; min-height: 62px; padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-brand-logo { height: 27px; width: auto; display: block; flex-shrink: 0; }
+    .top-org-logos { display: flex; align-items: center; gap: 6px; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .16); }
+    .top-org-logos img { width: 28px; height: 28px; object-fit: contain; padding: 3px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .18); display: block; }
+    .top-org-logos img:first-child { background: rgba(245, 166, 35, .95); border-color: rgba(245, 166, 35, .55); }
+    .top-org-logos img:last-child { background: rgba(255, 255, 255, .96); }
+    .top-badge { font-size: 12px; font-weight: 600; color: #ffd27f; background: rgba(245, 166, 35, .13); border: 1px solid rgba(245, 166, 35, .3); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 8px; margin-left: 6px; padding: 2px 0 2px 14px; border-left: 1px solid rgba(255, 255, 255, .18); font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: rgba(255, 255, 255, .68); white-space: nowrap; }
+    .sync-detail { font-weight: 500; letter-spacing: .04em; text-transform: none; color: rgba(255, 255, 255, .45); }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+    .sync-pill.live .sync-dot { background: #4ade80; }
+    .sync-pill.error .sync-dot { background: #f87171; }
+    .sync-pill.connecting .sync-dot { background: #fbbf24; }
+    .top-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .top-link { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--r-sm); color: rgba(255, 255, 255, .82); text-decoration: none; font-size: 13px; font-weight: 500; background: transparent; border: none; cursor: pointer; }
+    .top-link:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+    .top-link-lock { margin-left: 4px; border: 1px solid rgba(255, 255, 255, .18); }
+    .main { max-width: 1360px; margin: 24px auto 0; padding: 0 24px; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .page-head h1 { font-family: var(--display); font-size: 25px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+    .page-subtitle { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
+    .head-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .menu-wrap { position: relative; }
+    .menu-popover { display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); padding: 6px; box-shadow: var(--sh-md); z-index: 30; }
+    .menu-popover.open { display: block; }
+    .menu-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: none; background: transparent; border-radius: var(--r-md); font-size: 13.5px; font-weight: 500; color: var(--ink); text-align: left; cursor: pointer; }
+    .menu-item:hover { background: var(--surface-2); }
+    .menu-sep { height: 1px; background: var(--border); margin: 6px 0; }
+
+    /* Tabs */
+    .admin-tabs { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
+    .admin-tab { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; background: none; border: none; border-bottom: 2px solid transparent; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .admin-tab:hover { color: var(--ink); }
+    .admin-tab.active { color: var(--accent-deep); border-bottom-color: var(--gold-bright); font-weight: 700; }
+    .tab-count { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
+    .admin-tab.active .tab-count { background: rgba(245, 166, 35, .18); color: #8c5605; }
+    .tab-section[hidden] { display: none; }
+
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    #section-overview .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: var(--sh-sm); display: flex; flex-direction: column; justify-content: space-between; min-height: 108px; }
+    .kpi-card.kpi-upi { border-top-color: #2563eb; }
+    .kpi-card.kpi-cash { border-top-color: var(--gold-bright); }
+    .kpi-card.kpi-due { border-top-color: var(--warning); }
+    .kpi-card.kpi-expense { border-top-color: var(--danger); }
+    .kpi-card.kpi-net { border-top-color: var(--positive); }
+    .kpi-lbl { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+    .kpi-val { font-family: var(--display); font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.15; margin-top: 4px; }
+    .kpi-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 7px; }
+    .kpi-sub .up { color: var(--positive); font-weight: 600; }
+    .kpi-sub .down { color: var(--danger); font-weight: 600; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; margin-bottom: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--sh-sm); overflow: hidden; }
+    .panel-head { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface-hover); }
+    .panel-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .panel-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .panel-body { padding: 18px 20px; }
+    .panel-link { font-size: 12.5px; font-weight: 500; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 0; }
+    .panel-link:hover { text-decoration: underline; }
+
+    .progress { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #2a7f8f); transition: width 320ms var(--ease); }
+    .progress-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .progress-meta strong { font-family: var(--display); font-size: 24px; font-weight: 700; }
+    .progress-meta span { font-size: 12.5px; color: var(--muted); }
+    .split-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-2); margin: 10px 0 12px; }
+    .split-upi { background: #2563eb; height: 100%; }
+    .split-cash { background: var(--gold-bright); height: 100%; }
+    .legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* Alerts */
+    .alert-list { display: flex; flex-direction: column; gap: 8px; }
+    .alert-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); text-align: left; cursor: pointer; }
+    .alert-item:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .alert-icon { width: 34px; height: 34px; border-radius: var(--r-md); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--surface-2); color: var(--ink-2); }
+    .alert-icon.warn { background: var(--warning-bg); color: var(--warning); }
+    .alert-icon.danger { background: var(--danger-bg); color: var(--danger); }
+    .alert-icon.ok { background: var(--positive-bg); color: var(--positive); }
+    .alert-main { flex: 1; min-width: 0; }
+    .alert-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .alert-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .alert-arrow { color: var(--muted); flex-shrink: 0; }
+
+    /* Chart */
+    .chart { display: flex; align-items: flex-end; gap: 10px; height: 154px; padding-top: 8px; }
+    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; min-width: 0; height: 100%; }
+    .chart-bar { width: 100%; max-width: 46px; height: 116px; border-radius: 7px 7px 3px 3px; background: var(--surface-2); display: flex; flex-direction: column-reverse; overflow: hidden; }
+    .chart-seg { width: 100%; transition: height 260ms var(--ease); }
+    .chart-seg.upi { background: #2563eb; }
+    .chart-seg.cash { background: var(--gold-bright); }
+    .chart-label { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .chart-val { font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Portal cards */
+    .portal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .portal-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--sh-sm); overflow: hidden; }
+    .portal-top { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 10px; }
+    .portal-icon { width: 36px; height: 36px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .portal-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .portal-desc { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .portal-live { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--positive); white-space: nowrap; }
+    .portal-live .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--positive); }
+    .portal-live.idle { color: var(--muted); }
+    .portal-live.idle .dot { background: #94a3b8; }
+    .portal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+    .portal-stat { background: var(--surface); padding: 10px 12px; }
+    .portal-stat span { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .portal-stat strong { display: block; font-size: 15px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .portal-latest { padding: 10px 14px 13px; }
+    .portal-latest-title { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+    .portal-mini { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; }
+    .portal-mini:last-child { border-bottom: 0; }
+    .portal-mini-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+    .portal-mini-amt { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    .portal-empty { font-size: 12px; color: var(--muted); padding: 6px 0; }
+
+    /* Toolbar / filters */
+    .quick-bar { padding: 12px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface-hover); }
+    .chip-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .filter-chip:hover { border-color: var(--border-strong); color: var(--ink); }
+    .filter-chip.active { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+    .chip-num { font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 600; opacity: .82; }
+    .filter-chip.active .chip-num { color: #ffd27f; opacity: 1; }
+    .toolbar { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+    .search-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-box { position: relative; flex: 1; min-width: 220px; }
+    .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search-box .input { padding-left: 39px; height: 44px; background: var(--surface-hover); }
+    .search-box .input:focus { background: var(--surface); }
+    .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+    .filter-grid .select { height: 38px; min-height: 38px; padding-top: 0; padding-bottom: 0; font-size: 13px; }
+    .filter-note { font-size: 12px; color: var(--muted); }
+    .active-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+    .text-action-btn { padding: 0; border: none; background: none; color: var(--accent); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+    .text-action-btn:hover { text-decoration: underline; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
+    thead th { background: var(--surface-hover); color: var(--muted); font-size: 11.5px; font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; text-transform: uppercase; letter-spacing: .035em; }
+    thead th:first-child, tbody td:first-child { padding-left: 20px; }
+    thead th:last-child, tbody td:last-child { padding-right: 20px; }
+    tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background-color 120ms var(--ease); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody tr.selected-row { background: var(--accent-soft); }
+    tbody td { padding: 11px 14px; color: var(--ink-2); vertical-align: middle; }
+    .cell-main { font-weight: 600; color: var(--ink); }
+    .cell-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .table-amount { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+    .table-amount.due { color: var(--warning); }
+    .table-amount.paid { color: var(--positive); }
+    .table-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: var(--r-sm); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .status-badge .status-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .status-paid { background: var(--positive-bg); color: var(--positive); border: 1px solid var(--positive-line); }
+    .status-paid .status-dot { background: var(--positive); }
+    .status-pending-badge { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-line); }
+    .status-pending-badge .status-dot { background: var(--warning); }
+    .status-muted-badge { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
+    .status-blue-badge { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-line); }
+    .status-red-badge { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-line); }
+    .source-tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+    .source-tag.register { background: var(--blue-bg); color: var(--blue); }
+    .source-tag.volunteer { background: rgba(21, 83, 93, .1); color: var(--accent); }
+    .source-tag.walkin { background: var(--gold-soft); color: #8c5605; }
+    .source-tag.admin { background: #f3e8ff; color: #7e22ce; }
+    .proof-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+    .proof-tag.none { color: var(--muted); }
+    .empty-state { padding: 52px 24px; text-align: center; color: var(--muted); }
+    .empty-icon { width: 44px; height: 44px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .empty-state h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .empty-state p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 14px; }
+    .panel-footer { padding: 11px 20px; border-top: 1px solid var(--border); background: var(--surface-hover); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+
+    /* Drawer */
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, .42); z-index: 80; justify-content: flex-end; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { width: 100%; max-width: 490px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--sh-lg); display: flex; flex-direction: column; animation: drawerIn 220ms var(--ease); }
+    @keyframes drawerIn { from { transform: translateX(24px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+    .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+    .drawer-name { font-family: var(--display); font-size: 20px; font-weight: 700; }
+    .drawer-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .drawer-amount-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: var(--r-lg); background: var(--surface-hover); border: 1px solid var(--border); margin: 16px 0; }
+    .drawer-amount { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .detail-item span { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .detail-item strong { display: block; font-size: 13px; font-weight: 500; color: var(--ink); margin-top: 2px; word-break: break-word; }
+    .detail-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .detail-section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+    .proof-box { border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-hover); }
+    .proof-box img { display: block; width: 100%; max-height: 360px; object-fit: contain; background: #0f172a; }
+    .proof-placeholder { padding: 26px 16px; text-align: center; font-size: 12.5px; color: var(--muted); }
+    .recon-box { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 12px; background: var(--surface-hover); }
+    .recon-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .recon-note { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+    .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-hover); }
+    .drawer-foot .btn { flex: 1; min-width: 110px; }
+    .readonly-note { font-size: 11.5px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+
+    /* UPI payment account settings */
+    .settings-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .settings-preview { border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-hover); padding: 14px; }
+    .settings-qr { margin: 12px 0; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: #fff; max-width: 280px; }
+    .settings-qr img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .settings-account { display: grid; gap: 2px; margin-top: 8px; }
+    .settings-account span { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .settings-account strong { font-size: 13px; font-weight: 500; color: var(--ink); word-break: break-word; margin-bottom: 6px; }
+    .settings-form { min-width: 0; }
+    .settings-file-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .settings-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .settings-file-preview { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-hover); }
+    .settings-file-preview img { width: 66px; height: 66px; object-fit: contain; border-radius: 4px; background: #fff; border: 1px solid var(--border); }
+    .settings-file-preview .cell-sub { margin-top: 2px; }
+
+    /* Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, .46); z-index: 90; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 480px; max-height: calc(100svh - 40px); overflow-y: auto; background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--sh-lg); animation: modalIn 180ms var(--ease); }
+    .modal.modal-sm { max-width: 400px; }
+    @keyframes modalIn { from { transform: translateY(10px) scale(.98); opacity: .7; } to { transform: translateY(0) scale(1); opacity: 1; } }
+    .modal-head { padding: 18px 20px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-head h2 { font-family: var(--display); font-size: 19px; font-weight: 700; }
+    .modal-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .modal-body { padding: 4px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-foot { padding: 12px 20px 18px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+    .form-error { display: none; font-size: 12.5px; color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-line); border-radius: var(--r-md); padding: 8px 10px; }
+    .radio-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .radio-card { position: relative; }
+    .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-card span { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border: 1px solid var(--border-strong); border-radius: var(--r-md); font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; background: var(--surface); }
+    .radio-card input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); }
+    .radio-card.flag input:checked + span { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .check-row { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+    .check-row input { margin-top: 2px; }
+
+    /* Toast */
+    .toast-stack { position: fixed; right: 18px; bottom: 18px; z-index: 120; display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 36px)); }
+    .toast { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: var(--r-md); background: var(--accent-deep); color: #fff; font-size: 13px; box-shadow: var(--sh-lg); animation: toastIn 180ms var(--ease); }
+    .toast.success { background: #14532d; }
+    .toast.error { background: #7f1d1d; }
+    .toast span { flex: 1; }
+    .toast button { background: none; border: 0; color: inherit; cursor: pointer; opacity: .7; padding: 0; }
+    .toast button:hover { opacity: 1; }
+    @keyframes toastIn { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      #section-overview .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 980px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .portal-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 8px 14px; }
+      .top-org-logos { display: none; }
+      .top-badge { display: none; }
+      .sync-pill { margin-left: 0; padding-left: 0; border-left: 0; }
+      .main { padding: 0 14px; margin-top: 18px; }
+      .page-head h1 { font-size: 22px; }
+      .head-btns { width: 100%; }
+      .head-btns .btn { flex: 1; }
+      .kpi-grid, #section-overview .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-card { min-height: 96px; padding: 13px 14px; }
+      .kpi-val { font-size: 23px; }
+      .panel-body { padding: 14px; }
+      .panel-head, .quick-bar, .toolbar { padding-left: 14px; padding-right: 14px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .settings-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .chart { gap: 5px; }
+      .chart-val { display: none; }
+      .table-wrap table { min-width: 720px; }
+      .col-hide-sm { display: none; }
+      .drawer { max-width: 100%; }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .admin-tabs, .head-btns, .drawer-backdrop, .modal-backdrop, .toast-stack, .gate-wrap { display: none !important; }
+      #app { display: block !important; padding: 0; }
+      .main { max-width: none; margin: 0; padding: 0; }
+      .panel, .kpi-card, .portal-card { box-shadow: none; break-inside: avoid; }
+      .tab-section[hidden] { display: block !important; }
+      .panel-link, .text-action-btn, .btn { display: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ══ FINANCE LOGIN GATE ═════════════════════════════ -->
+  <div class="gate-wrap" id="gate">
+    <form class="gate-card" id="gate-form">
+      <div class="gate-hero">
+        <div class="gate-logos">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="gate-revive-logo" />
+          <div class="top-org-logos" aria-label="Organizers">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          </div>
+        </div>
+        <span class="gate-pill">Finance Desk</span>
+      </div>
+      <div class="gate-body">
+        <h1>Revive 26 Finance</h1>
+        <p>Sign in with the finance code to view live collections, reconcile payments, and manage event expenses.</p>
+        <label class="field-label" for="gate-code">Finance code</label>
+        <div class="password-wrap">
+          <input type="password" class="input" id="gate-code" placeholder="Enter finance code"
+            autocomplete="current-password" required />
+          <button type="button" class="pw-toggle" id="gate-pw-toggle" aria-label="Show finance code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        <div class="gate-error" id="gate-err" role="alert"></div>
+        <button type="submit" class="btn btn-gold btn-lg gate-submit" id="gate-submit">Unlock Finance Desk</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ══ FINANCE DASHBOARD ══════════════════════════════ -->
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-left">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="top-brand-logo" />
+          <div class="top-org-logos" role="group" aria-label="Organizers">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          </div>
+          <span class="top-badge">Finance Desk</span>
+          <span class="sync-pill connecting" id="sync-pill" role="status" aria-live="polite">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-status">Connecting</span>
+          </span>
+        </div>
+        <nav class="top-actions" aria-label="Desk links">
+          <a href="./" class="top-link">Event Page</a>
+          <a href="admin" class="top-link">Coordinator</a>
+          <a href="reception" class="top-link">Reception</a>
+          <button type="button" class="top-link top-link-lock" onclick="lockPortal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Lock
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1 id="page-title">Finance Overview</h1>
+          <p class="page-subtitle">12 December 2026 &middot; Sacred Heart Church, Pulpally &middot; Live from every desk</p>
+        </div>
+        <div class="head-btns">
+          <div class="menu-wrap">
+            <button type="button" class="btn btn-outline" id="export-btn" aria-haspopup="true" aria-expanded="false"
+              onclick="toggleMenu('export-menu', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="menu-popover" id="export-menu" role="menu">
+              <button type="button" class="menu-item" onclick="closeAllMenus(); exportTransactionsCSV()">Transactions
+                CSV</button>
+              <button type="button" class="menu-item" onclick="closeAllMenus(); exportExpensesCSV()">Expenses
+                CSV</button>
+              <button type="button" class="menu-item" onclick="closeAllMenus(); exportReconciliationCSV()">Reconciliation
+                CSV</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+              <line x1="9" y1="11" x2="15" y2="11" />
+            </svg>
+            Print / PDF
+          </button>
+          <button type="button" class="btn btn-gold" onclick="openExpenseModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add Expense
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Finance sections">
+        <button type="button" class="admin-tab active" id="tab-overview" role="tab" aria-selected="true"
+          onclick="switchTab('overview')">Overview</button>
+        <button type="button" class="admin-tab" id="tab-transactions" role="tab" aria-selected="false"
+          onclick="switchTab('transactions')">Transactions <span class="tab-count" id="tab-count-transactions">0</span></button>
+        <button type="button" class="admin-tab" id="tab-reconciliation" role="tab" aria-selected="false"
+          onclick="switchTab('reconciliation')">Reconciliation <span class="tab-count" id="tab-count-reconciliation">0</span></button>
+        <button type="button" class="admin-tab" id="tab-expenses" role="tab" aria-selected="false"
+          onclick="switchTab('expenses')">Expenses <span class="tab-count" id="tab-count-expenses">0</span></button>
+        <button type="button" class="admin-tab" id="tab-portals" role="tab" aria-selected="false"
+          onclick="switchTab('portals')">Portals</button>
+        <button type="button" class="admin-tab" id="tab-payments" role="tab" aria-selected="false"
+          onclick="switchTab('payments')">UPI Account</button>
+      </div>
+
+      <!-- ══ OVERVIEW ═════════════════════════════════════ -->
+      <section class="tab-section" id="section-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-lbl">Total Collected</div>
+            <div class="kpi-val mono" id="kpi-collected">₹0</div>
+            <div class="kpi-sub" id="kpi-collected-sub">0 paid records</div>
+          </div>
+          <div class="kpi-card kpi-upi">
+            <div class="kpi-lbl">UPI Received</div>
+            <div class="kpi-val mono" id="kpi-upi">₹0</div>
+            <div class="kpi-sub" id="kpi-upi-sub">0 UPI payments</div>
+          </div>
+          <div class="kpi-card kpi-cash">
+            <div class="kpi-lbl">Cash Received</div>
+            <div class="kpi-val mono" id="kpi-cash">₹0</div>
+            <div class="kpi-sub" id="kpi-cash-sub">0 cash payments</div>
+          </div>
+          <div class="kpi-card kpi-due">
+            <div class="kpi-lbl">Outstanding</div>
+            <div class="kpi-val mono" id="kpi-due">₹0</div>
+            <div class="kpi-sub" id="kpi-due-sub">0 payments due</div>
+          </div>
+          <div class="kpi-card kpi-expense">
+            <div class="kpi-lbl">Expenses</div>
+            <div class="kpi-val mono" id="kpi-expenses">₹0</div>
+            <div class="kpi-sub" id="kpi-expenses-sub">0 entries</div>
+          </div>
+          <div class="kpi-card kpi-net">
+            <div class="kpi-lbl">Net Balance</div>
+            <div class="kpi-val mono" id="kpi-net">₹0</div>
+            <div class="kpi-sub" id="kpi-net-sub">Collected minus expenses</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Collection progress</div>
+                <div class="panel-sub" id="ov-progress-meta">Waiting for live data</div>
+              </div>
+              <span class="kpi-lbl" id="ov-progress-pct">0%</span>
+            </div>
+            <div class="panel-body">
+              <div class="progress"><div class="progress-fill" id="ov-progress-fill" style="width:0%"></div></div>
+              <div class="split-bar">
+                <div class="split-upi" id="split-upi" style="width:0%"></div>
+                <div class="split-cash" id="split-cash" style="width:0%"></div>
+              </div>
+              <div class="legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span> UPI
+                  <strong id="legend-upi">₹0</strong></span>
+                <span class="legend-item"><span class="legend-dot" style="background:#f5a623"></span> Cash
+                  <strong id="legend-cash">₹0</strong></span>
+                <span class="legend-item" id="legend-other" hidden><span class="legend-dot"
+                    style="background:#94a3b8"></span> Unspecified <strong id="legend-other-val">₹0</strong></span>
+              </div>
+              <div class="readonly-note">Expected collection includes every registration and volunteer contribution
+                that has not been waived. Finance access is read-only for source records.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Needs attention</div>
+                <div class="panel-sub">Cash dues, payment proofs, and reconciliation</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="alert-list" id="alert-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:16px;">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Collections by day</div>
+              <div class="panel-sub">Paid records by entry date, last 7 days</div>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span> UPI</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#f5a623"></span> Cash</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="chart" id="chart"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Recent transactions</div>
+              <div class="panel-sub" id="recent-count">0 latest entries</div>
+            </div>
+            <button type="button" class="panel-link" onclick="switchTab('transactions')">View all transactions</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Portal</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th class="col-hide-sm">Time</th>
+                </tr>
+              </thead>
+              <tbody id="recent-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="recent-empty" style="display:none;">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m7 15 4-4 4 4 4-6" />
+              </svg>
+            </div>
+            <h3>No transactions yet</h3>
+            <p>Payments from registration, volunteer, walk-in, and import portals will appear here automatically.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ TRANSACTIONS ═════════════════════════════════ -->
+      <section class="tab-section" id="section-transactions" hidden>
+        <div class="panel">
+          <div class="quick-bar">
+            <div class="chip-group" id="tx-quick-chips" role="group" aria-label="Quick transaction filters">
+              <button type="button" class="filter-chip active" data-quick="all" onclick="setTxQuick('all')">All
+                <span class="chip-num" id="tx-chip-all">0</span></button>
+              <button type="button" class="filter-chip" data-quick="paid" onclick="setTxQuick('paid')">Collected
+                <span class="chip-num" id="tx-chip-paid">0</span></button>
+              <button type="button" class="filter-chip" data-quick="pending" onclick="setTxQuick('pending')">Pending
+                <span class="chip-num" id="tx-chip-pending">0</span></button>
+              <button type="button" class="filter-chip" data-quick="upi" onclick="setTxQuick('upi')">UPI
+                <span class="chip-num" id="tx-chip-upi">0</span></button>
+              <button type="button" class="filter-chip" data-quick="cash" onclick="setTxQuick('cash')">Cash
+                <span class="chip-num" id="tx-chip-cash">0</span></button>
+            </div>
+            <button type="button" class="text-action-btn" id="tx-reset-filters" hidden
+              onclick="resetTxFilters()">Reset filters</button>
+          </div>
+          <div class="toolbar">
+            <div class="search-row">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="search" class="input" id="tx-search"
+                  placeholder="Search name, phone, parish, record ID, or reference..." autocomplete="off" />
+              </div>
+              <span class="filter-note" id="tx-filter-note">Live from registrations and volunteers</span>
+            </div>
+            <div class="filter-grid">
+              <select class="select" id="tx-portal" aria-label="Filter by portal">
+                <option value="">All portals</option>
+                <option value="register">Registration Form</option>
+                <option value="volunteer">Volunteer Form</option>
+                <option value="walkin">Walk-in Desk</option>
+                <option value="admin">Admin / Imports</option>
+              </select>
+              <select class="select" id="tx-method" aria-label="Filter by method">
+                <option value="">All methods</option>
+                <option value="upi">UPI</option>
+                <option value="cash">Cash</option>
+                <option value="none">Not specified</option>
+              </select>
+              <select class="select" id="tx-status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="paid">Collected</option>
+                <option value="pending">Pending</option>
+                <option value="not-required">No contribution</option>
+              </select>
+              <select class="select" id="tx-proof" aria-label="Filter by screenshot">
+                <option value="">All proofs</option>
+                <option value="has">Has screenshot</option>
+                <option value="none">No screenshot</option>
+              </select>
+              <select class="select" id="tx-sort" aria-label="Sort transactions">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="amount-desc">Amount high–low</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Name</th>
+                  <th>Portal</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Proof</th>
+                  <th class="col-hide-sm">Check-In</th>
+                  <th style="text-align:right;">Open</th>
+                </tr>
+              </thead>
+              <tbody id="tx-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="tx-empty" style="display:none;">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <h3 id="tx-empty-title">No matching transactions</h3>
+            <p id="tx-empty-desc">Try another search or reset the active filters.</p>
+            <button type="button" class="btn btn-outline" id="tx-reset-empty" onclick="resetTxFilters()">Reset
+              filters</button>
+          </div>
+          <div class="panel-footer">
+            <span id="tx-count">Showing 0 transactions</span>
+            <span>Click a row to inspect the payment and proof</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ RECONCILIATION ═══════════════════════════════ -->
+      <section class="tab-section" id="section-reconciliation" hidden>
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-due">
+            <div class="kpi-lbl">Cash Due</div>
+            <div class="kpi-val mono" id="rec-kpi-cash-due">₹0</div>
+            <div class="kpi-sub" id="rec-kpi-cash-due-sub">0 records awaiting collection</div>
+          </div>
+          <div class="kpi-card kpi-upi">
+            <div class="kpi-lbl">UPI Proofs to Verify</div>
+            <div class="kpi-val mono" id="rec-kpi-upi">0</div>
+            <div class="kpi-sub" id="rec-kpi-upi-sub">0 missing screenshots</div>
+          </div>
+          <div class="kpi-card kpi-expense">
+            <div class="kpi-lbl">Flagged</div>
+            <div class="kpi-val mono" id="rec-kpi-flagged">0</div>
+            <div class="kpi-sub" id="rec-kpi-flagged-sub">Needs a second look</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="quick-bar">
+            <div class="chip-group" id="rec-quick-chips" role="group" aria-label="Reconciliation filters">
+              <button type="button" class="filter-chip active" data-rec="cash-due"
+                onclick="setRecFilter('cash-due')">Cash due <span class="chip-num" id="rec-chip-cash-due">0</span></button>
+              <button type="button" class="filter-chip" data-rec="upi" onclick="setRecFilter('upi')">UPI to verify
+                <span class="chip-num" id="rec-chip-upi">0</span></button>
+              <button type="button" class="filter-chip" data-rec="cash-received"
+                onclick="setRecFilter('cash-received')">Cash received <span class="chip-num"
+                  id="rec-chip-cash-received">0</span></button>
+              <button type="button" class="filter-chip" data-rec="flagged" onclick="setRecFilter('flagged')">Flagged
+                <span class="chip-num" id="rec-chip-flagged">0</span></button>
+              <button type="button" class="filter-chip" data-rec="verified" onclick="setRecFilter('verified')">Verified
+                <span class="chip-num" id="rec-chip-verified">0</span></button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Portal</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Proof</th>
+                  <th>Reconciliation</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="rec-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="rec-empty" style="display:none;">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </div>
+            <h3 id="rec-empty-title">Nothing to reconcile here</h3>
+            <p id="rec-empty-desc">This queue is clear right now.</p>
+          </div>
+          <div class="panel-footer">
+            <span id="rec-count">0 records</span>
+            <span>Verification is stored separately from source records</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ EXPENSES ═════════════════════════════════════ -->
+      <section class="tab-section" id="section-expenses" hidden>
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-expense">
+            <div class="kpi-lbl">Total Expenses</div>
+            <div class="kpi-val mono" id="exp-kpi-total">₹0</div>
+            <div class="kpi-sub" id="exp-kpi-total-sub">Across 0 entries</div>
+          </div>
+          <div class="kpi-card kpi-cash">
+            <div class="kpi-lbl">Cash Expenses</div>
+            <div class="kpi-val mono" id="exp-kpi-cash">₹0</div>
+            <div class="kpi-sub">Paid in cash</div>
+          </div>
+          <div class="kpi-card kpi-upi">
+            <div class="kpi-lbl">Digital Expenses</div>
+            <div class="kpi-val mono" id="exp-kpi-digital">₹0</div>
+            <div class="kpi-sub">UPI / bank</div>
+          </div>
+          <div class="kpi-card kpi-net">
+            <div class="kpi-lbl">Cash In Hand</div>
+            <div class="kpi-val mono" id="exp-kpi-hand">₹0</div>
+            <div class="kpi-sub">Cash received minus cash spent</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Expense ledger</div>
+              <div class="panel-sub">Event spending recorded by the finance desk</div>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" onclick="openExpenseModal()">Add Expense</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th class="col-hide-sm">Vendor</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="exp-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="exp-empty" style="display:none;">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+            <h3>No expenses recorded</h3>
+            <p>Add the first event expense to see the net balance and cash in hand.</p>
+            <button type="button" class="btn btn-gold" onclick="openExpenseModal()">Add Expense</button>
+          </div>
+          <div class="panel-footer">
+            <span id="exp-count">0 entries</span>
+            <span>Only the finance desk can add or edit expenses</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ PORTALS ══════════════════════════════════════ -->
+      <section class="tab-section" id="section-portals" hidden>
+        <div class="portal-grid" id="portal-grid"></div>
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Live sync status</div>
+              <div class="panel-sub" id="last-sync">Waiting for the first snapshot</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="alert-list" id="sync-list"></div>
+            <div class="readonly-note">The finance desk subscribes directly to Firestore. Registration, reception, and
+              volunteer records are never copied or edited here; expenses and verification notes live in separate
+              finance-only collections.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-section" id="section-payments" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">UPI payment account</div>
+              <div class="panel-sub">Shown live on the Registration and Volunteer forms</div>
+            </div>
+            <span class="status-badge status-muted-badge" id="settings-live-badge">Loading...</span>
+          </div>
+          <div class="panel-body">
+            <div class="settings-grid">
+              <div class="settings-preview">
+                <div class="kpi-lbl">Current QR code</div>
+                <div class="settings-qr">
+                  <img id="settings-qr-img" src="Assets/NEW SCANER.png" alt="Current UPI QR code" />
+                </div>
+                <div class="settings-account">
+                  <span>UPI ID</span>
+                  <strong id="settings-upi-id">arshinmrelju@oksbi</strong>
+                  <span>Payee name</span>
+                  <strong id="settings-payee-name">Arshin M Relju</strong>
+                </div>
+                <div class="cell-sub" id="settings-status">Built-in defaults</div>
+              </div>
+              <form class="settings-form" id="settings-form" novalidate>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="settings-upi">UPI ID</label>
+                    <input class="input" id="settings-upi" type="text" maxlength="120" autocomplete="off"
+                      spellcheck="false" placeholder="name@bank" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="settings-payee">Payee name</label>
+                    <input class="input" id="settings-payee" type="text" maxlength="120"
+                      placeholder="Name shown in UPI apps" required />
+                  </div>
+                </div>
+                <div class="form-field" style="margin-top:12px;">
+                  <label for="settings-qr-file">QR code image</label>
+                  <input class="input" id="settings-qr-file" type="file" accept="image/*" />
+                  <div class="settings-file-note">Upload the QR for this UPI ID. Leave it empty to keep the current
+                    QR. Images are resized to stay under the Firestore limit.</div>
+                </div>
+                <div class="settings-file-preview" id="settings-file-preview" hidden>
+                  <img id="settings-file-img" alt="New QR preview" />
+                  <div>
+                    <div class="cell-main" id="settings-file-name">—</div>
+                    <div class="cell-sub" id="settings-file-meta"></div>
+                  </div>
+                </div>
+                <div class="form-error" id="settings-error"></div>
+                <div class="settings-actions">
+                  <button type="button" class="btn btn-outline" id="settings-reset-qr" hidden
+                    onclick="resetPaymentQr()">Use built-in account</button>
+                  <button type="submit" class="btn btn-primary" id="settings-save">Save account</button>
+                </div>
+              </form>
+            </div>
+            <div class="readonly-note">Changing the account or QR does not modify any existing registration or
+              volunteer payment record. Public forms pick up the new details immediately.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ══ TRANSACTION DRAWER ════════════════════════════ -->
+  <div class="drawer-backdrop" id="drawer" role="dialog" aria-modal="true" aria-label="Transaction details">
+    <aside class="drawer">
+      <div id="drawer-content" style="display:contents"></div>
+    </aside>
+  </div>
+
+  <!-- ══ EXPENSE MODAL ═════════════════════════════════ -->
+  <div class="modal-backdrop" id="expense-modal">
+    <form class="modal" id="expense-form">
+      <div class="modal-head">
+        <div>
+          <h2 id="expense-title">Add Expense</h2>
+          <div class="modal-sub">Record event spending for the finance ledger</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeExpenseModal()" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="exp-id" />
+        <div class="form-row">
+          <div class="form-field">
+            <label for="exp-amount">Amount (₹)</label>
+            <input class="input" type="number" id="exp-amount" min="1" max="10000000" step="1" inputmode="numeric"
+              placeholder="0" required />
+          </div>
+          <div class="form-field">
+            <label for="exp-date">Spent on</label>
+            <input class="input" type="date" id="exp-date" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="exp-category">Category</label>
+            <select class="select" id="exp-category" required>
+              <option value="Venue">Venue</option>
+              <option value="Food & refreshments">Food &amp; refreshments</option>
+              <option value="Transport">Transport</option>
+              <option value="Media & equipment">Media &amp; equipment</option>
+              <option value="Printing & materials">Printing &amp; materials</option>
+              <option value="Donation">Donation</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="exp-method">Paid via</label>
+            <select class="select" id="exp-method" required>
+              <option value="cash">Cash</option>
+              <option value="upi">UPI</option>
+              <option value="bank">Bank transfer</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="exp-description">Description</label>
+          <input class="input" type="text" id="exp-description" maxlength="300"
+            placeholder="What was this expense for?" required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="exp-vendor">Vendor / payee</label>
+            <input class="input" type="text" id="exp-vendor" maxlength="120" placeholder="Optional" />
+          </div>
+          <div class="form-field">
+            <label for="exp-reference">Reference</label>
+            <input class="input" type="text" id="exp-reference" maxlength="120" placeholder="Bill / UTR / note" />
+          </div>
+        </div>
+        <div class="form-error" id="expense-error"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeExpenseModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="expense-submit">Save Expense</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ══ RECONCILIATION MODAL ══════════════════════════ -->
+  <div class="modal-backdrop" id="recon-modal">
+    <form class="modal modal-sm" id="recon-form">
+      <div class="modal-head">
+        <div>
+          <h2 id="recon-title">Verify Payment</h2>
+          <div class="modal-sub" id="recon-record-name">—</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeReconModal()" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="recon-key" />
+        <div class="radio-cards">
+          <label class="radio-card">
+            <input type="radio" name="recon-status" value="verified" checked />
+            <span>Verified</span>
+          </label>
+          <label class="radio-card flag">
+            <input type="radio" name="recon-status" value="flagged" />
+            <span>Flag issue</span>
+          </label>
+        </div>
+        <div class="form-field">
+          <label for="recon-note">Note</label>
+          <textarea class="textarea" id="recon-note" maxlength="500"
+            placeholder="Matched with bank/UPI statement, or describe the discrepancy..."></textarea>
+        </div>
+        <div class="form-error" id="recon-error"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeReconModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="recon-submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ══ CONFIRM MODAL ═════════════════════════════════ -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <h2 id="confirm-title">Confirm action</h2>
+          <div class="modal-sub" id="confirm-message">Are you sure?</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="resolveConfirm(false)">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok" onclick="resolveConfirm(true)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script>
+    const db = window.reviveDb;
+    const auth = window.reviveAuth;
+    const FINANCE_EMAIL = 'finance@revive26.local';
+    const DEFAULT_UPI_ID = 'arshinmrelju@oksbi';
+    const DEFAULT_PAYEE_NAME = 'Arshin M Relju';
+    const MAX_QR_BYTES = 800000;
+
+    const PORTALS = {
+      register: { label: 'Registration Form', desc: 'Public registration form', icon: 'reg' },
+      volunteer: { label: 'Volunteer Form', desc: 'Public volunteer sign-up', icon: 'vol' },
+      walkin: { label: 'Walk-in Desk', desc: 'Reception & coordinator walk-ins', icon: 'walk' },
+      admin: { label: 'Admin / Imports', desc: 'CSV and local imports', icon: 'imp' }
+    };
+    const PORTAL_ORDER = ['register', 'volunteer', 'walkin', 'admin'];
+    const TAB_TITLES = {
+      overview: 'Finance Overview',
+      transactions: 'Transactions Ledger',
+      reconciliation: 'Payment Reconciliation',
+      expenses: 'Expense Ledger',
+      portals: 'Portal Sync',
+      payments: 'UPI Payment Account'
+    };
+
+    const gate = document.getElementById('gate');
+    const app = document.getElementById('app');
+    const gateForm = document.getElementById('gate-form');
+    const gateCode = document.getElementById('gate-code');
+    const gateError = document.getElementById('gate-err');
+    const gateSubmit = document.getElementById('gate-submit');
+    const syncPill = document.getElementById('sync-pill');
+    const syncStatus = document.getElementById('sync-status');
+
+    let registrations = [];
+    let volunteers = [];
+    let expenses = [];
+    let reconciliations = {};
+    let regSync = 'connecting';
+    let volSync = 'connecting';
+    let expSync = 'connecting';
+    let recSync = 'connecting';
+    let activeTab = 'overview';
+    let txQuick = 'all';
+    let recFilter = 'cash-due';
+    let currentUser = null;
+    let isSigningIn = false;
+    let pendingGateMessage = '';
+    let inspectedKey = null;
+    let drawerProofUrl = null;
+    let expenseEditingId = null;
+    let reconcileKey = null;
+    let confirmResolver = null;
+    let lastSyncAt = null;
+    let unsubReg = null;
+    let unsubVol = null;
+    let unsubExp = null;
+    let unsubRec = null;
+    let unsubSettings = null;
+    let paymentConfig = null;
+    let settingsSync = 'connecting';
+    let settingsDirty = false;
+    let settingsNewQr = null;
+    let settingsRemoveQr = false;
+    let settingsQrKey = '';
+    let settingsQrDisplayUrl = null;
+    let settingsFileUrl = null;
+    let settingsSaving = false;
+
+    // ── Helpers ─────────────────────────────────────────────
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function toDate(value) {
+      if (!value) return null;
+      if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+      if (typeof value.toDate === 'function') {
+        try { return value.toDate(); } catch (_) { return null; }
+      }
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+
+    function timeOf(value) {
+      const date = toDate(value);
+      return date ? date.getTime() : 0;
+    }
+
+    function formatINR(amount) {
+      const value = Number(amount || 0);
+      const sign = value < 0 ? '-' : '';
+      return `${sign}\u20B9${Math.abs(value).toLocaleString('en-IN')}`;
+    }
+
+    function formatDate(value) {
+      const date = toDate(value);
+      if (!date) return '—';
+      return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatDateTime(value) {
+      const date = toDate(value);
+      if (!date) return '—';
+      return date.toLocaleString('en-IN', {
+        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function formatRelative(value) {
+      const date = toDate(value);
+      if (!date) return 'never';
+      const diff = Date.now() - date.getTime();
+      if (diff < 0) return formatDate(date);
+      if (diff < 45000) return 'just now';
+      const mins = Math.floor(diff / 60000);
+      if (mins < 60) return `${mins}m ago`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `${hours}h ago`;
+      const days = Math.floor(hours / 24);
+      if (days < 7) return `${days}d ago`;
+      return formatDate(date);
+    }
+
+    function localDateInput(value = new Date()) {
+      const date = toDate(value) || new Date();
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function dateKey(value) {
+      const date = toDate(value);
+      if (!date) return '';
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function methodLabel(method) {
+      if (method === 'upi') return 'UPI';
+      if (method === 'cash') return 'Cash';
+      if (method === 'bank') return 'Bank';
+      return 'Not specified';
+    }
+
+    function recordKey(collection, id) {
+      return `${collection}__${id}`;
+    }
+
+    function registrationAmount(item) {
+      return typeof item.paymentAmount === 'number' ? item.paymentAmount : 100;
+    }
+
+    function recordAmount(item, collection) {
+      return collection === 'registrations'
+        ? registrationAmount(item)
+        : Number(item.paymentAmount || 0);
+    }
+
+    function recordPaid(item) {
+      return item.paymentStatus === 'paid' || item.paid === true;
+    }
+
+    function recordNoFee(item, amount) {
+      return item.paymentStatus === 'not-required' || amount <= 0;
+    }
+
+    function recordStatus(item, amount) {
+      if (recordNoFee(item, amount)) return 'not-required';
+      if (recordPaid(item)) return 'paid';
+      return item.paymentStatus === 'cash-pending' ? 'cash-pending' : 'pending';
+    }
+
+    function portalFor(item, collection) {
+      if (collection === 'registrations') {
+        if (item.source === 'web') return 'register';
+        if (item.source === 'csv' || item.source === 'local') return 'admin';
+        return 'walkin';
+      }
+      if (item.source === 'web') return 'volunteer';
+      return 'walkin';
+    }
+
+    function sourceLabel(source) {
+      if (source === 'web') return 'Web form';
+      if (source === 'walkin') return 'Walk-in';
+      if (source === 'csv') return 'CSV import';
+      if (source === 'local') return 'Local';
+      return 'Not specified';
+    }
+
+    function normalizeRecord(item, collection) {
+      const amount = recordAmount(item, collection);
+      const status = recordStatus(item, amount);
+      const portal = portalFor(item, collection);
+      const key = recordKey(collection, item.id);
+      return {
+        key,
+        id: item.id,
+        collection,
+        portal,
+        portalLabel: PORTALS[portal].label,
+        name: item.fullname || 'Unnamed record',
+        phone: item.phone || '',
+        email: item.email || '',
+        parish: item.parish || '',
+        house: item.house || '',
+        team: item.team || '',
+        volunteerStatus: item.status || '',
+        amount,
+        method: item.paymentMethod || '',
+        methodLabel: methodLabel(item.paymentMethod),
+        status,
+        paid: status === 'paid',
+        noFee: status === 'not-required',
+        proof: Boolean(item.paymentScreenshot),
+        reference: item.paymentReference || '',
+        createdAt: toDate(item.createdAt),
+        updatedAt: toDate(item.updatedAt) || toDate(item.createdAt),
+        checkedIn: Boolean(item.checkedIn),
+        source: item.source || '',
+        reconciliation: reconciliations[key] || null,
+        raw: item
+      };
+    }
+
+    function getAllTx() {
+      const list = [];
+      registrations.forEach(item => list.push(normalizeRecord(item, 'registrations')));
+      volunteers.forEach(item => list.push(normalizeRecord(item, 'volunteers')));
+      list.sort((a, b) => timeOf(b.createdAt) - timeOf(a.createdAt));
+      return list;
+    }
+
+    function getTxByKey(key) {
+      return getAllTx().find(item => item.key === key) || null;
+    }
+
+    function statusBadge(tx) {
+      if (tx.status === 'paid') {
+        return '<span class="status-badge status-paid"><span class="status-dot"></span>Collected</span>';
+      }
+      if (tx.status === 'not-required') {
+        return '<span class="status-badge status-muted-badge"><span class="status-dot"></span>No contribution</span>';
+      }
+      if (tx.status === 'cash-pending') {
+        return '<span class="status-badge status-pending-badge"><span class="status-dot"></span>Cash due</span>';
+      }
+      return '<span class="status-badge status-pending-badge"><span class="status-dot"></span>Pending</span>';
+    }
+
+    function reconciliationBadge(tx) {
+      if (!tx.reconciliation) return '<span class="status-badge status-muted-badge">Not reviewed</span>';
+      if (tx.reconciliation.status === 'flagged') {
+        return '<span class="status-badge status-red-badge"><span class="status-dot"></span>Flagged</span>';
+      }
+      return '<span class="status-badge status-paid"><span class="status-dot"></span>Verified</span>';
+    }
+
+    function portalTag(tx) {
+      return `<span class="source-tag ${tx.portal}">${esc(PORTALS[tx.portal].label)}</span>`;
+    }
+
+    function getFilteredTx() {
+      const all = getAllTx();
+      const query = document.getElementById('tx-search').value.trim().toLowerCase();
+      const tokens = query.split(/\s+/).filter(Boolean);
+      const portal = document.getElementById('tx-portal').value;
+      const method = document.getElementById('tx-method').value;
+      const status = document.getElementById('tx-status').value;
+      const proof = document.getElementById('tx-proof').value;
+      const sort = document.getElementById('tx-sort').value;
+
+      const filtered = all.filter(tx => {
+        if (portal && tx.portal !== portal) return false;
+        if (method === 'none' && tx.method) return false;
+        if (method && method !== 'none' && tx.method !== method) return false;
+        if (status && tx.status !== status) return false;
+        if (proof === 'has' && !tx.proof) return false;
+        if (proof === 'none' && tx.proof) return false;
+        if (txQuick === 'paid' && !tx.paid) return false;
+        if (txQuick === 'pending' && (tx.paid || tx.noFee)) return false;
+        if (txQuick === 'upi' && tx.method !== 'upi') return false;
+        if (txQuick === 'cash' && tx.method !== 'cash') return false;
+        if (!tokens.length) return true;
+        const haystack = [
+          tx.name, tx.phone, tx.email, tx.parish, tx.house, tx.id, tx.reference,
+          tx.portalLabel, tx.methodLabel, tx.team
+        ].filter(Boolean).join(' ').toLowerCase();
+        return tokens.every(token => haystack.includes(token));
+      });
+
+      if (sort === 'oldest') filtered.sort((a, b) => timeOf(a.createdAt) - timeOf(b.createdAt));
+      else if (sort === 'amount-desc') filtered.sort((a, b) => b.amount - a.amount);
+      else if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+      else filtered.sort((a, b) => timeOf(b.createdAt) - timeOf(a.createdAt));
+      return filtered;
+    }
+
+    function totalsFor(list) {
+      const collected = list.filter(tx => tx.paid).reduce((sum, tx) => sum + tx.amount, 0);
+      const upi = list.filter(tx => tx.paid && tx.method === 'upi').reduce((sum, tx) => sum + tx.amount, 0);
+      const cash = list.filter(tx => tx.paid && tx.method === 'cash').reduce((sum, tx) => sum + tx.amount, 0);
+      const other = list.filter(tx => tx.paid && !tx.method).reduce((sum, tx) => sum + tx.amount, 0);
+      const due = list.filter(tx => !tx.paid && !tx.noFee).reduce((sum, tx) => sum + tx.amount, 0);
+      return {
+        collected, upi, cash, other, due,
+        expected: collected + due,
+        paidCount: list.filter(tx => tx.paid).length,
+        dueCount: list.filter(tx => !tx.paid && !tx.noFee).length,
+        upiCount: list.filter(tx => tx.paid && tx.method === 'upi').length,
+        cashCount: list.filter(tx => tx.paid && tx.method === 'cash').length,
+        noFeeCount: list.filter(tx => tx.noFee).length
+      };
+    }
+
+    function expenseTotals() {
+      const total = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const cash = expenses.filter(item => item.method === 'cash').reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const digital = total - cash;
+      return { total, cash, digital, count: expenses.length };
+    }
+
+    // ── Toast, menus, confirm ───────────────────────────────
+    function showToast(message, type = 'default') {
+      const stack = document.getElementById('toast-stack');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const text = document.createElement('span');
+      text.textContent = message;
+      toast.appendChild(text);
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Dismiss');
+      close.textContent = '\u00D7';
+      close.onclick = () => toast.remove();
+      toast.appendChild(close);
+      stack.appendChild(toast);
+      setTimeout(() => { if (toast.isConnected) toast.remove(); }, 4500);
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll('.menu-popover.open').forEach(menu => menu.classList.remove('open'));
+      document.querySelectorAll('[aria-expanded="true"]').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+    }
+
+    function toggleMenu(menuId, trigger) {
+      const menu = document.getElementById(menuId);
+      if (!menu) return;
+      const willOpen = !menu.classList.contains('open');
+      closeAllMenus();
+      if (willOpen) {
+        menu.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.menu-wrap')) closeAllMenus();
+    });
+
+    function openConfirm(title, message, confirmLabel = 'Confirm') {
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        document.getElementById('confirm-ok').textContent = confirmLabel;
+        document.getElementById('confirm-modal').classList.add('open');
+      });
+    }
+
+    function resolveConfirm(accepted) {
+      document.getElementById('confirm-modal').classList.remove('open');
+      if (confirmResolver) {
+        const resolve = confirmResolver;
+        confirmResolver = null;
+        resolve(Boolean(accepted));
+      }
+    }
+
+    document.getElementById('confirm-modal').addEventListener('click', event => {
+      if (event.target.id === 'confirm-modal') resolveConfirm(false);
+    });
+
+    // ── Auth gate ───────────────────────────────────────────
+    document.getElementById('gate-pw-toggle').addEventListener('click', () => {
+      const showing = gateCode.type === 'text';
+      gateCode.type = showing ? 'password' : 'text';
+      const toggle = document.getElementById('gate-pw-toggle');
+      toggle.setAttribute('aria-label', showing ? 'Show finance code' : 'Hide finance code');
+      toggle.innerHTML = showing
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+    });
+
+    function showGate(message = '') {
+      app.style.display = 'none';
+      gate.style.display = 'flex';
+      gateError.textContent = message;
+      gateError.style.display = message ? 'block' : 'none';
+      gateCode.value = '';
+      gateSubmit.disabled = false;
+      gateSubmit.textContent = 'Unlock Finance Desk';
+      isSigningIn = false;
+    }
+
+    function unlockPortal() {
+      gate.style.display = 'none';
+      app.style.display = 'block';
+      gateError.textContent = '';
+      gateError.style.display = 'none';
+      renderAll();
+      subscribeToRegistrations();
+      subscribeToVolunteers();
+      subscribeToExpenses();
+      subscribeToReconciliations();
+      subscribeToPaymentConfig();
+    }
+
+    function clearPaymentSettingsState() {
+      if (unsubSettings) { unsubSettings(); unsubSettings = null; }
+      paymentConfig = null;
+      settingsSync = 'connecting';
+      settingsDirty = false;
+      settingsNewQr = null;
+      settingsRemoveQr = false;
+      settingsSaving = false;
+      if (settingsQrDisplayUrl) { URL.revokeObjectURL(settingsQrDisplayUrl); settingsQrDisplayUrl = null; }
+      if (settingsFileUrl) { URL.revokeObjectURL(settingsFileUrl); settingsFileUrl = null; }
+      settingsQrKey = '';
+      const fileInput = document.getElementById('settings-qr-file');
+      if (fileInput) fileInput.value = '';
+      const preview = document.getElementById('settings-file-preview');
+      if (preview) preview.hidden = true;
+    }
+
+    async function lockPortal() {
+      closeDrawer();
+      closeAllMenus();
+      closeExpenseModal();
+      closeReconModal();
+      if (unsubReg) { unsubReg(); unsubReg = null; }
+      if (unsubVol) { unsubVol(); unsubVol = null; }
+      if (unsubExp) { unsubExp(); unsubExp = null; }
+      if (unsubRec) { unsubRec(); unsubRec = null; }
+      clearPaymentSettingsState();
+      registrations = [];
+      volunteers = [];
+      expenses = [];
+      reconciliations = {};
+      currentUser = null;
+      await auth.signOut();
+    }
+
+    auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(error => {
+      console.error('Could not set auth persistence:', error);
+    });
+
+    auth.onAuthStateChanged(async user => {
+      if (!user) {
+        const message = pendingGateMessage;
+        pendingGateMessage = '';
+        showGate(message);
+        return;
+      }
+      gateError.textContent = 'Checking finance access...';
+      gateError.style.display = 'block';
+      gateSubmit.disabled = true;
+      gateSubmit.textContent = 'Checking...';
+      try {
+        if (user.email?.toLowerCase() !== FINANCE_EMAIL) {
+          pendingGateMessage = 'This session is not authorized for finance access.';
+          await auth.signOut();
+          return;
+        }
+        currentUser = user;
+        unlockPortal();
+      } catch (error) {
+        console.error('Finance access check failed:', error);
+        pendingGateMessage = 'Finance access could not be verified. Please try again.';
+        await auth.signOut();
+      }
+    });
+
+    gateForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (isSigningIn) return;
+      isSigningIn = true;
+      gateError.style.display = 'none';
+      gateSubmit.disabled = true;
+      gateSubmit.textContent = 'Checking code...';
+      const code = gateCode.value.trim();
+      if (code.length < 6) {
+        showGate('Enter a valid finance code.');
+        return;
+      }
+      try {
+        await auth.signInWithEmailAndPassword(FINANCE_EMAIL, code);
+      } catch (error) {
+        console.error('Finance code login failed:', error);
+        let message = 'Could not verify the code. Please try again.';
+        if (['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(error.code)) {
+          message = 'Incorrect finance code.';
+        } else if (error.code === 'auth/too-many-requests') {
+          message = 'Too many incorrect attempts. Please wait and try again.';
+        } else if (error.code === 'auth/operation-not-allowed') {
+          message = 'Finance login is not configured yet.';
+        } else if (error.code === 'auth/network-request-failed') {
+          message = 'Could not connect. Check your internet connection and try again.';
+        }
+        showGate(message);
+      }
+    });
+
+    // ── Live feeds ──────────────────────────────────────────
+    function feedError(label, error) {
+      console.error(`${label} feed failed:`, error);
+      if (error.code === 'permission-denied') {
+        showToast(`${label} access was denied. Deploy the finance Firestore rules.`, 'error');
+      } else if (error.code === 'unavailable') {
+        showToast(`${label} feed is offline. Check the connection.`, 'error');
+      } else {
+        showToast(`${label} feed could not be loaded.`, 'error');
+      }
+    }
+
+    function subscribeToRegistrations() {
+      if (unsubReg) unsubReg();
+      regSync = 'connecting';
+      updateSyncPill();
+      unsubReg = db.collection('registrations').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+        registrations = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            ...data,
+            id: doc.id,
+            createdAt: toDate(data.createdAt),
+            updatedAt: toDate(data.updatedAt)
+          };
+        });
+        regSync = 'live';
+        lastSyncAt = new Date();
+        updateSyncPill();
+        renderAll();
+      }, error => {
+        regSync = 'error';
+        updateSyncPill();
+        feedError('Registration', error);
+      });
+    }
+
+    function subscribeToVolunteers() {
+      if (unsubVol) unsubVol();
+      volSync = 'connecting';
+      updateSyncPill();
+      unsubVol = db.collection('volunteers').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+        volunteers = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            ...data,
+            id: doc.id,
+            createdAt: toDate(data.createdAt),
+            updatedAt: toDate(data.updatedAt)
+          };
+        });
+        volSync = 'live';
+        lastSyncAt = new Date();
+        updateSyncPill();
+        renderAll();
+      }, error => {
+        volSync = 'error';
+        updateSyncPill();
+        feedError('Volunteer', error);
+      });
+    }
+
+    function subscribeToExpenses() {
+      if (unsubExp) unsubExp();
+      expSync = 'connecting';
+      unsubExp = db.collection('financeExpenses').orderBy('spentAt', 'desc').onSnapshot(snapshot => {
+        expenses = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            ...data,
+            id: doc.id,
+            spentAt: toDate(data.spentAt),
+            createdAt: toDate(data.createdAt),
+            updatedAt: toDate(data.updatedAt)
+          };
+        });
+        expSync = 'live';
+        lastSyncAt = new Date();
+        renderAll();
+      }, error => {
+        expSync = 'error';
+        feedError('Expense', error);
+      });
+    }
+
+    function subscribeToReconciliations() {
+      if (unsubRec) unsubRec();
+      recSync = 'connecting';
+      unsubRec = db.collection('financeReconciliations').onSnapshot(snapshot => {
+        const next = {};
+        snapshot.docs.forEach(doc => {
+          const data = doc.data();
+          next[doc.id] = {
+            ...data,
+            id: doc.id,
+            verifiedAt: toDate(data.verifiedAt),
+            updatedAt: toDate(data.updatedAt)
+          };
+        });
+        reconciliations = next;
+        recSync = 'live';
+        lastSyncAt = new Date();
+        renderAll();
+      }, error => {
+        recSync = 'error';
+        feedError('Reconciliation', error);
+      });
+    }
+
+    function subscribeToPaymentConfig() {
+      if (unsubSettings) unsubSettings();
+      settingsSync = 'connecting';
+      unsubSettings = db.collection('paymentConfig').doc('main').onSnapshot(snapshot => {
+        const data = snapshot.exists ? snapshot.data() : null;
+        paymentConfig = data ? { ...data, updatedAt: toDate(data.updatedAt) } : null;
+        settingsSync = 'live';
+        lastSyncAt = new Date();
+        renderAll();
+      }, error => {
+        settingsSync = 'error';
+        feedError('UPI settings', error);
+        renderAll();
+      });
+    }
+
+    function updateSyncPill() {
+      const states = [regSync, volSync];
+      let state = 'connecting';
+      if (states.includes('error')) state = 'error';
+      else if (states.every(value => value === 'live')) state = 'live';
+      syncPill.className = `sync-pill ${state}`;
+      if (state === 'live') {
+        syncStatus.innerHTML = 'Live<span class="sync-detail"> &middot; Firestore</span>';
+      } else if (state === 'error') {
+        syncStatus.textContent = 'Feed issue';
+      } else {
+        syncStatus.innerHTML = 'Syncing<span class="sync-detail">...</span>';
+      }
+    }
+
+    // ── Navigation & render orchestration ───────────────────
+    function switchTab(tab) {
+      if (!TAB_TITLES[tab]) tab = 'overview';
+      activeTab = tab;
+      Object.keys(TAB_TITLES).forEach(name => {
+        const button = document.getElementById(`tab-${name}`);
+        const section = document.getElementById(`section-${name}`);
+        const isActive = name === tab;
+        if (button) {
+          button.classList.toggle('active', isActive);
+          button.setAttribute('aria-selected', String(isActive));
+        }
+        if (section) section.hidden = !isActive;
+      });
+      document.getElementById('page-title').textContent = TAB_TITLES[tab];
+      closeAllMenus();
+      if (tab === 'transactions') renderTransactions();
+      if (tab === 'reconciliation') renderReconciliation();
+      if (tab === 'expenses') renderExpenses();
+      if (tab === 'portals') renderPortals();
+      if (tab === 'payments') renderPaymentSettings();
+    }
+
+    function renderAll() {
+      updateSyncPill();
+      renderOverview();
+      renderTransactions();
+      renderReconciliation();
+      renderExpenses();
+      renderPortals();
+      renderPaymentSettings();
+      if (inspectedKey) {
+        const tx = getTxByKey(inspectedKey);
+        if (tx) renderDrawer(tx);
+        else closeDrawer();
+      }
+    }
+
+    function setTxQuick(value) {
+      txQuick = value;
+      document.querySelectorAll('#tx-quick-chips .filter-chip').forEach(button => {
+        button.classList.toggle('active', button.dataset.quick === value);
+      });
+      renderTransactions();
+    }
+
+    function resetTxFilters() {
+      txQuick = 'all';
+      document.querySelectorAll('#tx-quick-chips .filter-chip').forEach(button => {
+        button.classList.toggle('active', button.dataset.quick === 'all');
+      });
+      document.getElementById('tx-search').value = '';
+      document.getElementById('tx-portal').value = '';
+      document.getElementById('tx-method').value = '';
+      document.getElementById('tx-status').value = '';
+      document.getElementById('tx-proof').value = '';
+      document.getElementById('tx-sort').value = 'newest';
+      renderTransactions();
+    }
+
+    function setRecFilter(value) {
+      recFilter = value;
+      document.querySelectorAll('#rec-quick-chips .filter-chip').forEach(button => {
+        button.classList.toggle('active', button.dataset.rec === value);
+      });
+      renderReconciliation();
+    }
+
+    ['tx-search', 'tx-portal', 'tx-method', 'tx-status', 'tx-proof', 'tx-sort'].forEach(id => {
+      document.getElementById(id).addEventListener(id === 'tx-search' ? 'input' : 'change', renderTransactions);
+    });
+    // ── Overview ────────────────────────────────────────────
+    function renderOverview() {
+      const all = getAllTx();
+      const totals = totalsFor(all);
+      const spent = expenseTotals();
+      const net = totals.collected - spent.total;
+
+      document.getElementById('kpi-collected').textContent = formatINR(totals.collected);
+      document.getElementById('kpi-collected-sub').textContent = `${totals.paidCount} paid record${totals.paidCount === 1 ? '' : 's'} \u00B7 ${all.length} total`;
+      document.getElementById('kpi-upi').textContent = formatINR(totals.upi);
+      document.getElementById('kpi-upi-sub').textContent = `${totals.upiCount} UPI payment${totals.upiCount === 1 ? '' : 's'}`;
+      document.getElementById('kpi-cash').textContent = formatINR(totals.cash);
+      document.getElementById('kpi-cash-sub').textContent = `${totals.cashCount} cash payment${totals.cashCount === 1 ? '' : 's'}`;
+      document.getElementById('kpi-due').textContent = formatINR(totals.due);
+      document.getElementById('kpi-due-sub').textContent = `${totals.dueCount} payment${totals.dueCount === 1 ? '' : 's'} due`;
+      document.getElementById('kpi-expenses').textContent = formatINR(spent.total);
+      document.getElementById('kpi-expenses-sub').textContent = `${spent.count} entr${spent.count === 1 ? 'y' : 'ies'}`;
+      document.getElementById('kpi-net').textContent = formatINR(net);
+      document.getElementById('kpi-net-sub').innerHTML = net >= 0
+        ? `<span class="up">Surplus</span> after expenses`
+        : `<span class="down">Deficit</span> after expenses`;
+
+      const pct = totals.expected > 0 ? Math.round((totals.collected / totals.expected) * 100) : 0;
+      document.getElementById('ov-progress-meta').textContent = totals.expected > 0
+        ? `${formatINR(totals.collected)} collected of ${formatINR(totals.expected)} expected`
+        : 'No expected collection yet';
+      document.getElementById('ov-progress-pct').textContent = `${pct}%`;
+      document.getElementById('ov-progress-fill').style.width = `${Math.min(100, pct)}%`;
+
+      const upiPct = totals.collected > 0 ? (totals.upi / totals.collected) * 100 : 0;
+      const cashPct = totals.collected > 0 ? (totals.cash / totals.collected) * 100 : 0;
+      document.getElementById('split-upi').style.width = `${upiPct}%`;
+      document.getElementById('split-cash').style.width = `${cashPct}%`;
+      document.getElementById('legend-upi').textContent = formatINR(totals.upi);
+      document.getElementById('legend-cash').textContent = formatINR(totals.cash);
+      const otherWrap = document.getElementById('legend-other');
+      otherWrap.hidden = totals.other <= 0;
+      document.getElementById('legend-other-val').textContent = formatINR(totals.other);
+
+      renderAlerts(all, totals, spent);
+      renderChart(all);
+      renderRecent(all);
+    }
+
+    function renderAlerts(all, totals, spent) {
+      const container = document.getElementById('alert-list');
+      const unverifiedUpi = all.filter(tx => tx.paid && tx.method === 'upi' && tx.reconciliation?.status !== 'verified');
+      const missingProof = unverifiedUpi.filter(tx => !tx.proof).length;
+      const flagged = all.filter(tx => tx.reconciliation?.status === 'flagged');
+      const items = [];
+
+      if (totals.dueCount > 0) {
+        items.push({
+          icon: 'cash', tone: 'warn',
+          title: `${formatINR(totals.due)} cash still due`,
+          sub: `${totals.dueCount} record${totals.dueCount === 1 ? '' : 's'} awaiting collection at the venue`,
+          tab: 'reconciliation', filter: 'cash-due'
+        });
+      }
+      if (unverifiedUpi.length > 0) {
+        items.push({
+          icon: 'upi', tone: '',
+          title: `${unverifiedUpi.length} UPI payment${unverifiedUpi.length === 1 ? '' : 's'} to verify`,
+          sub: missingProof > 0
+            ? `${missingProof} without a screenshot \u00B7 ${unverifiedUpi.length - missingProof} with proof`
+            : 'All have a screenshot attached',
+          tab: 'reconciliation', filter: 'upi'
+        });
+      }
+      if (flagged.length > 0) {
+        items.push({
+          icon: 'flag', tone: 'danger',
+          title: `${flagged.length} flagged payment${flagged.length === 1 ? '' : 's'}`,
+          sub: 'Review the reconciliation notes before closing the books',
+          tab: 'reconciliation', filter: 'flagged'
+        });
+      }
+      if (spent.count === 0) {
+        items.push({
+          icon: 'spend', tone: '',
+          title: 'No expenses recorded yet',
+          sub: 'Add venue, food, transport, and material costs to see the net balance',
+          tab: 'expenses', filter: ''
+        });
+      }
+      if (!items.length) {
+        items.push({
+          icon: 'ok', tone: 'ok',
+          title: 'Everything is reconciled',
+          sub: 'No cash dues, unverified UPI payments, or flagged records',
+          tab: '', filter: ''
+        });
+      }
+
+      container.innerHTML = items.map(item => `
+        <button type="button" class="alert-item" data-tab="${esc(item.tab)}" data-filter="${esc(item.filter)}">
+          <span class="alert-icon ${item.tone}">${alertIcon(item.icon)}</span>
+          <span class="alert-main">
+            <span class="alert-title">${esc(item.title)}</span>
+            <span class="alert-sub">${esc(item.sub)}</span>
+          </span>
+          <span class="alert-arrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </button>`).join('');
+
+      container.querySelectorAll('.alert-item').forEach(button => {
+        button.addEventListener('click', () => {
+          if (!button.dataset.tab) return;
+          switchTab(button.dataset.tab);
+          if (button.dataset.filter) setRecFilter(button.dataset.filter);
+        });
+      });
+    }
+
+    function alertIcon(name) {
+      const icons = {
+        cash: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>',
+        upi: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>',
+        flag: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+        spend: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+        ok: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+      };
+      return icons[name] || icons.ok;
+    }
+
+    function renderChart(all) {
+      const days = [];
+      const now = new Date();
+      for (let i = 6; i >= 0; i -= 1) {
+        const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        days.push({
+          key: dateKey(date),
+          label: date.toLocaleDateString('en-IN', { weekday: 'short' }),
+          full: date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
+          upi: 0,
+          cash: 0
+        });
+      }
+      const byKey = {};
+      days.forEach(day => { byKey[day.key] = day; });
+      all.forEach(tx => {
+        if (!tx.paid) return;
+        const day = byKey[dateKey(tx.createdAt)];
+        if (!day) return;
+        if (tx.method === 'upi') day.upi += tx.amount;
+        else if (tx.method === 'cash') day.cash += tx.amount;
+      });
+      const max = Math.max(1, ...days.map(day => day.upi + day.cash));
+      document.getElementById('chart').innerHTML = days.map(day => {
+        const total = day.upi + day.cash;
+        const upiHeight = (day.upi / max) * 100;
+        const cashHeight = (day.cash / max) * 100;
+        return `
+          <div class="chart-col" title="${esc(day.full)}: ${esc(formatINR(total))}">
+            <div class="chart-bar">
+              <div class="chart-seg upi" style="height:${upiHeight}%"></div>
+              <div class="chart-seg cash" style="height:${cashHeight}%"></div>
+            </div>
+            <div class="chart-label">${esc(day.label)}</div>
+            <div class="chart-val">${total ? esc(formatINR(total)) : '—'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRecent(all) {
+      const rows = all.slice(0, 8);
+      const body = document.getElementById('recent-body');
+      const empty = document.getElementById('recent-empty');
+      const wrap = body.closest('.table-wrap');
+      document.getElementById('recent-count').textContent = `${all.length} total entr${all.length === 1 ? 'y' : 'ies'}`;
+      if (!rows.length) {
+        body.innerHTML = '';
+        wrap.style.display = 'none';
+        empty.style.display = 'block';
+        return;
+      }
+      wrap.style.display = '';
+      empty.style.display = 'none';
+      body.innerHTML = rows.map(tx => `
+        <tr data-key="${esc(tx.key)}">
+          <td>
+            <div class="cell-main">${esc(tx.name)}</div>
+            <div class="cell-sub">${esc(tx.parish || tx.house || tx.phone || '—')}</div>
+          </td>
+          <td>${portalTag(tx)}</td>
+          <td>${esc(tx.methodLabel)}</td>
+          <td class="table-amount ${tx.paid ? 'paid' : tx.noFee ? '' : 'due'}">${esc(formatINR(tx.amount))}</td>
+          <td>${statusBadge(tx)}</td>
+          <td class="col-hide-sm">${esc(formatRelative(tx.createdAt))}</td>
+        </tr>`).join('');
+    }
+
+    // ── Transactions ────────────────────────────────────────
+    function transactionRow(tx) {
+      const proof = tx.proof
+        ? '<span class="proof-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Screenshot</span>'
+        : '<span class="proof-tag none">None</span>';
+      return `
+        <tr data-key="${esc(tx.key)}">
+          <td>
+            <div class="cell-main" style="white-space:nowrap;">${esc(formatDate(tx.createdAt))}</div>
+            <div class="cell-sub">${esc(formatRelative(tx.createdAt))}</div>
+          </td>
+          <td>
+            <div class="cell-main">${esc(tx.name)}</div>
+            <div class="cell-sub">${esc(tx.phone || tx.email || tx.id)}</div>
+          </td>
+          <td>${portalTag(tx)}</td>
+          <td>${esc(tx.methodLabel)}</td>
+          <td class="table-amount ${tx.paid ? 'paid' : tx.noFee ? '' : 'due'}">${esc(formatINR(tx.amount))}</td>
+          <td>${statusBadge(tx)}</td>
+          <td>${proof}</td>
+          <td class="col-hide-sm">${tx.checkedIn ? '<span class="status-badge status-paid"><span class="status-dot"></span>In</span>' : '<span class="muted">—</span>'}</td>
+          <td style="text-align:right;">
+            <span class="alert-arrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </td>
+        </tr>`;
+    }
+
+    function renderTransactions() {
+      const all = getAllTx();
+      const filtered = getFilteredTx();
+      const totals = totalsFor(all);
+
+      setText('tx-chip-all', all.length);
+      setText('tx-chip-paid', totals.paidCount);
+      setText('tx-chip-pending', totals.dueCount);
+      setText('tx-chip-upi', all.filter(tx => tx.method === 'upi').length);
+      setText('tx-chip-cash', all.filter(tx => tx.method === 'cash').length);
+      setText('tab-count-transactions', all.length);
+
+      const hasFilters = Boolean(
+        document.getElementById('tx-search').value.trim() ||
+        document.getElementById('tx-portal').value ||
+        document.getElementById('tx-method').value ||
+        document.getElementById('tx-status').value ||
+        document.getElementById('tx-proof').value ||
+        document.getElementById('tx-sort').value !== 'newest' ||
+        txQuick !== 'all'
+      );
+      document.getElementById('tx-reset-filters').hidden = !hasFilters;
+      document.getElementById('tx-filter-note').textContent = `${filtered.length} of ${all.length} shown \u00B7 Live from registrations and volunteers`;
+
+      const body = document.getElementById('tx-body');
+      const empty = document.getElementById('tx-empty');
+      const wrap = body.closest('.table-wrap');
+      if (!filtered.length) {
+        body.innerHTML = '';
+        wrap.style.display = 'none';
+        empty.style.display = 'block';
+        document.getElementById('tx-empty-title').textContent = all.length ? 'No matching transactions' : 'No transactions yet';
+        document.getElementById('tx-empty-desc').textContent = all.length
+          ? 'Try another search or reset the active filters.'
+          : 'Payments from registration, volunteer, walk-in, and import portals will appear here automatically.';
+        document.getElementById('tx-reset-empty').hidden = !all.length;
+      } else {
+        wrap.style.display = '';
+        empty.style.display = 'none';
+        body.innerHTML = filtered.map(transactionRow).join('');
+      }
+      document.getElementById('tx-count').textContent = `Showing ${filtered.length} of ${all.length} transaction${all.length === 1 ? '' : 's'}`;
+    }
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+
+    // ── Portals ─────────────────────────────────────────────
+    function renderPortals() {
+      const all = getAllTx();
+      const feedLive = regSync === 'live' && volSync === 'live';
+      document.getElementById('portal-grid').innerHTML = PORTAL_ORDER.map(id => {
+        const portal = PORTALS[id];
+        const list = all.filter(tx => tx.portal === id);
+        const totals = totalsFor(list);
+        const latest = list.slice(0, 3);
+        const lastActivity = list.reduce((latestDate, tx) => {
+          const value = timeOf(tx.updatedAt || tx.createdAt);
+          return value > latestDate ? value : latestDate;
+        }, 0);
+        const mini = latest.length
+          ? latest.map(tx => `
+              <div class="portal-mini">
+                <span class="portal-mini-name">${esc(tx.name)} \u00B7 ${esc(tx.methodLabel)}</span>
+                <span class="portal-mini-amt ${tx.paid ? 'paid' : tx.noFee ? '' : 'due'}">${esc(formatINR(tx.amount))}</span>
+              </div>`).join('')
+          : '<div class="portal-empty">Waiting for the first entry.</div>';
+        return `
+          <article class="portal-card">
+            <div class="portal-top">
+              <span class="portal-icon">${portalIcon(portal.icon)}</span>
+              <div style="min-width:0;">
+                <div class="portal-name">${esc(portal.label)}</div>
+                <div class="portal-desc">${esc(portal.desc)}</div>
+              </div>
+              <span class="portal-live ${list.length && feedLive ? '' : 'idle'}">
+                <span class="dot"></span>${list.length && feedLive ? 'Live' : list.length ? 'Cached' : 'Waiting'}
+              </span>
+            </div>
+            <div class="portal-stats">
+              <div class="portal-stat"><span>Records</span><strong>${list.length}</strong></div>
+              <div class="portal-stat"><span>Collected</span><strong>${esc(formatINR(totals.collected))}</strong></div>
+              <div class="portal-stat"><span>Due</span><strong>${esc(formatINR(totals.due))}</strong></div>
+            </div>
+            <div class="portal-latest">
+              <div class="portal-latest-title">${lastActivity ? `Latest activity ${esc(formatRelative(lastActivity))}` : 'Latest entries'}</div>
+              ${mini}
+            </div>
+          </article>`;
+      }).join('');
+
+      const syncRows = [
+        ['Registration feed', regSync, 'Public form + walk-in + CSV/local records'],
+        ['Volunteer feed', volSync, 'Volunteer form + walk-in contributions'],
+        ['Expense ledger', expSync, 'Finance-only expense records'],
+        ['Reconciliation ledger', recSync, 'Finance-only verification notes'],
+        ['UPI account feed', settingsSync, 'Shared payment account for public forms']
+      ];
+      document.getElementById('sync-list').innerHTML = syncRows.map(([label, state, desc]) => {
+        const tone = state === 'live' ? 'ok' : state === 'error' ? 'danger' : 'warn';
+        const stateLabel = state === 'live' ? 'Live' : state === 'error' ? 'Issue' : 'Syncing';
+        return `
+          <div class="alert-item" style="cursor:default;">
+            <span class="alert-icon ${tone}">${alertIcon(state === 'live' ? 'ok' : state === 'error' ? 'flag' : 'upi')}</span>
+            <span class="alert-main">
+              <span class="alert-title">${esc(label)} <span class="status-badge ${state === 'live' ? 'status-paid' : state === 'error' ? 'status-red-badge' : 'status-pending-badge'}" style="margin-left:6px;">${esc(stateLabel)}</span></span>
+              <span class="alert-sub">${esc(desc)}</span>
+            </span>
+          </div>`;
+      }).join('');
+      document.getElementById('last-sync').textContent = lastSyncAt
+        ? `Updated ${formatDateTime(lastSyncAt)} \u00B7 ${formatRelative(lastSyncAt)}`
+        : 'Waiting for the first snapshot';
+    }
+
+    function portalIcon(name) {
+      const icons = {
+        reg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        vol: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>',
+        walk: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/><path d="m10 22 2-7 3 3v4"/><path d="m14 15-2-4-3 3"/><path d="M8 9h6l2 4"/></svg>',
+        imp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'
+      };
+      return icons[name] || icons.reg;
+    }
+    // ── UPI payment account ─────────────────────────────────
+    function firestoreBlobUrl(blob, type) {
+      try {
+        const bytes = typeof blob.toUint8Array === 'function' ? blob.toUint8Array() : blob;
+        return URL.createObjectURL(new Blob([bytes], { type: type || 'image/png' }));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function revokeSettingsDisplayUrl() {
+      if (settingsQrDisplayUrl) {
+        URL.revokeObjectURL(settingsQrDisplayUrl);
+        settingsQrDisplayUrl = null;
+      }
+    }
+
+    function renderSettingsQr() {
+      const img = document.getElementById('settings-qr-img');
+      if (!img) return;
+      if (settingsNewQr) {
+        if (!settingsFileUrl) settingsFileUrl = URL.createObjectURL(settingsNewQr.blob);
+        if (img.getAttribute('src') !== settingsFileUrl) {
+          revokeSettingsDisplayUrl();
+          img.src = settingsFileUrl;
+        }
+        settingsQrKey = 'new';
+        return;
+      }
+      if (!settingsRemoveQr && paymentConfig?.qrImage) {
+        const key = `custom:${paymentConfig.updatedAt?.getTime?.() || 0}:${paymentConfig.qrSize || 0}`;
+        if (settingsQrKey !== key || !settingsQrDisplayUrl) {
+          revokeSettingsDisplayUrl();
+          const url = firestoreBlobUrl(paymentConfig.qrImage, paymentConfig.qrType);
+          if (url) {
+            settingsQrDisplayUrl = url;
+            img.src = url;
+            settingsQrKey = key;
+            return;
+          }
+        } else {
+          return;
+        }
+      }
+      if (settingsQrKey !== 'default') {
+        revokeSettingsDisplayUrl();
+        img.src = 'Assets/NEW SCANER.png';
+        settingsQrKey = 'default';
+      }
+    }
+
+    function renderPaymentSettings() {
+      const config = paymentConfig;
+      const upiInput = document.getElementById('settings-upi');
+      const payeeInput = document.getElementById('settings-payee');
+      const savedUpiId = (config?.upiId || DEFAULT_UPI_ID).trim();
+      const savedPayeeName = (config?.payeeName || DEFAULT_PAYEE_NAME).trim();
+      const upiId = settingsDirty ? (upiInput.value.trim() || DEFAULT_UPI_ID) : savedUpiId;
+      const payeeName = settingsDirty ? (payeeInput.value.trim() || DEFAULT_PAYEE_NAME) : savedPayeeName;
+      setText('settings-upi-id', upiId);
+      setText('settings-payee-name', payeeName);
+
+      if (!settingsDirty) {
+        upiInput.value = savedUpiId;
+        payeeInput.value = savedPayeeName;
+      }
+
+      const badge = document.getElementById('settings-live-badge');
+      if (settingsSync === 'error') {
+        badge.className = 'status-badge status-red-badge';
+        badge.textContent = 'Feed issue';
+      } else if (settingsSync === 'live') {
+        badge.className = 'status-badge status-paid';
+        badge.innerHTML = '<span class="status-dot"></span>Live on forms';
+      } else {
+        badge.className = 'status-badge status-muted-badge';
+        badge.textContent = 'Loading...';
+      }
+
+      const resetButton = document.getElementById('settings-reset-qr');
+      resetButton.hidden = !(config || settingsNewQr || settingsDirty);
+
+      let status = '';
+      if (settingsSync === 'error') {
+        status = 'Could not load the saved account. Built-in values are shown.';
+      } else if (settingsDirty) {
+        status = 'Unsaved changes — save to update the public forms.';
+      } else if (!config?.qrImage && upiId !== DEFAULT_UPI_ID) {
+        status = 'No QR uploaded for this UPI ID. The built-in QR still points to the original account.';
+      } else if (!config) {
+        status = 'Built-in values are live. No finance override saved yet.';
+      } else {
+        status = `Saved ${formatDateTime(config.updatedAt)} by ${config.updatedBy || 'finance'}`;
+      }
+      document.getElementById('settings-status').textContent = status;
+      renderSettingsQr();
+    }
+
+    function loadImageForQr(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => resolve({ image, url });
+        image.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('That file could not be read as an image.'));
+        };
+        image.src = url;
+      });
+    }
+
+    async function preparePaymentQr(file) {
+      if (!file.type || !file.type.startsWith('image/')) {
+        throw new Error('Choose a PNG, JPG, or other image file.');
+      }
+      if (!file.size) throw new Error('That image file is empty.');
+      if (file.size <= MAX_QR_BYTES) return file;
+      const { image, url } = await loadImageForQr(file);
+      try {
+        let maxDim = 1400;
+        let quality = 0.9;
+        for (let attempt = 0; attempt < 8; attempt += 1) {
+          const scale = Math.min(1, maxDim / Math.max(image.naturalWidth, image.naturalHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+          if (blob && blob.size <= MAX_QR_BYTES) return blob;
+          if (quality > 0.6) {
+            quality -= 0.08;
+          } else {
+            maxDim = Math.round(maxDim * 0.8);
+            quality = 0.82;
+          }
+        }
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+      throw new Error('This image is too large even after resizing. Use a smaller QR image.');
+    }
+
+    async function handleSettingsFileChange(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      showFormError('settings-error', '');
+      const save = document.getElementById('settings-save');
+      save.disabled = true;
+      save.textContent = 'Preparing image...';
+      try {
+        const prepared = await preparePaymentQr(file);
+        if (prepared.size > MAX_QR_BYTES) {
+          throw new Error('This image is too large. Use an image under 800 KB.');
+        }
+        if (settingsFileUrl) { URL.revokeObjectURL(settingsFileUrl); settingsFileUrl = null; }
+        settingsNewQr = { blob: prepared, type: prepared.type || 'image/jpeg', name: file.name };
+        settingsRemoveQr = false;
+        settingsDirty = true;
+        settingsQrKey = '';
+        renderPaymentSettings();
+        document.getElementById('settings-file-img').src = settingsFileUrl;
+        document.getElementById('settings-file-name').textContent = file.name;
+        document.getElementById('settings-file-meta').textContent =
+          `${(prepared.size / 1024).toFixed(0)} KB \u00B7 ${prepared.type || 'image'}`;
+        document.getElementById('settings-file-preview').hidden = false;
+      } catch (error) {
+        console.error('Could not prepare QR image:', error);
+        event.target.value = '';
+        showFormError('settings-error', error.message || 'Could not read that image.');
+      } finally {
+        save.disabled = false;
+        save.textContent = settingsSaving ? 'Saving...' : 'Save account';
+      }
+    }
+
+    function resetPaymentQr() {
+      settingsNewQr = null;
+      settingsRemoveQr = true;
+      settingsDirty = true;
+      settingsQrKey = '';
+      document.getElementById('settings-upi').value = DEFAULT_UPI_ID;
+      document.getElementById('settings-payee').value = DEFAULT_PAYEE_NAME;
+      if (settingsFileUrl) { URL.revokeObjectURL(settingsFileUrl); settingsFileUrl = null; }
+      document.getElementById('settings-qr-file').value = '';
+      document.getElementById('settings-file-preview').hidden = true;
+      showFormError('settings-error', '');
+      renderPaymentSettings();
+    }
+
+    async function handleSettingsSubmit(event) {
+      event.preventDefault();
+      if (settingsSaving) return;
+      const upiId = document.getElementById('settings-upi').value.trim();
+      const payeeName = document.getElementById('settings-payee').value.trim();
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9.-]*$/.test(upiId)) {
+        showFormError('settings-error', 'Enter a valid UPI ID, for example name@bank.');
+        return;
+      }
+      if (!payeeName) {
+        showFormError('settings-error', 'Enter the payee name shown in UPI apps.');
+        return;
+      }
+      const hasQrAfterSave = Boolean(settingsNewQr?.blob || (!settingsRemoveQr && paymentConfig?.qrImage));
+      if (!hasQrAfterSave && upiId !== DEFAULT_UPI_ID) {
+        showFormError('settings-error', 'Upload the QR code for this UPI ID so payers do not scan the old account.');
+        return;
+      }
+      if (!currentUser?.email) {
+        showFormError('settings-error', 'Your finance session has expired. Sign in again.');
+        return;
+      }
+
+      const save = document.getElementById('settings-save');
+      settingsSaving = true;
+      save.disabled = true;
+      save.textContent = 'Saving...';
+      showFormError('settings-error', '');
+      try {
+        const qrSource = settingsNewQr?.blob
+          || (!settingsRemoveQr ? paymentConfig?.qrImage : null);
+        const payload = {
+          upiId,
+          payeeName,
+          updatedBy: currentUser.email,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        let storedBytes = 0;
+        let storedType = '';
+        if (qrSource) {
+          const bytes = typeof qrSource.toUint8Array === 'function'
+            ? qrSource.toUint8Array()
+            : new Uint8Array(await qrSource.arrayBuffer());
+          if (bytes.length > MAX_QR_BYTES) {
+            throw new Error('The QR image is too large. Use an image under 800 KB.');
+          }
+          payload.qrImage = firebase.firestore.Blob.fromUint8Array(bytes);
+          payload.qrType = settingsNewQr?.type || paymentConfig?.qrType || 'image/png';
+          payload.qrSize = bytes.length;
+          storedBytes = bytes.length;
+          storedType = payload.qrType;
+        }
+
+        await db.collection('paymentConfig').doc('main').set(payload);
+        settingsDirty = false;
+        settingsNewQr = null;
+        settingsRemoveQr = false;
+        settingsQrKey = '';
+        document.getElementById('settings-qr-file').value = '';
+        document.getElementById('settings-file-preview').hidden = true;
+        if (settingsFileUrl) { URL.revokeObjectURL(settingsFileUrl); settingsFileUrl = null; }
+        paymentConfig = {
+          upiId,
+          payeeName,
+          qrImage: payload.qrImage || null,
+          qrType: storedType,
+          qrSize: storedBytes,
+          updatedBy: currentUser.email,
+          updatedAt: new Date()
+        };
+        renderPaymentSettings();
+        showToast('UPI account updated for the public forms', 'success');
+      } catch (error) {
+        console.error('Could not save payment settings:', error);
+        showFormError('settings-error', error.code === 'permission-denied'
+          ? 'The payment settings collection is not available yet. Deploy the Firestore rules.'
+          : (error.message || 'Could not save the payment account. Please try again.'));
+      } finally {
+        settingsSaving = false;
+        save.disabled = false;
+        save.textContent = 'Save account';
+      }
+    }
+
+    // ── Reconciliation ──────────────────────────────────────
+    function getRecQueue(filter, all = getAllTx()) {
+      const newest = (a, b) => timeOf(b.createdAt) - timeOf(a.createdAt);
+      if (filter === 'cash-due') {
+        return all
+          .filter(tx => !tx.paid && !tx.noFee && tx.method !== 'upi')
+          .sort((a, b) => timeOf(a.createdAt) - timeOf(b.createdAt));
+      }
+      if (filter === 'upi') {
+        return all
+          .filter(tx => tx.paid && tx.method === 'upi' && !['verified', 'flagged'].includes(tx.reconciliation?.status))
+          .sort((a, b) => Number(a.proof) - Number(b.proof) || timeOf(a.createdAt) - timeOf(b.createdAt));
+      }
+      if (filter === 'cash-received') {
+        return all
+          .filter(tx => tx.paid && tx.method === 'cash' && !tx.reconciliation)
+          .sort(newest);
+      }
+      if (filter === 'flagged') {
+        return all
+          .filter(tx => tx.reconciliation?.status === 'flagged')
+          .sort((a, b) => timeOf(b.reconciliation?.updatedAt) - timeOf(a.reconciliation?.updatedAt));
+      }
+      if (filter === 'verified') {
+        return all
+          .filter(tx => tx.reconciliation?.status === 'verified')
+          .sort((a, b) => timeOf(b.reconciliation?.verifiedAt) - timeOf(a.reconciliation?.verifiedAt));
+      }
+      return [];
+    }
+
+    function renderReconciliation() {
+      const all = getAllTx();
+      const cashDue = getRecQueue('cash-due', all);
+      const upiQueue = getRecQueue('upi', all);
+      const cashReceived = getRecQueue('cash-received', all);
+      const flagged = getRecQueue('flagged', all);
+      const verified = getRecQueue('verified', all);
+      const cashDueAmount = cashDue.reduce((sum, tx) => sum + tx.amount, 0);
+      const missingProof = upiQueue.filter(tx => !tx.proof).length;
+
+      setText('rec-kpi-cash-due', formatINR(cashDueAmount));
+      setText('rec-kpi-cash-due-sub', `${cashDue.length} record${cashDue.length === 1 ? '' : 's'} awaiting collection`);
+      setText('rec-kpi-upi', upiQueue.length);
+      setText('rec-kpi-upi-sub', `${missingProof} missing screenshot${missingProof === 1 ? '' : 's'}`);
+      setText('rec-kpi-flagged', flagged.length);
+      setText('rec-kpi-flagged-sub', flagged.length ? 'Review the notes before closing' : 'No flagged payments');
+      setText('rec-chip-cash-due', cashDue.length);
+      setText('rec-chip-upi', upiQueue.length);
+      setText('rec-chip-cash-received', cashReceived.length);
+      setText('rec-chip-flagged', flagged.length);
+      setText('rec-chip-verified', verified.length);
+      setText('tab-count-reconciliation', cashDue.length + upiQueue.length + cashReceived.length + flagged.length);
+
+      const queue = getRecQueue(recFilter, all);
+      const body = document.getElementById('rec-body');
+      const empty = document.getElementById('rec-empty');
+      const wrap = body.closest('.table-wrap');
+      setText('rec-count', `${queue.length} record${queue.length === 1 ? '' : 's'} in this queue`);
+
+      if (!queue.length) {
+        body.innerHTML = '';
+        wrap.style.display = 'none';
+        empty.style.display = 'block';
+        const copy = {
+          'cash-due': ['No cash dues', 'Every cash payment has been collected at the venue.'],
+          upi: ['All UPI proofs verified', 'No UPI payment is waiting for a finance check.'],
+          'cash-received': ['Cash received reconciled', 'Every collected cash payment has been reviewed.'],
+          flagged: ['No flagged payments', 'Nothing needs a second look right now.'],
+          verified: ['Nothing verified yet', 'Verified payments will be listed here.']
+        }[recFilter] || ['Queue is clear', 'There is nothing to reconcile here.'];
+        document.getElementById('rec-empty-title').textContent = copy[0];
+        document.getElementById('rec-empty-desc').textContent = copy[1];
+      } else {
+        wrap.style.display = '';
+        empty.style.display = 'none';
+        body.innerHTML = queue.map(tx => {
+          const recon = tx.reconciliation;
+          let actions = '';
+          if (recFilter === 'flagged' || recFilter === 'verified') {
+            actions = `<button type="button" class="btn btn-sm btn-outline" data-action="change" data-key="${esc(tx.key)}">Change</button>
+              <button type="button" class="btn btn-sm btn-danger-outline" data-action="clear" data-key="${esc(tx.key)}">Clear</button>`;
+          } else if (tx.paid) {
+            actions = `<button type="button" class="btn btn-sm btn-win" data-action="verify" data-key="${esc(tx.key)}">Verify</button>
+              <button type="button" class="btn btn-sm btn-danger-outline" data-action="flag" data-key="${esc(tx.key)}">Flag</button>`;
+          } else {
+            actions = `<button type="button" class="btn btn-sm btn-outline" data-action="open" data-key="${esc(tx.key)}">View</button>`;
+          }
+          return `
+            <tr data-key="${esc(tx.key)}">
+              <td>
+                <div class="cell-main">${esc(tx.name)}</div>
+                <div class="cell-sub">${esc(tx.phone || tx.id)}</div>
+              </td>
+              <td>${portalTag(tx)}</td>
+              <td class="table-amount ${tx.paid ? 'paid' : 'due'}">${esc(formatINR(tx.amount))}</td>
+              <td>${esc(tx.methodLabel)}</td>
+              <td>${tx.proof ? '<span class="proof-tag">Screenshot</span>' : '<span class="proof-tag none">None</span>'}</td>
+              <td>${reconciliationBadge(tx)}</td>
+              <td><div class="table-actions">${actions}</div></td>
+            </tr>`;
+        }).join('');
+      }
+    }
+
+    // ── Expenses ────────────────────────────────────────────
+    function renderExpenses() {
+      const expense = expenseTotals();
+      const all = getAllTx();
+      const income = totalsFor(all);
+      const hand = income.cash - expense.cash;
+      setText('exp-kpi-total', formatINR(expense.total));
+      setText('exp-kpi-total-sub', `Across ${expense.count} entr${expense.count === 1 ? 'y' : 'ies'}`);
+      setText('exp-kpi-cash', formatINR(expense.cash));
+      setText('exp-kpi-digital', formatINR(expense.digital));
+      setText('exp-kpi-hand', formatINR(hand));
+      setText('tab-count-expenses', expense.count);
+
+      const body = document.getElementById('exp-body');
+      const empty = document.getElementById('exp-empty');
+      const wrap = body.closest('.table-wrap');
+      if (!expenses.length) {
+        body.innerHTML = '';
+        wrap.style.display = 'none';
+        empty.style.display = 'block';
+      } else {
+        wrap.style.display = '';
+        empty.style.display = 'none';
+        body.innerHTML = expenses.map(item => `
+          <tr data-id="${esc(item.id)}">
+            <td>
+              <div class="cell-main" style="white-space:nowrap;">${esc(formatDate(item.spentAt))}</div>
+              <div class="cell-sub">${esc(formatRelative(item.spentAt))}</div>
+            </td>
+            <td>${esc(item.category || 'Other')}</td>
+            <td>
+              <div class="cell-main">${esc(item.description || '—')}</div>
+              <div class="cell-sub">${esc(item.reference || item.createdBy || '')}</div>
+            </td>
+            <td class="col-hide-sm">${esc(item.vendor || '—')}</td>
+            <td>${esc(methodLabel(item.method))}</td>
+            <td class="table-amount">${esc(formatINR(item.amount))}</td>
+            <td>
+              <div class="table-actions">
+                <button type="button" class="icon-btn" data-action="edit" data-id="${esc(item.id)}" title="Edit expense" aria-label="Edit expense">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                </button>
+                <button type="button" class="icon-btn danger" data-action="delete" data-id="${esc(item.id)}" title="Delete expense" aria-label="Delete expense">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>`).join('');
+      }
+      setText('exp-count', `${expenses.length} entr${expenses.length === 1 ? 'y' : 'ies'}`);
+    }
+
+    // ── Drawer ──────────────────────────────────────────────
+    function buildProofUrl(item) {
+      if (!item?.paymentScreenshot) return null;
+      try {
+        const bytes = typeof item.paymentScreenshot.toUint8Array === 'function'
+          ? item.paymentScreenshot.toUint8Array()
+          : item.paymentScreenshot;
+        return URL.createObjectURL(new Blob([bytes], { type: item.paymentScreenshotType || 'image/jpeg' }));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function openDrawer(key) {
+      const tx = getTxByKey(key);
+      if (!tx) return;
+      inspectedKey = key;
+      renderDrawer(tx);
+      document.getElementById('drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      inspectedKey = null;
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawer-content').innerHTML = '';
+      document.body.style.overflow = '';
+      if (drawerProofUrl) {
+        URL.revokeObjectURL(drawerProofUrl);
+        drawerProofUrl = null;
+      }
+    }
+
+    function renderDrawer(tx) {
+      const recon = tx.reconciliation;
+      const proof = tx.raw.paymentScreenshot;
+      const proofStatus = recon?.status === 'flagged'
+        ? '<span class="status-badge status-red-badge"><span class="status-dot"></span>Flagged</span>'
+        : recon?.status === 'verified'
+          ? '<span class="status-badge status-paid"><span class="status-dot"></span>Verified</span>'
+          : '<span class="status-badge status-muted-badge">Not reviewed</span>';
+      const reconNote = recon?.note
+        ? `<div class="recon-note">${esc(recon.note)}</div>`
+        : '<div class="recon-note">No reconciliation note yet.</div>';
+      const reconMeta = recon
+        ? `<div class="cell-sub" style="margin-top:6px;">${esc(recon.verifiedBy || 'Finance')} \u00B7 ${esc(formatDateTime(recon.verifiedAt))}</div>`
+        : '';
+      const proofCaptured = tx.raw.paymentScreenshotTakenAt
+        ? (toDate(tx.raw.paymentScreenshotTakenAt) ? formatDateTime(tx.raw.paymentScreenshotTakenAt) : String(tx.raw.paymentScreenshotTakenAt))
+        : '—';
+      let actions = '<button type="button" class="btn btn-outline" data-action="close">Close</button>';
+      if (recon) {
+        actions = `<button type="button" class="btn btn-outline" data-action="change" data-key="${esc(tx.key)}">Change</button>
+          <button type="button" class="btn btn-danger-outline" data-action="clear" data-key="${esc(tx.key)}">Clear</button>
+          <button type="button" class="btn btn-outline" data-action="close">Close</button>`;
+      } else if (tx.paid) {
+        actions = `<button type="button" class="btn btn-win" data-action="verify" data-key="${esc(tx.key)}">Verify payment</button>
+          <button type="button" class="btn btn-danger-outline" data-action="flag" data-key="${esc(tx.key)}">Flag issue</button>`;
+      } else {
+        actions = `<button type="button" class="btn btn-danger-outline" data-action="flag" data-key="${esc(tx.key)}">Flag issue</button>
+          <button type="button" class="btn btn-outline" data-action="close">Close</button>`;
+      }
+
+      document.getElementById('drawer-content').innerHTML = `
+        <div class="drawer-head">
+          <div style="min-width:0;">
+            <div class="drawer-name">${esc(tx.name)}</div>
+            <div class="drawer-meta">${portalTag(tx)} <span style="margin-left:6px;">${esc(sourceLabel(tx.source))}</span></div>
+          </div>
+          <button type="button" class="icon-btn" data-action="close" aria-label="Close details">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div class="drawer-amount-row">
+            <div>
+              <div class="kpi-lbl">Payment amount</div>
+              <div class="drawer-amount">${esc(formatINR(tx.amount))}</div>
+            </div>
+            <div style="text-align:right;">
+              ${statusBadge(tx)}
+              <div class="cell-sub" style="margin-top:6px;">${esc(tx.methodLabel)}</div>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-item"><span>Phone</span><strong>${esc(tx.phone || '—')}</strong></div>
+            <div class="detail-item"><span>Email</span><strong>${esc(tx.email || '—')}</strong></div>
+            <div class="detail-item"><span>Parish</span><strong>${esc(tx.parish || '—')}</strong></div>
+            <div class="detail-item"><span>House</span><strong>${esc(tx.house || '—')}</strong></div>
+            <div class="detail-item"><span>Portal</span><strong>${esc(tx.portalLabel)}</strong></div>
+            <div class="detail-item"><span>Source</span><strong>${esc(sourceLabel(tx.source))}</strong></div>
+            <div class="detail-item"><span>Collection</span><strong>${esc(tx.collection === 'registrations' ? 'Registrations' : 'Volunteers')}</strong></div>
+            <div class="detail-item"><span>Record ID</span><strong style="font-family:var(--mono);font-size:11.5px;">${esc(tx.id)}</strong></div>
+            <div class="detail-item"><span>Reference</span><strong>${esc(tx.reference || '—')}</strong></div>
+            <div class="detail-item"><span>Proof captured</span><strong>${esc(proofCaptured)}</strong></div>
+            <div class="detail-item"><span>Check-in</span><strong>${tx.checkedIn ? 'Checked in' : 'Not checked in'}</strong></div>
+            <div class="detail-item"><span>Created</span><strong>${esc(formatDateTime(tx.createdAt))}</strong></div>
+            <div class="detail-item"><span>Updated</span><strong>${esc(formatDateTime(tx.updatedAt))}</strong></div>
+            ${tx.collection === 'volunteers' ? `<div class="detail-item"><span>Ministry</span><strong>${esc(tx.team || '—')}</strong></div>
+            <div class="detail-item"><span>Volunteer status</span><strong>${esc(tx.volunteerStatus || '—')}</strong></div>` : ''}
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-title">Payment proof</div>
+            <div class="proof-box">
+              ${proof ? '<img id="drawer-proof-img" alt="Payment screenshot" />' : '<div class="proof-placeholder">No payment screenshot attached to this record.</div>'}
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-title">Reconciliation</div>
+            <div class="recon-box">
+              <div class="recon-line">${proofStatus}<span class="cell-sub">${recon ? esc(formatDate(recon.verifiedAt)) : 'Finance review'}</span></div>
+              ${reconNote}
+              ${reconMeta}
+            </div>
+          </div>
+          <div class="readonly-note">Registration and volunteer payment records stay read-only here so Reception / Coordinator keeps control of collection and check-in. Finance manages the shared UPI account and QR on the UPI Account tab, and stores verification notes and expenses separately.</div>
+        </div>
+        <div class="drawer-foot">${actions}</div>`;
+
+      if (drawerProofUrl) {
+        URL.revokeObjectURL(drawerProofUrl);
+        drawerProofUrl = null;
+      }
+      if (proof) {
+        drawerProofUrl = buildProofUrl(tx.raw);
+        const img = document.getElementById('drawer-proof-img');
+        if (img && drawerProofUrl) img.src = drawerProofUrl;
+        else if (img) img.replaceWith(Object.assign(document.createElement('div'), {
+          className: 'proof-placeholder',
+          textContent: 'Could not render this screenshot.'
+        }));
+      }
+    }
+    // ── Reconciliation actions ──────────────────────────────
+    function openReconModal(key, status) {
+      const tx = getTxByKey(key);
+      if (!tx) return;
+      reconcileKey = key;
+      const existing = tx.reconciliation?.status;
+      const target = status || existing || 'verified';
+      document.getElementById('recon-key').value = key;
+      document.getElementById('recon-record-name').textContent = `${tx.name} \u00B7 ${formatINR(tx.amount)} \u00B7 ${tx.portalLabel}`;
+      document.querySelectorAll('input[name="recon-status"]').forEach(radio => {
+        radio.checked = radio.value === target;
+      });
+      document.getElementById('recon-note').value = tx.reconciliation?.note || '';
+      document.getElementById('recon-title').textContent = status
+        ? (status === 'flagged' ? 'Flag Payment' : 'Verify Payment')
+        : 'Update Reconciliation';
+      showFormError('recon-error', '');
+      document.getElementById('recon-modal').classList.add('open');
+      setTimeout(() => document.getElementById('recon-note').focus(), 50);
+    }
+
+    function closeReconModal() {
+      document.getElementById('recon-modal').classList.remove('open');
+      reconcileKey = null;
+      showFormError('recon-error', '');
+    }
+
+    async function handleReconSubmit(event) {
+      event.preventDefault();
+      const key = reconcileKey || document.getElementById('recon-key').value;
+      const tx = getTxByKey(key);
+      if (!tx) {
+        showFormError('recon-error', 'This record is no longer available.');
+        return;
+      }
+      const status = document.querySelector('input[name="recon-status"]:checked')?.value || 'verified';
+      const note = document.getElementById('recon-note').value.trim();
+      if (status === 'flagged' && !note) {
+        showFormError('recon-error', 'Add a short note explaining the issue before flagging.');
+        return;
+      }
+      if (!currentUser?.email) {
+        showFormError('recon-error', 'Your finance session has expired. Sign in again.');
+        return;
+      }
+      const submit = document.getElementById('recon-submit');
+      submit.disabled = true;
+      submit.textContent = 'Saving...';
+      try {
+        await db.collection('financeReconciliations').doc(key).set({
+          id: key,
+          portal: tx.collection,
+          recordId: tx.id,
+          status,
+          note,
+          verifiedBy: currentUser.email,
+          verifiedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        closeReconModal();
+        showToast(status === 'verified' ? 'Payment marked verified' : 'Payment flagged for review', 'success');
+      } catch (error) {
+        console.error('Could not save reconciliation:', error);
+        showFormError('recon-error', error.code === 'permission-denied'
+          ? 'The finance collections are not available yet. Deploy the Firestore rules.'
+          : 'Could not save the reconciliation. Please try again.');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Save';
+      }
+    }
+
+    async function clearReconciliation(key) {
+      const tx = getTxByKey(key);
+      if (!tx) return;
+      const accepted = await openConfirm(
+        'Clear reconciliation?',
+        `Remove the finance review for ${tx.name}? The source payment record will not change.`,
+        'Clear review'
+      );
+      if (!accepted) return;
+      try {
+        await db.collection('financeReconciliations').doc(key).delete();
+        showToast('Reconciliation review cleared', 'success');
+      } catch (error) {
+        console.error('Could not clear reconciliation:', error);
+        showToast('Could not clear the review. Please try again.', 'error');
+      }
+    }
+
+    // ── Expense actions ─────────────────────────────────────
+    function openExpenseModal(id = null) {
+      expenseEditingId = id || null;
+      const form = document.getElementById('expense-form');
+      form.reset();
+      document.getElementById('expense-error').style.display = 'none';
+      document.getElementById('exp-date').value = localDateInput();
+      document.getElementById('expense-submit').textContent = 'Save Expense';
+      document.getElementById('expense-title').textContent = 'Add Expense';
+
+      if (expenseEditingId) {
+        const item = expenses.find(expense => expense.id === expenseEditingId);
+        if (!item) return;
+        document.getElementById('exp-id').value = item.id;
+        document.getElementById('exp-amount').value = item.amount;
+        document.getElementById('exp-date').value = localDateInput(item.spentAt);
+        document.getElementById('exp-category').value = item.category || 'Other';
+        document.getElementById('exp-method').value = item.method || 'cash';
+        document.getElementById('exp-description').value = item.description || '';
+        document.getElementById('exp-vendor').value = item.vendor || '';
+        document.getElementById('exp-reference').value = item.reference || '';
+        document.getElementById('expense-submit').textContent = 'Save Changes';
+        document.getElementById('expense-title').textContent = 'Edit Expense';
+      }
+      document.getElementById('expense-modal').classList.add('open');
+      setTimeout(() => document.getElementById('exp-amount').focus(), 50);
+    }
+
+    function closeExpenseModal() {
+      document.getElementById('expense-modal').classList.remove('open');
+      expenseEditingId = null;
+      document.getElementById('expense-error').style.display = 'none';
+    }
+
+    async function handleExpenseSubmit(event) {
+      event.preventDefault();
+      const amount = Number(document.getElementById('exp-amount').value);
+      const description = document.getElementById('exp-description').value.trim();
+      const dateValue = document.getElementById('exp-date').value;
+      if (!Number.isInteger(amount) || amount <= 0 || amount > 10000000) {
+        showFormError('expense-error', 'Enter a whole amount between ₹1 and ₹1,00,00,000.');
+        return;
+      }
+      if (!description) {
+        showFormError('expense-error', 'Add a short description for this expense.');
+        return;
+      }
+      const spentAt = new Date(`${dateValue}T12:00:00`);
+      if (!dateValue || Number.isNaN(spentAt.getTime())) {
+        showFormError('expense-error', 'Choose a valid date.');
+        return;
+      }
+      if (!currentUser?.email) {
+        showFormError('expense-error', 'Your finance session has expired. Sign in again.');
+        return;
+      }
+
+      const submit = document.getElementById('expense-submit');
+      submit.disabled = true;
+      submit.textContent = 'Saving...';
+      try {
+        const payload = {
+          amount,
+          category: document.getElementById('exp-category').value,
+          description,
+          method: document.getElementById('exp-method').value,
+          spentAt: firebase.firestore.Timestamp.fromDate(spentAt),
+          vendor: document.getElementById('exp-vendor').value.trim(),
+          reference: document.getElementById('exp-reference').value.trim(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        if (expenseEditingId) {
+          await db.collection('financeExpenses').doc(expenseEditingId).set(payload, { merge: true });
+          showToast('Expense updated', 'success');
+        } else {
+          const ref = db.collection('financeExpenses').doc();
+          await ref.set({
+            ...payload,
+            id: ref.id,
+            createdBy: currentUser.email,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          showToast('Expense recorded', 'success');
+        }
+        closeExpenseModal();
+      } catch (error) {
+        console.error('Could not save expense:', error);
+        showFormError('expense-error', error.code === 'permission-denied'
+          ? 'The finance ledger is not available yet. Deploy the Firestore rules.'
+          : 'Could not save the expense. Please try again.');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = expenseEditingId ? 'Save Changes' : 'Save Expense';
+      }
+    }
+
+    async function deleteExpense(id) {
+      const item = expenses.find(expense => expense.id === id);
+      if (!item) return;
+      const accepted = await openConfirm(
+        'Delete expense?',
+        `Remove ${formatINR(item.amount)} for “${item.description}” from the ledger?`,
+        'Delete expense'
+      );
+      if (!accepted) return;
+      try {
+        await db.collection('financeExpenses').doc(id).delete();
+        showToast('Expense deleted', 'success');
+      } catch (error) {
+        console.error('Could not delete expense:', error);
+        showToast('Could not delete the expense. Please try again.', 'error');
+      }
+    }
+
+    function showFormError(id, message) {
+      const element = document.getElementById(id);
+      if (!element) return;
+      element.textContent = message || '';
+      element.style.display = message ? 'block' : 'none';
+    }
+
+    // ── CSV exports ─────────────────────────────────────────
+    function csvEscape(value) {
+      const text = String(value ?? '');
+      return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    }
+
+    function downloadCSV(filename, headers, rows) {
+      const lines = [headers, ...rows].map(row => row.map(csvEscape).join(','));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportTransactionsCSV() {
+      const list = activeTab === 'transactions' ? getFilteredTx() : getAllTx();
+      const headers = [
+        'Date', 'Name', 'Phone', 'Email', 'Parish', 'House', 'Portal', 'Collection',
+        'Record ID', 'Method', 'Amount', 'Status', 'Proof', 'Reference', 'Checked In',
+        'Reconciliation', 'Reconciliation Note', 'Reviewed By', 'Reviewed At'
+      ];
+      const rows = list.map(tx => [
+        formatDateTime(tx.createdAt),
+        tx.name,
+        tx.phone,
+        tx.email,
+        tx.parish,
+        tx.house,
+        tx.portalLabel,
+        tx.collection === 'registrations' ? 'Registrations' : 'Volunteers',
+        tx.id,
+        tx.methodLabel,
+        tx.amount,
+        tx.status === 'paid' ? 'Collected' : tx.status === 'not-required' ? 'No contribution' : 'Pending',
+        tx.proof ? 'Screenshot' : 'None',
+        tx.reference,
+        tx.checkedIn ? 'Yes' : 'No',
+        tx.reconciliation?.status || 'Not reviewed',
+        tx.reconciliation?.note || '',
+        tx.reconciliation?.verifiedBy || '',
+        tx.reconciliation?.verifiedAt ? formatDateTime(tx.reconciliation.verifiedAt) : ''
+      ]);
+      downloadCSV(`revive26-transactions-${localDateInput()}.csv`, headers, rows);
+      showToast(`Exported ${rows.length} transaction${rows.length === 1 ? '' : 's'}`, 'success');
+    }
+
+    function exportExpensesCSV() {
+      const headers = ['Date', 'Category', 'Description', 'Vendor', 'Method', 'Amount', 'Reference', 'Added By', 'Added At'];
+      const rows = expenses.map(item => [
+        formatDate(item.spentAt),
+        item.category || '',
+        item.description || '',
+        item.vendor || '',
+        methodLabel(item.method),
+        item.amount,
+        item.reference || '',
+        item.createdBy || '',
+        item.createdAt ? formatDateTime(item.createdAt) : ''
+      ]);
+      downloadCSV(`revive26-expenses-${localDateInput()}.csv`, headers, rows);
+      showToast(`Exported ${rows.length} expense${rows.length === 1 ? '' : 's'}`, 'success');
+    }
+
+    function exportReconciliationCSV() {
+      const list = getRecQueue(recFilter);
+      const headers = [
+        'Name', 'Phone', 'Portal', 'Collection', 'Record ID', 'Method', 'Amount', 'Status',
+        'Proof', 'Reconciliation', 'Note', 'Reviewed By', 'Reviewed At'
+      ];
+      const rows = list.map(tx => [
+        tx.name,
+        tx.phone,
+        tx.portalLabel,
+        tx.collection === 'registrations' ? 'Registrations' : 'Volunteers',
+        tx.id,
+        tx.methodLabel,
+        tx.amount,
+        tx.status === 'paid' ? 'Collected' : tx.status === 'not-required' ? 'No contribution' : 'Pending',
+        tx.proof ? 'Screenshot' : 'None',
+        tx.reconciliation?.status || 'Not reviewed',
+        tx.reconciliation?.note || '',
+        tx.reconciliation?.verifiedBy || '',
+        tx.reconciliation?.verifiedAt ? formatDateTime(tx.reconciliation.verifiedAt) : ''
+      ]);
+      downloadCSV(`revive26-reconciliation-${recFilter}-${localDateInput()}.csv`, headers, rows);
+      showToast(`Exported ${rows.length} reconciliation record${rows.length === 1 ? '' : 's'}`, 'success');
+    }
+
+    // ── Event wiring ────────────────────────────────────────
+    document.getElementById('recent-body').addEventListener('click', event => {
+      const row = event.target.closest('tr[data-key]');
+      if (row) openDrawer(row.dataset.key);
+    });
+
+    document.getElementById('tx-body').addEventListener('click', event => {
+      const row = event.target.closest('tr[data-key]');
+      if (row) openDrawer(row.dataset.key);
+    });
+
+    document.getElementById('rec-body').addEventListener('click', event => {
+      const actionButton = event.target.closest('button[data-action]');
+      if (actionButton) {
+        event.stopPropagation();
+        const key = actionButton.dataset.key;
+        const action = actionButton.dataset.action;
+        if (action === 'verify') openReconModal(key, 'verified');
+        else if (action === 'flag') openReconModal(key, 'flagged');
+        else if (action === 'change') openReconModal(key);
+        else if (action === 'clear') clearReconciliation(key);
+        else if (action === 'open') openDrawer(key);
+        return;
+      }
+      const row = event.target.closest('tr[data-key]');
+      if (row) openDrawer(row.dataset.key);
+    });
+
+    document.getElementById('exp-body').addEventListener('click', event => {
+      const actionButton = event.target.closest('button[data-action]');
+      if (actionButton) {
+        event.stopPropagation();
+        if (actionButton.dataset.action === 'edit') openExpenseModal(actionButton.dataset.id);
+        else if (actionButton.dataset.action === 'delete') deleteExpense(actionButton.dataset.id);
+      }
+    });
+
+    document.getElementById('drawer').addEventListener('click', event => {
+      const actionButton = event.target.closest('button[data-action]');
+      if (actionButton) {
+        const action = actionButton.dataset.action;
+        const key = actionButton.dataset.key || inspectedKey;
+        if (action === 'close') closeDrawer();
+        else if (action === 'verify') openReconModal(key, 'verified');
+        else if (action === 'flag') openReconModal(key, 'flagged');
+        else if (action === 'change') openReconModal(key);
+        else if (action === 'clear') clearReconciliation(key);
+        return;
+      }
+      if (event.target.id === 'drawer') closeDrawer();
+    });
+
+    document.getElementById('expense-form').addEventListener('submit', handleExpenseSubmit);
+    document.getElementById('recon-form').addEventListener('submit', handleReconSubmit);
+    document.getElementById('settings-form').addEventListener('submit', handleSettingsSubmit);
+    document.getElementById('settings-qr-file').addEventListener('change', handleSettingsFileChange);
+
+    ['settings-upi', 'settings-payee'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        settingsDirty = true;
+        showFormError('settings-error', '');
+        renderPaymentSettings();
+      });
+    });
+
+    document.getElementById('expense-modal').addEventListener('click', event => {
+      if (event.target.id === 'expense-modal') closeExpenseModal();
+    });
+    document.getElementById('recon-modal').addEventListener('click', event => {
+      if (event.target.id === 'recon-modal') closeReconModal();
+    });
+
+    document.querySelectorAll('input[name="recon-status"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('recon-title').textContent = radio.value === 'flagged'
+          ? 'Flag Payment'
+          : 'Verify Payment';
+      });
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      closeAllMenus();
+      if (document.getElementById('drawer').classList.contains('open')) closeDrawer();
+      if (document.getElementById('expense-modal').classList.contains('open')) closeExpenseModal();
+      if (document.getElementById('recon-modal').classList.contains('open')) closeReconModal();
+    });
+
+    document.getElementById('exp-date').value = localDateInput();
+    switchTab('overview');
+    showGate();
+  </script>
+</body>
+
+</html>

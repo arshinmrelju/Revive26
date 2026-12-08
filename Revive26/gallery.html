@@ -1075,7 +1075,7 @@
 </div>
 
 <!-- ════════════ SELFIE PHOTO FINDER ══════════════════ -->
-<div class="face-modal" id="face-modal" role="dialog" aria-modal="true" aria-labelledby="face-modal-title" hidden>
+<div class="face-modal" id="face-modal" role="dialog" aria-modal="true" aria-label="Find your photos" hidden>
   <div class="face-card">
     <button type="button" class="face-close" id="face-close" aria-label="Close photo finder">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -1095,7 +1095,7 @@
         <button type="button" class="face-btn face-btn-primary" id="face-camera-start">Open camera</button>
         <button type="button" class="face-btn face-btn-ghost" id="face-upload">Upload a photo</button>
       </div>
-      <p class="face-note" id="face-intro-note">Works best with one clear face, facing the light.</p>
+      <p class="face-note" id="face-intro-note">Works best with one clear face, facing the light. One-time setup downloads about 8 MB.</p>
     </section>
 
     <section class="face-step" id="face-step-camera" hidden>
@@ -1140,7 +1140,7 @@
       <p class="face-note" id="face-result-note"></p>
     </section>
 
-    <input type="file" id="face-file" accept="image/*" capture="user" hidden />
+    <input type="file" id="face-file" accept="image/*" hidden />
   </div>
 </div>
 
@@ -1752,7 +1752,7 @@
       photoCount.textContent = state.photos.length.toLocaleString();
       videoCount.textContent = state.videos.length.toLocaleString();
 
-      if (findWrap) findWrap.hidden = state.photos.length === 0;
+      if (findWrap) findWrap.hidden = state.photos.length === 0 || state.tab === 'videos';
       if (facebar) {
         facebar.hidden = !faceActive;
         if (faceActive && facebarText) {
@@ -1938,6 +1938,14 @@
         if (label && scanStatus) scanStatus.textContent = label;
       }
 
+      function focusSoon(element, delay) {
+        if (!element) return;
+        setTimeout(() => {
+          if (modal.hidden || element.hidden || !element.getClientRects().length) return;
+          try { element.focus(); } catch (error) { /* ignore */ }
+        }, delay || 50);
+      }
+
       function resetProgress() {
         if (progress) progress.hidden = false;
         if (progressBar) progressBar.style.width = '0%';
@@ -1968,7 +1976,7 @@
 
       function resetIntro() {
         if (introNote) {
-          introNote.textContent = 'Works best with one clear face, facing the light.';
+          introNote.textContent = 'Works best with one clear face, facing the light. One-time setup downloads about 8 MB.';
           introNote.classList.remove('is-error');
         }
         if (cameraStart) cameraStart.disabled = false;
@@ -2003,6 +2011,9 @@
         setStep('intro');
         modal.hidden = false;
         document.documentElement.classList.add('face-locked');
+        // Warm the model while the visitor reads the intro, so the search
+        // itself starts matching sooner.
+        try { Face.load().catch(() => {}); } catch (error) { /* ignore */ }
         setTimeout(() => { try { closeBtn.focus(); } catch (error) { /* ignore */ } }, 40);
       }
 
@@ -2017,6 +2028,7 @@
         }
         stopCamera();
         setStep('camera');
+        focusSoon(captureBtn);
         try {
           stream = await navigator.mediaDevices.getUserMedia({
             audio: false,
@@ -2071,7 +2083,7 @@
 
       function faceImageUrl(photo, size) {
         if (photo && photo.thumb) {
-          return photo.thumb.replace(/=s\d+(-c)?$/, '=w' + size);
+          return photo.thumb.replace(/=[sw]\d+(-c)?$/, '=w' + size);
         }
         return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(photo.id) + '&sz=w' + size;
       }
@@ -2093,12 +2105,13 @@
         if (!db) return map;
         try {
           const snapshot = await Promise.race([
-            db.collection('galleryFaces').select('id', 'faces', 'model').get(),
+            db.collection('galleryFaces').get(),
             new Promise((resolve, reject) => setTimeout(() => reject(new Error('Face index timed out')), 8000)),
           ]);
           snapshot.forEach(doc => {
             const data = doc.data() || {};
             if (data.model && data.model !== Face.MODEL_VERSION) return;
+            if (!Array.isArray(data.faces)) return;
             const id = data.id || doc.id;
             if (!id) return;
             map.set(id, { fileId: id, faces: normalizeFaces(data.faces), model: data.model || '' });
@@ -2119,20 +2132,23 @@
           while (queue.length) {
             if (myToken !== token || cancelled) return;
             const photo = queue.shift();
-            let faces = [];
+            let faces = null;
             try {
               faces = await Face.fromUrl(faceImageUrl(photo, 640), { inputSize: 512, scoreThreshold: 0.35 });
             } catch (error) {
-              faces = [];
+              // Leave failed photos out of the cache so a later scan can retry them.
+              faces = null;
             }
             if (myToken !== token || cancelled) return;
-            records.push({
-              key: Face.cacheKey(photo.id),
-              fileId: photo.id,
-              model: Face.MODEL_VERSION,
-              faces: faces,
-              updatedAt: Date.now(),
-            });
+            if (faces) {
+              records.push({
+                key: Face.cacheKey(photo.id),
+                fileId: photo.id,
+                model: Face.MODEL_VERSION,
+                faces: faces,
+                updatedAt: Date.now(),
+              });
+            }
             done += 1;
             if (onProgress) onProgress(done, photos.length);
           }
@@ -2236,6 +2252,7 @@
         setStep('results');
         if (resultPreview) resultPreview.src = url;
         updateResultUI();
+        focusSoon(showBtn && !showBtn.hidden ? showBtn : retryBtn);
       }
 
       function showNoFace(url) {
@@ -2254,6 +2271,7 @@
           resultNote.classList.remove('is-error');
           resultNote.textContent = 'Nothing is uploaded or saved. Your selfie stays on this device.';
         }
+        focusSoon(retryBtn);
       }
 
       function showError(message) {
@@ -2271,6 +2289,7 @@
           resultNote.textContent = 'Your selfie never left this device.';
           resultNote.classList.add('is-error');
         }
+        focusSoon(retryBtn);
       }
 
       async function startSearch(url) {
@@ -2282,6 +2301,7 @@
         stopCamera();
         resetProgress();
         setStep('scanning');
+        focusSoon(cancelBtn);
         if (scanPreview) scanPreview.src = url;
         cancelled = false;
         busy = true;
@@ -2365,7 +2385,7 @@
       if (captureBtn) captureBtn.addEventListener('click', capturePhoto);
       if (uploadBtn) uploadBtn.addEventListener('click', pickFile);
       if (uploadCamera) uploadCamera.addEventListener('click', pickFile);
-      if (retryBtn) retryBtn.addEventListener('click', () => { stopCamera(); setStep('intro'); resetIntro(); });
+      if (retryBtn) retryBtn.addEventListener('click', () => { stopCamera(); setStep('intro'); resetIntro(); focusSoon(cameraStart); });
       if (showBtn) showBtn.addEventListener('click', applyMatches);
       if (facebarClear) facebarClear.addEventListener('click', () => clearFilter());
       if (fileInput) {
@@ -2395,6 +2415,7 @@
           stopCamera();
           setStep('intro');
           resetIntro();
+          focusSoon(cameraStart);
         });
       }
       if (sensitivity) {
@@ -2485,7 +2506,16 @@
       });
       modal.addEventListener('keydown', trapFocus);
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState !== 'visible') stopCamera();
+        if (document.visibilityState === 'visible') return;
+        const onCamera = steps.camera && !steps.camera.hidden;
+        stopCamera();
+        if (onCamera && !modal.hidden) {
+          setStep('intro');
+          if (introNote) {
+            introNote.textContent = 'Camera paused. Open it again when you’re ready.';
+            introNote.classList.remove('is-error');
+          }
+        }
       });
 
       return {

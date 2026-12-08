@@ -10,9 +10,10 @@
   'use strict';
 
   const VERSION = '1.7.15';
-  const CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@' + VERSION;
-  const SCRIPT_URL = CDN + '/dist/face-api.js';
-  const MODEL_URL = CDN + '/model';
+  const CDN_BASES = [
+    'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@' + VERSION,
+    'https://unpkg.com/@vladmandic/face-api@' + VERSION,
+  ];
   const MODEL_VERSION = 'revive-face-tiny-1';
   const DB_NAME = 'revive26-face';
   const STORE = 'descriptors';
@@ -21,14 +22,24 @@
   let scriptPromise = null;
   let modelPromise = null;
   let dbPromise = null;
+  const progressListeners = new Set();
+  let progressRatio = 0;
+
+  function notifyProgress(ratio, label) {
+    if (!progressListeners.size) return;
+    const value = Math.max(progressRatio, Number(ratio) || 0);
+    progressRatio = value;
+    const info = { ratio: value, label: label };
+    progressListeners.forEach(listener => {
+      try { listener(info); } catch (error) { /* ignore a bad listener */ }
+    });
+  }
 
   // ── Model loading ────────────────────────────────────────────────
-  function loadScript() {
-    if (window.faceapi) return Promise.resolve(window.faceapi);
-    if (scriptPromise) return scriptPromise;
-    scriptPromise = new Promise((resolve, reject) => {
+  function injectScript(url) {
+    return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = SCRIPT_URL;
+      script.src = url;
       script.async = true;
       script.crossOrigin = 'anonymous';
       script.onload = () => {
@@ -36,42 +47,85 @@
         else reject(new Error('The face engine did not start.'));
       };
       script.onerror = () => {
-        scriptPromise = null;
-        reject(new Error('Could not download the face engine. Check your connection and try again.'));
+        try { script.remove(); } catch (error) { /* ignore */ }
+        reject(new Error('Could not load the face engine.'));
       };
       document.head.appendChild(script);
+    });
+  }
+
+  function loadScript() {
+    if (window.faceapi) return Promise.resolve(window.faceapi);
+    if (scriptPromise) return scriptPromise;
+    scriptPromise = (async () => {
+      let lastError = null;
+      for (let i = 0; i < CDN_BASES.length; i++) {
+        try {
+          return await injectScript(CDN_BASES[i] + '/dist/face-api.js');
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError || new Error('Could not download the face engine. Check your connection and try again.');
+    })().catch(error => {
+      scriptPromise = null;
+      throw error;
     });
     return scriptPromise;
   }
 
+  async function loadNets(api, base, report) {
+    report(0.16, 'Downloading the face detector…');
+    await api.nets.tinyFaceDetector.loadFromUri(base + '/model');
+
+    report(0.4, 'Downloading face landmarks…');
+    await api.nets.faceLandmark68Net.loadFromUri(base + '/model');
+
+    report(0.62, 'Downloading the matching model · about 6 MB…');
+    await api.nets.faceRecognitionNet.loadFromUri(base + '/model');
+  }
+
   function load(onProgress) {
+    if (typeof onProgress === 'function') {
+      progressListeners.add(onProgress);
+      if (modelPromise) {
+        modelPromise.then(
+          () => progressListeners.delete(onProgress),
+          () => progressListeners.delete(onProgress)
+        );
+      }
+    }
     if (modelPromise) return modelPromise;
     modelPromise = (async () => {
-      const report = (ratio, label) => {
-        if (typeof onProgress === 'function') onProgress({ ratio: ratio, label: label });
-      };
-
-      report(0.02, 'Preparing face search…');
+      notifyProgress(0.02, 'Preparing face search…');
       const api = await loadScript();
 
-      report(0.08, 'Starting the face engine…');
+      notifyProgress(0.08, 'Starting the face engine…');
       if (api.tf && typeof api.tf.ready === 'function') await api.tf.ready();
 
-      report(0.16, 'Loading the face detector…');
-      await api.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
-
-      report(0.4, 'Loading face landmarks…');
-      await api.nets.faceLandmark68Net.loadFromUri(MODEL_URL);
-
-      report(0.62, 'Loading the matching model…');
-      await api.nets.faceRecognitionNet.loadFromUri(MODEL_URL);
-
-      report(1, 'Ready');
-      return api;
-    })().catch(error => {
-      modelPromise = null;
-      throw error;
-    });
+      let lastError = null;
+      for (let i = 0; i < CDN_BASES.length; i++) {
+        try {
+          await loadNets(api, CDN_BASES[i], notifyProgress);
+          notifyProgress(1, 'Ready');
+          return api;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError || new Error('Could not download the face models. Check your connection and try again.');
+    })();
+    modelPromise.then(
+      () => {
+        progressListeners.clear();
+        progressRatio = 0;
+      },
+      () => {
+        modelPromise = null;
+        progressListeners.clear();
+        progressRatio = 0;
+      }
+    );
     return modelPromise;
   }
 

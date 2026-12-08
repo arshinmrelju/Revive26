@@ -12,6 +12,11 @@ service cloud.firestore {
         && request.auth.token.email == 'reception@revive26.local';
     }
 
+    function isFinance() {
+      return request.auth != null
+        && request.auth.token.email == 'finance@revive26.local';
+    }
+
     function isStaff() {
       return isAdmin() || isReception();
     }
@@ -215,7 +220,7 @@ service cloud.firestore {
     }
 
     match /registrations/{registrationId} {
-      allow read: if isStaff();
+      allow read: if isStaff() || isFinance();
 
       allow create: if validRegistration(request.resource.data, registrationId)
         && (
@@ -307,7 +312,7 @@ service cloud.firestore {
     }
 
     match /volunteers/{volunteerId} {
-      allow read: if isStaff();
+      allow read: if isStaff() || isFinance();
 
       allow create: if validVolunteer(request.resource.data, volunteerId)
         && (
@@ -370,6 +375,150 @@ service cloud.firestore {
         && (!('paymentAmount' in request.resource.data) || (request.resource.data.paymentAmount is int && request.resource.data.paymentAmount >= 0 && request.resource.data.paymentAmount <= 100000));
 
       allow delete: if isAdmin();
+    }
+
+    // ── Finance desk ──────────────────────────────────────
+    // The finance coordinator gets read-only access to payment records
+    // through the isFinance() checks above, and owns these two ledgers.
+    function validExpense(data, expenseId) {
+      return data.keys().hasOnly([
+        'id', 'amount', 'category', 'description', 'method', 'spentAt',
+        'vendor', 'reference', 'createdBy', 'createdAt', 'updatedAt'
+      ])
+        && data.keys().hasAll([
+          'id', 'amount', 'category', 'description', 'method', 'spentAt',
+          'vendor', 'reference', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.id == expenseId
+        && data.id is string
+        && data.id.size() > 0
+        && data.id.size() <= 128
+        && data.amount is int
+        && data.amount >= 1
+        && data.amount <= 10000000
+        && data.category is string
+        && data.category.size() <= 60
+        && data.description is string
+        && data.description.trim().size() > 0
+        && data.description.size() <= 300
+        && data.method in ['cash', 'upi', 'bank']
+        && data.spentAt is timestamp
+        && data.vendor is string
+        && data.vendor.size() <= 120
+        && data.reference is string
+        && data.reference.size() <= 120
+        && data.createdBy is string
+        && data.createdBy.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validReconciliation(data, recordKey) {
+      return data.keys().hasOnly([
+        'id', 'portal', 'recordId', 'status', 'note',
+        'verifiedBy', 'verifiedAt', 'updatedAt'
+      ])
+        && data.keys().hasAll([
+          'id', 'portal', 'recordId', 'status', 'note',
+          'verifiedBy', 'verifiedAt', 'updatedAt'
+        ])
+        && data.id == recordKey
+        && data.id is string
+        && data.id.size() > 0
+        && data.id.size() <= 160
+        && data.portal in ['registrations', 'volunteers']
+        && data.recordId is string
+        && data.recordId.size() > 0
+        && data.recordId.size() <= 128
+        && data.id == data.portal + '__' + data.recordId
+        && data.status in ['verified', 'flagged']
+        && data.note is string
+        && data.note.size() <= 500
+        && data.verifiedBy is string
+        && data.verifiedBy.size() <= 160
+        && data.verifiedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /financeExpenses/{expenseId} {
+      allow read: if isFinance();
+
+      allow create: if isFinance()
+        && validExpense(request.resource.data, expenseId)
+        && request.resource.data.createdBy == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isFinance()
+        && validExpense(request.resource.data, expenseId)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isFinance();
+    }
+
+    match /financeReconciliations/{recordKey} {
+      allow read: if isFinance();
+
+      allow create, update: if isFinance()
+        && validReconciliation(request.resource.data, recordKey)
+        && request.resource.data.verifiedBy == request.auth.token.email
+        && request.resource.data.verifiedAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isFinance();
+    }
+
+    // ── Shared UPI payment account ────────────────────────
+    // Public forms read this single document so the UPI ID, payee name,
+    // and QR code can change without redeploying. Only finance may write it.
+    function validPaymentConfig(data) {
+      return data.keys().hasOnly([
+        'upiId', 'payeeName', 'qrImage', 'qrType', 'qrSize', 'updatedBy', 'updatedAt'
+      ])
+        && data.keys().hasAll(['upiId', 'payeeName', 'updatedBy', 'updatedAt'])
+        && data.upiId is string
+        && data.upiId.size() >= 3
+        && data.upiId.size() <= 120
+        && data.upiId.matches('^[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9.-]*$')
+        && data.payeeName is string
+        && data.payeeName.trim().size() > 0
+        && data.payeeName.size() <= 120
+        && data.updatedBy is string
+        && data.updatedBy.size() <= 160
+        && data.updatedAt is timestamp
+        && (
+          (
+            'qrImage' in data
+            && data.qrImage is bytes
+            && data.qrImage.size() > 0
+            && data.qrImage.size() <= 800000
+            && 'qrType' in data
+            && data.qrType is string
+            && data.qrType.size() <= 64
+            && data.qrType.matches('image/.*')
+            && 'qrSize' in data
+            && data.qrSize is int
+            && data.qrSize == data.qrImage.size()
+          )
+          || (
+            !('qrImage' in data)
+            && !('qrType' in data)
+            && !('qrSize' in data)
+          )
+        );
+    }
+
+    match /paymentConfig/{configId} {
+      allow read: if true;
+
+      allow create, update: if isFinance()
+        && configId == 'main'
+        && validPaymentConfig(request.resource.data)
+        && request.resource.data.updatedBy == request.auth.token.email
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
     }
   }
 }

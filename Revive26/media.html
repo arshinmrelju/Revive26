@@ -2849,9 +2849,7 @@
 
     function faceIndexThumbUrl(file, size) {
       if (file && file.thumbnailLink) {
-        return /=s\d+(-c)?$/.test(file.thumbnailLink)
-          ? file.thumbnailLink.replace(/=s\d+(-c)?$/, '=s' + size)
-          : file.thumbnailLink;
+        return file.thumbnailLink.replace(/=[sw]\d+(-c)?$/, '=w' + size);
       }
       return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w' + size;
     }
@@ -2861,7 +2859,7 @@
       if (!force && now - faceIndexDocsCache.at < 30000) return faceIndexDocsCache.ids;
       const ids = new Set();
       if (!window.reviveDb) return ids;
-      const snapshot = await window.reviveDb.collection('galleryFaces').select('id', 'model').get();
+      const snapshot = await window.reviveDb.collection('galleryFaces').get();
       snapshot.forEach(doc => {
         const data = doc.data() || {};
         if (data.model && window.ReviveFace && data.model !== window.ReviveFace.MODEL_VERSION) return;
@@ -2959,10 +2957,11 @@
             const file = queue.shift();
             try {
               const faces = await Face.fromUrl(faceIndexThumbUrl(file, 640), { inputSize: 512, scoreThreshold: 0.35 });
+              const storedFaces = faces.slice(0, 60);
               await window.reviveDb.collection('galleryFaces').doc(file.id).set({
                 id: file.id,
                 kind: 'photo',
-                faces: faces.map(face => ({
+                faces: storedFaces.map(face => ({
                   d: face.descriptor,
                   b: [face.box.x, face.box.y, face.box.width, face.box.height],
                   s: Number(face.score) || 0,
@@ -2970,7 +2969,7 @@
                 model: Face.MODEL_VERSION,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
               });
-              facesFound += faces.length;
+              facesFound += storedFaces.length;
             } catch (error) {
               if (error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''))) {
                 permissionError = error;

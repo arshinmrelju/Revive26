@@ -910,7 +910,7 @@
     <div class="q-card payment-panel" id="upi-panel" hidden>
       <p class="payment-lead" id="upi-lead">Pay <strong id="upi-amount-text">&#8377;0</strong> by UPI using the QR code or UPI ID below, then upload today's payment screenshot.</p>
       <div id="upi-payment-content">
-        <img class="upi-qr" src="Assets/NEW SCANER.png" alt="Revive 26 UPI payment QR code" loading="lazy" />
+        <img class="upi-qr" id="upi-qr-img" src="Assets/NEW SCANER.png" alt="Revive 26 UPI payment QR code" loading="lazy" />
         <div class="upi-id-row">
           <span>UPI ID</span>
           <strong id="upi-id">arshinmrelju@oksbi</strong>
@@ -1099,9 +1099,10 @@
   });
 
   // ── Payment ─────────────────────────────────────────
-  const UPI_ID = 'arshinmrelju@oksbi';
-  const UPI_PAYEE = 'arshinmrelju@oksbi';
-  const UPI_PAYEE_NAME = 'Arshin M Relju';
+  const DEFAULT_UPI_ID = 'arshinmrelju@oksbi';
+  const DEFAULT_UPI_PAYEE_NAME = 'Arshin M Relju';
+  let currentUpiId = DEFAULT_UPI_ID;
+  let currentPayeeName = DEFAULT_UPI_PAYEE_NAME;
   const paymentRadios = document.querySelectorAll('input[name="v-payment-method"]');
   const amountInput = document.getElementById('v-amount');
   const amountChips = document.querySelectorAll('.amount-chip');
@@ -1159,8 +1160,8 @@
     const amount = getPaymentAmount();
     const note = buildUpiNote();
     const params = [
-      `pa=${encodeURIComponent(UPI_PAYEE)}`,
-      `pn=${encodeURIComponent(UPI_PAYEE_NAME)}`,
+      `pa=${encodeURIComponent(currentUpiId)}`,
+      `pn=${encodeURIComponent(currentPayeeName)}`,
       ...(amount !== null && amount > 0 ? [`am=${amount}`] : []),
       'cu=INR',
       `tn=${encodeURIComponent(note)}`
@@ -1267,7 +1268,7 @@
   document.getElementById('copy-upi').addEventListener('click', async () => {
     const btn = document.getElementById('copy-upi');
     try {
-      await navigator.clipboard.writeText(UPI_ID);
+      await navigator.clipboard.writeText(currentUpiId);
       btn.textContent = 'Copied!';
       setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
     } catch (_) {
@@ -1278,6 +1279,43 @@
       selection.addRange(range);
     }
   });
+
+  // Live UPI account managed by the finance desk. Falls back to the built-in
+  // values above until finance saves a paymentConfig/main document.
+  let paymentSettingsUrl = null;
+  function applyPaymentSettings(data) {
+    if (!data) return;
+    const upiId = typeof data.upiId === 'string' ? data.upiId.trim() : '';
+    const payeeName = typeof data.payeeName === 'string' ? data.payeeName.trim() : '';
+    if (upiId) currentUpiId = upiId;
+    if (payeeName) currentPayeeName = payeeName;
+    document.getElementById('upi-id').textContent = currentUpiId;
+
+    const qrImg = document.getElementById('upi-qr-img');
+    if (data.qrImage && qrImg) {
+      try {
+        const bytes = typeof data.qrImage.toUint8Array === 'function'
+          ? data.qrImage.toUint8Array()
+          : data.qrImage;
+        if (paymentSettingsUrl) URL.revokeObjectURL(paymentSettingsUrl);
+        paymentSettingsUrl = URL.createObjectURL(new Blob([bytes], { type: data.qrType || 'image/png' }));
+        qrImg.src = paymentSettingsUrl;
+      } catch (error) {
+        console.warn('Could not render the saved payment QR:', error);
+      }
+    } else if (qrImg && paymentSettingsUrl) {
+      URL.revokeObjectURL(paymentSettingsUrl);
+      paymentSettingsUrl = null;
+      qrImg.src = 'Assets/NEW SCANER.png';
+    }
+    refreshUpiLink();
+  }
+
+  if (db) {
+    db.collection('paymentConfig').doc('main').onSnapshot(snapshot => {
+      if (snapshot.exists) applyPaymentSettings(snapshot.data());
+    }, error => console.warn('Could not load payment settings:', error));
+  }
 
   // On iOS the upi:// scheme is unreliable (often routes to WhatsApp UPI or
   // nothing). Show a QR code instead so users scan with their own UPI app.
