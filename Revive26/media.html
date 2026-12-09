@@ -711,6 +711,14 @@
       color: #8a9a9c;
     }
 
+    .dropzone-brand-hint {
+      margin-top: 7px;
+      font-size: 11px;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--accent);
+    }
+
     /* Queue */
     .queue-section {
       margin-top: 20px;
@@ -1376,12 +1384,202 @@
       opacity: 0.6;
     }
 
+    /* ══ PRE-UPLOAD REVIEW ══════════════════════════════ */
+    .review-modal {
+      z-index: 1300;
+    }
+
+    .review-card {
+      width: min(1040px, 100%);
+    }
+
+    .review-stage {
+      position: relative;
+      background: #08171a;
+    }
+
+    .review-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100svh - 320px);
+      object-fit: contain;
+    }
+
+    .review-loading {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(8, 23, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e8f4f5;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .review-loading .spinner {
+      border-color: rgba(207, 224, 225, 0.25);
+      border-top-color: #7fd4e0;
+    }
+
+    .review-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 380px;
+      padding: 34px 22px;
+      text-align: center;
+      color: #cfe0e1;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .review-placeholder svg {
+      opacity: 0.7;
+    }
+
+    .review-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-hover);
+    }
+
+    .review-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .review-switch input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .review-switch-track {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background-color 150ms var(--ease);
+    }
+
+    .review-switch-track::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      transition: transform 150ms var(--ease);
+    }
+
+    .review-switch input:checked + .review-switch-track {
+      background: var(--accent);
+    }
+
+    .review-switch input:checked + .review-switch-track::after {
+      transform: translateX(15px);
+    }
+
+    .review-switch input:focus-visible + .review-switch-track {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .review-switch input:disabled + .review-switch-track {
+      opacity: 0.45;
+    }
+
+    .review-switch:has(input:disabled) {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .review-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .review-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-counter {
+      min-width: 64px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .review-actions .btn-primary {
+      min-width: 132px;
+    }
+
+    @media (max-width: 720px) {
+      .review-stage img {
+        max-height: calc(100svh - 360px);
+      }
+
+      .review-foot {
+        align-items: stretch;
+      }
+
+      .review-nav,
+      .review-actions {
+        width: 100%;
+      }
+
+      .review-nav .btn,
+      .review-actions .btn {
+        flex: 1;
+      }
+
+      .review-note {
+        flex-basis: 100%;
+      }
+    }
+
     /* Toasts */
     .toast-stack {
       position: fixed;
       right: 16px;
       bottom: 16px;
-      z-index: 1000;
+      z-index: 1400;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1730,6 +1928,7 @@
         <h2>Drop photos or videos here</h2>
         <p>or <strong>click to browse</strong> — you can also paste from the clipboard</p>
         <p class="dropzone-hint">Photos up to <span id="max-size-label">50</span> MB · videos up to <span id="max-video-size-label">200</span> MB</p>
+        <p class="dropzone-hint dropzone-brand-hint">Revive 26 logos are added automatically · you review every photo before upload</p>
       </div>
 
       <input type="file" id="file-input" accept="image/*,video/*,.heic,.heif,.mov,.mkv,.mts,.m2ts" multiple hidden />
@@ -1831,6 +2030,45 @@
     </div>
   </div>
 
+  <!-- ══ REVIEW BEFORE UPLOAD ═══════════════════════════ -->
+  <div class="media-modal review-modal" id="review-modal" hidden>
+    <div class="media-modal-backdrop" data-review-close></div>
+    <div class="media-modal-card review-card" role="dialog" aria-modal="true" aria-labelledby="review-title">
+      <div class="media-modal-head">
+        <div>
+          <h3 id="review-title">Review before upload</h3>
+          <p id="review-meta"></p>
+        </div>
+        <button type="button" class="icon-btn" data-review-close aria-label="Close review and cancel these uploads">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="media-modal-stage review-stage" id="review-stage"></div>
+      <div class="review-controls">
+        <label class="review-switch" for="review-logo-toggle">
+          <input type="checkbox" id="review-logo-toggle" checked />
+          <span class="review-switch-track" aria-hidden="true"></span>
+          <span>Add Revive 26 logos</span>
+        </label>
+        <span class="review-note" id="review-note"></span>
+      </div>
+      <div class="media-modal-foot review-foot">
+        <div class="review-nav">
+          <button type="button" class="btn btn-outline btn-sm" id="review-prev">Back</button>
+          <span class="review-counter" id="review-counter">1 of 1</span>
+          <button type="button" class="btn btn-outline btn-sm" id="review-next">Next</button>
+        </div>
+        <div class="review-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="review-skip">Skip</button>
+          <button type="button" class="btn btn-primary" id="review-upload">Upload photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ══ ITEM TEMPLATE ══════════════════════════════════ -->
   <template id="upload-item-template">
     <article class="upload-item">
@@ -1911,7 +2149,24 @@
       maxFileSizeMB: 50,
       maxVideoSizeMB: 200,
       concurrentUploads: 3,
+      // Revive 26 branding is burned into photos before upload (videos are
+      // left untouched). Set enabled:false to queue the originals directly.
+      branding: {
+        enabled: true,
+        maxEdge: 4096,      // longest edge of the re-encoded photo
+        quality: 0.9,       // JPEG quality of the branded copy
+        reviveLogo: 'Assets/revive logo.png',
+        orgLogos: ['Assets/Jesus Youth Logo.png', 'Assets/Kcym Logo.png'],
+      },
     };
+
+    const BRANDING = Object.assign({
+      enabled: true,
+      maxEdge: 4096,
+      quality: 0.9,
+      reviveLogo: 'Assets/revive logo.png',
+      orgLogos: ['Assets/Jesus Youth Logo.png', 'Assets/Kcym Logo.png'],
+    }, MEDIA_CONFIG.branding || {});
 
     const SESSION_KEY = 'revive26_media_session';
     const LOG_KEY = 'revive26_media_uploads';
@@ -1974,6 +2229,12 @@
       galleryVersionTimer: null,
       galleryVersionFileId: '',
       lastGalleryVersionAt: 0,
+      review: {
+        staged: [],
+        index: 0,
+        useLogos: true,
+        renderToken: 0,
+      },
     };
 
     // ── DOM ────────────────────────────────────────────────────────
@@ -2030,6 +2291,18 @@
     const mediaModalStage = document.getElementById('media-modal-stage');
     const mediaModalOpen = document.getElementById('media-modal-open');
     const mediaModalDelete = document.getElementById('media-modal-delete');
+
+    const reviewModal = document.getElementById('review-modal');
+    const reviewTitle = document.getElementById('review-title');
+    const reviewMeta = document.getElementById('review-meta');
+    const reviewStage = document.getElementById('review-stage');
+    const reviewNote = document.getElementById('review-note');
+    const reviewLogoToggle = document.getElementById('review-logo-toggle');
+    const reviewPrev = document.getElementById('review-prev');
+    const reviewNext = document.getElementById('review-next');
+    const reviewCounter = document.getElementById('review-counter');
+    const reviewSkip = document.getElementById('review-skip');
+    const reviewUpload = document.getElementById('review-upload');
 
     document.getElementById('max-size-label').textContent = MEDIA_CONFIG.maxFileSizeMB;
     document.getElementById('max-video-size-label').textContent = MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB;
@@ -3529,6 +3802,7 @@
         state.libraryRefreshTimer = null;
       }
       closePreview();
+      closeReview({ silent: true });
       libraryGrid.innerHTML = '';
 
       renderQueue();
@@ -3767,7 +4041,481 @@
       pump();
     }
 
+    // ── Photo branding (Revive 26 logo overlay) ────────────────────
+    // Photos are redrawn on a canvas with the Revive 26 wordmark and the two
+    // organiser logos in the bottom-right corner, then uploaded as JPEG.
+    const BRAND_BADGE = {
+      margin: 0.035,   // of the photo's shorter edge
+      height: 0.10,    // of the photo's shorter edge
+      maxWidth: 0.46,  // never wider than this share of the photo
+    };
+
+    let brandAssetsPromise = null;
+
+    function brandingEnabled() {
+      return Boolean(BRANDING.enabled);
+    }
+
+    function loadBrandAssets() {
+      if (brandAssetsPromise) return brandAssetsPromise;
+      const load = src => new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('The Revive 26 logos could not be loaded.'));
+        img.src = src;
+      });
+      brandAssetsPromise = Promise.all([
+        load(BRANDING.reviveLogo),
+        ...(BRANDING.orgLogos || []).map(load),
+      ]).then(([revive, ...orgs]) => ({ revive: revive, orgs: orgs }))
+        .catch(error => {
+          brandAssetsPromise = null;
+          throw error;
+        });
+      return brandAssetsPromise;
+    }
+
+    async function loadPhotoSource(file) {
+      if (typeof createImageBitmap === 'function') {
+        try {
+          return { image: await createImageBitmap(file, { imageOrientation: 'from-image' }), close: true };
+        } catch (error) {
+          // Some browsers cannot decode this type; try the <img> path below.
+        }
+      }
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = url;
+        if (image.decode) {
+          await image.decode();
+        } else {
+          await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = () => reject(new Error('This photo could not be read.'));
+          });
+        }
+        return { image: image, close: false, revoke: () => URL.revokeObjectURL(url) };
+      } catch (error) {
+        URL.revokeObjectURL(url);
+        throw error;
+      }
+    }
+
+    function roundedRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.arcTo(x + w, y, x + w, y + radius, radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
+      ctx.lineTo(x + radius, y + h);
+      ctx.arcTo(x, y + h, x, y + h - radius, radius);
+      ctx.lineTo(x, y + radius);
+      ctx.arcTo(x, y, x + radius, y, radius);
+      ctx.closePath();
+    }
+
+    function drawBrandBadge(ctx, width, height, assets) {
+      const short = Math.min(width, height);
+      const reviveAspect = assets.revive.width / assets.revive.height;
+
+      // The badge is laid out in units of its own height.
+      const unitWidth = 0.48 + 0.52 * reviveAspect + 0.26 + 0.05 + 0.26 + 1.04 + 0.12;
+      let badgeH = Math.max(18, Math.round(short * BRAND_BADGE.height));
+      badgeH = Math.min(
+        badgeH,
+        Math.round(height * 0.16),
+        Math.floor((width * BRAND_BADGE.maxWidth) / unitWidth)
+      );
+      if (badgeH < 12) return;
+
+      const margin = Math.round(short * BRAND_BADGE.margin);
+      const pad = badgeH * 0.24;
+      const gap = badgeH * 0.26;
+      const sep = Math.max(1, badgeH * 0.05);
+      const reviveH = badgeH * 0.52;
+      const reviveW = reviveH * reviveAspect;
+      const orgD = badgeH * 0.52;
+      const orgGap = badgeH * 0.12;
+      const badgeW = pad * 2 + reviveW + gap + sep + gap + orgD * 2 + orgGap;
+      const x = width - margin - badgeW;
+      const y = height - margin - badgeH;
+
+      if (x < margin * 0.5) return;
+
+      ctx.save();
+      roundedRectPath(ctx, x, y, badgeW, badgeH, badgeH * 0.28);
+      ctx.fillStyle = 'rgba(13, 47, 53, 0.86)';
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, badgeH * 0.008);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.stroke();
+      ctx.clip();
+
+      // The Revive 26 logo has a black background. "screen" blending drops
+      // the black and keeps the white wordmark on the dark badge.
+      ctx.globalCompositeOperation = 'screen';
+      ctx.drawImage(assets.revive, x + pad, y + (badgeH - reviveH) / 2, reviveW, reviveH);
+      ctx.globalCompositeOperation = 'source-over';
+
+      const dividerX = x + pad + reviveW + gap;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.26)';
+      ctx.fillRect(dividerX, y + badgeH * 0.26, sep, badgeH * 0.48);
+
+      let orgCx = dividerX + sep + gap + orgD / 2;
+      const orgCy = y + badgeH / 2;
+      (assets.orgs || []).forEach(logo => {
+        ctx.beginPath();
+        ctx.arc(orgCx, orgCy, orgD / 2, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(orgCx, orgCy, (orgD / 2) * 0.94, 0, Math.PI * 2);
+        ctx.clip();
+        const size = orgD * 0.93;
+        ctx.drawImage(logo, orgCx - size / 2, orgCy - size / 2, size, size);
+        ctx.restore();
+
+        orgCx += orgD + orgGap;
+      });
+      ctx.restore();
+    }
+
+    function brandPhoto(file) {
+      return loadBrandAssets().then(assets => loadPhotoSource(file).then(loaded => {
+        try {
+          const sourceW = loaded.image.width || loaded.image.naturalWidth;
+          const sourceH = loaded.image.height || loaded.image.naturalHeight;
+          if (!sourceW || !sourceH) throw new Error('This photo could not be read.');
+
+          const maxEdge = Math.max(640, Number(BRANDING.maxEdge) || 4096);
+          const scale = Math.min(1, maxEdge / Math.max(sourceW, sourceH));
+          const width = Math.max(1, Math.round(sourceW * scale));
+          const height = Math.max(1, Math.round(sourceH * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('The browser could not prepare this photo.');
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(loaded.image, 0, 0, width, height);
+          drawBrandBadge(ctx, width, height, assets);
+
+          return new Promise((resolve, reject) => {
+            if (!canvas.toBlob) {
+              reject(new Error('This browser cannot save the branded photo.'));
+              return;
+            }
+            canvas.toBlob(blob => {
+              if (!blob) {
+                reject(new Error('The branded photo could not be created.'));
+                return;
+              }
+              const name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+              try {
+                resolve(new File([blob], name, { type: 'image/jpeg', lastModified: file.lastModified || Date.now() }));
+              } catch (error) {
+                // Very old browsers: a Blob with a name is enough for upload.
+                blob.name = name;
+                resolve(blob);
+              }
+            }, 'image/jpeg', Math.min(0.98, Math.max(0.5, Number(BRANDING.quality) || 0.9)));
+          });
+        } finally {
+          if (loaded.close && typeof loaded.image.close === 'function') loaded.image.close();
+          if (loaded.revoke) loaded.revoke();
+        }
+      }));
+    }
+
+    // ── Pre-upload review ──────────────────────────────────────────
+    function stagedSignature(file) {
+      return [file.name, file.size, file.lastModified].join('|');
+    }
+
+    function isDuplicateFile(file) {
+      const inQueue = state.items.some(item => {
+        const original = item.original || (item.file ? { name: item.file.name, size: item.file.size, lastModified: item.file.lastModified } : null);
+        return Boolean(original) &&
+          original.name === file.name &&
+          original.size === file.size &&
+          original.lastModified === file.lastModified;
+      });
+      if (inQueue) return true;
+      return state.review.staged.some(entry => stagedSignature(entry.file) === stagedSignature(file));
+    }
+
+    function releaseStaged(entry) {
+      if (!entry) return;
+      if (entry.previewUrl) {
+        URL.revokeObjectURL(entry.previewUrl);
+        entry.previewUrl = '';
+      }
+      if (entry.branded && entry.branded.url) {
+        URL.revokeObjectURL(entry.branded.url);
+        entry.branded.url = '';
+      }
+    }
+
+    function currentReviewEntry() {
+      return state.review.staged[state.review.index] || null;
+    }
+
+    function openReview(entries) {
+      if (!entries || !entries.length) return;
+      const opening = state.review.staged.length === 0;
+      state.review.staged.push(...entries);
+      if (opening) state.review.index = 0;
+      reviewModal.hidden = false;
+      document.body.classList.add('modal-open');
+      renderReview();
+    }
+
+    function closeReview(options) {
+      const pending = state.review.staged.length;
+      state.review.staged.forEach(releaseStaged);
+      state.review.staged = [];
+      state.review.index = 0;
+      state.review.useLogos = true;
+      state.review.renderToken = (state.review.renderToken || 0) + 1;
+      if (!reviewModal.hidden) {
+        reviewModal.hidden = true;
+        reviewStage.innerHTML = '';
+        document.body.classList.remove('modal-open');
+      }
+      if (pending && !(options && options.silent)) {
+        toast(pending + (pending === 1 ? ' photo was' : ' photos were') + ' not uploaded.');
+      }
+    }
+
+    function ensureBranded(entry) {
+      if (entry.branded) return Promise.resolve(entry.branded);
+      if (entry.brandingPromise) return entry.brandingPromise;
+      if (entry.brandError) return Promise.resolve(null);
+
+      entry.brandingPromise = brandPhoto(entry.file)
+        .then(file => {
+          entry.branded = { file: file, url: URL.createObjectURL(file) };
+          entry.brandError = '';
+          return entry.branded;
+        })
+        .catch(error => {
+          entry.branded = null;
+          entry.brandError = error && error.message ? error.message : 'The Revive 26 logos could not be added.';
+          return null;
+        })
+        .then(result => {
+          entry.brandingPromise = null;
+          return result;
+        });
+      return entry.brandingPromise;
+    }
+
+    function reviewPlaceholder(message) {
+      const box = document.createElement('div');
+      box.className = 'review-placeholder';
+      box.innerHTML = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+      const text = document.createElement('span');
+      text.textContent = message;
+      box.appendChild(text);
+      return box;
+    }
+
+    function showReviewImage(url, alt) {
+      const img = document.createElement('img');
+      img.alt = alt || '';
+      img.decoding = 'async';
+      img.src = url;
+      reviewStage.appendChild(img);
+      return img;
+    }
+
+    async function renderReview() {
+      const staged = state.review.staged;
+      if (!staged.length) {
+        closeReview({ silent: true });
+        return;
+      }
+      state.review.index = Math.max(0, Math.min(state.review.index, staged.length - 1));
+      const entry = staged[state.review.index];
+      const token = (state.review.renderToken = (state.review.renderToken || 0) + 1);
+
+      reviewTitle.textContent = 'Review before upload';
+      reviewMeta.textContent = entry.name + ' \u00B7 ' + formatBytes(entry.size);
+      reviewCounter.textContent = (state.review.index + 1) + ' of ' + staged.length;
+      reviewPrev.disabled = state.review.index === 0;
+      reviewNext.disabled = state.review.index === staged.length - 1;
+      reviewSkip.disabled = false;
+      reviewUpload.disabled = false;
+      reviewUpload.textContent = 'Upload photo';
+      reviewLogoToggle.checked = Boolean(entry.brandable && state.review.useLogos);
+      reviewLogoToggle.disabled = !entry.brandable;
+      reviewNote.textContent = '';
+      reviewStage.innerHTML = '';
+
+      if (entry.previewUrl) {
+        const img = showReviewImage(entry.previewUrl, entry.name);
+        img.onerror = () => {
+          img.remove();
+          if (!reviewStage.querySelector('.review-placeholder')) {
+            reviewStage.appendChild(reviewPlaceholder('This photo can\u2019t be previewed in this browser. The original file will still be uploaded.'));
+          }
+        };
+      } else {
+        reviewStage.appendChild(reviewPlaceholder(
+          entry.brandable
+            ? 'Preparing the preview\u2026'
+            : 'This photo can\u2019t be previewed in this browser (HEIC/HEIF). The original file will still be uploaded.'
+        ));
+      }
+
+      if (!entry.brandable) {
+        reviewNote.textContent = 'Logos can\u2019t be added to this photo here \u2014 the original will be uploaded.';
+        return;
+      }
+      if (!reviewLogoToggle.checked) {
+        reviewNote.textContent = 'Uploading the original photo without logos.';
+        return;
+      }
+
+      const loading = document.createElement('div');
+      loading.className = 'review-loading';
+      loading.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Adding logos\u2026</span>';
+      reviewStage.appendChild(loading);
+
+      const branded = await ensureBranded(entry);
+      if (token !== state.review.renderToken) return;
+      loading.remove();
+
+      if (branded) {
+        reviewStage.querySelectorAll('img').forEach(node => node.remove());
+        const placeholder = reviewStage.querySelector('.review-placeholder');
+        if (placeholder) placeholder.remove();
+        showReviewImage(branded.url, entry.name + ' with Revive 26 logos');
+        reviewNote.textContent = 'Revive 26 logos will be added to this photo.';
+      } else {
+        reviewLogoToggle.checked = false;
+        reviewLogoToggle.disabled = true;
+        reviewNote.textContent = (entry.brandError || 'The Revive 26 logos could not be added') + ' \u2014 the original will be uploaded.';
+      }
+    }
+
+    function moveReview(step) {
+      const next = state.review.index + step;
+      if (next < 0 || next >= state.review.staged.length) return;
+      state.review.index = next;
+      renderReview();
+    }
+
+    function skipReviewEntry() {
+      const entry = currentReviewEntry();
+      if (!entry) return;
+      releaseStaged(entry);
+      state.review.staged.splice(state.review.index, 1);
+      state.review.useLogos = true;
+      if (!state.review.staged.length) {
+        closeReview({ silent: true });
+        return;
+      }
+      if (state.review.index >= state.review.staged.length) {
+        state.review.index = state.review.staged.length - 1;
+      }
+      renderReview();
+    }
+
+    async function uploadReviewedEntry() {
+      const entry = currentReviewEntry();
+      if (!entry) return;
+
+      const useLogos = reviewLogoToggle.checked && entry.brandable;
+      reviewUpload.disabled = true;
+      reviewSkip.disabled = true;
+      reviewPrev.disabled = true;
+      reviewNext.disabled = true;
+      reviewLogoToggle.disabled = true;
+      reviewUpload.textContent = useLogos ? 'Preparing\u2026' : 'Uploading\u2026';
+
+      let file = entry.file;
+      let previewUrl = entry.previewUrl;
+      let branded = false;
+
+      if (useLogos) {
+        const result = await ensureBranded(entry);
+        if (result) {
+          file = result.file;
+          previewUrl = result.url;
+          branded = true;
+        } else {
+          toast((entry.brandError || 'The Revive 26 logos could not be added') + ' \u2014 uploading the original instead.', 'error');
+        }
+      }
+
+      // Hand the object URL used by the queue over to the upload item.
+      if (branded) {
+        entry.branded.url = '';
+      } else {
+        entry.previewUrl = '';
+      }
+      releaseStaged(entry);
+
+      state.review.staged.splice(state.review.index, 1);
+      queueUpload(file, {
+        name: entry.name,
+        previewUrl: previewUrl,
+        branded: branded,
+        original: { name: entry.name, size: entry.size, lastModified: entry.file.lastModified },
+      });
+      state.review.useLogos = true;
+      renderQueue();
+      updateStats();
+      pump();
+
+      if (!state.review.staged.length) {
+        closeReview({ silent: true });
+        return;
+      }
+      if (state.review.index >= state.review.staged.length) {
+        state.review.index = state.review.staged.length - 1;
+      }
+      renderReview();
+    }
+
     // ── Add files ──────────────────────────────────────────────────
+    function queueUpload(file, options) {
+      const opts = options || {};
+      const original = opts.original || { name: file.name, size: file.size, lastModified: file.lastModified };
+      const item = {
+        key: uid(),
+        id: '',
+        name: opts.name || file.name,
+        size: file.size,
+        type: mimeFor(file),
+        status: 'queued',
+        progress: 0,
+        error: '',
+        link: '',
+        file: file,
+        original: original,
+        previewUrl: opts.previewUrl !== undefined
+          ? opts.previewUrl
+          : (canPreview(file) ? URL.createObjectURL(file) : ''),
+        branded: Boolean(opts.branded),
+        restored: false,
+      };
+      state.items.push(item);
+      return item;
+    }
+
     function addFiles(fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
@@ -3777,48 +4525,42 @@
       }
 
       let added = 0;
-      let skipped = 0;
+      const photosForReview = [];
 
       files.forEach(file => {
         const video = isVideoFile(file);
         if (!video && !isImageFile(file)) {
-          skipped++;
           toast(file.name + ' is not a photo or video.', 'error');
           return;
         }
         const limitMB = video ? (MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB) : MEDIA_CONFIG.maxFileSizeMB;
         const limitBytes = video ? MAX_VIDEO_BYTES : MAX_BYTES;
         if (file.size > limitBytes) {
-          skipped++;
           toast(file.name + ' is larger than ' + limitMB + ' MB.', 'error');
           return;
         }
-        const duplicate = state.items.some(item =>
-          item.file &&
-          item.file.name === file.name &&
-          item.file.size === file.size &&
-          item.file.lastModified === file.lastModified
-        );
-        if (duplicate) {
-          skipped++;
+        if (isDuplicateFile(file)) return;
+        if (photosForReview.some(entry => stagedSignature(entry.file) === stagedSignature(file))) return;
+
+        if (video || !brandingEnabled()) {
+          queueUpload(file);
+          added++;
           return;
         }
 
-        state.items.push({
+        const previewable = canPreview(file);
+        photosForReview.push({
           key: uid(),
-          id: '',
+          file: file,
           name: file.name,
           size: file.size,
           type: mimeFor(file),
-          status: 'queued',
-          progress: 0,
-          error: '',
-          link: '',
-          file: file,
-          previewUrl: canPreview(file) ? URL.createObjectURL(file) : '',
-          restored: false,
+          brandable: previewable,
+          previewUrl: previewable ? URL.createObjectURL(file) : '',
+          branded: null,
+          brandingPromise: null,
+          brandError: '',
         });
-        added++;
       });
 
       if (added) {
@@ -3826,9 +4568,7 @@
         updateStats();
         pump();
       }
-      if (skipped && !added) {
-        // Individual toasts already explain why.
-      }
+      if (photosForReview.length) openReview(photosForReview);
     }
 
     // ── Upload pipeline ────────────────────────────────────────────
@@ -4124,7 +4864,38 @@
         if (state.previewFile) trashLibraryFile(state.previewFile);
       });
 
+      // ── Review before upload ──────────────────────────────────
+      reviewPrev.addEventListener('click', () => moveReview(-1));
+      reviewNext.addEventListener('click', () => moveReview(1));
+      reviewSkip.addEventListener('click', skipReviewEntry);
+      reviewUpload.addEventListener('click', () => {
+        uploadReviewedEntry().catch(error => {
+          toast(error && error.message ? error.message : 'This photo could not be queued.', 'error');
+        });
+      });
+      reviewLogoToggle.addEventListener('change', () => {
+        state.review.useLogos = reviewLogoToggle.checked;
+        renderReview();
+      });
+      reviewModal.addEventListener('click', event => {
+        if (event.target.closest('[data-review-close]')) closeReview();
+      });
+
       document.addEventListener('keydown', event => {
+        if (!reviewModal.hidden) {
+          if (event.key === 'Escape') {
+            closeReview();
+            return;
+          }
+          if (event.key === 'ArrowLeft') {
+            moveReview(-1);
+            return;
+          }
+          if (event.key === 'ArrowRight') {
+            moveReview(1);
+            return;
+          }
+        }
         if (event.key === 'Escape' && !mediaModal.hidden) closePreview();
       });
     }
