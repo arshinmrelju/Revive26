@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2f35" />
+  <meta name="description" content="The Revive 26 gallery — photos, videos and moments from Renew. Rejoice. Reignite." />
+  <title>Revive 26 — Gallery</title>
+  <link rel="icon" href="Assets/Jesus Youth Logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="Assets/Jesus Youth Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.googleapis.com" />
+  <link rel="preconnect" href="https://drive.google.com" />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══ RESET ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0d2f35;
+      color: #fff;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+
+    /* ══ TOKENS ═════════════════════════════════════════ */
+    :root {
+      --teal-dark:    #0d2f35;
+      --teal:         #1a5f6b;
+      --teal-mid:     #2a7f8f;
+      --teal-light:   #4aa8b5;
+      --gold:         #f5a623;
+      --gold-light:   #ffd27f;
+      --cream:        #f5e9c8;
+      --sage:         #b8c9bf;
+      --glass:        rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.14);
+      --radius:       18px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* ══ NAVBAR ═════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+    .nav-shell {
+      max-width: 1200px; min-height: 56px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 9px 8px 14px;
+      background: rgba(13,47,53,0.96);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.24);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      pointer-events: auto;
+      transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .nav-brand { display: flex; align-items: center; flex-shrink: 0; }
+    .nav-logo { height: 27px; width: auto; object-fit: contain; }
+    .nav-org-logos {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+      padding-left: 12px; border-left: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-org-logos img {
+      width: 28px; height: 28px; object-fit: contain; padding: 3px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+    }
+    .nav-org-logos img:first-child { background: rgba(245,166,35,0.94); border-color: rgba(245,166,35,0.5); }
+    .nav-org-logos img:last-child { background: rgba(255,255,255,0.95); }
+    .nav-link {
+      display: none; align-items: center; min-height: 38px; padding: 0 10px;
+      color: var(--cream); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--gold-light); }
+    .nav-link.is-active { color: var(--gold-light); }
+    .nav-cta {
+      min-height: 38px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--gold); color: #111;
+      font-weight: 700; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0 14px; border-radius: 12px;
+      text-decoration: none; white-space: nowrap; touch-action: manipulation;
+      transition: transform 0.2s;
+    }
+    .nav-cta svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .nav-cta:hover svg { transform: translateX(2px); }
+    .nav-cta:active { transform: scale(0.96); }
+    .nav-cta-compact { display: none; }
+    @media (min-width: 820px) {
+      .nav-link { display: inline-flex; }
+    }
+    @media (max-width: 600px) {
+      .nav-shell { gap: 8px; padding: 7px 8px 7px 10px; }
+      .nav-left { gap: 8px; }
+      .nav-logo { height: 24px; }
+      .nav-org-logos { gap: 4px; padding-left: 8px; }
+      .nav-org-logos img { width: 23px; height: 23px; padding: 2px; }
+      .nav-cta { min-height: 36px; padding: 0 11px; font-size: 0.61rem; }
+      .nav-cta-full { display: none; }
+      .nav-cta-compact { display: inline; }
+    }
+
+    /* ══ PAGE HEADER ════════════════════════════════════ */
+    .gallery-hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: calc(130px + env(safe-area-inset-top, 0px)) 20px 46px;
+      border-bottom: 1px solid rgba(245,166,35,0.2);
+      background: var(--teal-dark);
+    }
+    .gallery-hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(115deg, rgba(13,47,53,0.97), rgba(13,47,53,0.78) 58%, rgba(13,47,53,0.94)),
+        url('Assets/background.jpg') center 40% / cover no-repeat;
+    }
+    .gallery-hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+    .gallery-eyebrow {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+      color: var(--sage); font-size: 0.64rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .gallery-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+    .gallery-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.4rem, 9vw, 4.4rem);
+      font-weight: 700; line-height: 0.98; letter-spacing: -0.04em;
+      text-transform: uppercase; color: var(--cream);
+    }
+    .gallery-title em { display: inline-block; color: var(--gold-light); font-style: normal; }
+    .gallery-intro {
+      max-width: 52ch; margin-top: 18px;
+      color: rgba(255,255,255,0.66); font-size: 0.92rem; line-height: 1.7;
+    }
+
+    /* ══ GALLERY ════════════════════════════════════════ */
+    .gallery-main { padding: 46px 20px 64px; }
+    .gallery-inner { max-width: 1100px; margin: 0 auto; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 860px; margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative; display: block; width: 100%;
+      padding: 0; border: 1px solid var(--glass-border); border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      overflow: hidden;
+      aspect-ratio: 4/5; cursor: zoom-in; touch-action: manipulation;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      transform: rotate(var(--tilt, 0deg));
+      animation: sticker-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: var(--delay, 0ms);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.35s;
+    }
+    .gallery-item:active { transform: scale(0.97) rotate(var(--tilt, 0deg)); }
+    @keyframes sticker-in {
+      from { opacity: 0; transform: translateY(18px) scale(0.88) rotate(calc(var(--tilt, 0deg) * 1.8)); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt, 0deg)); }
+    }
+    .gallery-shimmer {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(100deg,
+        rgba(255,255,255,0.04) 30%,
+        rgba(255,255,255,0.11) 50%,
+        rgba(255,255,255,0.04) 70%);
+      background-size: 220% 100%;
+      animation: skeleton-sheen 1.4s ease-in-out infinite;
+    }
+    .gallery-item.is-loaded .gallery-shimmer,
+    .gallery-item.is-missing .gallery-shimmer { display: none; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: opacity 0.35s ease, transform 0.5s;
+    }
+    .gallery-open {
+      position: absolute; inset: 0; z-index: 1;
+      display: block; width: 100%; height: 100%;
+      padding: 0; border: 0; background: transparent;
+      cursor: zoom-in; touch-action: manipulation;
+    }
+    .gallery-open:focus-visible {
+      outline: 2px solid var(--gold-light); outline-offset: -3px; border-radius: 15px;
+    }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, rgba(7,28,32,0) 52%, rgba(7,28,32,0.86) 100%);
+      pointer-events: none;
+    }
+    .gallery-item-caption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+      padding: 16px 15px; text-align: left;
+    }
+    .gallery-item-caption span { display: block; }
+    .gallery-item-label {
+      color: var(--gold); font-size: 0.54rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 3px;
+    }
+    .gallery-item-name {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: clamp(0.95rem, 3.4vw, 1.2rem); font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase;
+    }
+    .gallery-actions {
+      position: absolute; top: 10px; right: 10px; z-index: 4;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .gallery-action {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 50%; color: var(--cream); text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(7,28,32,0.58);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      touch-action: manipulation;
+    }
+    .gallery-action svg { width: 15px; height: 15px; }
+    .gallery-action:hover { background: rgba(245,166,35,0.92); color: #081c20; border-color: transparent; }
+    .gallery-action:active { transform: scale(0.92); }
+    .gallery-action:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+    /* ══ LIVE GALLERY ═══════════════════════════════════ */
+    .live-gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 16px;
+      align-items: end;
+      scroll-margin-top: 110px;
+    }
+
+    .live-head { grid-column: 1; grid-row: 1; min-width: 0; }
+
+    .live-eyebrow {
+      display: flex; align-items: center; gap: 9px; margin-bottom: 8px;
+      color: var(--sage); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .live-eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+    .live-title {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: clamp(1.5rem, 5vw, 2.15rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.02; text-transform: uppercase;
+    }
+
+    .live-tabs {
+      display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+      border-radius: 999px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border);
+    }
+    .live-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: transparent; color: rgba(255,255,255,0.6);
+      font: inherit; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .live-tab span {
+      font-size: 0.62rem; opacity: 0.65; font-variant-numeric: tabular-nums;
+    }
+    .live-tab.is-active {
+      background: rgba(245,166,35,0.16); color: var(--gold-light);
+      box-shadow: inset 0 0 0 1px rgba(245,166,35,0.3);
+    }
+
+    .live-tools {
+      grid-column: 2; grid-row: 1; align-self: end;
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 20px;
+    }
+    .live-refresh {
+      width: 40px; height: 40px; flex-shrink: 0;
+      display: grid; place-items: center; padding: 0;
+      border-radius: 50%; cursor: pointer; touch-action: manipulation;
+      color: var(--cream); border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.06);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .live-refresh svg { width: 16px; height: 16px; }
+    .live-refresh:hover { background: rgba(255,255,255,0.12); }
+    .live-refresh:active { transform: scale(0.94); }
+    .live-refresh.is-busy svg { animation: live-spin 0.9s linear infinite; }
+    @keyframes live-spin { to { transform: rotate(360deg); } }
+
+    .live-status {
+      grid-column: 1 / -1;
+      margin-bottom: 16px;
+      color: rgba(255,255,255,0.42); font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+    .live-status.is-error { color: #ffb4a2; }
+
+    /* ══ SELFIE PHOTO FINDER ════════════════════════════ */
+    .live-find {
+      grid-column: 1 / -1;
+      margin: 18px 0 16px;
+    }
+    .live-find[hidden] { display: none; }
+    .live-find-btn {
+      width: 100%;
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px;
+      border-radius: 16px; cursor: pointer; touch-action: manipulation;
+      border: 1px solid rgba(245,166,35,0.32);
+      background:
+        radial-gradient(120% 170% at 0% 0%, rgba(245,166,35,0.18), transparent 58%),
+        rgba(255,255,255,0.05);
+      color: var(--cream); font: inherit; text-align: left;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .live-find-btn:hover { border-color: rgba(245,166,35,0.58); background-color: rgba(245,166,35,0.08); }
+    .live-find-btn:active { transform: scale(0.99); }
+    .live-find-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .live-find-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      display: grid; place-items: center; border-radius: 13px;
+      color: #081c20; background: var(--gold);
+      box-shadow: 0 6px 18px rgba(245,166,35,0.28);
+    }
+    .live-find-icon svg { width: 22px; height: 22px; }
+    .live-find-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .live-find-copy strong {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.01em;
+    }
+    .live-find-copy small {
+      color: rgba(255,255,255,0.5); font-size: 0.64rem; font-weight: 600;
+      letter-spacing: 0.02em; line-height: 1.35;
+    }
+    .live-find-arrow { color: var(--gold-light); font-size: 1.05rem; flex-shrink: 0; }
+
+    .live-facebar {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px; padding: 9px 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(74,168,181,0.38);
+      background: linear-gradient(90deg, rgba(21,83,93,0.55), rgba(21,83,93,0.28));
+      color: var(--cream);
+      font-size: 0.7rem; font-weight: 600; line-height: 1.4;
+    }
+    .live-facebar[hidden] { display: none; }
+    .live-facebar-icon {
+      width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center;
+      border-radius: 50%; color: var(--gold-light);
+      background: rgba(245,166,35,0.16);
+    }
+    .live-facebar-icon svg { width: 15px; height: 15px; }
+    .live-facebar-text { flex: 1; min-width: 0; }
+    .live-facebar-clear {
+      flex-shrink: 0; min-height: 34px; padding: 0 12px;
+      border-radius: 999px; cursor: pointer; touch-action: manipulation;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.08); color: var(--cream);
+      font: inherit; font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .live-facebar-clear:hover { background: rgba(245,166,35,0.18); color: var(--gold-light); }
+
+    /* ══ SELFIE MODAL ═══════════════════════════════════ */
+    html.face-locked, html.face-locked body { overflow: hidden; }
+    .face-modal {
+      position: fixed; inset: 0; z-index: 700;
+      display: flex; align-items: center; justify-content: center;
+      padding: max(14px, env(safe-area-inset-top, 14px)) 12px max(14px, env(safe-area-inset-bottom, 14px));
+      background: rgba(4,18,21,0.84);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      overscroll-behavior: contain;
+    }
+    .face-modal[hidden] { display: none; }
+    .face-card {
+      position: relative;
+      width: min(100%, 430px);
+      max-height: 92dvh;
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 24px 20px 20px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(245,166,35,0.13), transparent 62%),
+        #0c2a30;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.58);
+      animation: face-card-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes face-card-in {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .face-close {
+      position: absolute; top: 10px; right: 10px; z-index: 3;
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 50%; cursor: pointer; touch-action: manipulation;
+      color: var(--cream); border: 1px solid var(--glass-border);
+      background: rgba(7,28,32,0.55);
+    }
+    .face-close:hover { background: rgba(255,255,255,0.12); }
+    .face-close:active { transform: scale(0.94); }
+    .face-close svg { width: 18px; height: 18px; }
+    .face-step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 12px; text-align: center;
+    }
+    .face-step[hidden] { display: none; }
+    .face-icon-hero {
+      width: 64px; height: 64px; display: grid; place-items: center;
+      border-radius: 50%; color: var(--gold-light);
+      background: rgba(245,166,35,0.15);
+      border: 1px solid rgba(245,166,35,0.34);
+      box-shadow: inset 0 0 24px rgba(245,166,35,0.12);
+    }
+    .face-icon-hero svg { width: 30px; height: 30px; }
+    .face-title {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: 1.35rem; font-weight: 700; line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .face-copy {
+      color: rgba(255,255,255,0.62); font-size: 0.82rem; line-height: 1.6;
+      max-width: 34ch;
+    }
+    .face-privacy {
+      display: flex; align-items: flex-start; gap: 8px;
+      width: 100%; padding: 10px 12px; text-align: left;
+      border-radius: 12px; color: rgba(255,255,255,0.6);
+      background: rgba(74,168,181,0.12);
+      border: 1px solid rgba(74,168,181,0.18);
+      font-size: 0.66rem; line-height: 1.5;
+    }
+    .face-privacy svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; color: var(--gold-light); }
+    .face-privacy a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; }
+    .face-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 2px; }
+    .face-btn {
+      width: 100%; min-height: 46px; padding: 0 16px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 13px; border: 0; cursor: pointer; touch-action: manipulation;
+      font: inherit; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .face-btn:active { transform: scale(0.98); }
+    .face-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .face-btn:disabled { opacity: 0.55; cursor: default; }
+    .face-btn-primary { background: var(--gold); color: #081c20; }
+    .face-btn-primary:hover { background: var(--gold-light); }
+    .face-btn-ghost {
+      background: rgba(255,255,255,0.07); color: var(--cream);
+      border: 1px solid var(--glass-border);
+    }
+    .face-btn-ghost:hover { background: rgba(255,255,255,0.12); }
+    .face-btn-link {
+      width: auto; min-height: 34px; padding: 0 8px; margin: 0 auto;
+      background: transparent; color: var(--sage);
+      font-size: 0.64rem; letter-spacing: 0.04em;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .face-btn-link:hover { color: var(--gold-light); }
+    .face-note { font-size: 0.64rem; line-height: 1.5; color: rgba(255,255,255,0.4); max-width: 34ch; }
+    .face-note.is-error { color: #ffb4a2; }
+    .face-video-wrap {
+      position: relative; width: 100%; max-height: 48dvh;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px; overflow: hidden; background: #041416;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .face-video-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .face-oval {
+      position: absolute; inset: 11% 21%; pointer-events: none;
+      border: 2px dashed rgba(255,255,255,0.48); border-radius: 50%;
+    }
+    .face-preview {
+      width: 122px; height: 122px; object-fit: cover; border-radius: 50%;
+      border: 2px solid rgba(245,166,35,0.58);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.38);
+      background: rgba(255,255,255,0.04);
+    }
+    .face-spinner {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.14);
+      border-top-color: var(--gold-light);
+      animation: splash-spin 0.9s linear infinite;
+    }
+    .face-progress {
+      width: 100%; height: 7px; border-radius: 999px; overflow: hidden;
+      background: rgba(255,255,255,0.1);
+    }
+    .face-progress[hidden] { display: none; }
+    .face-progress span {
+      display: block; width: 0; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 0.25s ease;
+    }
+    .face-results-count {
+      display: flex; align-items: baseline; justify-content: center; gap: 6px;
+      line-height: 1;
+    }
+    .face-results-count strong {
+      font-family: 'Chakra Petch', sans-serif; font-size: 2.3rem;
+      font-weight: 700; color: var(--gold-light); letter-spacing: -0.03em;
+    }
+    .face-results-count span {
+      color: rgba(255,255,255,0.55); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .face-result-preview {
+      width: 86px; height: 86px; object-fit: cover; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+    .face-sensitivity { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .face-sensitivity[hidden] { display: none; }
+    .face-chip {
+      min-height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.62); font: inherit; font-size: 0.6rem;
+      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .face-chip.is-active {
+      color: var(--gold-light); border-color: rgba(245,166,35,0.42);
+      background: rgba(245,166,35,0.18);
+    }
+    .face-scan-more[hidden] { display: none; }
+
+    .live-grid {
+      grid-column: 1 / -1; width: 100%; max-width: none; margin: 0;
+      --tile: 146px;
+      grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr));
+      grid-auto-flow: dense;
+      gap: 10px;
+      padding: 2px 2px 10px;
+    }
+    .live-grid .gallery-item { aspect-ratio: 1 / 1; cursor: pointer; }
+    .live-grid .gallery-skeleton { aspect-ratio: 1 / 1; }
+    .live-grid .gallery-item.is-feature {
+      grid-column: span 2; grid-row: span 2;
+      border-color: rgba(245,166,35,0.26);
+    }
+    .live-grid.is-sparse {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      max-width: none; margin: 0;
+    }
+    .live-grid.is-sparse.is-single {
+      grid-template-columns: minmax(280px, 560px);
+      justify-content: start;
+    }
+    .live-grid.is-sparse .gallery-item { aspect-ratio: 4 / 5; transform: none; }
+    .live-grid.is-sparse .gallery-item.is-feature { grid-column: auto; grid-row: auto; }
+    @media (hover: hover) and (pointer: fine) {
+      .live-grid.is-sparse .gallery-item:hover { transform: translateY(-4px); }
+    }
+    .live-grid.is-few { --tile: 220px; }
+    .live-grid.is-few .gallery-item,
+    .live-grid.is-few .gallery-skeleton { aspect-ratio: 4 / 5; }
+    .live-grid.is-few .gallery-item { transform: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .live-grid.is-few .gallery-item:hover { transform: translateY(-4px); }
+    }
+    .live-grid .gallery-item-caption { padding: 10px 11px 11px; }
+    .live-grid .gallery-item-label { display: none; }
+    .live-grid .gallery-item-name {
+      font-size: clamp(0.58rem, 1.4vw, 0.76rem);
+      line-height: 1.15;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .live-grid .gallery-item.is-feature .gallery-item-label { display: block; }
+    .live-grid .gallery-item.is-feature .gallery-item-name { font-size: clamp(0.95rem, 2.2vw, 1.25rem); }
+    .live-grid .gallery-actions { opacity: 0; transform: translateY(-4px); transition: opacity 0.2s, transform 0.2s; }
+    .live-grid .gallery-item:hover .gallery-actions,
+    .live-grid .gallery-item:focus-within .gallery-actions { opacity: 1; transform: none; }
+    @media (hover: none) {
+      .live-grid .gallery-actions { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-item { animation: none; }
+      .gallery-item, .gallery-item img, .gallery-action, .gallery-actions { transition: none; }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .live-grid .gallery-item:hover {
+        transform: rotate(0deg) translateY(-5px) scale(1.03);
+        z-index: 6;
+        border-color: rgba(245,166,35,0.32);
+        box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+      }
+    }
+
+    .live-more {
+      grid-column: 1 / -1;
+      display: flex; justify-content: center;
+      padding: 24px 0 6px;
+    }
+    .live-more[hidden] { display: none; }
+    .live-more-btn {
+      padding: 12px 26px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.06); color: var(--cream);
+      font: inherit; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .live-more-btn:hover { background: rgba(245,166,35,0.16); color: var(--gold-light); }
+    .live-more-btn:active { transform: scale(0.96); }
+
+    .gallery-skeleton {
+      display: block; width: 100%; aspect-ratio: 4/5;
+      border: 1px solid var(--glass-border); border-radius: 16px;
+      background: linear-gradient(100deg,
+        rgba(255,255,255,0.04) 30%,
+        rgba(255,255,255,0.12) 50%,
+        rgba(255,255,255,0.04) 70%);
+      background-size: 220% 100%;
+      animation: skeleton-sheen 1.3s ease-in-out infinite;
+    }
+    @keyframes skeleton-sheen {
+      from { background-position: 180% 0; }
+      to { background-position: -80% 0; }
+    }
+
+    .gallery-item-play {
+      position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
+      pointer-events: none;
+    }
+    .gallery-item-play span {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 50%; color: var(--cream);
+      background: rgba(13,47,53,0.62); border: 1px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .gallery-item-play svg { width: 20px; height: 20px; margin-left: 2px; }
+
+    .gallery-item.is-missing {
+      background:
+        linear-gradient(135deg, rgba(21,83,93,0.42), rgba(217,139,20,0.24));
+    }
+    .gallery-item.is-missing::before {
+      content: 'Preview unavailable'; position: absolute; inset: 0; z-index: 1;
+      display: grid; place-items: center; padding: 16px; text-align: center;
+      color: rgba(255,255,255,0.6); font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    /* ══ LIGHTBOX ═══════════════════════════════════════ */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500;
+      display: none; align-items: center; justify-content: center;
+      padding: max(18px, env(safe-area-inset-top, 18px)) 16px max(18px, env(safe-area-inset-bottom, 18px));
+      background: rgba(5,22,26,0.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      touch-action: pan-y; overscroll-behavior: contain;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox-figure {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      max-width: 760px; max-height: 100%; margin: 0;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100svh - 150px);
+      width: auto; object-fit: contain; border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .lightbox-media {
+      display: flex; align-items: center; justify-content: center;
+      max-width: 100%; min-width: 0;
+    }
+    .lightbox-media iframe {
+      display: block; width: min(92vw, 960px); height: min(68svh, 600px);
+      border: 0; border-radius: 14px; background: #000;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+    }
+    .lightbox-caption {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; text-align: center;
+    }
+    .lightbox-btn {
+      position: absolute; z-index: 2; width: 44px; height: 44px;
+      display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+      color: var(--cream); border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(13,47,53,0.72);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lightbox-btn:hover { background: rgba(26,95,107,0.9); }
+    .lightbox-btn:active { transform: scale(0.94); }
+    .lightbox-btn svg { width: 20px; height: 20px; }
+    .lightbox-close { top: max(16px, env(safe-area-inset-top, 16px)); right: 16px; }
+    .lightbox-download { top: max(16px, env(safe-area-inset-top, 16px)); left: 16px; }
+    .lightbox-download[hidden] { display: none; }
+    .lightbox-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    .lightbox-prev:active, .lightbox-next:active { transform: translateY(-50%) scale(0.94); }
+    .lightbox-counter {
+      position: absolute; bottom: max(16px, env(safe-area-inset-bottom, 16px)); left: 50%;
+      transform: translateX(-50%); color: rgba(255,255,255,0.5);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .lightbox-hint {
+      position: absolute; left: 50%; z-index: 2;
+      bottom: calc(max(16px, env(safe-area-inset-bottom, 16px)) + 24px);
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.42); font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      opacity: 0; transition: opacity 0.4s; pointer-events: none;
+    }
+
+    /* ══ BACK TO TOP ════════════════════════════════════ */
+    .to-top {
+      position: fixed; z-index: 150;
+      right: max(16px, env(safe-area-inset-right, 16px));
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      width: 46px; height: 46px; display: grid; place-items: center;
+      border-radius: 50%; cursor: pointer; touch-action: manipulation;
+      color: var(--cream); border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(13,47,53,0.82);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      visibility: hidden; opacity: 0; transform: translateY(12px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    }
+    .to-top.is-visible { visibility: visible; opacity: 1; transform: translateY(0); }
+    .to-top:active { transform: scale(0.94); }
+    .to-top svg { width: 18px; height: 18px; }
+
+    /* ══ FOOTER ═════════════════════════════════════════ */
+    footer {
+      background: #071c20;
+      border-top: 1px solid var(--glass-border);
+      padding: 48px 20px max(28px, env(safe-area-inset-bottom, 28px));
+      text-align: center;
+    }
+    .footer-logo { height: 36px; object-fit: contain; margin: 0 auto 16px; }
+    .footer-tagline {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    }
+    .footer-org-logos { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .footer-org-logos img { height: 32px; object-fit: contain; opacity: 0.75; }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .footer-links a {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      text-decoration: none; padding: 6px 2px;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-links a[aria-current="page"] { color: var(--gold-light); }
+    .footer-copy { font-size: 0.74rem; color: rgba(255,255,255,0.28); line-height: 1.6; }
+
+    /* ══ SPLASH ═════════════════════════════════════════ */
+    .gallery-splash {
+      position: fixed; inset: 0; z-index: 800;
+      display: none; place-items: center; text-align: center;
+      padding: max(28px, env(safe-area-inset-top, 28px)) 24px max(28px, env(safe-area-inset-bottom, 28px));
+      background:
+        radial-gradient(90% 70% at 50% 0%, rgba(245,166,35,0.16), transparent 60%),
+        radial-gradient(70% 60% at 50% 100%, rgba(21,83,93,0.6), transparent 70%),
+        #0a2429;
+      opacity: 1; visibility: visible;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+      overscroll-behavior: contain;
+      overflow: hidden;
+    }
+    html.js .gallery-splash { display: grid; }
+    html.is-splashing, html.is-splashing body { overflow: hidden; }
+    .gallery-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* Soft rings behind the lockup for depth */
+    .gallery-splash::before {
+      content: ''; position: absolute; z-index: 0;
+      width: min(92vw, 640px); aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.08), transparent 62%);
+      border: 1px solid rgba(245,166,35,0.09);
+      box-shadow: 0 0 0 44px rgba(255,255,255,0.012), 0 0 0 45px rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+
+    .splash-inner {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 24px; max-width: 460px;
+      animation: splash-in 0.6s ease both;
+    }
+    @keyframes splash-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash-brand {
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+    }
+    .splash-logo {
+      width: clamp(158px, 40vw, 208px); height: auto; display: block;
+      filter: drop-shadow(0 10px 28px rgba(0,0,0,0.45));
+    }
+    .splash-org {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .splash-org-label {
+      color: rgba(255,255,255,0.4); font-size: 0.54rem; font-weight: 700;
+      letter-spacing: 0.26em; text-transform: uppercase;
+    }
+    .splash-org-logos { display: flex; align-items: center; gap: 12px; }
+    .splash-org-logos img {
+      width: 46px; height: 46px; object-fit: contain; padding: 5px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.32);
+    }
+    .splash-org-logos img:first-child {
+      background: rgba(245,166,35,0.96); border-color: rgba(245,166,35,0.55);
+    }
+    .splash-org-logos img:last-child { background: #f7f8f7; }
+
+    .splash-status {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      width: 100%;
+    }
+    .splash-status-row { display: flex; align-items: center; gap: 10px; }
+    .splash-spinner {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.14);
+      border-top-color: var(--gold-light);
+      animation: splash-spin 0.9s linear infinite;
+    }
+    @keyframes splash-spin { to { transform: rotate(360deg); } }
+    .splash-label {
+      color: var(--sage); font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .splash-progress {
+      width: min(220px, 62vw); height: 3px; border-radius: 999px;
+      background: rgba(255,255,255,0.1); overflow: hidden;
+    }
+    .splash-progress span {
+      display: block; width: 42%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      animation: splash-progress 1.25s ease-in-out infinite;
+    }
+    @keyframes splash-progress {
+      from { transform: translateX(-130%); }
+      to { transform: translateX(320%); }
+    }
+
+    .splash-verse { margin: 0; max-width: 400px; }
+    .splash-verse p {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: clamp(1.02rem, 4.4vw, 1.3rem); font-weight: 500;
+      line-height: 1.5; letter-spacing: 0.01em; text-wrap: balance;
+    }
+    .splash-verse cite {
+      display: block; margin-top: 12px; font-style: normal;
+      color: var(--gold-light); font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+
+    /* ══ DESKTOP UPGRADES (≥ 700px) ═════════════════════ */
+    @media (min-width: 700px) {
+      nav { padding-left: 24px; padding-right: 24px; }
+      .gallery-hero { padding: 150px 32px 64px; }
+      .gallery-main { padding: 64px 32px 88px; }
+      .gallery-grid { gap: 14px; }
+      .gallery-item:hover { border-color: rgba(245,166,35,0.32); box-shadow: 0 16px 44px rgba(0,0,0,0.45); }
+      .gallery-item:hover img { transform: scale(1.04); }
+      .footer-links { gap: 32px; }
+      .live-grid { --tile: 152px; gap: 12px; }
+    }
+
+    /* ══ MOBILE POLISH (≤ 699px) ════════════════════════ */
+    @media (max-width: 699px) {
+      .gallery-hero { padding: calc(112px + env(safe-area-inset-top, 0px)) 16px 36px; }
+      .gallery-intro { margin-top: 14px; font-size: 0.86rem; line-height: 1.65; }
+      .gallery-main { padding: 32px 14px 52px; }
+      .gallery-grid { gap: 8px; }
+      .live-grid { --tile: 128px; }
+      .live-grid.is-few { --tile: 150px; }
+      .live-grid:not(.is-sparse) .gallery-item.is-feature {
+        grid-column: span 2; grid-row: span 1; aspect-ratio: 2 / 1;
+      }
+      .live-grid:not(.is-sparse) .gallery-item.is-feature .gallery-item-name { font-size: 0.9rem; }
+      .gallery-item { border-radius: 14px; }
+      .gallery-item-caption { padding: 12px 11px; gap: 6px; }
+      .gallery-item-label { font-size: 0.5rem; letter-spacing: 0.12em; }
+      .gallery-item-name {
+        font-size: 0.88rem;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .gallery-action { width: 30px; height: 30px; }
+      .gallery-action svg { width: 13px; height: 13px; }
+      .gallery-actions { top: 8px; right: 8px; gap: 5px; }
+      .gallery-skeleton { border-radius: 14px; }
+
+      .live-gallery { display: block; }
+      .live-head { margin-bottom: 12px; }
+      .live-tools {
+        position: sticky;
+        top: calc(60px + max(10px, env(safe-area-inset-top, 0px)));
+        z-index: 45;
+        margin-bottom: 12px;
+        padding: 6px 0;
+        background: linear-gradient(180deg, rgba(13,47,53,0.97) 70%, rgba(13,47,53,0.86));
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .live-tabs { flex: 1; }
+      .live-tab { flex: 1; justify-content: center; min-height: 40px; }
+      .live-refresh { width: 44px; height: 44px; }
+      .live-status { margin-bottom: 12px; }
+      .live-find { margin: 0 0 12px; }
+      .live-find-btn { padding: 10px 12px; border-radius: 14px; gap: 10px; }
+      .live-find-icon { width: 38px; height: 38px; border-radius: 12px; }
+      .live-find-icon svg { width: 20px; height: 20px; }
+      .live-find-copy strong { font-size: 0.9rem; }
+      .live-find-copy small { font-size: 0.6rem; }
+      .splash-inner { gap: 20px; }
+      .splash-brand { gap: 14px; }
+      .splash-org-logos img { width: 40px; height: 40px; padding: 4px; }
+      .gallery-splash::before { width: min(118vw, 460px); }
+      .live-facebar { padding: 9px 10px; gap: 8px; }
+      .live-facebar-text { font-size: 0.64rem; }
+      .face-card { padding: 22px 16px 18px; }
+      .face-title { font-size: 1.2rem; }
+      .face-preview { width: 104px; height: 104px; }
+      .face-video-wrap { max-height: 42dvh; }
+
+      .lightbox { padding: max(10px, env(safe-area-inset-top, 10px)) 8px max(10px, env(safe-area-inset-bottom, 10px)); }
+      .lightbox-img { max-height: calc(100dvh - 140px); border-radius: 12px; }
+      .lightbox-caption { font-size: 0.84rem; padding: 0 10px; }
+      .lightbox-btn { width: 46px; height: 46px; }
+      .lightbox-close { top: max(10px, env(safe-area-inset-top, 10px)); right: 10px; }
+      .lightbox-download { top: max(10px, env(safe-area-inset-top, 10px)); left: 10px; }
+
+      .footer-links { gap: 14px 18px; }
+      .to-top { width: 44px; height: 44px; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .lightbox-prev, .lightbox-next { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script>
+    document.documentElement.classList.add('js', 'is-splashing');
+    // Safety net: never leave the splash covering the page.
+    setTimeout(function () {
+      var splash = document.getElementById('gallery-splash');
+      if (!splash || splash.classList.contains('is-hidden')) return;
+      splash.classList.add('is-hidden');
+      document.documentElement.classList.remove('is-splashing');
+      setTimeout(function () { splash.hidden = true; }, 700);
+    }, 6000);
+  </script>
+</head>
+<body>
+
+<!-- ════════════ SPLASH ════════════════════════════════ -->
+<div class="gallery-splash" id="gallery-splash" role="status" aria-live="polite" aria-label="Loading the gallery">
+  <div class="splash-inner">
+    <div class="splash-brand">
+      <img class="splash-logo" src="Assets/revive logo.png" alt="Revive 26" />
+      <div class="splash-org">
+        <span class="splash-org-label">Presented by</span>
+        <div class="splash-org-logos" role="group" aria-label="Organizers">
+          <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+          <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+        </div>
+      </div>
+    </div>
+    <div class="splash-status">
+      <div class="splash-status-row">
+        <span class="splash-spinner" aria-hidden="true"></span>
+        <p class="splash-label">Preparing the gallery…</p>
+      </div>
+      <div class="splash-progress" aria-hidden="true"><span></span></div>
+    </div>
+    <blockquote class="splash-verse">
+      <p>“Those who look to him are radiant; their faces are never covered with shame.”</p>
+      <cite>Psalm 34:5</cite>
+    </blockquote>
+  </div>
+</div>
+
+<!-- ════════════ NAVBAR ════════════════════════════════ -->
+<nav id="topnav" aria-label="Primary navigation">
+  <div class="nav-shell">
+    <div class="nav-left">
+      <a href="./" class="nav-brand" aria-label="Revive 26 home">
+        <img src="Assets/revive logo.png" alt="Revive 26" class="nav-logo" />
+      </a>
+      <div class="nav-org-logos" role="group" aria-label="Organizers">
+        <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+        <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+      </div>
+    </div>
+    <a href="./" class="nav-link">Event</a>
+    <a href="prayer" class="nav-link">Prayer Tree</a>
+    <a href="gallery" class="nav-link is-active" aria-current="page">Gallery</a>
+    <a href="register" class="nav-cta" aria-label="Register for Revive 26">
+      <span class="nav-cta-full">Register Now</span>
+      <span class="nav-cta-compact">Register</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ════════════ PAGE HEADER ═══════════════════════════ -->
+<header class="gallery-hero">
+  <div class="gallery-hero-inner">
+    <p class="gallery-eyebrow">Revive 26 · Moments &amp; memories</p>
+    <h1 class="gallery-title">Captured<br /><em>grace.</em></h1>
+    <p class="gallery-intro">
+      A collection of photos, videos and moments from Revive 26 — one day of renewal,
+      rejoicing and reigniting hearts at Sacred Heart Church, Pulpally.
+    </p>
+  </div>
+</header>
+
+<!-- ════════════ GALLERY ═══════════════════════════════ -->
+<main class="gallery-main">
+  <div class="gallery-inner">
+    <section class="live-gallery" id="live-gallery" aria-labelledby="live-title" hidden>
+      <div class="live-head">
+        <p class="live-eyebrow">From the event</p>
+        <h2 class="live-title" id="live-title">Photos &amp; videos</h2>
+      </div>
+      <div class="live-tools">
+        <div class="live-tabs" role="tablist" aria-label="Gallery media">
+          <button type="button" class="live-tab is-active" id="live-tab-photos" data-tab="photos" role="tab" aria-selected="true" aria-controls="live-grid">
+            Photos <span id="live-photo-count">0</span>
+          </button>
+          <button type="button" class="live-tab" id="live-tab-videos" data-tab="videos" role="tab" aria-selected="false" aria-controls="live-grid">
+            Videos <span id="live-video-count">0</span>
+          </button>
+        </div>
+        <button type="button" class="live-refresh" id="live-refresh" aria-label="Refresh gallery" title="Refresh gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+      <div class="live-find" id="live-find">
+        <button type="button" class="live-find-btn" id="face-open" aria-haspopup="dialog" aria-controls="face-modal">
+          <span class="live-find-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="3.2"/><path d="M7.5 17.5c.9-1.8 2.5-2.8 4.5-2.8s3.6 1 4.5 2.8"/></svg>
+          </span>
+          <span class="live-find-copy">
+            <strong>Find your photos</strong>
+            <small>Take a selfie · matched privately on this device</small>
+          </span>
+          <span class="live-find-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p class="live-status" id="live-status" role="status" aria-live="polite"></p>
+      <div class="live-facebar" id="live-facebar" hidden>
+        <span class="live-facebar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <span class="live-facebar-text" id="live-facebar-text"></span>
+        <button type="button" class="live-facebar-clear" id="live-facebar-clear">Clear</button>
+      </div>
+      <div class="gallery-grid live-grid" id="live-grid" role="tabpanel" aria-labelledby="live-tab-photos"></div>
+      <div class="live-more" id="live-more" hidden>
+        <button type="button" class="live-more-btn" id="live-more-btn">Load more</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ════════════ FOOTER ════════════════════════════════ -->
+<footer>
+  <img src="Assets/revive logo.png" alt="Revive 26" class="footer-logo" />
+  <p class="footer-tagline">Renew &nbsp;·&nbsp; Rejoice &nbsp;·&nbsp; Reignite</p>
+
+  <div class="footer-org-logos">
+    <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+    <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+  </div>
+
+  <div class="footer-links">
+    <a href="./">Home</a>
+    <a href="./#about">About</a>
+    <a href="./#speaker">Speaker</a>
+    <a href="./#details">Details</a>
+    <a href="./#organizers">Organizers</a>
+    <a href="prayer">Prayer Tree</a>
+    <a href="gallery" aria-current="page">Gallery</a>
+    <a href="privacy">Privacy Policy</a>
+    <a href="terms">Terms of Service</a>
+  </div>
+
+  <p class="footer-copy">
+    © 2026 Revive 26 &nbsp;·&nbsp; Jesus Youth Pulpally · KCYM Mullankolly Mekhala<br />
+    Sacred Heart Church, Pulpally, Kerala
+  </p>
+</footer>
+
+<!-- ════════════ LIGHTBOX ══════════════════════════════ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media preview" hidden>
+  <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <a class="lightbox-btn lightbox-download" id="lightbox-download" href="#" download aria-label="Download photo" title="Download">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  </a>
+  <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <figure class="lightbox-figure">
+    <div class="lightbox-media" id="lightbox-media"></div>
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <span class="lightbox-counter" id="lightbox-counter"></span>
+  <span class="lightbox-hint" id="lightbox-hint" aria-hidden="true">Swipe to browse</span>
+</div>
+
+<!-- ════════════ SELFIE PHOTO FINDER ══════════════════ -->
+<div class="face-modal" id="face-modal" role="dialog" aria-modal="true" aria-label="Find your photos" hidden>
+  <div class="face-card">
+    <button type="button" class="face-close" id="face-close" aria-label="Close photo finder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <section class="face-step" id="face-step-intro">
+      <span class="face-icon-hero" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="3.2"/><path d="M7.5 17.5c.9-1.8 2.5-2.8 4.5-2.8s3.6 1 4.5 2.8"/></svg>
+      </span>
+      <h2 class="face-title" id="face-modal-title">Find your photos</h2>
+      <p class="face-copy">Take a selfie and we’ll match it to photos already in the gallery.</p>
+      <p class="face-privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Your selfie is processed only on this device. It is never uploaded or stored. <a href="privacy#face-search">Privacy</a></span>
+      </p>
+      <div class="face-actions">
+        <button type="button" class="face-btn face-btn-primary" id="face-camera-start">Open camera</button>
+        <button type="button" class="face-btn face-btn-ghost" id="face-upload">Upload a photo</button>
+      </div>
+      <p class="face-note" id="face-intro-note">Works best with one clear face, facing the light. One-time setup downloads about 8 MB.</p>
+    </section>
+
+    <section class="face-step" id="face-step-camera" hidden>
+      <div class="face-video-wrap">
+        <video id="face-video" autoplay playsinline muted></video>
+        <span class="face-oval" aria-hidden="true"></span>
+      </div>
+      <div class="face-actions">
+        <button type="button" class="face-btn face-btn-primary" id="face-capture">Take photo</button>
+        <button type="button" class="face-btn face-btn-ghost" id="face-upload-camera">Upload instead</button>
+      </div>
+      <p class="face-note">Center your face inside the oval and tap take photo.</p>
+    </section>
+
+    <section class="face-step" id="face-step-scanning" hidden>
+      <img class="face-preview" id="face-scan-preview" alt="Your selfie" />
+      <span class="face-spinner" id="face-spinner" aria-hidden="true"></span>
+      <h2 class="face-title" id="face-scanning-title">Searching…</h2>
+      <p class="face-copy" id="face-scan-status" role="status" aria-live="polite">Preparing face search…</p>
+      <div class="face-progress" id="face-progress"><span id="face-progress-bar"></span></div>
+      <button type="button" class="face-btn face-btn-link" id="face-cancel">Cancel</button>
+    </section>
+
+    <section class="face-step" id="face-step-results" hidden>
+      <img class="face-result-preview" id="face-result-preview" alt="Your selfie" />
+      <div class="face-results-count">
+        <strong id="face-result-count">0</strong>
+        <span id="face-result-label">photos</span>
+      </div>
+      <h2 class="face-title" id="face-result-title">We found you</h2>
+      <p class="face-copy" id="face-result-text"></p>
+      <div class="face-sensitivity" id="face-sensitivity" role="group" aria-label="Match sensitivity">
+        <button type="button" class="face-chip" data-threshold="0.48">Strict</button>
+        <button type="button" class="face-chip is-active" data-threshold="0.57">Balanced</button>
+        <button type="button" class="face-chip" data-threshold="0.65">Broad</button>
+      </div>
+      <div class="face-actions">
+        <button type="button" class="face-btn face-btn-primary" id="face-show">Show my photos</button>
+        <button type="button" class="face-btn face-btn-ghost" id="face-retry">Try another selfie</button>
+      </div>
+      <button type="button" class="face-btn face-btn-link face-scan-more" id="face-scan-more" hidden>Scan more photos on this device</button>
+      <p class="face-note" id="face-result-note"></p>
+    </section>
+
+    <input type="file" id="face-file" accept="image/*" hidden />
+  </div>
+</div>
+
+<!-- ════════════ BACK TO TOP ═══════════════════════════ -->
+<button type="button" class="to-top" id="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<!-- ════════════ SCRIPTS ════════════════════════════════ -->
+<!-- Firebase is loaded on demand only if the Drive gallery is unreachable. -->
+<script src="face-index.js"></script>
+<script src="face-lib.js"></script>
+
+<script>
+  function driveDownloadUrl(id) {
+    return 'https://drive.google.com/uc?export=download&confirm=t&id=' + encodeURIComponent(id);
+  }
+
+  // ── Navbar darken + back to top ──
+  const toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', () => {
+    const shell = document.querySelector('.nav-shell');
+    if (shell) {
+      shell.style.background =
+        scrollY > 50 ? 'rgba(5,22,26,0.98)' : 'rgba(13,47,53,0.96)';
+    }
+    if (toTop) toTop.classList.toggle('is-visible', scrollY > 600);
+  }, { passive: true });
+
+  if (toTop) {
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ── Fade images in once decoded ──
+  function markImageLoaded(img) {
+    img.classList.add('is-loaded');
+    const card = img.closest('.gallery-item');
+    if (card) card.classList.add('is-loaded');
+  }
+  function watchImage(img) {
+    if (img.complete && img.naturalWidth > 0) { markImageLoaded(img); return; }
+    img.addEventListener('load', () => markImageLoaded(img), { once: true });
+  }
+  document.querySelectorAll('.gallery-item img').forEach(watchImage);
+
+  // ── Gallery lightbox ──
+  (function () {
+    const box = document.getElementById('lightbox');
+    const media = document.getElementById('lightbox-media');
+    const caption = document.getElementById('lightbox-caption');
+    const counter = document.getElementById('lightbox-counter');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    const downloadBtn = document.getElementById('lightbox-download');
+    let index = 0;
+    let lastFocused = null;
+    let scrollLockY = 0;
+    let hintTimer = null;
+    const hint = document.getElementById('lightbox-hint');
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function allItems() {
+      return Array.from(document.querySelectorAll('.gallery-item'));
+    }
+
+    function preloadNeighbors(list) {
+      if (list.length < 2) return;
+      [index - 1, index + 1].forEach(i => {
+        const item = list[(i + list.length) % list.length];
+        if (!item || item.dataset.kind === 'video' || !item.dataset.src) return;
+        const img = new Image();
+        img.src = item.dataset.src;
+      });
+    }
+
+    function showSwipeHint(list) {
+      if (!hint) return;
+      clearTimeout(hintTimer);
+      if (canHover || list.length < 2) { hint.style.opacity = '0'; return; }
+      hint.style.opacity = '1';
+      hintTimer = setTimeout(() => { hint.style.opacity = '0'; }, 2600);
+    }
+
+    function lockBody() {
+      scrollLockY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = '-' + scrollLockY + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function unlockBody() {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      const root = document.documentElement;
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, scrollLockY);
+      root.style.scrollBehavior = previous;
+    }
+
+    function render(i) {
+      const list = allItems();
+      if (!list.length) return;
+      index = (i + list.length) % list.length;
+      const item = list[index];
+      const kind = item.dataset.kind === 'video' ? 'video' : 'photo';
+      media.innerHTML = '';
+
+      if (kind === 'video' && item.dataset.id) {
+        const frame = document.createElement('iframe');
+        frame.src = 'https://drive.google.com/file/d/' + encodeURIComponent(item.dataset.id) + '/preview';
+        frame.title = item.dataset.caption || 'Video';
+        frame.allow = 'autoplay; fullscreen';
+        frame.setAttribute('allowfullscreen', '');
+        media.appendChild(frame);
+      } else {
+        const img = document.createElement('img');
+        img.className = 'lightbox-img';
+        img.decoding = 'async';
+        img.alt = item.dataset.caption || '';
+        img.src = item.dataset.src || '';
+        img.addEventListener('error', () => {
+          const step = Number(img.dataset.retry || 0);
+          if (step >= 2 || !item.dataset.id) return;
+          img.dataset.retry = String(step + 1);
+          img.src = step === 0
+            ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(item.dataset.id) + '&sz=w' + PHOTO_SIZES.full
+            : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(item.dataset.id) + '=w' + PHOTO_SIZES.full;
+        });
+        media.appendChild(img);
+      }
+
+      caption.textContent = item.dataset.caption || '';
+      if (list.length > 3 && index >= list.length - 2 && typeof window.reviveGalleryMore === 'function') {
+        window.reviveGalleryMore();
+      }
+      const total = allItems().length;
+      counter.textContent = (index + 1) + ' / ' + total;
+      prevBtn.hidden = total < 2;
+      nextBtn.hidden = total < 2;
+      if (downloadBtn) {
+        const fileId = item.dataset.id;
+        downloadBtn.hidden = !fileId;
+        if (fileId) {
+          const what = kind === 'video' ? 'video' : 'photo';
+          downloadBtn.href = driveDownloadUrl(fileId);
+          downloadBtn.setAttribute('aria-label', 'Download ' + what);
+          downloadBtn.title = 'Download ' + what;
+        }
+      }
+      preloadNeighbors(list);
+    }
+
+    function open(i) {
+      lastFocused = document.activeElement;
+      render(i);
+      box.hidden = false;
+      box.classList.add('is-open');
+      lockBody();
+      showSwipeHint(allItems());
+      closeBtn.focus();
+    }
+
+    function close() {
+      box.classList.remove('is-open');
+      box.hidden = true;
+      media.innerHTML = '';
+      unlockBody();
+      if (hint) hint.style.opacity = '0';
+      clearTimeout(hintTimer);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    // Delegated so dynamically loaded photos and videos work too.
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('.gallery-download, #lightbox-download')) return;
+      const item = event.target.closest('.gallery-item');
+      if (!item) return;
+      const list = allItems();
+      const i = list.indexOf(item);
+      if (i !== -1) open(i);
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => render(index - 1));
+    nextBtn.addEventListener('click', () => render(index + 1));
+
+    // Swipe between photos/videos on touch devices.
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchTracking = false;
+
+    box.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { touchTracking = false; return; }
+      touchTracking = true;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    box.addEventListener('touchend', (e) => {
+      if (!touchTracking) return;
+      touchTracking = false;
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      if (allItems().length < 2) return;
+      render(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    box.addEventListener('click', (e) => {
+      if (e.target === box) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') render(index - 1);
+      if (e.key === 'ArrowRight') render(index + 1);
+    });
+
+    window.reviveLightbox = { open, close };
+  })();
+
+  // ── Live gallery (Google Drive folder + published media) ──
+  (function () {
+    const section = document.getElementById('live-gallery');
+    const grid = document.getElementById('live-grid');
+    const status = document.getElementById('live-status');
+    const tabs = Array.from(document.querySelectorAll('.live-tab'));
+    const photoCount = document.getElementById('live-photo-count');
+    const videoCount = document.getElementById('live-video-count');
+    const refreshBtn = document.getElementById('live-refresh');
+    const facebar = document.getElementById('live-facebar');
+    const facebarText = document.getElementById('live-facebar-text');
+    const facebarClear = document.getElementById('live-facebar-clear');
+    const findWrap = document.getElementById('live-find');
+
+    // The shared Drive folder the media desk uploads into:
+    // https://drive.google.com/drive/folders/1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU
+    // Photos live in its "Photos" subfolder, videos in "Video". The API key
+    // below is the public Firebase browser key from firebase-init.js, with the
+    // Google Drive API allowed for read-only folder listing.
+    const DRIVE = {
+      apiKey: 'AIzaSyDbtFsINsMedvAFCsl5af9rrtoetUp5P_8',
+      folderId: '1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU',
+      photoFolder: 'photos',
+      videoFolder: 'video',
+      pageSize: 1000,
+      maxFiles: 2000,
+    };
+
+    const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
+    const VIDEO_EXT = /\.(mp4|m4v|mov|webm|ogv|avi|mkv|3gp|3g2|mts|m2ts|mpg|mpeg)$/i;
+    const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif|bmp|heic|heif)$/i;
+
+    const state = {
+      photos: [], videos: [], tab: 'photos', loaded: false, loading: false,
+      items: [], shown: 0,
+      indexFile: null, versionFile: null, versionSeen: '', versionTimer: null,
+      face: {
+        active: false, items: [], matches: [], ids: new Set(),
+        descriptor: null, stats: null, threshold: 0.57,
+      },
+    };
+    const CHUNK = 60;
+
+    // ── Splash screen ──
+    const splash = document.getElementById('gallery-splash');
+    let splashHidden = false;
+    const splashShownAt = Date.now();
+
+    function hideSplash() {
+      if (splashHidden) return;
+      splashHidden = true;
+      if (splash) splash.classList.add('is-hidden');
+      document.documentElement.classList.remove('is-splashing');
+      if (splash) setTimeout(() => { splash.hidden = true; }, 700);
+    }
+
+    // Keep the splash brief — hide as soon as the listing resolves.
+    function scheduleSplashHide() {
+      const elapsed = Date.now() - splashShownAt;
+      setTimeout(hideSplash, Math.max(0, 500 - elapsed));
+    }
+
+    if (splash) splash.addEventListener('click', hideSplash);
+
+    // Hard cap: never keep the visitor waiting behind the splash.
+    setTimeout(hideSplash, 2200);
+
+    const PHOTO_SIZES = { thumb: 400, full: 2000 };
+
+    function photoUrl(id, size) {
+      return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + size;
+    }
+
+    function photoFallbackUrl(id, size) {
+      return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + size;
+    }
+
+    function videoThumbUrl(id, size) {
+      return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + size;
+    }
+
+    function driveConfigured() {
+      return Boolean(DRIVE.apiKey && DRIVE.folderId);
+    }
+
+    async function driveList(folderId, limit) {
+      const cap = limit || DRIVE.maxFiles;
+      const files = [];
+      let pageToken = '';
+      let pages = 0;
+
+      do {
+        const url = new URL('https://www.googleapis.com/drive/v3/files');
+        url.searchParams.set('key', DRIVE.apiKey);
+        url.searchParams.set('q', "'" + folderId + "' in parents and trashed = false");
+        url.searchParams.set('fields', 'nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,size,thumbnailLink)');
+        url.searchParams.set('orderBy', 'createdTime desc');
+        url.searchParams.set('pageSize', String(Math.min(DRIVE.pageSize, Math.max(1, cap - files.length))));
+        url.searchParams.set('supportsAllDrives', 'true');
+        url.searchParams.set('includeItemsFromAllDrives', 'true');
+        if (pageToken) url.searchParams.set('pageToken', pageToken);
+
+        // Don't let a stalled connection hang the page.
+        let data = null;
+        let attempt = 0;
+        while (!data) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          try {
+            const res = await fetch(url.toString(), { cache: 'no-store', signal: controller.signal });
+            if (!res.ok) {
+              const error = new Error('Drive API responded ' + res.status);
+              error.status = res.status;
+              throw error;
+            }
+            data = await res.json();
+          } catch (error) {
+            const retryable = error.name !== 'AbortError' &&
+              (!error.status || error.status === 429 || error.status >= 500);
+            if (!retryable || attempt >= 2) throw error;
+            attempt += 1;
+            await new Promise(resolve => setTimeout(resolve, 400 * attempt));
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+        if (Array.isArray(data.files)) files.push(...data.files);
+        pageToken = data.nextPageToken || '';
+        pages += 1;
+      } while (pageToken && files.length < cap && pages < 12);
+
+      return files.slice(0, cap);
+    }
+
+    async function driveFindFile(name) {
+      const url = new URL('https://www.googleapis.com/drive/v3/files');
+      url.searchParams.set('key', DRIVE.apiKey);
+      url.searchParams.set('q',
+        "name = '" + String(name).replace(/\\/g, '\\\\').replace(/'/g, "\\'") +
+        "' and '" + DRIVE.folderId + "' in parents and trashed = false");
+      url.searchParams.set('fields', 'files(id,name,mimeType,modifiedTime,size)');
+      url.searchParams.set('pageSize', '5');
+      url.searchParams.set('supportsAllDrives', 'true');
+      url.searchParams.set('includeItemsFromAllDrives', 'true');
+
+      const res = await fetch(url.toString(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Drive API responded ' + res.status);
+      const data = await res.json();
+      return (data.files && data.files[0]) || null;
+    }
+
+    async function driveGetMeta(id) {
+      const url = new URL('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id));
+      url.searchParams.set('key', DRIVE.apiKey);
+      url.searchParams.set('fields', 'id,modifiedTime,size');
+      url.searchParams.set('supportsAllDrives', 'true');
+
+      const res = await fetch(url.toString(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Drive API responded ' + res.status);
+      return res.json();
+    }
+
+    function isVideoFile(file) {
+      return /^video\//.test(file.mimeType || '') || VIDEO_EXT.test(file.name || '');
+    }
+
+    function isImageFile(file) {
+      return /^image\//.test(file.mimeType || '') || IMAGE_EXT.test(file.name || '');
+    }
+
+    function toEntry(file) {
+      return {
+        id: file.id,
+        name: file.name || '',
+        kind: isVideoFile(file) ? 'video' : 'photo',
+        thumb: file.thumbnailLink || '',
+      };
+    }
+
+    async function loadFromDrive() {
+      const root = await driveList(DRIVE.folderId, 500);
+      const folders = root.filter(file => file.mimeType === DRIVE_FOLDER_MIME);
+      const loose = root.filter(file => file.mimeType !== DRIVE_FOLDER_MIME);
+
+      function findFolder(name) {
+        const wanted = String(name || '').trim().toLowerCase();
+        return folders.find(file => String(file.name || '').trim().toLowerCase() === wanted);
+      }
+
+      const photoFolder = findFolder(DRIVE.photoFolder);
+      const videoFolder = findFolder(DRIVE.videoFolder);
+
+      const [photoFiles, videoFiles, indexFile, versionFile] = await Promise.all([
+        photoFolder ? driveList(photoFolder.id, DRIVE.maxFiles) : [],
+        videoFolder ? driveList(videoFolder.id, DRIVE.maxFiles) : [],
+        driveFindFile(window.ReviveFaceIndex ? window.ReviveFaceIndex.FILE_NAME : 'revive26-face-index.bin').catch(() => null),
+        driveFindFile(window.ReviveFaceIndex ? window.ReviveFaceIndex.VERSION_FILE_NAME : 'revive26-gallery-version.txt').catch(() => null),
+      ]);
+
+      // Files dropped straight into the shared folder count too.
+      const all = loose.concat(photoFiles, videoFiles).filter(file => file && file.id);
+      all.sort((a, b) => String(b.createdTime || '').localeCompare(String(a.createdTime || '')));
+
+      const photos = [];
+      const videos = [];
+      all.forEach(file => {
+        const entry = toEntry(file);
+        if (entry.kind === 'video') videos.push(entry);
+        else if (isImageFile(file)) photos.push(entry);
+      });
+
+      return { photos: photos, videos: videos, indexFile: indexFile, versionFile: versionFile };
+    }
+
+    function prettyName(name) {
+      const cleaned = String(name || '')
+        .replace(/^Revive26_\d{8}_\d{6}_/, '')
+        .replace(/\.[a-z0-9]+$/i, '')
+        .replace(/[_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return cleaned || 'Revive 26';
+    }
+
+    // Stable pseudo-random tilt so the wall looks hand-placed, not chaotic.
+    function tiltFor(id) {
+      let h = 0;
+      const text = String(id || '');
+      for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+      const spread = ((Math.abs(h) % 41) - 20) / 9; // ≈ -2.2° … +2.2°
+      return Math.round(spread * 100) / 100;
+    }
+
+    function zoomIcon() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+    }
+
+    function downloadIcon() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+    }
+
+    function playIcon() {
+      return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.29-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z"/></svg>';
+    }
+
+    function buildCard(file, eager, index) {
+      const video = file.kind === 'video';
+      const name = prettyName(file.name);
+      const card = document.createElement('div');
+      card.className = 'gallery-item';
+      card.dataset.kind = video ? 'video' : 'photo';
+      card.dataset.caption = name;
+      card.dataset.id = file.id;
+      card.style.setProperty('--tilt', tiltFor(file.id) + 'deg');
+      card.style.setProperty('--delay', Math.min(index % 18, 18) * 18 + 'ms');
+      const feature = !state.face.active && index % 17 === 0;
+      if (feature) card.classList.add('is-feature');
+      const thumbSize = feature || state.items.length < 12 ? 900 : 600;
+
+      const shimmer = document.createElement('span');
+      shimmer.className = 'gallery-shimmer';
+      shimmer.setAttribute('aria-hidden', 'true');
+      card.appendChild(shimmer);
+
+      const fullUrl = file.thumb
+        ? file.thumb.replace(/=s\d+$/, '=w' + PHOTO_SIZES.full)
+        : photoUrl(file.id, PHOTO_SIZES.full);
+      if (!video) card.dataset.src = fullUrl;
+
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'gallery-open';
+      open.setAttribute('aria-label', (video ? 'Play video: ' : 'View photo: ') + name);
+
+      const img = document.createElement('img');
+      img.loading = eager ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      if (eager) img.fetchPriority = 'high';
+      img.alt = '';
+      img.setAttribute('draggable', 'false');
+
+      const primarySrc = video
+        ? (file.thumb ? file.thumb.replace(/=s\d+$/, '=w' + thumbSize) : videoThumbUrl(file.id, thumbSize))
+        : (file.thumb ? file.thumb.replace(/=s\d+$/, '=w' + thumbSize) : photoUrl(file.id, thumbSize));
+      const retrySrc = video
+        ? videoThumbUrl(file.id, thumbSize)
+        : (file.thumb ? photoUrl(file.id, thumbSize) : photoFallbackUrl(file.id, thumbSize));
+
+      let triedFallback = retrySrc === primarySrc;
+      let settled = false;
+      const stallTimer = setTimeout(() => {
+        if (settled || triedFallback) return;
+        triedFallback = true;
+        img.src = retrySrc;
+      }, 5000);
+
+      img.addEventListener('load', () => {
+        settled = true;
+        clearTimeout(stallTimer);
+      });
+      img.addEventListener('error', () => {
+        clearTimeout(stallTimer);
+        if (!triedFallback) {
+          triedFallback = true;
+          img.src = retrySrc;
+          return;
+        }
+        img.remove();
+        card.classList.add('is-missing');
+      });
+      watchImage(img);
+      img.src = primarySrc;
+      open.appendChild(img);
+      card.appendChild(open);
+
+      const caption = document.createElement('span');
+      caption.className = 'gallery-item-caption';
+      const text = document.createElement('span');
+      const label = document.createElement('span');
+      label.className = 'gallery-item-label';
+      label.textContent = video ? 'Video' : 'Photo';
+      const title = document.createElement('span');
+      title.className = 'gallery-item-name';
+      title.textContent = name;
+      text.appendChild(label);
+      text.appendChild(title);
+      caption.appendChild(text);
+      card.appendChild(caption);
+
+      const actions = document.createElement('span');
+      actions.className = 'gallery-actions';
+
+      const download = document.createElement('a');
+      download.className = 'gallery-action gallery-download';
+      download.href = driveDownloadUrl(file.id);
+      download.setAttribute('download', '');
+      download.setAttribute('aria-label', 'Download ' + (video ? 'video' : 'photo') + ': ' + name);
+      download.title = 'Download';
+      download.innerHTML = downloadIcon();
+
+      const zoom = document.createElement('span');
+      zoom.className = 'gallery-action gallery-zoom';
+      zoom.setAttribute('aria-hidden', 'true');
+      zoom.innerHTML = zoomIcon();
+
+      actions.appendChild(download);
+      actions.appendChild(zoom);
+      card.appendChild(actions);
+
+      if (video) {
+        const overlay = document.createElement('span');
+        overlay.className = 'gallery-item-play';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.innerHTML = '<span>' + playIcon() + '</span>';
+        card.appendChild(overlay);
+      }
+
+      return card;
+    }
+
+    function setStatus(text, isError) {
+      status.textContent = text;
+      status.classList.toggle('is-error', Boolean(isError));
+    }
+
+    const moreWrap = document.getElementById('live-more');
+    const moreBtn = document.getElementById('live-more-btn');
+
+    function itemsForTab() {
+      if (state.tab === 'videos') return state.videos;
+      if (state.face.active) return state.face.items;
+      return state.photos;
+    }
+
+    function updateMore() {
+      if (!moreWrap) return;
+      const remaining = state.items.length - state.shown;
+      moreWrap.hidden = remaining <= 0;
+      if (moreBtn && remaining > 0) {
+        moreBtn.textContent = 'Load more · ' + remaining.toLocaleString() + ' left';
+      }
+    }
+
+    // Build the wall in small batches so a 2,000-photo folder stays smooth.
+    function appendChunk(size) {
+      if (state.shown >= state.items.length) { updateMore(); return; }
+      const end = Math.min(state.items.length, state.shown + (size || CHUNK));
+      const fragment = document.createDocumentFragment();
+      for (let i = state.shown; i < end; i++) {
+        fragment.appendChild(buildCard(state.items[i], i < 4, i));
+      }
+      state.shown = end;
+      grid.appendChild(fragment);
+      updateMore();
+    }
+
+    function render() {
+      const items = itemsForTab();
+      const faceActive = state.tab === 'photos' && state.face.active;
+      const faceCount = state.face.matches.length;
+      state.items = items;
+      state.shown = 0;
+      photoCount.textContent = state.photos.length.toLocaleString();
+      videoCount.textContent = state.videos.length.toLocaleString();
+
+      if (findWrap) findWrap.hidden = state.photos.length === 0 || state.tab === 'videos';
+      if (facebar) {
+        facebar.hidden = !faceActive;
+        if (faceActive && facebarText) {
+          const stats = state.face.stats || {};
+          const searched = Math.min(Number(stats.indexed) || 0, state.photos.length);
+          facebarText.textContent = faceCount.toLocaleString() + ' photo' + (faceCount === 1 ? '' : 's') +
+            ' with you · searched ' + searched.toLocaleString() + ' of ' + state.photos.length.toLocaleString();
+        }
+      }
+
+      tabs.forEach(tab => {
+        const active = tab.dataset.tab === state.tab;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const activeTab = document.getElementById(state.tab === 'videos' ? 'live-tab-videos' : 'live-tab-photos');
+      if (activeTab) grid.setAttribute('aria-labelledby', activeTab.id);
+
+      grid.innerHTML = '';
+      grid.hidden = !items.length;
+      const sparseCard = faceActive ? items.length === 1 : items.length > 0 && items.length < 4;
+      grid.classList.toggle('is-sparse', sparseCard);
+      grid.classList.toggle('is-single', items.length === 1);
+      grid.classList.toggle('is-few', !faceActive && items.length >= 4 && items.length < 12);
+
+      if (!items.length) {
+        if (faceActive) {
+          setStatus('No photos with you in the searchable set yet.');
+        } else {
+          setStatus(state.tab === 'videos'
+            ? 'No videos yet — the media team will add them here.'
+            : 'No photos yet — the media team will add them here.');
+        }
+        updateMore();
+        return;
+      }
+
+      const plural = items.length === 1 ? '' : 's';
+      if (faceActive) {
+        setStatus('Closest matches first · tap a photo to view');
+      } else {
+        setStatus(state.tab === 'videos'
+          ? items.length.toLocaleString() + ' video' + plural + ' · newest first · tap to play'
+          : items.length.toLocaleString() + ' photo' + plural + ' · newest first · tap to view');
+      }
+
+      appendChunk();
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const next = tab.dataset.tab === 'videos' ? 'videos' : 'photos';
+        if (next === state.tab) return;
+        state.tab = next;
+        render();
+        window.scrollTo({ top: Math.max(0, section.offsetTop - 90), behavior: 'smooth' });
+      });
+    });
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => appendChunk());
+    }
+
+    // Automatically reveal the next batch as the visitor nears the end.
+    if (moreWrap && 'IntersectionObserver' in window) {
+      const moreObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        if (state.shown < state.items.length) appendChunk();
+      }, { rootMargin: '600px 0px' });
+      moreObserver.observe(moreWrap);
+    }
+
+    // Let the lightbox pull in the next batch when swiping near the end.
+    window.reviveGalleryMore = function () {
+      if (state.shown < state.items.length) appendChunk();
+    };
+
+    // Firebase is a last-resort fallback. The scripts are injected only when
+    // the Drive listing fails, so a normal visit never downloads them and the
+    // gallery starts rendering immediately.
+    let firebaseLoading = null;
+    function ensureFirebase() {
+      if (window.reviveDb) return Promise.resolve(window.reviveDb);
+      if (firebaseLoading) return firebaseLoading;
+      const sources = [
+        'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
+        'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js',
+        'firebase-init.js',
+      ];
+      firebaseLoading = sources.reduce((chain, src) => chain.then(() => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Could not load ' + src));
+        document.head.appendChild(script);
+      })), Promise.resolve())
+        .then(() => window.reviveDb || null)
+        .catch(error => {
+          firebaseLoading = null;
+          console.warn('Firebase fallback unavailable:', error && error.message);
+          return null;
+        });
+      return firebaseLoading;
+    }
+
+    async function loadFromFirestore() {
+      const db = window.reviveDb;
+      if (!db) throw new Error('Firestore is not available');
+      const snapshot = await db.collection('gallery').orderBy('publishedAt', 'desc').limit(400).get();
+      const photos = [];
+      const videos = [];
+      snapshot.forEach(doc => {
+        const data = doc.data() || {};
+        if (!data.id) return;
+        const entry = {
+          id: data.id,
+          name: data.name || '',
+          kind: data.kind === 'video' ? 'video' : 'photo',
+        };
+        if (entry.kind === 'video') videos.push(entry);
+        else photos.push(entry);
+      });
+      return { photos: photos, videos: videos };
+    }
+
+    // ── Live gallery refresh ───────────────────────────────────
+    // The media desk writes a tiny version file to Drive after publishing
+    // or deleting media. Polling that one file keeps the gallery current
+    // without asking every participant to read thousands of Firestore docs.
+    function sameMedia(a, b) {
+      if (a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) {
+        if (a[i].id !== b[i].id) return false;
+      }
+      return true;
+    }
+
+    function stopGalleryVersionWatch() {
+      if (state.versionTimer) clearInterval(state.versionTimer);
+      state.versionTimer = null;
+    }
+
+    function startGalleryVersionWatch() {
+      stopGalleryVersionWatch();
+      const file = state.versionFile;
+      if (!file || !file.id) return;
+      state.versionSeen = file.modifiedTime || '';
+
+      state.versionTimer = setInterval(async () => {
+        if (document.hidden || state.loading) return;
+        // Do not pull the grid out from under an open viewer or selfie search.
+        const faceModal = document.getElementById('face-modal');
+        if (faceModal && !faceModal.hidden) return;
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && lightbox.classList.contains('is-open')) return;
+        try {
+          const meta = await driveGetMeta(file.id);
+          if (!meta || !meta.modifiedTime || meta.modifiedTime === state.versionSeen) return;
+          if (state.loading) return;
+          state.versionSeen = meta.modifiedTime;
+          await load({ silent: true });
+        } catch (error) {
+          // A later poll or the manual refresh button will retry.
+        }
+      }, 15000);
+    }
+
+    function applyMedia(photos, videos, extras) {
+      const changed = !state.loaded || !sameMedia(state.photos, photos) || !sameMedia(state.videos, videos);
+      if (extras) {
+        state.indexFile = extras.indexFile || null;
+        state.versionFile = extras.versionFile || null;
+      }
+      state.photos = photos;
+      state.videos = videos;
+      state.loaded = true;
+      section.hidden = false;
+
+      if (changed) {
+        if (state.face.active) faceFinder.clear(false);
+        const scrollY = window.scrollY;
+        render();
+        if (scrollY > 0) window.scrollTo(0, scrollY);
+      }
+
+      scheduleSplashHide();
+      startGalleryVersionWatch();
+    }
+
+    function showSkeletons() {
+      section.hidden = false;
+      grid.hidden = false;
+      grid.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < 12; i++) {
+        const skeleton = document.createElement('span');
+        skeleton.className = 'gallery-skeleton';
+        skeleton.setAttribute('aria-hidden', 'true');
+        fragment.appendChild(skeleton);
+      }
+      grid.appendChild(fragment);
+      setStatus('Loading media…');
+    }
+
+    // ── Selfie photo finder (on-device face match) ──────────────
+    const faceFinder = (function () {
+      const Face = window.ReviveFace;
+      const modal = document.getElementById('face-modal');
+      const closeBtn = document.getElementById('face-close');
+      const steps = {
+        intro: document.getElementById('face-step-intro'),
+        camera: document.getElementById('face-step-camera'),
+        scanning: document.getElementById('face-step-scanning'),
+        results: document.getElementById('face-step-results'),
+      };
+      const video = document.getElementById('face-video');
+      const cameraStart = document.getElementById('face-camera-start');
+      const captureBtn = document.getElementById('face-capture');
+      const uploadBtn = document.getElementById('face-upload');
+      const uploadCamera = document.getElementById('face-upload-camera');
+      const fileInput = document.getElementById('face-file');
+      const scanPreview = document.getElementById('face-scan-preview');
+      const scanStatus = document.getElementById('face-scan-status');
+      const scanningTitle = document.getElementById('face-scanning-title');
+      const spinner = document.getElementById('face-spinner');
+      const progress = document.getElementById('face-progress');
+      const progressBar = document.getElementById('face-progress-bar');
+      const cancelBtn = document.getElementById('face-cancel');
+      const resultPreview = document.getElementById('face-result-preview');
+      const resultCount = document.getElementById('face-result-count');
+      const resultLabel = document.getElementById('face-result-label');
+      const resultTitle = document.getElementById('face-result-title');
+      const resultText = document.getElementById('face-result-text');
+      const resultNote = document.getElementById('face-result-note');
+      const sensitivity = document.getElementById('face-sensitivity');
+      const showBtn = document.getElementById('face-show');
+      const retryBtn = document.getElementById('face-retry');
+      const scanMoreBtn = document.getElementById('face-scan-more');
+      const introNote = document.getElementById('face-intro-note');
+      const chips = sensitivity ? Array.from(sensitivity.querySelectorAll('.face-chip')) : [];
+
+      if (!Face || !modal || !closeBtn) {
+        return { open: function () {}, search: function () {}, clear: function () {}, prefetch: function () {} };
+      }
+
+      let stream = null;
+      let selfieUrl = '';
+      let token = 0;
+      let busy = false;
+      let cancelled = false;
+      let descriptor = null;
+      let indexMap = null;
+      let indexStats = null;
+      let matches = [];
+      let threshold = 0.57;
+      let lastFocus = null;
+
+      function setStep(name) {
+        Object.keys(steps).forEach(key => {
+          if (steps[key]) steps[key].hidden = key !== name;
+        });
+      }
+
+      function setProgress(ratio, label) {
+        if (progressBar) progressBar.style.width = Math.max(0, Math.min(100, ratio * 100)) + '%';
+        if (label && scanStatus) scanStatus.textContent = label;
+      }
+
+      function focusSoon(element, delay) {
+        if (!element) return;
+        setTimeout(() => {
+          if (modal.hidden || element.hidden || !element.getClientRects().length) return;
+          try { element.focus(); } catch (error) { /* ignore */ }
+        }, delay || 50);
+      }
+
+      function resetProgress() {
+        if (progress) progress.hidden = false;
+        if (progressBar) progressBar.style.width = '0%';
+        if (spinner) spinner.hidden = false;
+        if (scanningTitle) scanningTitle.textContent = 'Searching…';
+        if (scanStatus) scanStatus.classList.remove('is-error');
+        if (cancelBtn) {
+          cancelBtn.hidden = false;
+          cancelBtn.textContent = 'Cancel';
+        }
+      }
+
+      function stopCamera() {
+        if (stream) {
+          stream.getTracks().forEach(track => {
+            try { track.stop(); } catch (error) { /* ignore */ }
+          });
+          stream = null;
+        }
+        if (video) video.srcObject = null;
+      }
+
+      function revokeSelfie() {
+        if (!selfieUrl) return;
+        try { URL.revokeObjectURL(selfieUrl); } catch (error) { /* ignore */ }
+        selfieUrl = '';
+      }
+
+      function resetIntro() {
+        if (introNote) {
+          introNote.textContent = 'Works best with one clear face, facing the light. One-time setup downloads about 8 MB.';
+          introNote.classList.remove('is-error');
+        }
+        if (cameraStart) cameraStart.disabled = false;
+        if (uploadBtn) uploadBtn.disabled = false;
+      }
+
+      function closeModal() {
+        token += 1;
+        busy = false;
+        cancelled = true;
+        stopCamera();
+        revokeSelfie();
+        descriptor = null;
+        indexMap = null;
+        indexStats = null;
+        matches = [];
+        modal.hidden = true;
+        document.documentElement.classList.remove('face-locked');
+        setStep('intro');
+        if (scanPreview) scanPreview.removeAttribute('src');
+        if (resultPreview) resultPreview.removeAttribute('src');
+        if (progressBar) progressBar.style.width = '0%';
+        if (lastFocus && typeof lastFocus.focus === 'function') {
+          try { lastFocus.focus(); } catch (error) { /* ignore */ }
+        }
+        lastFocus = null;
+      }
+
+      function openModal() {
+        lastFocus = document.activeElement;
+        resetIntro();
+        setStep('intro');
+        modal.hidden = false;
+        document.documentElement.classList.add('face-locked');
+        // Warm the model and the Drive face index while the visitor reads
+        // the intro, so the search itself starts matching immediately.
+        warmFaceIndex();
+        refreshFaceIndexIfChanged();
+        try { Face.load().catch(() => {}); } catch (error) { /* ignore */ }
+        setTimeout(() => { try { closeBtn.focus(); } catch (error) { /* ignore */ } }, 40);
+      }
+
+      async function startCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (introNote) {
+            introNote.textContent = 'This browser can’t open the camera here — upload a photo instead.';
+            introNote.classList.add('is-error');
+          }
+          if (fileInput) fileInput.click();
+          return;
+        }
+        stopCamera();
+        setStep('camera');
+        focusSoon(captureBtn);
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+              facingMode: 'user',
+              width: { ideal: 1280 },
+              height: { ideal: 1280 },
+            },
+          });
+          if (video) {
+            video.srcObject = stream;
+            const playing = video.play();
+            if (playing && playing.catch) playing.catch(() => {});
+          }
+        } catch (error) {
+          stopCamera();
+          setStep('intro');
+          if (introNote) {
+            introNote.textContent = 'Camera access was blocked. Upload a photo instead.';
+            introNote.classList.add('is-error');
+          }
+        }
+      }
+
+      function capturePhoto() {
+        if (!video || !video.videoWidth || !video.videoHeight) return;
+        const size = Math.min(video.videoWidth, video.videoHeight);
+        const sx = (video.videoWidth - size) / 2;
+        const sy = (video.videoHeight - size) / 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 640;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.translate(640, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, sx, sy, size, size, 0, 0, 640, 640);
+        const url = canvas.toDataURL('image/jpeg', 0.92);
+        stopCamera();
+        startSearch(url);
+      }
+
+      function pickFile() {
+        if (fileInput) fileInput.click();
+      }
+
+      function activeChip(value) {
+        chips.forEach(chip => {
+          chip.classList.toggle('is-active', Math.abs(Number(chip.dataset.threshold) - value) < 0.001);
+        });
+      }
+
+      function faceImageUrl(photo, size) {
+        if (photo && photo.thumb) {
+          return photo.thumb.replace(/=[sw]\d+(-c)?$/, '=w' + size);
+        }
+        return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(photo.id) + '&sz=w' + size;
+      }
+
+      // The media desk publishes one compact index file to Drive. Download
+      // it once per device (only when someone uses the finder), then keep the
+      // descriptors in the local IndexedDB cache.
+      const FACE_INDEX_META_KEY = 'revive26_face_index_meta';
+      let faceIndexMap = null;
+      let faceIndexFileId = '';
+      let faceIndexLoading = null;
+
+      function readFaceIndexMeta() {
+        try {
+          const raw = localStorage.getItem(FACE_INDEX_META_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function saveFaceIndexMeta(meta) {
+        try {
+          localStorage.setItem(FACE_INDEX_META_KEY, JSON.stringify(meta));
+        } catch (error) { /* storage is best-effort */ }
+      }
+
+      function faceIndexKey(file) {
+        return file && file.id ? file.id + ':' + (file.modifiedTime || '') : '';
+      }
+
+      function mapFromCache(records) {
+        const map = new Map();
+        let shared = 0;
+        (records || []).forEach(record => {
+          if (!record || !record.fileId || !Array.isArray(record.faces)) return;
+          map.set(record.fileId, record);
+          if (record.shared) shared += 1;
+        });
+        return { map: map, shared: shared };
+      }
+
+      async function loadDriveFaceIndex(force) {
+        const file = state.indexFile;
+        if (!force && faceIndexMap && faceIndexFileId === (file && file.id)) return faceIndexMap;
+        if (faceIndexLoading) return faceIndexLoading;
+
+        if (!file || !file.id) {
+          faceIndexMap = new Map();
+          faceIndexFileId = '';
+          return faceIndexMap;
+        }
+        if (!force && faceIndexMap && faceIndexFileId !== file.id) faceIndexMap = null;
+
+        const key = faceIndexKey(file);
+        const meta = readFaceIndexMeta();
+        if (!force && meta && meta.key === key) {
+          const cached = await Face.cacheAll();
+          const cacheInfo = mapFromCache(cached);
+          if (cacheInfo.shared >= (Number(meta.count) || 0)) {
+            faceIndexMap = cacheInfo.map;
+            faceIndexFileId = file.id;
+            return cacheInfo.map;
+          }
+        }
+
+        faceIndexLoading = (async () => {
+          const url = new URL('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(file.id));
+          url.searchParams.set('alt', 'media');
+          url.searchParams.set('key', DRIVE.apiKey);
+          url.searchParams.set('supportsAllDrives', 'true');
+
+          const res = await fetch(url.toString(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('Photo index download failed (' + res.status + ').');
+
+          const buffer = await res.arrayBuffer();
+          const parsed = window.ReviveFaceIndex.parse(buffer);
+          const map = new Map();
+          const records = [];
+
+          parsed.entries.forEach((faces, fileId) => {
+            const stored = faces.map(descriptor => ({ d: descriptor }));
+            map.set(fileId, { fileId: fileId, faces: stored, model: parsed.model || Face.MODEL_VERSION });
+            records.push({
+              key: Face.cacheKey(fileId),
+              fileId: fileId,
+              model: Face.MODEL_VERSION,
+              faces: stored,
+              shared: true,
+              updatedAt: Date.now(),
+            });
+          });
+
+          if (records.length) await Face.cachePutMany(records);
+          faceIndexMap = map;
+          faceIndexFileId = file.id;
+          saveFaceIndexMeta({ key: key, count: map.size, modifiedTime: file.modifiedTime || '', at: Date.now() });
+          return map;
+        })();
+
+        try {
+          return await faceIndexLoading;
+        } finally {
+          faceIndexLoading = null;
+        }
+      }
+
+      function warmFaceIndex() {
+        loadDriveFaceIndex().catch(() => { /* the search will retry */ });
+      }
+
+      function refreshFaceIndexIfChanged() {
+        const file = state.indexFile;
+        if (!file || !file.id) return;
+        driveGetMeta(file.id).then(meta => {
+          if (!meta || !meta.modifiedTime || meta.modifiedTime === file.modifiedTime) return;
+          const previous = file.modifiedTime;
+          file.modifiedTime = meta.modifiedTime;
+          return loadDriveFaceIndex(true).catch(error => {
+            file.modifiedTime = previous;
+            throw error;
+          });
+        }).catch(() => { /* ignore */ });
+      }
+
+      async function scanPhotos(photos, myToken, onProgress) {
+        const records = [];
+        let done = 0;
+        const queue = photos.slice();
+        const workers = Array.from({ length: Math.min(2, queue.length) }, async () => {
+          while (queue.length) {
+            if (myToken !== token || cancelled) return;
+            const photo = queue.shift();
+            let faces = null;
+            try {
+              faces = await Face.fromUrl(faceImageUrl(photo, 512), { inputSize: 512, scoreThreshold: 0.35 });
+            } catch (error) {
+              // Leave failed photos out of the cache so a later scan can retry them.
+              faces = null;
+            }
+            if (myToken !== token || cancelled) return;
+            if (faces) {
+              records.push({
+                key: Face.cacheKey(photo.id),
+                fileId: photo.id,
+                model: Face.MODEL_VERSION,
+                faces: faces,
+                updatedAt: Date.now(),
+              });
+            }
+            done += 1;
+            if (onProgress) onProgress(done, photos.length);
+          }
+        });
+        await Promise.all(workers);
+        if (records.length) await Face.cachePutMany(records);
+        return records;
+      }
+
+      async function buildIndex(myToken, onProgress) {
+        if (onProgress) onProgress({ ratio: 0.42, label: 'Downloading the photo index…' });
+        let shared = new Map();
+        try {
+          shared = await loadDriveFaceIndex();
+        } catch (error) {
+          console.info('Photo index unavailable; using this device instead.', error && error.message);
+        }
+        if (myToken !== token) return null;
+        const local = await Face.cacheAll();
+        if (myToken !== token) return null;
+
+        const map = new Map();
+        local.forEach(record => {
+          if (record && record.fileId) map.set(record.fileId, record);
+        });
+        shared.forEach((record, id) => map.set(id, record));
+
+        const photos = state.photos;
+        const missing = photos.filter(photo => !map.has(photo.id));
+        // Once the shared index exists, search it immediately. Any photos
+        // that are not indexed yet stay available through the "Scan more
+        // photos on this device" action instead of delaying every search.
+        const limit = shared.size ? 0 : 30;
+        const toScan = missing.slice(0, limit);
+
+        if (toScan.length) {
+          const records = await scanPhotos(toScan, myToken, (done, total) => {
+            if (onProgress) onProgress({
+              ratio: 0.45 + (done / total) * 0.48,
+              label: 'Scanning ' + done.toLocaleString() + ' of ' + total.toLocaleString() + ' photos…',
+            });
+          });
+          if (myToken !== token) return null;
+          records.forEach(record => map.set(record.fileId, record));
+        }
+
+        return {
+          map: map,
+          stats: {
+            indexed: photos.filter(photo => map.has(photo.id)).length,
+            total: photos.length,
+            shared: shared.size,
+            scanned: toScan.length,
+          },
+        };
+      }
+
+      function matchPhotos(query, map, maxDistance) {
+        if (!query || !map) return [];
+        const out = [];
+        state.photos.forEach(photo => {
+          const record = map.get(photo.id);
+          if (!record || !record.faces || !record.faces.length) return;
+          const best = Face.bestDistance(query, record.faces);
+          if (best <= maxDistance) out.push({ photo: photo, distance: best });
+        });
+        out.sort((a, b) => a.distance - b.distance);
+        return out;
+      }
+
+      function updateResultUI() {
+        const count = matches.length;
+        const total = state.photos.length;
+        const indexed = indexStats ? indexStats.indexed : 0;
+        if (resultCount) resultCount.textContent = count.toLocaleString();
+        if (resultLabel) resultLabel.textContent = count === 1 ? 'photo' : 'photos';
+        if (count > 0) {
+          if (resultTitle) resultTitle.textContent = count === 1 ? 'We found you' : 'You’re in these';
+          if (resultText) resultText.textContent = 'Closest matches are first. Adjust the sensitivity if we missed one or matched too many.';
+          if (showBtn) {
+            showBtn.hidden = false;
+            showBtn.textContent = 'Show my ' + count.toLocaleString() + (count === 1 ? ' photo' : ' photos');
+          }
+        } else {
+          if (resultTitle) resultTitle.textContent = 'No match yet';
+          if (resultText) {
+            resultText.textContent = indexed < total
+              ? 'Only part of the gallery has been indexed so far. Broaden the search or scan more photos on this device.'
+              : 'Try a brighter selfie, or broaden the search to include closer matches.';
+          }
+          if (showBtn) showBtn.hidden = true;
+        }
+        if (sensitivity) sensitivity.hidden = false;
+        if (retryBtn) retryBtn.textContent = 'Try another selfie';
+        const canScan = indexStats && indexStats.indexed < total;
+        if (scanMoreBtn) {
+          scanMoreBtn.hidden = !canScan;
+          scanMoreBtn.disabled = false;
+          scanMoreBtn.textContent = 'Scan more photos on this device';
+        }
+        if (resultNote) {
+          resultNote.classList.remove('is-error');
+          resultNote.textContent = 'Searched ' + Math.min(indexed, total).toLocaleString() + ' of ' + total.toLocaleString() +
+            ' photos · your selfie never left this device.';
+        }
+      }
+
+      function showResults(url) {
+        setStep('results');
+        if (resultPreview) resultPreview.src = url;
+        updateResultUI();
+        focusSoon(showBtn && !showBtn.hidden ? showBtn : retryBtn);
+      }
+
+      function showNoFace(url) {
+        busy = false;
+        setStep('results');
+        if (resultPreview) resultPreview.src = url;
+        if (resultCount) resultCount.textContent = '0';
+        if (resultLabel) resultLabel.textContent = 'faces found';
+        if (resultTitle) resultTitle.textContent = 'We couldn’t see a face';
+        if (resultText) resultText.textContent = 'Try again with your face centered in the oval, well lit, and looking at the camera.';
+        if (sensitivity) sensitivity.hidden = true;
+        if (showBtn) showBtn.hidden = true;
+        if (scanMoreBtn) scanMoreBtn.hidden = true;
+        if (retryBtn) retryBtn.textContent = 'Try another selfie';
+        if (resultNote) {
+          resultNote.classList.remove('is-error');
+          resultNote.textContent = 'Nothing is uploaded or saved. Your selfie stays on this device.';
+        }
+        focusSoon(retryBtn);
+      }
+
+      function showError(message) {
+        busy = false;
+        setStep('results');
+        if (resultCount) resultCount.textContent = '!';
+        if (resultLabel) resultLabel.textContent = 'search paused';
+        if (resultTitle) resultTitle.textContent = 'Search didn’t finish';
+        if (resultText) resultText.textContent = message || 'Check your connection and try again.';
+        if (sensitivity) sensitivity.hidden = true;
+        if (showBtn) showBtn.hidden = true;
+        if (scanMoreBtn) scanMoreBtn.hidden = true;
+        if (retryBtn) retryBtn.textContent = 'Try another selfie';
+        if (resultNote) {
+          resultNote.textContent = 'Your selfie never left this device.';
+          resultNote.classList.add('is-error');
+        }
+        focusSoon(retryBtn);
+      }
+
+      async function startSearch(url) {
+        if (!Face) {
+          showError('Face search is unavailable in this browser.');
+          return;
+        }
+        if (modal.hidden) openModal();
+        stopCamera();
+        resetProgress();
+        setStep('scanning');
+        focusSoon(cancelBtn);
+        if (scanPreview) scanPreview.src = url;
+        cancelled = false;
+        busy = true;
+        const myToken = ++token;
+
+        setProgress(0.02, 'Preparing face search…');
+        try {
+          await Face.load(info => {
+            if (myToken !== token) return;
+            setProgress(Math.min(0.32, info.ratio * 0.32), info.label);
+          });
+          if (myToken !== token) return;
+
+          setProgress(0.34, 'Looking for your face…');
+          const faces = await Face.fromUrl(url, { inputSize: 608, scoreThreshold: 0.28 });
+          if (myToken !== token) return;
+          if (!faces.length) {
+            showNoFace(url);
+            return;
+          }
+
+          const best = Face.largestFace(faces) || faces[0];
+          descriptor = best.descriptor;
+          threshold = 0.57;
+          activeChip(threshold);
+
+          setProgress(0.4, 'Loading the photo index…');
+          const built = await buildIndex(myToken, info => {
+            if (myToken !== token) return;
+            setProgress(info.ratio, info.label);
+          });
+          if (myToken !== token || !built) return;
+
+          indexMap = built.map;
+          indexStats = built.stats;
+          setProgress(0.97, 'Comparing faces…');
+          matches = matchPhotos(descriptor, indexMap, threshold);
+          if (myToken !== token) return;
+
+          busy = false;
+          showResults(url);
+        } catch (error) {
+          if (myToken !== token) return;
+          showError(error && error.message ? error.message : 'The search could not finish. Check your connection and try again.');
+        }
+      }
+
+      function applyMatches() {
+        if (!descriptor || !matches.length) return;
+        state.face.active = true;
+        state.face.matches = matches.slice();
+        state.face.items = matches.map(item => item.photo);
+        state.face.ids = new Set(state.face.items.map(photo => photo.id));
+        state.face.descriptor = descriptor.slice();
+        state.face.stats = indexStats ? Object.assign({}, indexStats) : null;
+        state.face.threshold = threshold;
+        state.tab = 'photos';
+        closeModal();
+        render();
+        setTimeout(() => {
+          if (!section) return;
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.scrollBy(0, -85);
+        }, 80);
+      }
+
+      function clearFilter(shouldRender) {
+        state.face.active = false;
+        state.face.items = [];
+        state.face.matches = [];
+        state.face.ids = new Set();
+        state.face.descriptor = null;
+        state.face.stats = null;
+        if (shouldRender !== false) render();
+      }
+
+      const openBtn = document.getElementById('face-open');
+      if (openBtn) {
+        openBtn.addEventListener('click', openModal);
+        openBtn.addEventListener('pointerenter', warmFaceIndex);
+        openBtn.addEventListener('focus', warmFaceIndex);
+      }
+      closeBtn.addEventListener('click', closeModal);
+      if (cameraStart) cameraStart.addEventListener('click', startCamera);
+      if (captureBtn) captureBtn.addEventListener('click', capturePhoto);
+      if (uploadBtn) uploadBtn.addEventListener('click', pickFile);
+      if (uploadCamera) uploadCamera.addEventListener('click', pickFile);
+      if (retryBtn) retryBtn.addEventListener('click', () => { stopCamera(); setStep('intro'); resetIntro(); focusSoon(cameraStart); });
+      if (showBtn) showBtn.addEventListener('click', applyMatches);
+      if (facebarClear) facebarClear.addEventListener('click', () => clearFilter());
+      if (fileInput) {
+        fileInput.addEventListener('change', () => {
+          const file = fileInput.files && fileInput.files[0];
+          fileInput.value = '';
+          if (!file) return;
+          if (file.type && !/^image\//.test(file.type)) {
+            if (introNote) {
+              introNote.textContent = 'Please choose an image (JPG, PNG or WebP).';
+              introNote.classList.add('is-error');
+            }
+            return;
+          }
+          revokeSelfie();
+          selfieUrl = URL.createObjectURL(file);
+          startSearch(selfieUrl);
+        });
+      }
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+          if (busy) {
+            token += 1;
+            busy = false;
+            cancelled = true;
+          }
+          stopCamera();
+          setStep('intro');
+          resetIntro();
+          focusSoon(cameraStart);
+        });
+      }
+      if (sensitivity) {
+        sensitivity.addEventListener('click', event => {
+          const chip = event.target.closest('.face-chip');
+          if (!chip) return;
+          const value = Number(chip.dataset.threshold);
+          if (!value) return;
+          threshold = value;
+          activeChip(value);
+          if (!descriptor || !indexMap) return;
+          matches = matchPhotos(descriptor, indexMap, threshold);
+          updateResultUI();
+          if (state.face.active) {
+            state.face.matches = matches.slice();
+            state.face.items = matches.map(item => item.photo);
+            state.face.ids = new Set(state.face.items.map(photo => photo.id));
+            state.face.threshold = threshold;
+            render();
+          }
+        });
+      }
+      if (scanMoreBtn) {
+        scanMoreBtn.addEventListener('click', async () => {
+          if (!descriptor || !indexMap || busy) return;
+          const myToken = token;
+          const missing = state.photos.filter(photo => !indexMap.has(photo.id)).slice(0, 20);
+          if (!missing.length) {
+            indexStats = Object.assign({}, indexStats, { indexed: state.photos.length });
+            updateResultUI();
+            return;
+          }
+          busy = true;
+          scanMoreBtn.disabled = true;
+          scanMoreBtn.textContent = 'Scanning…';
+          if (resultNote) resultNote.textContent = 'Scanning ' + missing.length.toLocaleString() + ' more photos on this device…';
+          try {
+            const records = await scanPhotos(missing, myToken, (done, total) => {
+              if (resultNote) resultNote.textContent = 'Scanning ' + done.toLocaleString() + ' of ' + total.toLocaleString() + ' photos…';
+            });
+            if (myToken !== token) return;
+            records.forEach(record => indexMap.set(record.fileId, record));
+            indexStats = Object.assign({}, indexStats, {
+              indexed: state.photos.filter(photo => indexMap.has(photo.id)).length,
+              scanned: (indexStats && indexStats.scanned ? indexStats.scanned : 0) + records.length,
+            });
+            matches = matchPhotos(descriptor, indexMap, threshold);
+            updateResultUI();
+            if (state.face.active) {
+              state.face.matches = matches.slice();
+              state.face.items = matches.map(item => item.photo);
+              state.face.ids = new Set(state.face.items.map(photo => photo.id));
+              state.face.stats = Object.assign({}, indexStats);
+              render();
+            }
+          } catch (error) {
+            showError(error && error.message ? error.message : 'Could not scan more photos.');
+          } finally {
+            busy = false;
+            if (scanMoreBtn) scanMoreBtn.disabled = false;
+          }
+        });
+      }
+
+      function trapFocus(event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeModal();
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const focusable = Array.from(modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'))
+          .filter(el => !el.disabled && !el.hidden && el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      modal.addEventListener('click', event => {
+        if (event.target === modal) closeModal();
+      });
+      modal.addEventListener('keydown', trapFocus);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') return;
+        const onCamera = steps.camera && !steps.camera.hidden;
+        stopCamera();
+        if (onCamera && !modal.hidden) {
+          setStep('intro');
+          if (introNote) {
+            introNote.textContent = 'Camera paused. Open it again when you’re ready.';
+            introNote.classList.remove('is-error');
+          }
+        }
+      });
+
+      return {
+        open: openModal,
+        search: startSearch,
+        clear: clearFilter,
+        prefetch: warmFaceIndex,
+      };
+    })();
+
+    // Debug / test hook — the selfie still stays on the device.
+    window.reviveGalleryFace = faceFinder;
+
+    let loadToken = 0;
+    let lastLoadedAt = 0;
+
+    async function load(options) {
+      if (state.loading) return;
+      if (!driveConfigured()) { hideSplash(); return; }
+      const silent = Boolean(options && options.silent);
+
+      state.loading = true;
+      const token = ++loadToken;
+      if (refreshBtn && !silent) refreshBtn.classList.add('is-busy');
+      if (!state.loaded) showSkeletons();
+
+      let media = null;
+      if (driveConfigured()) {
+        try {
+          media = await loadFromDrive();
+        } catch (error) {
+          console.warn('Drive gallery could not be loaded:', error);
+        }
+      }
+
+      if (!media) {
+        // Drive is unreachable — load Firebase only now, then try the old
+        // Firestore listing as a fallback.
+        const db = await ensureFirebase();
+        if (db) {
+          try {
+            media = await loadFromFirestore();
+          } catch (error) {
+            console.warn('Gallery media could not be loaded:', error);
+          }
+        }
+      }
+
+      if (token !== loadToken) return;
+
+      if (media) {
+        applyMedia(media.photos, media.videos, media);
+      } else {
+        section.hidden = false;
+        render();
+        setStatus('Couldn’t load the gallery. Tap refresh to try again.', true);
+        hideSplash();
+      }
+
+      state.loading = false;
+      lastLoadedAt = Date.now();
+      if (refreshBtn) refreshBtn.classList.remove('is-busy');
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', load);
+    }
+
+    // Pick up new Drive uploads when people come back to the tab.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (Date.now() - lastLoadedAt < 180000) return;
+      load();
+    });
+
+    load();
+  })();
+</script>
+</body>
+</html>

@@ -131,7 +131,7 @@
       content: ''; position: absolute; inset: 0; z-index: 0;
       background:
         linear-gradient(115deg, rgba(13,47,53,0.97), rgba(13,47,53,0.78) 58%, rgba(13,47,53,0.94)),
-        url('Assets/background.png') center 40% / cover no-repeat;
+        url('Assets/background.jpg') center 40% / cover no-repeat;
     }
     .gallery-hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
     .gallery-eyebrow {
@@ -1218,9 +1218,8 @@
 </button>
 
 <!-- ════════════ SCRIPTS ════════════════════════════════ -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js"></script>
+<!-- Firebase is loaded on demand only if the Drive gallery is unreachable. -->
+<script src="face-index.js"></script>
 <script src="face-lib.js"></script>
 
 <script>
@@ -1256,6 +1255,9 @@
     img.addEventListener('load', () => markImageLoaded(img), { once: true });
   }
   document.querySelectorAll('.gallery-item img').forEach(watchImage);
+
+  // Shared photo sizes for thumbnails and the lightbox.
+  const PHOTO_SIZES = { thumb: 400, full: 2000 };
 
   // ── Gallery lightbox ──
   (function () {
@@ -1458,7 +1460,6 @@
     const facebarText = document.getElementById('live-facebar-text');
     const facebarClear = document.getElementById('live-facebar-clear');
     const findWrap = document.getElementById('live-find');
-    const db = window.reviveDb || null;
 
     // The shared Drive folder the media desk uploads into:
     // https://drive.google.com/drive/folders/1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU
@@ -1481,6 +1482,7 @@
     const state = {
       photos: [], videos: [], tab: 'photos', loaded: false, loading: false,
       items: [], shown: 0,
+      indexFile: null, versionFile: null, versionSeen: '', versionTimer: null,
       face: {
         active: false, items: [], matches: [], ids: new Set(),
         descriptor: null, stats: null, threshold: 0.57,
@@ -1512,8 +1514,6 @@
     // Hard cap: never keep the visitor waiting behind the splash.
     setTimeout(hideSplash, 2200);
 
-    const PHOTO_SIZES = { thumb: 400, full: 2000 };
-
     function photoUrl(id, size) {
       return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + size;
     }
@@ -1540,7 +1540,7 @@
         const url = new URL('https://www.googleapis.com/drive/v3/files');
         url.searchParams.set('key', DRIVE.apiKey);
         url.searchParams.set('q', "'" + folderId + "' in parents and trashed = false");
-        url.searchParams.set('fields', 'nextPageToken,files(id,name,mimeType,createdTime,size,thumbnailLink)');
+        url.searchParams.set('fields', 'nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,size,thumbnailLink)');
         url.searchParams.set('orderBy', 'createdTime desc');
         url.searchParams.set('pageSize', String(Math.min(DRIVE.pageSize, Math.max(1, cap - files.length))));
         url.searchParams.set('supportsAllDrives', 'true');
@@ -1579,6 +1579,34 @@
       return files.slice(0, cap);
     }
 
+    async function driveFindFile(name) {
+      const url = new URL('https://www.googleapis.com/drive/v3/files');
+      url.searchParams.set('key', DRIVE.apiKey);
+      url.searchParams.set('q',
+        "name = '" + String(name).replace(/\\/g, '\\\\').replace(/'/g, "\\'") +
+        "' and '" + DRIVE.folderId + "' in parents and trashed = false");
+      url.searchParams.set('fields', 'files(id,name,mimeType,modifiedTime,size)');
+      url.searchParams.set('pageSize', '5');
+      url.searchParams.set('supportsAllDrives', 'true');
+      url.searchParams.set('includeItemsFromAllDrives', 'true');
+
+      const res = await fetch(url.toString(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Drive API responded ' + res.status);
+      const data = await res.json();
+      return (data.files && data.files[0]) || null;
+    }
+
+    async function driveGetMeta(id) {
+      const url = new URL('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id));
+      url.searchParams.set('key', DRIVE.apiKey);
+      url.searchParams.set('fields', 'id,modifiedTime,size');
+      url.searchParams.set('supportsAllDrives', 'true');
+
+      const res = await fetch(url.toString(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Drive API responded ' + res.status);
+      return res.json();
+    }
+
     function isVideoFile(file) {
       return /^video\//.test(file.mimeType || '') || VIDEO_EXT.test(file.name || '');
     }
@@ -1609,9 +1637,11 @@
       const photoFolder = findFolder(DRIVE.photoFolder);
       const videoFolder = findFolder(DRIVE.videoFolder);
 
-      const [photoFiles, videoFiles] = await Promise.all([
+      const [photoFiles, videoFiles, indexFile, versionFile] = await Promise.all([
         photoFolder ? driveList(photoFolder.id, DRIVE.maxFiles) : [],
         videoFolder ? driveList(videoFolder.id, DRIVE.maxFiles) : [],
+        driveFindFile(window.ReviveFaceIndex ? window.ReviveFaceIndex.FILE_NAME : 'revive26-face-index.bin').catch(() => null),
+        driveFindFile(window.ReviveFaceIndex ? window.ReviveFaceIndex.VERSION_FILE_NAME : 'revive26-gallery-version.txt').catch(() => null),
       ]);
 
       // Files dropped straight into the shared folder count too.
@@ -1626,7 +1656,7 @@
         else if (isImageFile(file)) photos.push(entry);
       });
 
-      return { photos: photos, videos: videos };
+      return { photos: photos, videos: videos, indexFile: indexFile, versionFile: versionFile };
     }
 
     function prettyName(name) {
@@ -1898,7 +1928,36 @@
       if (state.shown < state.items.length) appendChunk();
     };
 
+    // Firebase is a last-resort fallback. The scripts are injected only when
+    // the Drive listing fails, so a normal visit never downloads them and the
+    // gallery starts rendering immediately.
+    let firebaseLoading = null;
+    function ensureFirebase() {
+      if (window.reviveDb) return Promise.resolve(window.reviveDb);
+      if (firebaseLoading) return firebaseLoading;
+      const sources = [
+        'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
+        'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js',
+        'firebase-init.js',
+      ];
+      firebaseLoading = sources.reduce((chain, src) => chain.then(() => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Could not load ' + src));
+        document.head.appendChild(script);
+      })), Promise.resolve())
+        .then(() => window.reviveDb || null)
+        .catch(error => {
+          firebaseLoading = null;
+          console.warn('Firebase fallback unavailable:', error && error.message);
+          return null;
+        });
+      return firebaseLoading;
+    }
+
     async function loadFromFirestore() {
+      const db = window.reviveDb;
       if (!db) throw new Error('Firestore is not available');
       const snapshot = await db.collection('gallery').orderBy('publishedAt', 'desc').limit(400).get();
       const photos = [];
@@ -1917,119 +1976,68 @@
       return { photos: photos, videos: videos };
     }
 
-    // ── Live gallery sync ──────────────────────────────────────
-    // The media desk keeps the Firestore "gallery" collection in step with
-    // Drive. Listening to it lets an open gallery remove a deleted file (or
-    // reveal a new one) immediately, without waiting for a refresh.
-    let mediaLoadedAt = 0;
-    let galleryLiveStarted = false;
-
-    function removeMediaById(id) {
-      if (!id) return;
-      const hasPhoto = state.photos.some(item => item.id === id);
-      const hasVideo = state.videos.some(item => item.id === id);
-      if (!hasPhoto && !hasVideo) return;
-
-      state.photos = state.photos.filter(item => item.id !== id);
-      state.videos = state.videos.filter(item => item.id !== id);
-
-      if (state.face.active) {
-        state.face.items = state.face.items.filter(photo => photo.id !== id);
-        state.face.matches = state.face.matches.filter(entry => entry.photo.id !== id);
-        state.face.ids.delete(id);
+    // ── Live gallery refresh ───────────────────────────────────
+    // The media desk writes a tiny version file to Drive after publishing
+    // or deleting media. Polling that one file keeps the gallery current
+    // without asking every participant to read thousands of Firestore docs.
+    function sameMedia(a, b) {
+      if (a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) {
+        if (a[i].id !== b[i].id) return false;
       }
-
-      const card = Array.from(grid.querySelectorAll('.gallery-item'))
-        .find(node => node.dataset.id === id);
-      if (card) {
-        card.remove();
-        state.shown = Math.max(0, state.shown - 1);
-      }
-
-      state.items = itemsForTab();
-      state.shown = Math.min(state.shown, state.items.length);
-      photoCount.textContent = state.photos.length.toLocaleString();
-      videoCount.textContent = state.videos.length.toLocaleString();
-      if (findWrap) findWrap.hidden = state.photos.length === 0 || state.tab === 'videos';
-
-      if (state.face.active && facebar && !facebar.hidden && facebarText) {
-        const count = state.face.matches.length;
-        const stats = state.face.stats || {};
-        const searched = Math.min(Number(stats.indexed) || 0, state.photos.length);
-        facebarText.textContent = count.toLocaleString() + ' photo' + (count === 1 ? '' : 's') +
-          ' with you · searched ' + searched.toLocaleString() + ' of ' + state.photos.length.toLocaleString();
-      }
-
-      if (!state.items.length) {
-        render();
-        return;
-      }
-      setStatus(state.face.active
-        ? 'Closest matches first · tap a photo to view'
-        : state.tab === 'videos'
-          ? state.items.length.toLocaleString() + ' video' + (state.items.length === 1 ? '' : 's') + ' · newest first · tap to play'
-          : state.items.length.toLocaleString() + ' photo' + (state.items.length === 1 ? '' : 's') + ' · newest first · tap to view');
-      updateMore();
+      return true;
     }
 
-    function addGalleryDoc(doc) {
-      const data = doc.data() || {};
-      if (!data.id) return;
-      const id = data.id;
-      if (state.photos.some(item => item.id === id) || state.videos.some(item => item.id === id)) return;
-      const kind = data.kind === 'video' ? 'video' : 'photo';
-      const list = kind === 'video' ? state.videos : state.photos;
-      list.unshift({ id: id, name: data.name || '', kind: kind });
-      if (state.loaded) render();
+    function stopGalleryVersionWatch() {
+      if (state.versionTimer) clearInterval(state.versionTimer);
+      state.versionTimer = null;
     }
 
-    function startGalleryLiveSync() {
-      if (galleryLiveStarted || !db) return;
-      galleryLiveStarted = true;
-      try {
-        db.collection('gallery').onSnapshot(snapshot => {
-          snapshot.docChanges().forEach(change => {
-            const id = change.doc.id;
-            if (change.type === 'removed') {
-              removeMediaById(id);
-              return;
-            }
-            if (change.type === 'added' && state.loaded) {
-              const data = change.doc.data() || {};
-              const published = data.publishedAt && typeof data.publishedAt.toMillis === 'function'
-                ? data.publishedAt.toMillis()
-                : 0;
-              // Ignore the initial snapshot of older files; only surface
-              // uploads that happened around the time this page loaded.
-              if (!published || published < mediaLoadedAt - 60000) return;
-              addGalleryDoc(change.doc);
-            }
-          });
-        }, error => {
-          console.info('Gallery live sync unavailable.', error && error.code);
-        });
-      } catch (error) {
-        console.info('Gallery live sync unavailable.', error && error.message);
+    function startGalleryVersionWatch() {
+      stopGalleryVersionWatch();
+      const file = state.versionFile;
+      if (!file || !file.id) return;
+      state.versionSeen = file.modifiedTime || '';
+
+      state.versionTimer = setInterval(async () => {
+        if (document.hidden || state.loading) return;
+        // Do not pull the grid out from under an open viewer or selfie search.
+        const faceModal = document.getElementById('face-modal');
+        if (faceModal && !faceModal.hidden) return;
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && lightbox.classList.contains('is-open')) return;
+        try {
+          const meta = await driveGetMeta(file.id);
+          if (!meta || !meta.modifiedTime || meta.modifiedTime === state.versionSeen) return;
+          if (state.loading) return;
+          state.versionSeen = meta.modifiedTime;
+          await load({ silent: true });
+        } catch (error) {
+          // A later poll or the manual refresh button will retry.
+        }
+      }, 15000);
+    }
+
+    function applyMedia(photos, videos, extras) {
+      const changed = !state.loaded || !sameMedia(state.photos, photos) || !sameMedia(state.videos, videos);
+      if (extras) {
+        state.indexFile = extras.indexFile || null;
+        state.versionFile = extras.versionFile || null;
       }
-    }
-
-    function applyMedia(photos, videos) {
       state.photos = photos;
       state.videos = videos;
       state.loaded = true;
-      mediaLoadedAt = Date.now();
       section.hidden = false;
-      if (state.face.active) faceFinder.clear(false);
-      render();
+
+      if (changed) {
+        if (state.face.active) faceFinder.clear(false);
+        const scrollY = window.scrollY;
+        render();
+        if (scrollY > 0) window.scrollTo(0, scrollY);
+      }
+
       scheduleSplashHide();
-      startGalleryLiveSync();
-      try {
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(() => faceFinder.prefetch(), { timeout: 4000 });
-        } else {
-          setTimeout(() => faceFinder.prefetch(), 1500);
-        }
-      } catch (error) { /* ignore */ }
+      startGalleryVersionWatch();
     }
 
     function showSkeletons() {
@@ -2184,9 +2192,10 @@
         setStep('intro');
         modal.hidden = false;
         document.documentElement.classList.add('face-locked');
-        // Warm the model and the shared face index while the visitor reads
+        // Warm the model and the Drive face index while the visitor reads
         // the intro, so the search itself starts matching immediately.
-        startSharedFaceSync();
+        warmFaceIndex();
+        refreshFaceIndexIfChanged();
         try { Face.load().catch(() => {}); } catch (error) { /* ignore */ }
         setTimeout(() => { try { closeBtn.focus(); } catch (error) { /* ignore */ } }, 40);
       }
@@ -2262,104 +2271,125 @@
         return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(photo.id) + '&sz=w' + size;
       }
 
-      function normalizeFaces(faces) {
-        if (!Array.isArray(faces)) return [];
-        return faces.map(face => {
-          if (!face) return null;
-          const values = Array.isArray(face.d)
-            ? face.d
-            : (Array.isArray(face.descriptor) ? face.descriptor : null);
-          if (!values || values.length !== Face.DESCRIPTOR_LENGTH) return null;
-          return { d: values, b: face.b || null, s: Number(face.s) || 0 };
-        }).filter(Boolean);
-      }
+      // The media desk publishes one compact index file to Drive. Download
+      // it once per device (only when someone uses the finder), then keep the
+      // descriptors in the local IndexedDB cache.
+      const FACE_INDEX_META_KEY = 'revive26_face_index_meta';
+      let faceIndexMap = null;
+      let faceIndexFileId = '';
+      let faceIndexLoading = null;
 
-      // Keep one live copy of the shared face index. The media desk writes
-      // descriptors there, and this listener streams changes in as they
-      // happen — searches never have to re-download the whole collection.
-      const sharedFaceIndex = {
-        map: new Map(),
-        started: false,
-        ready: false,
-        waiters: [],
-      };
-
-      function normalizeFaceDoc(doc) {
-        const data = doc.data() || {};
-        if (data.model && data.model !== Face.MODEL_VERSION) return null;
-        if (!Array.isArray(data.faces)) return null;
-        const id = data.id || doc.id;
-        if (!id) return null;
-        return { fileId: id, faces: normalizeFaces(data.faces), model: data.model || '' };
-      }
-
-      function startSharedFaceSync() {
-        if (sharedFaceIndex.started || !db) return;
-        sharedFaceIndex.started = true;
-        const finishWaiting = () => {
-          if (sharedFaceIndex.ready) return;
-          sharedFaceIndex.ready = true;
-          const waiters = sharedFaceIndex.waiters.splice(0);
-          waiters.forEach(resolve => resolve(sharedFaceIndex.map));
-        };
+      function readFaceIndexMeta() {
         try {
-          db.collection('galleryFaces').onSnapshot(snapshot => {
-            const records = [];
-            snapshot.docChanges().forEach(change => {
-              if (change.type === 'removed') {
-                const data = change.doc.data() || {};
-                sharedFaceIndex.map.delete(change.doc.id);
-                if (data.id) sharedFaceIndex.map.delete(data.id);
-                if (indexMap) {
-                  indexMap.delete(change.doc.id);
-                  if (data.id) indexMap.delete(data.id);
-                }
-                return;
-              }
-              const record = normalizeFaceDoc(change.doc);
-              if (!record) return;
-              sharedFaceIndex.map.set(record.fileId, record);
-              if (indexMap) indexMap.set(record.fileId, record);
-              records.push({
-                key: Face.cacheKey(record.fileId),
-                fileId: record.fileId,
-                model: Face.MODEL_VERSION,
-                faces: record.faces,
-                updatedAt: Date.now(),
-              });
-            });
-            if (records.length) Face.cachePutMany(records).catch(() => { /* cache is best-effort */ });
-            finishWaiting();
-          }, error => {
-            console.info('Shared face index unavailable; using this device instead.', error && error.code);
-            finishWaiting();
-          });
+          const raw = localStorage.getItem(FACE_INDEX_META_KEY);
+          return raw ? JSON.parse(raw) : null;
         } catch (error) {
-          console.info('Shared face index unavailable; using this device instead.', error && error.message);
-          finishWaiting();
+          return null;
         }
       }
 
-      function waitForSharedFaces(timeout) {
-        startSharedFaceSync();
-        if (sharedFaceIndex.ready) return Promise.resolve(sharedFaceIndex.map);
-        return new Promise(resolve => {
-          let settled = false;
-          const finish = () => {
-            if (settled) return;
-            settled = true;
-            resolve(sharedFaceIndex.map);
-          };
-          sharedFaceIndex.waiters.push(finish);
-          setTimeout(finish, timeout || 6000);
-        });
+      function saveFaceIndexMeta(meta) {
+        try {
+          localStorage.setItem(FACE_INDEX_META_KEY, JSON.stringify(meta));
+        } catch (error) { /* storage is best-effort */ }
       }
 
-      async function loadSharedIndex() {
-        const shared = await waitForSharedFaces(6000);
+      function faceIndexKey(file) {
+        return file && file.id ? file.id + ':' + (file.modifiedTime || '') : '';
+      }
+
+      function mapFromCache(records) {
         const map = new Map();
-        shared.forEach((record, id) => map.set(id, record));
-        return map;
+        let shared = 0;
+        (records || []).forEach(record => {
+          if (!record || !record.fileId || !Array.isArray(record.faces)) return;
+          map.set(record.fileId, record);
+          if (record.shared) shared += 1;
+        });
+        return { map: map, shared: shared };
+      }
+
+      async function loadDriveFaceIndex(force) {
+        const file = state.indexFile;
+        if (!force && faceIndexMap && faceIndexFileId === (file && file.id)) return faceIndexMap;
+        if (faceIndexLoading) return faceIndexLoading;
+
+        if (!file || !file.id) {
+          faceIndexMap = new Map();
+          faceIndexFileId = '';
+          return faceIndexMap;
+        }
+        if (!force && faceIndexMap && faceIndexFileId !== file.id) faceIndexMap = null;
+
+        const key = faceIndexKey(file);
+        const meta = readFaceIndexMeta();
+        if (!force && meta && meta.key === key) {
+          const cached = await Face.cacheAll();
+          const cacheInfo = mapFromCache(cached);
+          if (cacheInfo.shared >= (Number(meta.count) || 0)) {
+            faceIndexMap = cacheInfo.map;
+            faceIndexFileId = file.id;
+            return cacheInfo.map;
+          }
+        }
+
+        faceIndexLoading = (async () => {
+          const url = new URL('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(file.id));
+          url.searchParams.set('alt', 'media');
+          url.searchParams.set('key', DRIVE.apiKey);
+          url.searchParams.set('supportsAllDrives', 'true');
+
+          const res = await fetch(url.toString(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('Photo index download failed (' + res.status + ').');
+
+          const buffer = await res.arrayBuffer();
+          const parsed = window.ReviveFaceIndex.parse(buffer);
+          const map = new Map();
+          const records = [];
+
+          parsed.entries.forEach((faces, fileId) => {
+            const stored = faces.map(descriptor => ({ d: descriptor }));
+            map.set(fileId, { fileId: fileId, faces: stored, model: parsed.model || Face.MODEL_VERSION });
+            records.push({
+              key: Face.cacheKey(fileId),
+              fileId: fileId,
+              model: Face.MODEL_VERSION,
+              faces: stored,
+              shared: true,
+              updatedAt: Date.now(),
+            });
+          });
+
+          if (records.length) await Face.cachePutMany(records);
+          faceIndexMap = map;
+          faceIndexFileId = file.id;
+          saveFaceIndexMeta({ key: key, count: map.size, modifiedTime: file.modifiedTime || '', at: Date.now() });
+          return map;
+        })();
+
+        try {
+          return await faceIndexLoading;
+        } finally {
+          faceIndexLoading = null;
+        }
+      }
+
+      function warmFaceIndex() {
+        loadDriveFaceIndex().catch(() => { /* the search will retry */ });
+      }
+
+      function refreshFaceIndexIfChanged() {
+        const file = state.indexFile;
+        if (!file || !file.id) return;
+        driveGetMeta(file.id).then(meta => {
+          if (!meta || !meta.modifiedTime || meta.modifiedTime === file.modifiedTime) return;
+          const previous = file.modifiedTime;
+          file.modifiedTime = meta.modifiedTime;
+          return loadDriveFaceIndex(true).catch(error => {
+            file.modifiedTime = previous;
+            throw error;
+          });
+        }).catch(() => { /* ignore */ });
       }
 
       async function scanPhotos(photos, myToken, onProgress) {
@@ -2397,8 +2427,13 @@
       }
 
       async function buildIndex(myToken, onProgress) {
-        if (onProgress) onProgress({ ratio: 0.42, label: 'Checking the shared photo index…' });
-        const shared = await loadSharedIndex();
+        if (onProgress) onProgress({ ratio: 0.42, label: 'Downloading the photo index…' });
+        let shared = new Map();
+        try {
+          shared = await loadDriveFaceIndex();
+        } catch (error) {
+          console.info('Photo index unavailable; using this device instead.', error && error.message);
+        }
         if (myToken !== token) return null;
         const local = await Face.cacheAll();
         if (myToken !== token) return null;
@@ -2569,7 +2604,7 @@
           threshold = 0.57;
           activeChip(threshold);
 
-          setProgress(0.4, 'Checking the shared photo index…');
+          setProgress(0.4, 'Loading the photo index…');
           const built = await buildIndex(myToken, info => {
             if (myToken !== token) return;
             setProgress(info.ratio, info.label);
@@ -2622,8 +2657,8 @@
       const openBtn = document.getElementById('face-open');
       if (openBtn) {
         openBtn.addEventListener('click', openModal);
-        openBtn.addEventListener('pointerenter', startSharedFaceSync);
-        openBtn.addEventListener('focus', startSharedFaceSync);
+        openBtn.addEventListener('pointerenter', warmFaceIndex);
+        openBtn.addEventListener('focus', warmFaceIndex);
       }
       closeBtn.addEventListener('click', closeModal);
       if (cameraStart) cameraStart.addEventListener('click', startCamera);
@@ -2767,7 +2802,7 @@
         open: openModal,
         search: startSearch,
         clear: clearFilter,
-        prefetch: startSharedFaceSync,
+        prefetch: warmFaceIndex,
       };
     })();
 
@@ -2777,13 +2812,14 @@
     let loadToken = 0;
     let lastLoadedAt = 0;
 
-    async function load() {
+    async function load(options) {
       if (state.loading) return;
-      if (!driveConfigured() && !db) { hideSplash(); return; }
+      if (!driveConfigured()) { hideSplash(); return; }
+      const silent = Boolean(options && options.silent);
 
       state.loading = true;
       const token = ++loadToken;
-      if (refreshBtn) refreshBtn.classList.add('is-busy');
+      if (refreshBtn && !silent) refreshBtn.classList.add('is-busy');
       if (!state.loaded) showSkeletons();
 
       let media = null;
@@ -2795,18 +2831,23 @@
         }
       }
 
-      if (!media && db) {
-        try {
-          media = await loadFromFirestore();
-        } catch (error) {
-          console.warn('Gallery media could not be loaded:', error);
+      if (!media) {
+        // Drive is unreachable — load Firebase only now, then try the old
+        // Firestore listing as a fallback.
+        const db = await ensureFirebase();
+        if (db) {
+          try {
+            media = await loadFromFirestore();
+          } catch (error) {
+            console.warn('Gallery media could not be loaded:', error);
+          }
         }
       }
 
       if (token !== loadToken) return;
 
       if (media) {
-        applyMedia(media.photos, media.videos);
+        applyMedia(media.photos, media.videos, media);
       } else {
         section.hidden = false;
         render();

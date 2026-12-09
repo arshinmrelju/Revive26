@@ -1879,6 +1879,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="firebase-init.js"></script>
+  <script src="face-index.js"></script>
   <script src="face-lib.js"></script>
   <script>
     /* ══════════════════════════════════════════════════════════════
@@ -1951,6 +1952,7 @@
         loading: false,
         error: '',
         deleting: {},
+        renderToken: 0,
       },
       libraryRefreshTimer: null,
       previewFile: null,
@@ -1961,7 +1963,17 @@
       faceIndex: {
         running: false,
         stop: false,
+        entries: null,
+        fileId: '',
+        modifiedTime: '',
+        loadedAt: 0,
+        uploadTimer: null,
+        saving: false,
+        dirty: false,
       },
+      galleryVersionTimer: null,
+      galleryVersionFileId: '',
+      lastGalleryVersionAt: 0,
     };
 
     // ── DOM ────────────────────────────────────────────────────────
@@ -2460,16 +2472,17 @@
     }
 
     // ── Public gallery publishing ──────────────────────────────────
-    // Uploaded media is shared "anyone with the link" and listed in the
-    // Firestore "gallery" collection, which Revive26/gallery.html reads.
+    // Uploaded media is shared "anyone with the link". The public gallery
+    // lists the Drive folder directly; the Firestore "gallery" document is
+    // kept only as a fallback record.
     const GALLERY_IDS_KEY = 'revive26_gallery_ids';
-    const GALLERY_IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'bmp'];
+    const GALLERY_IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'bmp', 'heic', 'heif'];
 
     function readGalleryKnown() {
       if (state.galleryKnown) return state.galleryKnown;
       let ids = [];
       try {
-        const raw = sessionStorage.getItem(GALLERY_IDS_KEY);
+        const raw = localStorage.getItem(GALLERY_IDS_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         ids = Array.isArray(parsed) ? parsed : [];
       } catch (e) {
@@ -2481,14 +2494,148 @@
 
     function saveGalleryKnown() {
       try {
-        sessionStorage.setItem(GALLERY_IDS_KEY, JSON.stringify(Array.from(readGalleryKnown())));
+        localStorage.setItem(GALLERY_IDS_KEY, JSON.stringify(Array.from(readGalleryKnown())));
       } catch (e) { /* ignore */ }
+    }
+
+    // ── Drive-backed public files ──────────────────────────────────
+    // The gallery no longer reads Firestore for media. Instead the desk
+    // keeps two small files in the shared Drive folder:
+    //   revive26-face-index.bin      compact selfie-search index
+    //   revive26-gallery-version.txt changes whenever media is added/removed
+    const FACE_INDEX_FILE_NAME = (window.ReviveFaceIndex && window.ReviveFaceIndex.FILE_NAME) || 'revive26-face-index.bin';
+    const GALLERY_VERSION_FILE_NAME = (window.ReviveFaceIndex && window.ReviveFaceIndex.VERSION_FILE_NAME) || 'revive26-gallery-version.txt';
+    const FACE_INDEX_MIME = 'application/octet-stream';
+    const GALLERY_VERSION_MIME = 'text/plain; charset=utf-8';
+
+    async function findDriveFileByName(token, name, parentId) {
+      const q = "name = '" + escapeDriveQuery(name) + "' and trashed = false and '" + parentId + "' in parents";
+      const res = await fetch(
+        'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(q) +
+        '&fields=files(id,name,mimeType,modifiedTime,size)&pageSize=10&supportsAllDrives=true&includeItemsFromAllDrives=true',
+        { headers: { Authorization: 'Bearer ' + token } }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error(await readDriveError(res));
+      const list = await res.json();
+      return (list.files && list.files[0]) || null;
+    }
+
+    async function createDriveFile(token, name, mimeType, parentId) {
+      const res = await fetch(
+        'https://www.googleapis.com/drive/v3/files?fields=id,name,modifiedTime,size&supportsAllDrives=true',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: JSON.stringify({ name: name, mimeType: mimeType, parents: [parentId] }),
+        }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error(await readDriveError(res));
+      return res.json();
+    }
+
+    async function updateDriveFileContent(token, fileId, body, mimeType) {
+      const res = await fetch(
+        'https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(fileId) +
+        '?uploadType=media&supportsAllDrives=true&fields=id,name,modifiedTime,size',
+        {
+          method: 'PATCH',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            'Content-Type': mimeType,
+          },
+          body: body,
+        }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
+      });
+      if (res.status === 401) throw new DriveAuthError();
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(await readDriveError(res));
+      return res.json();
+    }
+
+    // Find (or create) a small helper file in the shared root folder and
+    // replace its contents. The file is made public so the gallery can read
+    // it with the public API key, without any sign-in.
+    async function writeDriveHelperFile(token, name, body, mimeType, knownId) {
+      let file = null;
+      if (knownId) {
+        const meta = await updateDriveFileContent(token, knownId, body, mimeType);
+        if (meta) file = meta;
+      }
+      if (!file) {
+        const found = await findDriveFileByName(token, name, MEDIA_CONFIG.driveFolderId);
+        if (found) {
+          const meta = await updateDriveFileContent(token, found.id, body, mimeType);
+          file = meta || { id: found.id, name: found.name, modifiedTime: found.modifiedTime };
+        } else {
+          const created = await createDriveFile(token, name, mimeType, MEDIA_CONFIG.driveFolderId);
+          const meta = await updateDriveFileContent(token, created.id, body, mimeType);
+          file = meta || created;
+        }
+      }
+      await makeFilePublic(token, file.id).catch(() => false);
+      return file;
+    }
+
+    function scheduleGalleryVersionBump(delay) {
+      // One bump covers a whole upload batch. Keep at least 20 seconds
+      // between bumps so open galleries are not forced to reload constantly.
+      if (state.galleryVersionTimer) return;
+      const wait = Math.max(
+        Number(delay) || 0,
+        20000 - (Date.now() - (state.lastGalleryVersionAt || 0))
+      );
+      state.galleryVersionTimer = setTimeout(() => {
+        state.galleryVersionTimer = null;
+        state.lastGalleryVersionAt = Date.now();
+        bumpGalleryVersion().catch(error => {
+          if (error && error.code === 'AUTH' && state.session) pauseForAuth();
+        });
+      }, Math.max(0, wait));
+    }
+
+    async function bumpGalleryVersion() {
+      if (!state.session) return;
+      const token = state.session.token;
+      const body = new TextEncoder().encode(String(Date.now()));
+      const file = await writeDriveHelperFile(
+        token, GALLERY_VERSION_FILE_NAME, body, GALLERY_VERSION_MIME, state.galleryVersionFileId
+      );
+      state.galleryVersionFileId = file.id;
+    }
+
+    // Make sure the tiny version file exists as soon as the desk signs in, so
+    // galleries opened later have something to poll.
+    async function ensureGalleryVersionFile() {
+      if (!state.session || state.galleryVersionFileId) return;
+      const token = state.session.token;
+      const found = await findDriveFileByName(token, GALLERY_VERSION_FILE_NAME, MEDIA_CONFIG.driveFolderId);
+      if (found) {
+        state.galleryVersionFileId = found.id;
+        await makeFilePublic(token, found.id).catch(() => false);
+        return;
+      }
+      const body = new TextEncoder().encode(String(Date.now()));
+      const file = await writeDriveHelperFile(
+        token, GALLERY_VERSION_FILE_NAME, body, GALLERY_VERSION_MIME, ''
+      );
+      state.galleryVersionFileId = file.id;
     }
 
     function isGalleryPhoto(file) {
       const mime = (file && file.mimeType) || '';
       const ext = fileExt((file && file.name) || '');
-      const okMime = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/bmp'].indexOf(mime) !== -1;
+      const okMime = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/bmp', 'image/heic', 'image/heif'].indexOf(mime) !== -1;
       return okMime || GALLERY_IMAGE_EXT.indexOf(ext) !== -1;
     }
 
@@ -2508,36 +2655,46 @@
         throw new Error('Could not reach Google Drive. Check your connection and retry.');
       });
       if (res.status === 401) throw new DriveAuthError();
-      return res.ok;
+      return res.ok || res.status === 409;
     }
 
     async function publishToGallery(token, file) {
-      if (!window.reviveDb) return false;
       const kind = driveFileIsVideo(file) ? 'video' : 'photo';
       if (kind === 'photo' && !isGalleryPhoto(file)) return false;
 
       const shared = await makeFilePublic(token, file.id);
       if (!shared) return false;
 
-      await window.reviveDb.collection('gallery').doc(file.id).set({
-        id: file.id,
-        name: file.name || '',
-        mimeType: file.mimeType || '',
-        kind: kind,
-        size: Number(file.size) || 0,
-        createdTime: file.createdTime || '',
-        link: file.webViewLink || ('https://drive.google.com/file/d/' + file.id + '/view'),
-        publishedAt: firebase.firestore.FieldValue.serverTimestamp(),
-      });
+      // Firestore is now only a fallback record. The public gallery reads the
+      // Drive folder directly, so publishing must still work without it.
+      if (window.reviveDb) {
+        try {
+          window.reviveDb.collection('gallery').doc(file.id).set({
+            id: file.id,
+            name: file.name || '',
+            mimeType: file.mimeType || '',
+            kind: kind,
+            size: Number(file.size) || 0,
+            createdTime: file.createdTime || '',
+            link: file.webViewLink || ('https://drive.google.com/file/d/' + file.id + '/view'),
+            publishedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          }).catch(() => { /* the gallery does not depend on this */ });
+        } catch (error) { /* the gallery does not depend on this */ }
+      }
       return true;
     }
 
     async function syncGalleryFiles(token, files) {
-      if (!state.session || !window.reviveDb || state.galleryPublishing) return;
+      if (!state.session || state.galleryPublishing) return;
       const known = readGalleryKnown();
-      const pending = (files || []).filter(file =>
-        file && file.id && !known.has(file.id) && !state.galleryFailed.has(file.id)
-      );
+      // Only newly uploaded files need publishing. Walking the whole library
+      // would mean thousands of permission requests when the desk opens.
+      const recentCutoff = Date.now() - 3 * 24 * 60 * 60 * 1000;
+      const pending = (files || []).filter(file => {
+        if (!file || !file.id || known.has(file.id) || state.galleryFailed.has(file.id)) return false;
+        const created = Date.parse(file.createdTime || '');
+        return !Number.isFinite(created) || created >= recentCutoff;
+      });
       if (!pending.length) return;
 
       state.galleryPublishing = true;
@@ -2562,6 +2719,7 @@
         }
         if (published) {
           saveGalleryKnown();
+          scheduleGalleryVersionBump(400);
           toast(published + (published === 1 ? ' file is' : ' files are') + ' now live in the gallery.', 'success');
         } else if (blocked && !state.galleryWarned) {
           state.galleryWarned = true;
@@ -2583,39 +2741,55 @@
       }
     }
 
-    function deleteFaceIndexEntry(fileId) {
-      if (!fileId || !window.reviveDb) return Promise.resolve();
-      return window.reviveDb.collection('galleryFaces').doc(fileId).delete()
-        .then(() => {
-          // Keep the local status cache in step with the deleted document so
-          // the desk never claims a removed photo is still searchable.
-          faceIndexDocsCache.ids.delete(fileId);
-          faceIndexDocsCache.at = Date.now();
-          scheduleFaceIndexStatus();
-        })
-        .catch(() => { /* the face index is best-effort */ });
+    async function deleteFaceIndexEntry(fileId) {
+      if (!fileId) return;
+      try {
+        const entries = await loadFaceIndexEntries();
+        if (entries && entries.delete(fileId)) {
+          state.faceIndex.dirty = true;
+          scheduleFaceIndexSave(700);
+        }
+      } catch (error) {
+        // A later index build will pick up the deletion.
+      }
+      // Clean up the old Firestore copy if one exists. Participants never
+      // read it any more, so this is only housekeeping.
+      if (window.reviveDb) {
+        window.reviveDb.collection('galleryFaces').doc(fileId).delete().catch(() => { /* ignore */ });
+      }
     }
 
     // ── Drive library ──────────────────────────────────────────────
     async function listFolderFiles(token, folderId) {
       if (!folderId) return [];
-      const params = new URLSearchParams();
-      params.set('q', "'" + folderId + "' in parents and trashed = false");
-      params.set('fields', 'files(id,name,mimeType,size,thumbnailLink,webViewLink,createdTime,modifiedTime,imageMediaMetadata(width,height),videoMediaMetadata(width,height,durationMillis))');
-      params.set('orderBy', 'createdTime desc');
-      params.set('pageSize', '1000');
-      params.set('supportsAllDrives', 'true');
-      params.set('includeItemsFromAllDrives', 'true');
+      const files = [];
+      let pageToken = '';
+      let pages = 0;
 
-      const res = await fetch('https://www.googleapis.com/drive/v3/files?' + params.toString(), {
-        headers: { Authorization: 'Bearer ' + token },
-      }).catch(() => {
-        throw new Error('Could not reach Google Drive. Check your connection and retry.');
-      });
-      if (res.status === 401) throw new DriveAuthError();
-      if (!res.ok) throw new Error(await readDriveError(res));
-      const data = await res.json();
-      return (data.files || []).filter(file => file.mimeType !== 'application/vnd.google-apps.folder');
+      do {
+        const params = new URLSearchParams();
+        params.set('q', "'" + folderId + "' in parents and trashed = false");
+        params.set('fields', 'nextPageToken,files(id,name,mimeType,size,thumbnailLink,webViewLink,createdTime,modifiedTime,imageMediaMetadata(width,height),videoMediaMetadata(width,height,durationMillis))');
+        params.set('orderBy', 'createdTime desc');
+        params.set('pageSize', '1000');
+        params.set('supportsAllDrives', 'true');
+        params.set('includeItemsFromAllDrives', 'true');
+        if (pageToken) params.set('pageToken', pageToken);
+
+        const res = await fetch('https://www.googleapis.com/drive/v3/files?' + params.toString(), {
+          headers: { Authorization: 'Bearer ' + token },
+        }).catch(() => {
+          throw new Error('Could not reach Google Drive. Check your connection and retry.');
+        });
+        if (res.status === 401) throw new DriveAuthError();
+        if (!res.ok) throw new Error(await readDriveError(res));
+        const data = await res.json();
+        if (Array.isArray(data.files)) files.push(...data.files);
+        pageToken = data.nextPageToken || '';
+        pages += 1;
+      } while (pageToken && files.length < 5000 && pages < 10);
+
+      return files.filter(file => file.mimeType !== 'application/vnd.google-apps.folder');
     }
 
     function driveFileIsVideo(file) {
@@ -2752,6 +2926,7 @@
     function renderLibrary() {
       const lib = state.library;
       const items = lib.tab === 'videos' ? lib.videos : lib.photos;
+      const renderToken = lib.renderToken = (lib.renderToken || 0) + 1;
       libraryPhotoCount.textContent = lib.photos.length;
       libraryVideoCount.textContent = lib.videos.length;
 
@@ -2796,9 +2971,25 @@
 
       libraryEmpty.hidden = true;
       libraryGrid.hidden = false;
-      const fragment = document.createDocumentFragment();
-      items.forEach(file => fragment.appendChild(buildLibraryCard(file)));
-      libraryGrid.appendChild(fragment);
+
+      // Build the grid in small batches. A 2,000-photo library should not
+      // freeze the desk while every card is created at once.
+      let cursor = 0;
+      function appendBatch(size) {
+        if (renderToken !== lib.renderToken) return;
+        const end = Math.min(items.length, cursor + size);
+        const fragment = document.createDocumentFragment();
+        for (; cursor < end; cursor++) fragment.appendChild(buildLibraryCard(items[cursor]));
+        libraryGrid.appendChild(fragment);
+        if (cursor < items.length) {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(() => appendBatch(80), { timeout: 800 });
+          } else {
+            setTimeout(() => appendBatch(80), 80);
+          }
+        }
+      }
+      appendBatch(80);
     }
 
     async function loadLibrary() {
@@ -2817,6 +3008,9 @@
         state.library.videos = videos;
         state.library.loaded = true;
         scheduleFaceIndexStatus();
+        ensureGalleryVersionFile().catch(error => {
+          if (error && error.code === 'AUTH' && state.session) pauseForAuth();
+        });
 
         const token = state.session.token;
         syncGalleryFiles(token, photos.concat(videos)).catch(error => {
@@ -2846,8 +3040,10 @@
     }
 
     // ── Selfie photo finder index ─────────────────────────────────
+    // The desk builds one compact binary index in the shared Drive folder.
+    // Participants download it only when they open the selfie finder, so no
+    // Firestore reads are needed for 2,000+ photos.
     let faceIndexStatusTimer = null;
-    let faceIndexDocsCache = { at: 0, ids: new Set() };
 
     function setFaceIndexStatus(text, isError) {
       if (!faceIndexStatus) return;
@@ -2867,24 +3063,106 @@
       return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w' + size;
     }
 
-    async function loadFaceIndexDocs(force) {
+    function faceIndexEntries() {
+      if (!state.faceIndex.entries) state.faceIndex.entries = new Map();
+      return state.faceIndex.entries;
+    }
+
+    async function loadFaceIndexEntries(force) {
       const now = Date.now();
-      if (!force && now - faceIndexDocsCache.at < 30000) return faceIndexDocsCache.ids;
-      const ids = new Set();
-      if (!window.reviveDb) return ids;
-      const snapshot = await window.reviveDb.collection('galleryFaces').get();
-      snapshot.forEach(doc => {
-        const data = doc.data() || {};
-        if (data.model && window.ReviveFace && data.model !== window.ReviveFace.MODEL_VERSION) return;
-        ids.add(data.id || doc.id);
+      if (!force && state.faceIndex.entries && now - state.faceIndex.loadedAt < 300000) {
+        return state.faceIndex.entries;
+      }
+      if (!state.session || !window.ReviveFaceIndex) return faceIndexEntries();
+
+      const token = state.session.token;
+      const file = await findDriveFileByName(token, FACE_INDEX_FILE_NAME, MEDIA_CONFIG.driveFolderId);
+      if (!file) {
+        state.faceIndex.entries = new Map();
+        state.faceIndex.fileId = '';
+        state.faceIndex.modifiedTime = '';
+        state.faceIndex.loadedAt = now;
+        return state.faceIndex.entries;
+      }
+
+      // If the file has not changed, reuse the entries already in memory
+      // instead of downloading the whole index again.
+      if (!force && state.faceIndex.entries && state.faceIndex.fileId === file.id &&
+          state.faceIndex.modifiedTime === (file.modifiedTime || '')) {
+        state.faceIndex.loadedAt = now;
+        return state.faceIndex.entries;
+      }
+
+      const res = await fetch(
+        'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(file.id) +
+        '?alt=media&supportsAllDrives=true',
+        { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' }
+      ).catch(() => {
+        throw new Error('Could not reach Google Drive. Check your connection and retry.');
       });
-      faceIndexDocsCache = { at: now, ids: ids };
-      return ids;
+      if (res.status === 401) throw new DriveAuthError();
+      if (!res.ok) throw new Error(await readDriveError(res));
+
+      const buffer = await res.arrayBuffer();
+      let parsed;
+      try {
+        parsed = window.ReviveFaceIndex.parse(buffer);
+      } catch (error) {
+        // A damaged index should not block the desk; the next build will
+        // overwrite it with a fresh one.
+        console.warn('Photo index could not be read; rebuilding it.', error && error.message);
+        state.faceIndex.entries = new Map();
+        state.faceIndex.fileId = file.id;
+        state.faceIndex.modifiedTime = file.modifiedTime || '';
+        state.faceIndex.loadedAt = now;
+        return state.faceIndex.entries;
+      }
+      state.faceIndex.entries = parsed.entries;
+      state.faceIndex.fileId = file.id;
+      state.faceIndex.modifiedTime = file.modifiedTime || '';
+      state.faceIndex.loadedAt = now;
+      return state.faceIndex.entries;
+    }
+
+    function scheduleFaceIndexSave(delay) {
+      state.faceIndex.dirty = true;
+      if (state.faceIndex.uploadTimer) clearTimeout(state.faceIndex.uploadTimer);
+      state.faceIndex.uploadTimer = setTimeout(() => {
+        state.faceIndex.uploadTimer = null;
+        flushFaceIndexSave().catch(error => {
+          if (error && error.code === 'AUTH' && state.session) pauseForAuth();
+        });
+      }, Math.max(0, Number(delay) || 4000));
+    }
+
+    async function flushFaceIndexSave() {
+      if (!state.faceIndex.dirty || !state.session || !window.ReviveFaceIndex) return;
+      if (state.faceIndex.saving) return;
+      state.faceIndex.saving = true;
+      state.faceIndex.dirty = false;
+      try {
+        const Face = window.ReviveFace;
+        const buffer = window.ReviveFaceIndex.build(faceIndexEntries(), Face ? Face.MODEL_VERSION : 'revive-face-tiny-1');
+        const token = state.session.token;
+        const file = await writeDriveHelperFile(
+          token, FACE_INDEX_FILE_NAME, buffer, FACE_INDEX_MIME, state.faceIndex.fileId
+        );
+        state.faceIndex.fileId = file.id;
+        state.faceIndex.modifiedTime = file.modifiedTime || '';
+        state.faceIndex.loadedAt = Date.now();
+      } catch (error) {
+        state.faceIndex.dirty = true;
+        throw error;
+      } finally {
+        state.faceIndex.saving = false;
+        // Entries added while the upload was running need one more pass.
+        if (state.faceIndex.dirty) scheduleFaceIndexSave(1200);
+      }
     }
 
     async function refreshFaceIndexStatus(force) {
       if (!faceIndexStatus) return;
-      if (!state.session || !window.reviveDb) {
+      if (!state.session) {
         setFaceIndexStatus('Sign in to build the photo finder index.');
         return;
       }
@@ -2899,17 +3177,15 @@
       }
       setFaceIndexStatus('Checking the photo index…');
       try {
-        const ids = await loadFaceIndexDocs(force);
-        const indexed = photos.filter(file => ids.has(file.id)).length;
+        const entries = await loadFaceIndexEntries(force);
+        const indexed = photos.filter(file => entries.has(file.id)).length;
         const remaining = photos.length - indexed;
         setFaceIndexStatus(remaining
           ? indexed.toLocaleString() + ' of ' + photos.length.toLocaleString() + ' photos indexed · ' + remaining.toLocaleString() + ' new.'
           : 'All ' + photos.length.toLocaleString() + ' photos are indexed and ready for selfie search.');
       } catch (error) {
-        const permission = error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''));
-        setFaceIndexStatus(permission
-          ? 'Index storage is not enabled yet. Deploy the updated Firestore rules to turn it on.'
-          : 'Could not check the photo index. ' + (error && error.message ? error.message : ''), true);
+        setFaceIndexStatus('Could not check the photo index. ' +
+          (error && error.message ? error.message : ''), true);
       }
     }
 
@@ -2924,7 +3200,7 @@
     async function startFaceIndex() {
       if (state.faceIndex.running) return;
       const Face = window.ReviveFace;
-      if (!state.session || !window.reviveDb || !Face) {
+      if (!state.session || !window.ReviveFaceIndex || !Face) {
         toast('Sign in and load the Drive library first.', 'error');
         return;
       }
@@ -2944,7 +3220,7 @@
       setFaceIndexStatus('Preparing the face engine…');
 
       try {
-        const existing = await loadFaceIndexDocs(true);
+        const existing = await loadFaceIndexEntries(true);
         const pending = photos.filter(file => !existing.has(file.id));
         if (!pending.length) {
           setFaceIndexStatus('All ' + photos.length.toLocaleString() + ' photos are already indexed.');
@@ -2961,43 +3237,27 @@
         let done = 0;
         let facesFound = 0;
         let skipped = 0;
-        let permissionError = null;
         const queue = pending.slice();
+        const entries = faceIndexEntries();
 
         const workers = Array.from({ length: Math.min(2, total) }, async () => {
           while (queue.length) {
-            if (state.faceIndex.stop || permissionError) return;
+            if (state.faceIndex.stop) return;
             const file = queue.shift();
             try {
               const faces = await Face.fromUrl(faceIndexThumbUrl(file, 512), { inputSize: 512, scoreThreshold: 0.35 });
-              const storedFaces = faces.slice(0, 60);
-              await window.reviveDb.collection('galleryFaces').doc(file.id).set({
-                id: file.id,
-                kind: 'photo',
-                faces: storedFaces.map(face => ({
-                  d: face.descriptor,
-                  b: [face.box.x, face.box.y, face.box.width, face.box.height],
-                  s: Number(face.score) || 0,
-                })),
-                model: Face.MODEL_VERSION,
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-              });
+              const storedFaces = faces.slice(0, 60).map(face => Array.from(face.descriptor));
+              entries.set(file.id, storedFaces);
               facesFound += storedFaces.length;
-              // Remember the result immediately so the status check never
-              // has to re-read the whole (large) descriptor collection.
-              faceIndexDocsCache.ids.add(file.id);
-              faceIndexDocsCache.at = Date.now();
             } catch (error) {
-              if (error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''))) {
-                permissionError = error;
-                return;
-              }
               skipped += 1;
             }
             done += 1;
             setFaceIndexStatus('Indexed ' + done.toLocaleString() + ' of ' + total.toLocaleString() +
               ' · ' + facesFound.toLocaleString() + ' faces found');
             setFaceIndexProgress(0.08 + (done / total) * 0.92);
+            // Save in batches so a long build does not lose progress.
+            if (done % 25 === 0) scheduleFaceIndexSave(1500);
             // Give the browser a frame to paint the progress updates.
             await new Promise(resolve => {
               if (window.requestAnimationFrame) window.requestAnimationFrame(() => resolve());
@@ -3007,7 +3267,11 @@
         });
         await Promise.all(workers);
 
-        if (permissionError) throw permissionError;
+        state.faceIndex.dirty = true;
+        while (state.faceIndex.saving) {
+          await new Promise(resolve => setTimeout(resolve, 150));
+        }
+        await flushFaceIndexSave();
 
         if (state.faceIndex.stop) {
           setFaceIndexStatus('Stopped · ' + done.toLocaleString() + ' of ' + total.toLocaleString() + ' new photos indexed.');
@@ -3016,13 +3280,9 @@
             facesFound.toLocaleString() + ' faces found' + (skipped ? ' · ' + skipped + ' skipped' : '') + '.');
           toast('Photo finder index updated.', 'success');
         }
-        faceIndexDocsCache.at = Date.now();
         await refreshFaceIndexStatus();
       } catch (error) {
-        const permission = error && (error.code === 'permission-denied' || /permission/i.test(error.message || ''));
-        const message = permission
-          ? 'The index could not be saved. Deploy the updated Firestore rules, then try again.'
-          : (error && error.message) || 'The photo index could not be built.';
+        const message = (error && error.message) || 'The photo index could not be built.';
         setFaceIndexStatus(message, true);
         toast(message, 'error');
       } finally {
@@ -3165,6 +3425,9 @@
           if (item.id === file.id && item.previewUrl) URL.revokeObjectURL(item.previewUrl);
         });
         deleteFaceIndexEntry(file.id);
+        // Only tell open galleries after Drive has actually trashed the file,
+        // otherwise a poll could still see it and never refresh again.
+        scheduleGalleryVersionBump(200);
         toast((file.name || 'File') + ' moved to trash.', 'success');
       } catch (error) {
         state.library.photos = photosBefore;
@@ -3602,6 +3865,34 @@
         item.progress = 100;
         item.error = '';
         addToLog(item);
+
+        // Share and announce the new file immediately. The gallery reads the
+        // Drive folder, so this is what makes an upload appear there.
+        if (item.id) {
+          try {
+            const published = await publishToGallery(state.session.token, {
+              id: item.id,
+              name: item.name,
+              mimeType: item.type,
+              size: item.size,
+              createdTime: new Date().toISOString(),
+              webViewLink: item.link,
+            });
+            if (published) {
+              const known = readGalleryKnown();
+              known.add(item.id);
+              saveGalleryKnown();
+              scheduleGalleryVersionBump(300);
+            }
+          } catch (error) {
+            if (error && error.code === 'AUTH') {
+              pauseForAuth();
+            } else {
+              toast('Uploaded, but it could not be shared with the gallery yet.', 'error');
+            }
+          }
+        }
+
         toast(item.name + ' uploaded.', 'success');
         scheduleLibraryRefresh();
       } catch (err) {
