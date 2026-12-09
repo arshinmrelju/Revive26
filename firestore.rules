@@ -520,5 +520,30 @@ service cloud.firestore {
 
       allow delete: if false;
     }
+
+    // ── Reception desk access mode ────────────────────────
+    // The coordinator controls whether the reception desk is in full,
+    // view-only, or paused mode. Staff (admin + reception) read it live.
+    function validReceptionConfig(data) {
+      return data.keys().hasOnly(['mode', 'note', 'updatedBy', 'updatedAt'])
+        && data.keys().hasAll(['mode', 'updatedBy', 'updatedAt'])
+        && data.mode in ['full', 'view', 'wait']
+        && (!('note' in data) || (data.note is string && data.note.size() <= 160))
+        && data.updatedBy is string
+        && data.updatedBy.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    match /appConfig/{configId} {
+      allow read: if isStaff();
+
+      allow create, update: if isAdmin()
+        && configId == 'reception'
+        && validReceptionConfig(request.resource.data)
+        && request.resource.data.updatedBy == request.auth.token.email
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
   }
 }

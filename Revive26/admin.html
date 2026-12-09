@@ -1878,6 +1878,105 @@
       gap: 8px;
     }
 
+    /* ── Reception access control ─────────────────────────── */
+    .access-modes {
+      display: grid;
+      gap: 10px;
+    }
+
+    .access-mode {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .access-mode:hover {
+      border-color: var(--border-strong, var(--border));
+      background: var(--surface-hover);
+    }
+
+    .access-mode.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft, var(--surface-hover));
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+
+    .access-mode input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .access-mode-radio {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong, var(--muted));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 140ms var(--ease);
+    }
+
+    .access-mode.selected .access-mode-radio {
+      border-color: var(--accent);
+    }
+
+    .access-mode.selected .access-mode-radio::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .access-mode-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .access-mode-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .access-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .access-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .access-status-dot.full { background: #16a34a; }
+    .access-status-dot.view { background: #d98b14; }
+    .access-status-dot.wait { background: #dc2626; }
+
+    .access-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     .screenshot-body {
       justify-items: center;
     }
@@ -3184,6 +3283,7 @@
           <a href="volunteer" class="top-link top-link-hide-sm">Volunteer Form</a>
           <a href="media" class="top-link top-link-hide-sm">Media Desk</a>
           <a href="finance" class="top-link top-link-hide-sm">Finance Desk</a>
+          <button type="button" class="top-link top-link-hide-sm" onclick="openReceptionAccess()">Reception Access</button>
           <div class="menu-wrap mobile-nav-wrap">
             <button type="button" class="top-link" id="mobile-nav-btn" aria-haspopup="true" aria-expanded="false"
               aria-label="Open page links" onclick="toggleMenu('mobile-nav-menu', this)">
@@ -3201,6 +3301,9 @@
               <a href="volunteer" class="menu-item" role="menuitem">Volunteer Form</a>
               <a href="media" class="menu-item" role="menuitem">Media Desk</a>
               <a href="finance" class="menu-item" role="menuitem">Finance Desk</a>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-item" role="menuitem"
+                onclick="closeAllMenus(); openReceptionAccess()">Reception Access</button>
             </div>
           </div>
           <button type="button" class="top-link top-link-lock" onclick="lockPortal()">
@@ -4253,6 +4356,71 @@
     </div>
   </div>
 
+  <!-- ══ RECEPTION ACCESS CONTROL MODAL ═══════════════════ -->
+  <div class="modal-backdrop" id="reception-access-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="reception-access-title">
+      <div class="modal-head">
+        <h3 id="reception-access-title">Reception Access</h3>
+        <button type="button" class="icon-btn" onclick="closeReceptionAccess()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="access-status">
+          <span class="access-status-dot" id="reception-access-dot"></span>
+          <span id="reception-access-status">Loading current status…</span>
+        </div>
+
+        <div class="access-modes" id="reception-access-modes">
+          <label class="access-mode" data-mode="full">
+            <input type="radio" name="reception-mode" value="full" />
+            <span class="access-mode-radio" aria-hidden="true"></span>
+            <span>
+              <span class="access-mode-title">Full access</span>
+              <span class="access-mode-desc">Reception can check in, collect fees, edit, and add walk-ins.</span>
+            </span>
+          </label>
+          <label class="access-mode" data-mode="view">
+            <input type="radio" name="reception-mode" value="view" />
+            <span class="access-mode-radio" aria-hidden="true"></span>
+            <span>
+              <span class="access-mode-title">View only</span>
+              <span class="access-mode-desc">Reception can see all data but cannot edit, check in, or collect fees.</span>
+            </span>
+          </label>
+          <label class="access-mode" data-mode="wait">
+            <input type="radio" name="reception-mode" value="wait" />
+            <span class="access-mode-radio" aria-hidden="true"></span>
+            <span>
+              <span class="access-mode-title">Paused (wait)</span>
+              <span class="access-mode-desc">Reception is locked out and sees only a waiting screen. No data is shown.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="m-field">
+          <label for="reception-access-note">Note for reception desk (optional)</label>
+          <input type="text" class="input" id="reception-access-note" maxlength="160"
+            placeholder="e.g. Please wait for the coordinator" autocomplete="off" />
+          <div class="access-hint">Shown on the reception desk: on the waiting screen in Paused mode, or in the banner in View-only mode.</div>
+        </div>
+
+        <div class="access-hint">
+          Reception opens this desk at <strong>reception.html</strong>. Changes apply instantly.
+          <a href="reception" target="_blank" rel="noopener" style="color:var(--accent);">Open reception desk</a>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeReceptionAccess()">Close</button>
+        <button type="button" class="btn btn-primary" id="reception-access-save" onclick="saveReceptionAccess()">Save</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -4351,6 +4519,12 @@
     let regSyncState = 'connecting';
     let volSyncState = 'connecting';
     const MOBILE_VIEW_KEY = 'revive26_mobile_view';
+
+    // ── Reception access control ────────────────────────────
+    let receptionAccess = { mode: 'full', note: '' };
+    let receptionAccessLoaded = false;
+    let receptionAccessDraftMode = 'full';
+    let unsubscribeReceptionAccess = null;
 
     function setMobileView(mode) {
       const isSheet = mode === 'sheet';
@@ -4542,12 +4716,14 @@
       gateError.style.display = 'none';
       subscribeToRegistrations();
       subscribeToVolunteers();
+      subscribeToReceptionAccess();
     }
 
     async function lockPortal() {
       closeInspector();
       closeAllMenus();
       closePDFExport(true);
+      closeReceptionAccess();
       if (unsubscribe) {
         unsubscribe();
         unsubscribe = null;
@@ -4556,11 +4732,116 @@
         unsubscribeVolunteers();
         unsubscribeVolunteers = null;
       }
+      if (unsubscribeReceptionAccess) {
+        unsubscribeReceptionAccess();
+        unsubscribeReceptionAccess = null;
+      }
+      receptionAccessLoaded = false;
       registrations = [];
       volunteers = [];
       currentUser = null;
       await auth.signOut();
     }
+
+    // ── Reception access control ────────────────────────────
+    const RECEPTION_ACCESS_MODES = {
+      full: { label: 'Full access', dot: 'full', status: 'Reception has full access — check-in, fees, and walk-ins are enabled.' },
+      view: { label: 'View only', dot: 'view', status: 'Reception is in view-only mode — no edits, check-ins, or fee collection.' },
+      wait: { label: 'Paused', dot: 'wait', status: 'Reception is paused — the desk sees only a waiting screen.' }
+    };
+
+    function subscribeToReceptionAccess() {
+      if (unsubscribeReceptionAccess) return;
+      unsubscribeReceptionAccess = db.collection('appConfig').doc('reception').onSnapshot(snapshot => {
+        const data = snapshot.exists ? snapshot.data() : null;
+        const mode = data?.mode;
+        receptionAccess = {
+          mode: (mode === 'view' || mode === 'wait') ? mode : 'full',
+          note: typeof data?.note === 'string' ? data.note : ''
+        };
+        receptionAccessLoaded = true;
+        renderReceptionAccessStatus();
+        syncReceptionAccessForm();
+      }, error => {
+        console.error('Reception access subscription failed:', error);
+        document.getElementById('reception-access-status').textContent =
+          'Could not load reception status. Check Firestore rules.';
+      });
+    }
+
+    function renderReceptionAccessStatus() {
+      const info = RECEPTION_ACCESS_MODES[receptionAccess.mode] || RECEPTION_ACCESS_MODES.full;
+      const dot = document.getElementById('reception-access-dot');
+      if (dot) dot.className = `access-status-dot ${info.dot}`;
+      const statusEl = document.getElementById('reception-access-status');
+      if (statusEl) statusEl.textContent = info.status;
+    }
+
+    function syncReceptionAccessForm() {
+      receptionAccessDraftMode = receptionAccess.mode;
+      document.querySelectorAll('#reception-access-modes .access-mode').forEach(el => {
+        const selected = el.dataset.mode === receptionAccess.mode;
+        el.classList.toggle('selected', selected);
+        const input = el.querySelector('input');
+        if (input) input.checked = selected;
+      });
+      const noteEl = document.getElementById('reception-access-note');
+      if (noteEl) noteEl.value = receptionAccess.note || '';
+    }
+
+    function selectReceptionMode(mode) {
+      receptionAccessDraftMode = mode;
+      document.querySelectorAll('#reception-access-modes .access-mode').forEach(el => {
+        const selected = el.dataset.mode === mode;
+        el.classList.toggle('selected', selected);
+        const input = el.querySelector('input');
+        if (input) input.checked = selected;
+      });
+    }
+
+    function openReceptionAccess() {
+      syncReceptionAccessForm();
+      renderReceptionAccessStatus();
+      document.getElementById('reception-access-modal').classList.add('open');
+    }
+
+    function closeReceptionAccess() {
+      document.getElementById('reception-access-modal').classList.remove('open');
+    }
+
+    async function saveReceptionAccess() {
+      const saveBtn = document.getElementById('reception-access-save');
+      const note = document.getElementById('reception-access-note').value.trim();
+      saveBtn.disabled = true;
+      const originalLabel = saveBtn.textContent;
+      saveBtn.textContent = 'Saving…';
+      try {
+        await db.collection('appConfig').doc('reception').set({
+          mode: receptionAccessDraftMode,
+          note,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedBy: currentUser?.email || COORDINATOR_EMAIL
+        }, { merge: true });
+        const info = RECEPTION_ACCESS_MODES[receptionAccessDraftMode] || RECEPTION_ACCESS_MODES.full;
+        showToast(`Reception set to ${info.label}`, 'success');
+        closeReceptionAccess();
+      } catch (error) {
+        handleDataError(error);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = originalLabel;
+      }
+    }
+
+    document.getElementById('reception-access-modal').addEventListener('click', e => {
+      if (e.target.id === 'reception-access-modal') closeReceptionAccess();
+    });
+
+    document.querySelectorAll('#reception-access-modes .access-mode').forEach(el => {
+      const input = el.querySelector('input');
+      input.addEventListener('change', () => selectReceptionMode(el.dataset.mode));
+    });
+
 
     auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(error => {
       console.error('Could not set auth persistence:', error);

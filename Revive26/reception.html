@@ -245,6 +245,121 @@
       margin-top: 16px;
     }
 
+    /* ══ ACCESS MODE (coordinator-controlled) ════════════ */
+    body.access-view .edit-only,
+    body.access-wait .edit-only {
+      display: none !important;
+    }
+
+    .access-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--warning);
+      background: var(--warning-bg);
+      border-bottom: 1px solid var(--warning-line);
+    }
+
+    .access-banner[hidden] {
+      display: none;
+    }
+
+    .access-banner svg {
+      flex-shrink: 0;
+    }
+
+    .wait-screen {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(42, 127, 143, 0.28), transparent 62%), var(--accent-deep);
+    }
+
+    .wait-screen[hidden] {
+      display: none;
+    }
+
+    .wait-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .wait-body {
+      padding: 30px 28px 32px;
+    }
+
+    .wait-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 166, 35, 0.34);
+    }
+
+    .wait-card h1 {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .wait-card p {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .wait-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface-2, #f4f6f7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      white-space: pre-wrap;
+    }
+
+    .wait-spinner {
+      width: 22px;
+      height: 22px;
+      margin: 16px auto 0;
+      border-radius: 50%;
+      border: 2.5px solid rgba(21, 83, 93, 0.2);
+      border-top-color: var(--gold);
+      animation: waitSpin 800ms linear infinite;
+    }
+
+    .wait-spinner[hidden] {
+      display: none;
+    }
+
+    @keyframes waitSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     /* ══ CONTROLS & BUTTONS ══════════════════════════════ */
     .input,
     .select {
@@ -3110,6 +3225,35 @@
     </form>
   </div>
 
+  <!-- ══ ACCESS PAUSED / WAITING SCREEN ═════════════════ -->
+  <div class="wait-screen" id="wait-screen" hidden>
+    <div class="wait-card">
+      <div class="gate-hero">
+        <div class="gate-logos">
+          <img src="Assets/revive logo.png" alt="Revive 26" class="gate-revive-logo" />
+          <div class="top-org-logos" aria-label="Organizers">
+            <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
+            <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+          </div>
+        </div>
+        <span class="gate-pill">Reception Desk</span>
+      </div>
+      <div class="wait-body">
+        <div class="wait-icon" id="wait-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+        </div>
+        <h1 id="wait-title">Reception is paused</h1>
+        <p id="wait-message">Reception access is currently paused by the coordinator. Please wait.</p>
+        <div class="wait-note" id="wait-note" hidden></div>
+        <div class="wait-spinner" id="wait-spinner" hidden aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ══ RECEPTION DASHBOARD ═════════════════════════════ -->
   <div id="app">
     <header class="topbar">
@@ -3157,6 +3301,15 @@
       </div>
     </header>
 
+    <div class="access-banner" id="access-banner" hidden role="status">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span id="access-banner-text">View-only mode — editing is disabled by the coordinator.</span>
+    </div>
+
     <main class="main">
       <div class="page-head">
         <div>
@@ -3165,7 +3318,7 @@
         </div>
 
         <div class="head-btns" id="participants-head-btns">
-          <button type="button" class="btn btn-gold" onclick="openWalkinModal()">
+          <button type="button" class="btn btn-gold edit-only" onclick="openWalkinModal()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19" />
@@ -3710,7 +3863,7 @@
         <span>Volunteers</span>
       </button>
 
-      <button type="button" class="bnav-cta" onclick="openWalkinModal()">
+      <button type="button" class="bnav-cta edit-only" onclick="openWalkinModal()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="12" y1="5" x2="12" y2="19"/>
           <line x1="5" y1="12" x2="19" y2="12"/>
@@ -4053,6 +4206,14 @@
     const gateError = document.getElementById('gate-err');
     const gateSubmit = document.getElementById('gate-submit');
 
+    const waitScreen = document.getElementById('wait-screen');
+    const waitTitle = document.getElementById('wait-title');
+    const waitMessage = document.getElementById('wait-message');
+    const waitNote = document.getElementById('wait-note');
+    const waitSpinner = document.getElementById('wait-spinner');
+    const accessBanner = document.getElementById('access-banner');
+    const accessBannerText = document.getElementById('access-banner-text');
+
     let registrations = [];
     let volunteers = [];
     let unsubscribe = null;
@@ -4068,6 +4229,19 @@
     let isSigningIn = false;
     let pendingGateMessage = '';
     let inspectedRecord = null; // { id, source }
+
+    // ── Coordinator-controlled access mode ──────────────────
+    // 'full'  → full edit access
+    // 'view'  → read-only, all edits disabled
+    // 'wait'  → paused; reception sees only a waiting screen
+    let receptionMode = 'full';
+    let receptionNote = '';
+    let receptionAccessReady = false;
+    let unsubscribeAccess = null;
+
+    function canEditReception() {
+      return receptionMode === 'full';
+    }
 
     // ── Add to Home Screen ──────────────────────────────────
     const INSTALL_PROMPT_KEY = 'revive26_reception_install_prompted';
@@ -4297,6 +4471,7 @@
     }
 
     function showGate(message = '') {
+      hideWaitScreen();
       app.style.display = 'none';
       gate.style.display = 'flex';
       gateError.textContent = message;
@@ -4307,13 +4482,105 @@
       isSigningIn = false;
     }
 
-    function unlockDesk() {
+    // ── Access screen helpers ───────────────────────────────
+    function showWaitScreen({ title, message, note = '', spinner = false }) {
+      gate.style.display = 'none';
+      app.style.display = 'none';
+      waitTitle.textContent = title;
+      waitMessage.textContent = message;
+      if (note) {
+        waitNote.textContent = note;
+        waitNote.hidden = false;
+      } else {
+        waitNote.textContent = '';
+        waitNote.hidden = true;
+      }
+      waitSpinner.hidden = !spinner;
+      waitScreen.hidden = false;
+    }
+
+    function hideWaitScreen() {
+      waitScreen.hidden = true;
+      waitSpinner.hidden = true;
+    }
+
+    function setAccessClasses(mode) {
+      document.body.classList.toggle('access-view', mode === 'view');
+      document.body.classList.toggle('access-wait', mode === 'wait');
+    }
+
+    function applyReceptionAccess() {
+      setAccessClasses(receptionMode);
+
+      if (receptionMode === 'wait') {
+        // Freeze the desk: stop live data and show only the waiting screen.
+        if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+        if (unsubscribeVolunteers) { unsubscribeVolunteers(); unsubscribeVolunteers = null; }
+        registrations = [];
+        volunteers = [];
+        closeInspector();
+        closeAllMenus();
+        showWaitScreen({
+          title: 'Reception is paused',
+          message: 'Reception access is currently paused by the coordinator. Please wait — the desk will unlock automatically.',
+          note: receptionNote
+        });
+        return;
+      }
+
+      // full or view: ensure the desk is visible and data is live.
+      hideWaitScreen();
       gate.style.display = 'none';
       app.style.display = 'block';
+
+      accessBanner.hidden = receptionMode !== 'view';
+      if (receptionMode === 'view') {
+        accessBannerText.textContent = receptionNote
+          ? `View-only mode — editing is disabled by the coordinator. ${receptionNote}`
+          : 'View-only mode — editing is disabled by the coordinator.';
+      }
+
+      if (!unsubscribe) subscribeToRegistrations();
+      if (!unsubscribeVolunteers) subscribeToVolunteers();
+
+      if (receptionAccessReady) {
+        render();
+        renderVolunteers();
+        refreshInspectorIfOpen('registrations');
+        refreshInspectorIfOpen('volunteers');
+      }
+    }
+
+    function subscribeToReceptionAccess() {
+      if (unsubscribeAccess) return;
+      unsubscribeAccess = db.collection('appConfig').doc('reception').onSnapshot(snapshot => {
+        const data = snapshot.exists ? snapshot.data() : null;
+        const mode = data?.mode;
+        receptionMode = (mode === 'view' || mode === 'wait') ? mode : 'full';
+        receptionNote = typeof data?.note === 'string' ? data.note.trim() : '';
+        receptionAccessReady = true;
+        applyReceptionAccess();
+      }, error => {
+        console.error('Reception access config failed:', error);
+        // Fail open to full access if the config cannot be read.
+        receptionMode = 'full';
+        receptionNote = '';
+        receptionAccessReady = true;
+        applyReceptionAccess();
+      });
+    }
+
+    function unlockDesk() {
       gateError.textContent = '';
       gateError.style.display = 'none';
-      subscribeToRegistrations();
-      subscribeToVolunteers();
+      // Show a brief checking state until the coordinator's access mode loads.
+      receptionAccessReady = false;
+      showWaitScreen({
+        title: 'Checking reception access…',
+        message: 'One moment while we confirm the desk status.',
+        spinner: true
+      });
+      subscribeToReceptionAccess();
       maybeOfferInstall();
     }
 
@@ -4321,6 +4588,7 @@
       closeInspector();
       closeAllMenus();
       hideInstallPrompt();
+      hideWaitScreen();
       if (unsubscribe) {
         unsubscribe();
         unsubscribe = null;
@@ -4329,9 +4597,17 @@
         unsubscribeVolunteers();
         unsubscribeVolunteers = null;
       }
+      if (unsubscribeAccess) {
+        unsubscribeAccess();
+        unsubscribeAccess = null;
+      }
       registrations = [];
       volunteers = [];
       currentUser = null;
+      receptionAccessReady = false;
+      receptionMode = 'full';
+      receptionNote = '';
+      setAccessClasses('full');
       await auth.signOut();
     }
 
@@ -4856,11 +5132,13 @@
           emptyDesc.textContent = 'Try a different spelling, phone number, or reset active filters.';
           emptyAction.textContent = 'Reset Filters';
           emptyAction.onclick = resetParticipantFilters;
+          emptyAction.classList.remove('edit-only');
         } else {
           emptyTitle.textContent = 'No registrations yet';
           emptyDesc.textContent = 'New web registrations and walk-ins will appear here automatically.';
           emptyAction.textContent = 'Add Walk-In';
           emptyAction.onclick = openWalkinModal;
+          emptyAction.classList.add('edit-only');
         }
       } else {
         empty.style.display = 'none';
@@ -4909,11 +5187,14 @@
               ${isNoFee
               ? `<span class="status-badge status-muted-badge">No fee</span>`
               : isPendingPayment
-                ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(r.id)}', 'registrations')">
+                ? (canEditReception()
+                  ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(r.id)}', 'registrations')">
                       <span class="status-dot" style="background:var(--warning);"></span>
                       Collect ${formatINR(amount)}
                     </button>
                     <div class="cell-sub">${esc(method || 'Cash at venue')}</div>`
+                  : `<span class="status-badge status-pending-badge"><span class="status-dot"></span>Pending \u00B7 ${formatINR(amount)}</span>
+                    <div class="cell-sub">${esc(method || 'Cash at venue')}</div>`)
                 : `<span class="status-badge status-paid"><span class="status-dot"></span>Paid \u00B7 ${formatINR(amount)}</span>
                      <div class="cell-sub">${esc(method || 'Recorded')}${r.paymentReference ? ' \u00B7 <span class="mono">' + highlightText(r.paymentReference, tokens) + '</span>' : ''}</div>`}
               ${r.paymentScreenshot ? `
@@ -4923,11 +5204,13 @@
             </div>
           </td>
           <td data-col="checkin">
-            <button type="button" class="status-btn ${r.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleCheckIn('${esc(r.id)}')">
+            ${canEditReception()
+              ? `<button type="button" class="status-btn ${r.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleCheckIn('${esc(r.id)}')">
               ${r.checkedIn
-              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Checked In'
-              : 'Check In'}
-            </button>
+                  ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Checked In'
+                  : 'Check In'}
+            </button>`
+              : `<span class="status-badge ${r.checkedIn ? 'status-paid' : 'status-pending-badge'}"><span class="status-dot"></span>${r.checkedIn ? 'Checked In' : 'Not checked in'}</span>`}
           </td>
           <td data-col="actions">
             <div class="row-actions">
@@ -4989,6 +5272,10 @@
     }
 
     async function updateRegistration(id, changes, toastMsg = '', undoChanges = null) {
+      if (!canEditReception()) {
+        showToast(receptionMode === 'wait' ? 'Reception access is paused.' : 'View-only mode: edits are disabled.', 'error');
+        return;
+      }
       try {
         await db.collection('registrations').doc(id).update({
           ...changes,
@@ -5208,6 +5495,26 @@
         `;
       }
 
+      if (!canEditReception()) {
+        const statusLine = item.checkedIn
+          ? 'Checked in'
+          : (isNoFee ? 'Arrived' : (isPaid ? 'Paid \u00B7 ready' : `Fee pending ${formatINR(amount)}`));
+        topActionHtml = `
+          <div class="checkin-win-card">
+            <div class="checkin-win-left">
+              <span class="checkin-win-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <div>
+                <div class="checkin-win-title">View-only mode</div>
+                <div class="checkin-win-sub">${esc(statusLine)} \u00B7 editing disabled by coordinator</div>
+              </div>
+            </div>
+            ${hasNext ? `<div class="checkin-win-actions"><button type="button" class="btn btn-outline btn-sm" onclick="stepInspector(1)">Next \u203A</button></div>` : ''}
+          </div>
+        `;
+      }
+
       const body = document.getElementById('drawer-body');
       body.innerHTML = `
       ${topActionHtml}
@@ -5317,11 +5624,11 @@
         </div>` : ''}
 
         <div class="drawer-btn-row">
-          ${!isNoFee && !isPaid ? `
+          ${canEditReception() && !isNoFee && !isPaid ? `
             <button type="button" class="btn btn-primary btn-sm" onclick="quickPay('${esc(id)}', '${source}', 'cash', false)">Mark Cash Paid</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="quickPay('${esc(id)}', '${source}', 'upi', false)">Mark UPI Paid</button>
           ` : ''}
-          ${!isNoFee && isPaid ? `<button type="button" class="btn btn-outline btn-sm" onclick="markPaymentPending('${esc(id)}', '${source}')">Mark Pending</button>` : ''}
+          ${canEditReception() && !isNoFee && isPaid ? `<button type="button" class="btn btn-outline btn-sm" onclick="markPaymentPending('${esc(id)}', '${source}')">Mark Pending</button>` : ''}
           ${drawerScreenshotUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="viewScreenshot('${esc(id)}', '${source}')">Full Screenshot</button>` : ''}
         </div>
       </div>
@@ -5665,11 +5972,14 @@
             ${isNoContribution
             ? `<span class="status-badge status-muted-badge">No fee</span>`
             : isPendingPayment
-              ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(v.id)}', 'volunteers')">
+              ? (canEditReception()
+                ? `<button type="button" class="status-btn status-pending" onclick="openPaymentModal('${esc(v.id)}', 'volunteers')">
                     <span class="status-dot" style="background:var(--warning);"></span>
                     Collect ${formatINR(amount)}
                    </button>
                    <div class="cell-sub">${esc(method || 'Cash at venue')}</div>`
+                : `<span class="status-badge status-pending-badge"><span class="status-dot"></span>Pending${hasAmount ? ' \u00B7 ' + formatINR(amount) : ''}</span>
+                   <div class="cell-sub">${esc(method || 'Cash at venue')}</div>`)
               : isPaid
                 ? `<span class="status-badge status-paid"><span class="status-dot"></span>Paid${hasAmount ? ' \u00B7 ' + formatINR(amount) : ''}</span>
                      <div class="cell-sub">${esc(method || 'Recorded')}</div>`
@@ -5681,11 +5991,13 @@
           </div>
         </td>
         <td data-col="checkin">
-          <button type="button" class="status-btn ${v.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleVolunteerCheckIn('${esc(v.id)}')">
+          ${canEditReception()
+            ? `<button type="button" class="status-btn ${v.checkedIn ? 'status-in' : 'status-out'}" onclick="toggleVolunteerCheckIn('${esc(v.id)}')">
             ${v.checkedIn
-            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Checked In'
-            : 'Check In'}
-          </button>
+              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Checked In'
+              : 'Check In'}
+          </button>`
+            : `<span class="status-badge ${v.checkedIn ? 'status-paid' : 'status-pending-badge'}"><span class="status-dot"></span>${v.checkedIn ? 'Checked In' : 'Not checked in'}</span>`}
         </td>
         <td data-col="actions">
           <div class="row-actions">
@@ -5700,6 +6012,10 @@
     }
 
     async function updateVolunteer(id, changes, toastMsg = '', undoChanges = null) {
+      if (!canEditReception()) {
+        showToast(receptionMode === 'wait' ? 'Reception access is paused.' : 'View-only mode: edits are disabled.', 'error');
+        return;
+      }
       try {
         await db.collection('volunteers').doc(id).update({
           ...changes,
@@ -5750,6 +6066,10 @@
     // ── Walk-In Modal ───────────────────────────────────────
     const modal = document.getElementById('walkin-modal');
     function openWalkinModal() {
+      if (!canEditReception()) {
+        showToast(receptionMode === 'wait' ? 'Reception access is paused.' : 'View-only mode: adding walk-ins is disabled.', 'error');
+        return;
+      }
       modal.classList.add('open');
       setTimeout(() => document.getElementById('w-name').focus(), 40);
     }
@@ -5760,6 +6080,11 @@
 
     document.getElementById('walkin-form').addEventListener('submit', async e => {
       e.preventDefault();
+      if (!canEditReception()) {
+        closeWalkinModal();
+        showToast(receptionMode === 'wait' ? 'Reception access is paused.' : 'View-only mode: adding walk-ins is disabled.', 'error');
+        return;
+      }
       const submitBtn = e.target.querySelector('button[type="submit"]');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Saving...';
