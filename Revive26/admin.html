@@ -1833,6 +1833,13 @@
       gap: 12px;
     }
 
+    #edit-occ-row[hidden],
+    #edit-detail-row[hidden],
+    #edit-vol-row[hidden],
+    #edit-occ-custom-wrap[hidden] {
+      display: none;
+    }
+
     .m-field {
       display: flex;
       flex-direction: column;
@@ -4178,6 +4185,89 @@
     </div>
   </div>
 
+  <!-- ══ EDIT DETAILS MODAL ═══════════════════════════════ -->
+  <div class="modal-backdrop" id="edit-details-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-details-title">
+      <div class="modal-head">
+        <h3 id="edit-details-title">Edit Details</h3>
+        <button type="button" class="icon-btn" onclick="closeEditDetails()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="edit-details-form">
+        <div class="modal-body">
+          <p class="screenshot-meta" id="edit-details-summary" style="text-align:left;"></p>
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="ed-name">Full Name *</label>
+              <input type="text" class="input" id="ed-name" maxlength="120" required />
+            </div>
+            <div class="m-field">
+              <label for="ed-house">House Name *</label>
+              <input type="text" class="input" id="ed-house" maxlength="160" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="ed-parish">Parish *</label>
+              <select class="select" id="ed-parish" required></select>
+            </div>
+            <div class="m-field">
+              <label for="ed-dob">Date of Birth</label>
+              <input type="date" class="input" id="ed-dob" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="m-field">
+              <label for="ed-phone">Phone Number *</label>
+              <input type="tel" class="input" id="ed-phone" minlength="6" maxlength="20" required />
+            </div>
+            <div class="m-field">
+              <label for="ed-email">Email</label>
+              <input type="email" class="input" id="ed-email" maxlength="160" />
+            </div>
+          </div>
+          <div class="form-grid-2" id="edit-occ-row">
+            <div class="m-field">
+              <label for="ed-occ">Occupation *</label>
+              <select class="select" id="ed-occ" onchange="syncEditOccupationVisibility()">
+                <option value="Studing">Studying</option>
+                <option value="Working">Working</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="m-field" id="edit-occ-custom-wrap" hidden>
+              <label for="ed-occ-custom">Other Occupation *</label>
+              <input type="text" class="input" id="ed-occ-custom" maxlength="120" placeholder="e.g. Teacher" />
+            </div>
+          </div>
+          <div class="m-field" id="edit-detail-row">
+            <label for="ed-detail">Course / Job Detail</label>
+            <input type="text" class="input" id="ed-detail" maxlength="200" placeholder="e.g. B.Com / Software Engineer" />
+          </div>
+          <div class="form-grid-2" id="edit-vol-row" hidden>
+            <div class="m-field">
+              <label for="ed-availability">Availability *</label>
+              <input type="text" class="input" id="ed-availability" maxlength="120" />
+            </div>
+            <div class="m-field">
+              <label for="ed-experience">Experience</label>
+              <input type="text" class="input" id="ed-experience" maxlength="300" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeEditDetails()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ══ PAYMENT AMOUNT MODAL ══════════════════════════════ -->
   <div class="modal-backdrop" id="vol-amount-modal">
     <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="vol-amount-title">
@@ -5741,7 +5831,10 @@
       ${topActionHtml}
 
       <div class="drawer-section">
-        <div class="drawer-section-head"><span>Profile &amp; Contact</span></div>
+        <div class="drawer-section-head">
+          <span>Profile &amp; Contact</span>
+          <button type="button" class="mini-link" onclick="openEditDetails()">Edit details</button>
+        </div>
         <div class="kv-list">
           <div class="kv-row">
             <span class="kv-key">House Name</span>
@@ -5864,6 +5957,152 @@
       </div>
     `;
     }
+
+    // ── Edit Details Modal ──────────────────────────────────
+    const editDetailsModal = document.getElementById('edit-details-modal');
+    const editDetailsForm = document.getElementById('edit-details-form');
+    let editDetailsState = null;
+
+    function syncEditOccupationVisibility() {
+      const isOther = document.getElementById('ed-occ').value === 'Other';
+      document.getElementById('edit-occ-custom-wrap').hidden = !isOther;
+      const input = document.getElementById('ed-occ-custom');
+      input.required = isOther;
+      if (isOther) setTimeout(() => input.focus(), 30);
+    }
+
+    function ensureEditParishOptions(parish) {
+      const select = document.getElementById('ed-parish');
+      if (!select.options.length && walkinParish) {
+        Array.from(walkinParish.children).forEach(child => select.appendChild(child.cloneNode(true)));
+      }
+      if (parish && !Array.from(select.options).some(opt => opt.value === parish)) {
+        select.add(new Option(parish, parish));
+      }
+    }
+
+    function openEditDetails() {
+      if (!inspectedRecord) return;
+      const item = paymentRecord(inspectedRecord.id, inspectedRecord.source);
+      if (!item) return;
+
+      editDetailsState = { id: inspectedRecord.id, source: inspectedRecord.source };
+      const isVol = inspectedRecord.source === 'volunteers';
+
+      document.getElementById('edit-details-title').textContent =
+        isVol ? 'Edit Volunteer Details' : 'Edit Participant Details';
+      document.getElementById('edit-details-summary').textContent =
+        `${item.fullname || 'Unnamed'} \u00B7 ${isVol ? 'Volunteer' : 'Participant'}`;
+
+      document.getElementById('ed-name').value = item.fullname || '';
+      document.getElementById('ed-house').value = item.house || '';
+      document.getElementById('ed-dob').value = item.dob || '';
+      ensureEditParishOptions(item.parish || '');
+      document.getElementById('ed-parish').value = item.parish || '';
+      document.getElementById('ed-phone').value = item.phone || '';
+      document.getElementById('ed-email').value = item.email || '';
+
+      document.getElementById('edit-occ-row').hidden = isVol;
+      document.getElementById('edit-detail-row').hidden = isVol;
+      document.getElementById('edit-vol-row').hidden = !isVol;
+      document.getElementById('ed-occ-custom').required = false;
+      document.getElementById('ed-availability').required = false;
+
+      if (isVol) {
+        document.getElementById('ed-availability').required = true;
+        document.getElementById('ed-availability').value = item.availability || '';
+        document.getElementById('ed-experience').value = item.experience || '';
+      } else {
+        const occ = String(item.occupation || '').trim();
+        const normalized = (occ === 'Studing' || occ === 'Studying')
+          ? 'Studing'
+          : occ === 'Working' ? 'Working' : (occ ? 'Other' : 'Studing');
+        document.getElementById('ed-occ').value = normalized;
+        const custom = document.getElementById('ed-occ-custom');
+        custom.value = normalized === 'Other' ? occ : '';
+        document.getElementById('edit-occ-custom-wrap').hidden = normalized !== 'Other';
+        custom.required = normalized === 'Other';
+        document.getElementById('ed-detail').value = item.detail || '';
+        document.getElementById('ed-availability').required = false;
+      }
+
+      editDetailsModal.classList.add('open');
+      setTimeout(() => document.getElementById('ed-name').focus(), 40);
+    }
+
+    function closeEditDetails() {
+      editDetailsModal.classList.remove('open');
+      editDetailsState = null;
+    }
+
+    editDetailsModal.addEventListener('click', e => {
+      if (e.target.id === 'edit-details-modal') closeEditDetails();
+    });
+
+    editDetailsForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!editDetailsState) return;
+      const { id, source } = editDetailsState;
+      const isVol = source === 'volunteers';
+
+      const fullname = document.getElementById('ed-name').value.trim();
+      const house = document.getElementById('ed-house').value.trim();
+      const parish = document.getElementById('ed-parish').value;
+      const phone = document.getElementById('ed-phone').value.trim();
+
+      if (!fullname || !house || !parish || phone.length < 6) {
+        showToast('Name, house, parish and a valid phone number are required.', 'error');
+        return;
+      }
+
+      const changes = {
+        fullname,
+        house,
+        dob: document.getElementById('ed-dob').value,
+        parish,
+        phone,
+        email: document.getElementById('ed-email').value.trim().toLowerCase()
+      };
+
+      if (isVol) {
+        const availability = document.getElementById('ed-availability').value.trim();
+        if (!availability) {
+          showToast('Availability is required for volunteers.', 'error');
+          return;
+        }
+        changes.availability = availability;
+        changes.experience = document.getElementById('ed-experience').value.trim();
+      } else {
+        const occChoice = document.getElementById('ed-occ').value;
+        const occupation = occChoice === 'Other'
+          ? document.getElementById('ed-occ-custom').value.trim()
+          : occChoice;
+        if (!occupation) {
+          showToast('Occupation is required.', 'error');
+          return;
+        }
+        changes.occupation = occupation;
+        changes.detail = document.getElementById('ed-detail').value.trim();
+      }
+
+      const submitBtn = editDetailsForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+      try {
+        await db.collection(isVol ? 'volunteers' : 'registrations').doc(id).update({
+          ...changes,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        showToast(`${fullname} updated`, 'success');
+        closeEditDetails();
+        renderInspector();
+      } catch (error) {
+        handleDataError(error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Save Changes';
+      }
+    });
 
     async function markPaymentPending(id, source) {
       const item = paymentRecord(id, source);
@@ -7309,6 +7548,7 @@
         if (document.getElementById('vol-payment-modal').classList.contains('open')) { closePaymentModal(); return; }
         if (document.getElementById('vol-amount-modal').classList.contains('open')) { closePaymentAmountModal(); return; }
         if (document.getElementById('parish-modal').classList.contains('open')) { closeParishModal(); return; }
+        if (document.getElementById('edit-details-modal').classList.contains('open')) { closeEditDetails(); return; }
         if (document.getElementById('walkin-modal').classList.contains('open')) { closeModal(); return; }
         if (document.getElementById('inspector-drawer').classList.contains('open')) { closeInspector(); return; }
       }

@@ -249,9 +249,33 @@ service cloud.firestore {
         );
 
       allow update: if (
-          (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'paymentAmount', 'updatedAt']))
+          (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'fullname', 'house', 'dob', 'parish', 'phone', 'email', 'occupation', 'detail',
+            'paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'paymentAmount', 'updatedAt'
+          ]))
           || (isReception() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'checkedIn', 'paymentStatus', 'paymentMethod', 'updatedAt']))
         )
+        && request.resource.data.fullname is string
+        && request.resource.data.fullname.trim().size() > 0
+        && request.resource.data.fullname.size() <= 120
+        && request.resource.data.house is string
+        && request.resource.data.house.trim().size() > 0
+        && request.resource.data.house.size() <= 160
+        && request.resource.data.dob is string
+        && request.resource.data.dob.size() <= 10
+        && request.resource.data.parish is string
+        && request.resource.data.parish.trim().size() > 0
+        && request.resource.data.parish.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.trim().size() >= 6
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.occupation is string
+        && request.resource.data.occupation.trim().size() > 0
+        && request.resource.data.occupation.size() <= 120
+        && request.resource.data.detail is string
+        && request.resource.data.detail.size() <= 200
         && request.resource.data.paid is bool
         && request.resource.data.checkedIn is bool
         && (!('paymentStatus' in request.resource.data) || (request.resource.data.paymentStatus is string && request.resource.data.paymentStatus in ['paid', 'cash-pending', 'not-required', 'pending']))
@@ -357,7 +381,8 @@ service cloud.firestore {
 
       allow update: if (
           (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'status', 'checkedIn', 'team',
+            'fullname', 'house', 'dob', 'parish', 'phone', 'email',
+            'availability', 'experience', 'status', 'checkedIn', 'team',
             'paid', 'paymentStatus', 'paymentMethod', 'paymentAmount',
             'updatedAt'
           ]))
@@ -367,6 +392,27 @@ service cloud.firestore {
             'updatedAt'
           ]))
         )
+        && request.resource.data.fullname is string
+        && request.resource.data.fullname.trim().size() > 0
+        && request.resource.data.fullname.size() <= 120
+        && request.resource.data.house is string
+        && request.resource.data.house.trim().size() > 0
+        && request.resource.data.house.size() <= 160
+        && request.resource.data.dob is string
+        && request.resource.data.dob.size() <= 10
+        && request.resource.data.parish is string
+        && request.resource.data.parish.trim().size() > 0
+        && request.resource.data.parish.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.trim().size() >= 6
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.availability is string
+        && request.resource.data.availability.trim().size() > 0
+        && request.resource.data.availability.size() <= 120
+        && request.resource.data.experience is string
+        && request.resource.data.experience.size() <= 300
         && request.resource.data.status in ['pending', 'approved']
         && request.resource.data.checkedIn is bool
         && (!('paid' in request.resource.data) || request.resource.data.paid is bool)
