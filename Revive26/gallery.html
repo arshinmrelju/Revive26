@@ -127,11 +127,18 @@
       border-bottom: 1px solid rgba(245,166,35,0.2);
       background: var(--teal-dark);
     }
+    /* Photo layer — anchored on the horizon so the scenic band shows */
     .gallery-hero::before {
       content: ''; position: absolute; inset: 0; z-index: 0;
+      background: url('Assets/background.jpg') center 72% / cover no-repeat;
+      filter: brightness(0.66) saturate(1.18) contrast(1.02);
+    }
+    /* Clean linear washes for text contrast and a smooth page blend */
+    .gallery-hero::after {
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background:
-        linear-gradient(115deg, rgba(13,47,53,0.97), rgba(13,47,53,0.78) 58%, rgba(13,47,53,0.94)),
-        url('Assets/background.jpg') center 40% / cover no-repeat;
+        linear-gradient(96deg, rgba(13,47,53,0.94) 0%, rgba(13,47,53,0.62) 46%, rgba(13,47,53,0.78) 100%),
+        linear-gradient(180deg, rgba(13,47,53,0.86) 0%, rgba(13,47,53,0.5) 42%, rgba(13,47,53,0.96) 100%);
     }
     .gallery-hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
     .gallery-eyebrow {
