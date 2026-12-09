@@ -1901,9 +1901,9 @@
 
       <div class="stats">
         <div class="stat">
-          <span class="stat-label">Uploaded</span>
+          <span class="stat-label" id="stat-uploaded-label">Uploaded</span>
           <strong class="stat-value" id="stat-uploaded">0</strong>
-          <span class="stat-sub" id="stat-size">0 MB sent</span>
+          <span class="stat-sub" id="stat-size">Loading Drive totals…</span>
         </div>
         <div class="stat">
           <span class="stat-label">In queue</span>
@@ -2261,6 +2261,7 @@
     const itemTemplate = document.getElementById('upload-item-template');
 
     const statUploaded = document.getElementById('stat-uploaded');
+    const statUploadedLabel = document.getElementById('stat-uploaded-label');
     const statQueue = document.getElementById('stat-queue');
     const statFailed = document.getElementById('stat-failed');
     const statSize = document.getElementById('stat-size');
@@ -2317,7 +2318,8 @@
       if (!bytes) return '0 B';
       if (bytes < 1024) return bytes + ' B';
       if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
     }
 
     function fileExt(name) {
@@ -3300,7 +3302,10 @@
         }
       } finally {
         state.library.loading = false;
-        if (state.session) renderLibrary();
+        if (state.session) {
+          renderLibrary();
+          updateStats();
+        }
       }
     }
 
@@ -3997,15 +4002,47 @@
       });
     }
 
+    function libraryTotals() {
+      const photos = state.library.photos || [];
+      const videos = state.library.videos || [];
+      const bytes = photos.concat(videos).reduce((sum, file) => sum + (Number(file.size) || 0), 0);
+      return {
+        photos: photos.length,
+        videos: videos.length,
+        files: photos.length + videos.length,
+        bytes: bytes,
+      };
+    }
+
     function updateStats() {
       const done = state.items.filter(item => item.status === 'done');
       const queued = state.items.filter(item => item.status === 'queued' || item.status === 'uploading');
       const failed = state.items.filter(item => item.status === 'error');
+      const totals = libraryTotals();
+      const driveReady = state.library.loaded;
 
-      statUploaded.textContent = String(done.length);
+      if (driveReady) {
+        statUploadedLabel.textContent = 'Total uploaded';
+        statUploaded.textContent = totals.files.toLocaleString();
+        statSize.textContent = totals.files
+          ? formatBytes(totals.bytes) + ' \u00B7 ' + totals.photos.toLocaleString() + ' photos \u00B7 ' +
+            totals.videos.toLocaleString() + ' videos'
+          : 'No files in Drive yet';
+        statUploaded.title = totals.files.toLocaleString() + ' files in the shared Drive folder';
+        statSize.title = statSize.textContent;
+      } else {
+        const sessionBytes = done.reduce((sum, item) => sum + (item.size || 0), 0);
+        statUploadedLabel.textContent = 'Uploaded this session';
+        statUploaded.textContent = String(done.length);
+        statSize.textContent = done.length
+          ? formatBytes(sessionBytes) + ' sent this session'
+          : (state.library.error ? 'Drive totals unavailable' : 'Loading Drive totals\u2026');
+        statUploaded.title = 'Files uploaded from this browser in this session';
+        statSize.title = state.library.error || '';
+      }
+
       statQueue.textContent = String(queued.length);
       statFailed.textContent = String(failed.length);
-      statSize.textContent = formatBytes(done.reduce((sum, item) => sum + (item.size || 0), 0)) + ' sent';
 
       clearFinishedBtn.hidden = done.length === 0;
       retryFailedBtn.hidden = failed.length === 0;
