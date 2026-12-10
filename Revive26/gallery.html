@@ -991,110 +991,258 @@
     .footer-copy { font-size: 0.74rem; color: rgba(255,255,255,0.28); line-height: 1.6; }
 
     /* ══ SPLASH ═════════════════════════════════════════ */
+    /* A cinematic, mobile-first cover: the event backdrop, a warm sunrise
+       bloom and the lockup floating over it. Built to fill a phone screen
+       edge to edge, safe areas included. */
     .gallery-splash {
       position: fixed; inset: 0; z-index: 800;
-      display: none; place-items: center; text-align: center;
-      padding: max(28px, env(safe-area-inset-top, 28px)) 24px max(28px, env(safe-area-inset-bottom, 28px));
-      background:
-        radial-gradient(90% 70% at 50% 0%, rgba(245,166,35,0.16), transparent 60%),
-        radial-gradient(70% 60% at 50% 100%, rgba(21,83,93,0.6), transparent 70%),
-        #0a2429;
-      opacity: 1; visibility: visible;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-      overscroll-behavior: contain;
+      display: none;
+      padding:
+        calc(max(18px, env(safe-area-inset-top, 18px)))
+        max(20px, env(safe-area-inset-right, 20px))
+        calc(max(16px, env(safe-area-inset-bottom, 16px)))
+        max(20px, env(safe-area-inset-left, 20px));
+      color: #fff;
       overflow: hidden;
+      overscroll-behavior: contain;
+      opacity: 1; visibility: visible;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      background:
+        linear-gradient(180deg,
+          rgba(4,20,24,0.92) 0%,
+          rgba(5,25,30,0.34) 30%,
+          rgba(5,25,30,0.48) 58%,
+          rgba(3,17,21,0.96) 100%),
+        radial-gradient(90% 55% at 50% 64%, rgba(255,193,107,0.16), transparent 66%),
+        url('Assets/background.jpg') center 68% / cover no-repeat,
+        #061d22;
     }
-    html.js .gallery-splash { display: grid; }
+    html.js .gallery-splash { display: grid; place-items: center; }
     html.is-splashing, html.is-splashing body { overflow: hidden; }
     .gallery-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    /* Soft rings behind the lockup for depth */
-    .gallery-splash::before {
-      content: ''; position: absolute; z-index: 0;
-      width: min(92vw, 640px); aspect-ratio: 1; border-radius: 50%;
-      background: radial-gradient(circle, rgba(245,166,35,0.08), transparent 62%);
-      border: 1px solid rgba(245,166,35,0.09);
-      box-shadow: 0 0 0 44px rgba(255,255,255,0.012), 0 0 0 45px rgba(255,255,255,0.03);
-      pointer-events: none;
+    /* Backdrop layers: vignette, warm bloom, film grain and drifting motes. */
+    .splash-scene {
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .splash-scene::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(125% 95% at 50% 42%, transparent 38%, rgba(2,12,15,0.58) 100%);
+    }
+    .splash-bloom {
+      position: absolute; left: 50%; top: 63%;
+      width: min(150vw, 1000px); aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255,205,130,0.2) 0%, rgba(255,178,80,0.07) 34%, transparent 64%);
+      animation: splash-breathe 10s ease-in-out infinite alternate;
+    }
+    @keyframes splash-breathe {
+      from { opacity: 0.55; transform: translate(-50%, -50%) scale(0.94); }
+      to   { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+    }
+    .splash-grain {
+      position: absolute; inset: 0; opacity: 0.06; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+    .splash-motes { position: absolute; inset: 0; }
+    .splash-motes span {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: rgba(255,219,160,0.85);
+      box-shadow: 0 0 8px 1px rgba(255,196,110,0.55);
+      opacity: 0; animation: splash-mote 11s linear infinite;
+    }
+    .splash-motes span:nth-child(1) { left: 14%; bottom: 12%; animation-delay: 0s; }
+    .splash-motes span:nth-child(2) { left: 27%; bottom: 32%; animation-delay: 2.4s; animation-duration: 13s; }
+    .splash-motes span:nth-child(3) { left: 82%; bottom: 18%; animation-delay: 1.2s; animation-duration: 12s; }
+    .splash-motes span:nth-child(4) { left: 70%; bottom: 42%; animation-delay: 4.6s; animation-duration: 14s; }
+    .splash-motes span:nth-child(5) { left: 48%; bottom: 8%; animation-delay: 3.4s; animation-duration: 10s; }
+    .splash-motes span:nth-child(6) { left: 90%; bottom: 55%; animation-delay: 5.8s; animation-duration: 15s; }
+    @keyframes splash-mote {
+      0% { opacity: 0; transform: translate3d(0, 0, 0); }
+      12% { opacity: 0.85; }
+      70% { opacity: 0.5; }
+      100% { opacity: 0; transform: translate3d(-16px, -120px, 0); }
     }
 
     .splash-inner {
       position: relative; z-index: 1;
-      display: flex; flex-direction: column; align-items: center;
-      gap: 24px; max-width: 460px;
-      animation: splash-in 0.6s ease both;
-    }
-    @keyframes splash-in {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: clamp(18px, 3.2vh, 30px);
+      width: min(100%, 460px); height: 100%; min-height: 0;
+      margin: 0 auto; text-align: center;
     }
 
-    .splash-brand {
-      display: flex; flex-direction: column; align-items: center; gap: 18px;
-    }
-    .splash-logo {
-      width: clamp(158px, 40vw, 208px); height: auto; display: block;
-      filter: drop-shadow(0 10px 28px rgba(0,0,0,0.45));
-    }
-    .splash-org {
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .splash-org-label {
-      color: rgba(255,255,255,0.4); font-size: 0.54rem; font-weight: 700;
+    .splash-kicker {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      color: rgba(245,233,200,0.6); font-size: 0.54rem; font-weight: 700;
       letter-spacing: 0.26em; text-transform: uppercase;
+      animation: splash-rise 0.7s 0.02s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .splash-org-logos { display: flex; align-items: center; gap: 12px; }
-    .splash-org-logos img {
-      width: 46px; height: 46px; object-fit: contain; padding: 5px;
-      border-radius: 50%; border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
-      box-shadow: 0 8px 22px rgba(0,0,0,0.32);
+    .splash-kicker::before, .splash-kicker::after {
+      content: ''; width: 24px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,166,35,0.75));
     }
-    .splash-org-logos img:first-child {
-      background: rgba(245,166,35,0.96); border-color: rgba(245,166,35,0.55);
-    }
-    .splash-org-logos img:last-child { background: #f7f8f7; }
+    .splash-kicker::after { transform: rotate(180deg); }
 
-    .splash-status {
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    .splash-core {
+      display: flex; flex-direction: column; align-items: center;
+      gap: clamp(20px, 4vh, 34px);
       width: 100%;
     }
-    .splash-status-row { display: flex; align-items: center; gap: 10px; }
+
+    .splash-lockup {
+      position: relative; isolation: isolate;
+      width: clamp(176px, 54vw, 244px);
+      animation: splash-rise 0.85s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .splash-lockup::before {
+      content: ''; position: absolute; left: 50%; top: 50%; z-index: -1;
+      width: 140%; aspect-ratio: 2 / 1; transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255,208,130,0.24), rgba(255,190,90,0.07) 58%, transparent 78%);
+      animation: splash-glow 5.5s ease-in-out infinite alternate;
+    }
+    @keyframes splash-glow {
+      from { opacity: 0.65; transform: translate(-50%, -50%) scale(0.94); }
+      to   { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    }
+    .splash-logo {
+      position: relative; z-index: 1; display: block; width: 100%; height: auto;
+      filter: drop-shadow(0 14px 30px rgba(0,0,0,0.55));
+    }
+    /* Slow light sweep, clipped to the lettering itself. */
+    .splash-lockup::after {
+      content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.9) 50%, transparent 60%);
+      -webkit-mask: url('Assets/revive logo.png') center / contain no-repeat;
+      mask: url('Assets/revive logo.png') center / contain no-repeat;
+      transform: translateX(-140%);
+      animation: splash-sheen 6s 1.4s ease-in-out infinite;
+    }
+    @keyframes splash-sheen {
+      0%, 55% { transform: translateX(-140%); opacity: 0; }
+      62% { opacity: 0.9; }
+      78%, 100% { transform: translateX(140%); opacity: 0; }
+    }
+
+    .splash-verse {
+      position: relative; width: 100%; margin: 0;
+      padding: clamp(18px, 2.8vh, 24px) clamp(18px, 5vw, 26px) clamp(16px, 2.4vh, 20px);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(158deg, rgba(6,29,34,0.66), rgba(6,29,34,0.34));
+      box-shadow: 0 22px 54px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.09);
+      backdrop-filter: blur(14px) saturate(1.1);
+      -webkit-backdrop-filter: blur(14px) saturate(1.1);
+      animation: splash-rise 0.8s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .splash-verse::before {
+      content: '“'; display: block; margin: -8px 0 2px;
+      font-family: Georgia, 'Times New Roman', serif; font-size: 2rem; line-height: 1;
+      color: rgba(255,210,127,0.55);
+    }
+    .splash-verse p {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: clamp(0.98rem, 4vw, 1.16rem); font-weight: 500;
+      line-height: 1.45; letter-spacing: 0.005em; text-wrap: balance;
+    }
+    .splash-verse cite {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      font-style: normal; color: var(--gold-light);
+      font-size: 0.56rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .splash-verse cite::before {
+      content: ''; width: 16px; height: 1px; background: rgba(255,210,127,0.5);
+    }
+
+    .splash-status {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      width: 100%;
+      animation: splash-rise 0.8s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .splash-status-row { display: flex; align-items: center; justify-content: center; gap: 9px; }
     .splash-spinner {
-      width: 18px; height: 18px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.14);
-      border-top-color: var(--gold-light);
-      animation: splash-spin 0.9s linear infinite;
+      width: 15px; height: 15px; flex: 0 0 auto; border-radius: 50%;
+      background: conic-gradient(from 90deg,
+        rgba(255,210,127,0) 0deg 220deg,
+        rgba(255,210,127,0.9) 300deg,
+        #fff 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+      animation: splash-spin 0.95s linear infinite;
     }
     @keyframes splash-spin { to { transform: rotate(360deg); } }
     .splash-label {
-      color: var(--sage); font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(245,233,200,0.78); font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
     }
-    .splash-progress {
-      width: min(220px, 62vw); height: 3px; border-radius: 999px;
-      background: rgba(255,255,255,0.1); overflow: hidden;
+    .splash-meter {
+      position: relative; width: min(210px, 64vw); height: 2px;
+      border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden;
     }
-    .splash-progress span {
-      display: block; width: 42%; height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-      animation: splash-progress 1.25s ease-in-out infinite;
+    .splash-meter span {
+      display: block; width: 38%; height: 100%; border-radius: inherit;
+      background: linear-gradient(90deg, transparent, rgba(255,210,140,0.85) 55%, #fff);
+      box-shadow: 0 0 12px rgba(255,196,110,0.6);
+      animation: splash-meter 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     }
-    @keyframes splash-progress {
-      from { transform: translateX(-130%); }
-      to { transform: translateX(320%); }
+    @keyframes splash-meter {
+      from { transform: translateX(-120%); }
+      to   { transform: translateX(300%); }
+    }
+    .gallery-splash.is-ready .splash-meter span {
+      animation: none; width: 100%; transform: none; box-shadow: none;
     }
 
-    .splash-verse { margin: 0; max-width: 400px; }
-    .splash-verse p {
-      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
-      font-size: clamp(1.02rem, 4.4vw, 1.3rem); font-weight: 500;
-      line-height: 1.5; letter-spacing: 0.01em; text-wrap: balance;
+    .splash-partners {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      animation: splash-rise 0.8s 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .splash-verse cite {
-      display: block; margin-top: 12px; font-style: normal;
-      color: var(--gold-light); font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase;
+    .splash-partners-label {
+      color: rgba(255,255,255,0.36); font-size: 0.5rem; font-weight: 700;
+      letter-spacing: 0.28em; text-transform: uppercase;
+    }
+    .splash-partners-row { display: flex; align-items: center; gap: 14px; }
+    .splash-partner { display: flex; align-items: center; gap: 8px; }
+    .splash-partner img {
+      width: 26px; height: 26px; flex: 0 0 auto;
+      border-radius: 50%; object-fit: cover;
+      background: #fff; border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .splash-partner span {
+      color: rgba(255,255,255,0.52); font-size: 0.51rem; font-weight: 700;
+      letter-spacing: 0.1em; line-height: 1.3; text-transform: uppercase; text-align: left;
+    }
+    .splash-partners-div {
+      width: 1px; height: 22px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.24), transparent);
+    }
+
+    @keyframes splash-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Short viewports (older phones, landscape): compress instead of clipping. */
+    @media (max-height: 640px) {
+      .splash-inner { gap: 14px; }
+      .splash-core { gap: 18px; }
+      .splash-lockup { width: clamp(150px, 42vh, 220px); }
+      .splash-verse { padding-top: 16px; }
+      .splash-verse::before { font-size: 1.6rem; margin-bottom: 0; }
+      .splash-verse p { font-size: 0.94rem; }
+      .splash-partners { gap: 7px; }
+    }
+    @media (max-height: 520px) {
+      .splash-kicker { display: none; }
+      .splash-core { gap: 12px; }
+      .splash-verse::before { display: none; }
+      .splash-verse cite { margin-top: 8px; }
+      .splash-partners-label, .splash-partner span { display: none; }
+      .splash-partners-div { height: 16px; }
     }
 
     /* ══ DESKTOP UPGRADES (≥ 700px) ═════════════════════ */
@@ -1107,6 +1255,11 @@
       .gallery-item:hover img { transform: scale(1.04); }
       .footer-links { gap: 32px; }
       .live-grid { --tile: 152px; gap: 12px; }
+      .splash-inner { width: min(100%, 520px); }
+      .splash-lockup { width: clamp(240px, 20vw, 290px); }
+      .splash-verse p { font-size: 1.2rem; }
+      .splash-kicker { font-size: 0.58rem; }
+      .splash-partner img { width: 30px; height: 30px; }
     }
 
     /* ══ MOBILE POLISH (≤ 699px) ════════════════════════ */
@@ -1155,9 +1308,7 @@
       .live-find-copy strong { font-size: 0.9rem; }
       .live-find-copy small { font-size: 0.6rem; }
       .splash-inner { gap: 20px; }
-      .splash-brand { gap: 14px; }
-      .splash-org-logos img { width: 40px; height: 40px; padding: 4px; }
-      .gallery-splash::before { width: min(118vw, 460px); }
+      .splash-partner span { font-size: 0.49rem; }
       .live-facebar { padding: 9px 10px; gap: 8px; }
       .live-facebar-text { font-size: 0.64rem; }
       .face-card { padding: 22px 16px 18px; }
@@ -1216,28 +1367,50 @@
 
 <!-- ════════════ SPLASH ════════════════════════════════ -->
 <div class="gallery-splash" id="gallery-splash" role="status" aria-live="polite" aria-label="Loading the gallery">
+  <div class="splash-scene" aria-hidden="true">
+    <span class="splash-bloom"></span>
+    <span class="splash-motes">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </span>
+    <span class="splash-grain"></span>
+  </div>
+
   <div class="splash-inner">
-    <div class="splash-brand">
-      <img class="splash-logo" src="Assets/revive logo.png" alt="Revive 26" />
-      <div class="splash-org">
-        <span class="splash-org-label">Presented by</span>
-        <div class="splash-org-logos" role="group" aria-label="Organizers">
-          <img src="Assets/Jesus Youth Logo.png" alt="Jesus Youth Pulpally" />
-          <img src="Assets/Kcym Logo.png" alt="KCYM Mullankolly Mekhala" />
+    <p class="splash-kicker">Sacred Heart Church · Pulpally</p>
+
+    <div class="splash-core">
+      <div class="splash-lockup">
+        <img class="splash-logo" src="Assets/revive logo.png" alt="Revive 26 — Renew. Rejoice. Reignite." />
+      </div>
+
+      <blockquote class="splash-verse">
+        <p>Those who look to him are radiant; their faces are never covered with shame.</p>
+        <cite>Psalm 34:5</cite>
+      </blockquote>
+
+      <div class="splash-status">
+        <div class="splash-status-row">
+          <span class="splash-spinner" aria-hidden="true"></span>
+          <p class="splash-label">Preparing the gallery</p>
+        </div>
+        <div class="splash-meter" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+
+    <div class="splash-partners" role="group" aria-label="Presented by">
+      <span class="splash-partners-label">Presented by</span>
+      <div class="splash-partners-row">
+        <div class="splash-partner">
+          <img src="Assets/Jesus Youth Logo.png" alt="" />
+          <span>Jesus Youth<br />Pulpally</span>
+        </div>
+        <span class="splash-partners-div" aria-hidden="true"></span>
+        <div class="splash-partner">
+          <img src="Assets/Kcym Logo.png" alt="" />
+          <span>KCYM<br />Mullankolly</span>
         </div>
       </div>
     </div>
-    <div class="splash-status">
-      <div class="splash-status-row">
-        <span class="splash-spinner" aria-hidden="true"></span>
-        <p class="splash-label">Preparing the gallery…</p>
-      </div>
-      <div class="splash-progress" aria-hidden="true"><span></span></div>
-    </div>
-    <blockquote class="splash-verse">
-      <p>“Those who look to him are radiant; their faces are never covered with shame.”</p>
-      <cite>Psalm 34:5</cite>
-    </blockquote>
   </div>
 </div>
 
@@ -2038,21 +2211,27 @@
     function hideSplash() {
       if (splashHidden) return;
       splashHidden = true;
-      if (splash) splash.classList.add('is-hidden');
       document.documentElement.classList.remove('is-splashing');
-      if (splash) setTimeout(() => { splash.hidden = true; }, 700);
+      if (!splash) return;
+      // Fill the meter, take one beat, then dissolve into the gallery.
+      splash.classList.add('is-ready');
+      splash.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        splash.classList.add('is-hidden');
+        setTimeout(() => { splash.hidden = true; }, 650);
+      }, 240);
     }
 
-    // Keep the splash brief — hide as soon as the listing resolves.
+    // Hold the splash for two seconds so the verse can be read, then leave.
     function scheduleSplashHide() {
       const elapsed = Date.now() - splashShownAt;
-      setTimeout(hideSplash, Math.max(0, 500 - elapsed));
+      setTimeout(hideSplash, Math.max(0, 2000 - elapsed));
     }
 
     if (splash) splash.addEventListener('click', hideSplash);
 
-    // Hard cap: never keep the visitor waiting behind the splash.
-    setTimeout(hideSplash, 2200);
+    // Hard cap: even if the listing stalls, the gallery opens after the verse.
+    setTimeout(hideSplash, 2800);
 
     function photoUrl(id, size) {
       return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + size;
