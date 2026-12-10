@@ -990,6 +990,131 @@
     .footer-links a[aria-current="page"] { color: var(--gold-light); }
     .footer-copy { font-size: 0.74rem; color: rgba(255,255,255,0.28); line-height: 1.6; }
 
+    /* ══ REVIEW PROMPT ══════════════════════════════════ */
+    html.review-locked, html.review-locked body { overflow: hidden; }
+    .review-modal {
+      position: fixed; inset: 0; z-index: 750;
+      display: flex; align-items: center; justify-content: center;
+      padding: max(14px, env(safe-area-inset-top, 14px)) 12px max(14px, env(safe-area-inset-bottom, 14px));
+      background: rgba(4,18,21,0.84);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      overscroll-behavior: contain;
+    }
+    .review-modal[hidden] { display: none; }
+    .review-card {
+      position: relative;
+      width: min(100%, 430px);
+      max-height: 92dvh;
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 26px 22px 20px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(245,166,35,0.15), transparent 62%),
+        #0c2a30;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.58);
+      animation: face-card-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      text-align: center;
+    }
+    .review-icon,
+    .review-success-icon {
+      width: 58px; height: 58px; display: grid; place-items: center;
+      margin: 0 auto 12px; border-radius: 50%; color: var(--gold-light);
+      background: rgba(245,166,35,0.15);
+      border: 1px solid rgba(245,166,35,0.34);
+      box-shadow: inset 0 0 24px rgba(245,166,35,0.12);
+    }
+    .review-icon svg { width: 28px; height: 28px; fill: currentColor; }
+    .review-success-icon { color: #081c20; background: var(--gold); border-color: transparent; }
+    .review-success-icon svg {
+      width: 27px; height: 27px; fill: none; stroke: currentColor;
+      stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .review-eyebrow {
+      color: var(--gold); font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 7px;
+    }
+    .review-title {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: 1.35rem; font-weight: 700; line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .review-copy {
+      max-width: 36ch; margin: 9px auto 0;
+      color: rgba(255,255,255,0.62); font-size: 0.82rem; line-height: 1.6;
+    }
+    .review-stars {
+      display: flex; align-items: center; justify-content: center;
+      gap: 4px; margin: 10px 0 2px;
+    }
+    .review-star {
+      width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+      border: 0; border-radius: 50%; background: transparent;
+      color: rgba(255,255,255,0.22); cursor: pointer; touch-action: manipulation;
+      transition: color 0.15s, transform 0.15s;
+    }
+    .review-star svg {
+      width: 32px; height: 32px; fill: currentColor; stroke: currentColor; stroke-width: 1.1;
+    }
+    .review-star:hover,
+    .review-star.is-on { color: var(--gold); }
+    .review-star:active { transform: scale(0.9); }
+    .review-star:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 1px; }
+    .review-rating-label {
+      min-height: 18px; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage);
+    }
+    .review-label {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      margin-top: 14px; text-align: left;
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--cream);
+    }
+    .review-label span { color: rgba(255,255,255,0.36); font-weight: 600; letter-spacing: 0.04em; }
+    .review-text {
+      width: 100%; min-height: 86px; margin-top: 8px; padding: 12px 14px;
+      resize: vertical; border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: var(--cream);
+      font: inherit; font-size: 0.82rem; line-height: 1.5;
+    }
+    .review-text::placeholder { color: rgba(255,255,255,0.32); }
+    .review-text:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: transparent; }
+    .review-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .review-note {
+      min-height: 16px; margin-top: 8px;
+      font-size: 0.66rem; line-height: 1.5; color: rgba(255,255,255,0.44);
+    }
+    .review-note.is-error { color: #ffb4a2; }
+    .review-success { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .review-success[hidden] { display: none; }
+    .review-success-stars { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; }
+    .review-success-stars svg {
+      width: 24px; height: 24px; fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 1.2;
+    }
+    .review-success-stars svg.is-on { fill: var(--gold); stroke: var(--gold); }
+    .review-success-text {
+      max-width: 34ch; color: rgba(255,255,255,0.66);
+      font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap;
+    }
+    .review-success-text[hidden] { display: none; }
+    .review-success .face-btn { width: 100%; margin-top: 6px; }
+    .gallery-review-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 42px; margin-top: 20px; padding: 0 16px;
+      border-radius: 999px; border: 1px solid rgba(245,166,35,0.42);
+      background: rgba(245,166,35,0.12); color: var(--gold-light);
+      font: inherit; font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; touch-action: manipulation;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .gallery-review-cta[hidden] { display: none; }
+    .gallery-review-cta svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+    .gallery-review-cta:hover { background: rgba(245,166,35,0.2); border-color: var(--gold); }
+    .gallery-review-cta:active { transform: scale(0.97); }
+    .gallery-review-cta:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
     /* ══ SPLASH ═════════════════════════════════════════ */
     /* A cinematic, mobile-first cover: the event backdrop, a warm sunrise
        bloom and the lockup floating over it. Built to fill a phone screen
@@ -1312,6 +1437,10 @@
       .live-facebar { padding: 9px 10px; gap: 8px; }
       .live-facebar-text { font-size: 0.64rem; }
       .face-card { padding: 22px 16px 18px; }
+      .review-card { padding: 22px 16px 18px; }
+      .review-title { font-size: 1.2rem; }
+      .review-star { width: 40px; height: 40px; }
+      .review-star svg { width: 29px; height: 29px; }
       .face-title { font-size: 1.2rem; }
       .face-preview { width: 104px; height: 104px; }
       .face-video-wrap { max-height: 42dvh; }
@@ -1446,6 +1575,10 @@
       A collection of photos, videos and moments from Revive 26 — one day of renewal,
       rejoicing and reigniting hearts at Sacred Heart Church, Pulpally.
     </p>
+    <button type="button" class="gallery-review-cta" id="review-open" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+      <span id="review-open-label">Leave a review</span>
+    </button>
   </div>
 </header>
 
@@ -1633,6 +1766,68 @@
     </section>
 
     <input type="file" id="face-file" accept="image/*" hidden />
+  </div>
+</div>
+
+<!-- ════════════ REVIEW ════════════════════════════════ -->
+<div class="review-modal" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" hidden>
+  <div class="review-card">
+    <button type="button" class="face-close" id="review-close" aria-label="Close review">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <div class="review-form" id="review-form">
+      <span class="review-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+      </span>
+      <p class="review-eyebrow" id="review-eyebrow">Revive 26</p>
+      <h2 class="review-title" id="review-title">How was the program?</h2>
+      <p class="review-copy" id="review-copy">
+        Thank you for being part of Revive 26. Tell us how it was — your words help us make the next one even better.
+      </p>
+
+      <div class="review-stars" id="review-stars" role="radiogroup" aria-label="Rate the program out of 5 stars">
+        <button type="button" class="review-star" data-value="1" role="radio" aria-checked="false" aria-label="1 star">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+        </button>
+        <button type="button" class="review-star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+        </button>
+        <button type="button" class="review-star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+        </button>
+        <button type="button" class="review-star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+        </button>
+        <button type="button" class="review-star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+        </button>
+      </div>
+      <p class="review-rating-label" id="review-rating-label" aria-live="polite">Tap a star to rate</p>
+
+      <label class="review-label" for="review-text">
+        Share a few words
+        <span>optional</span>
+      </label>
+      <textarea class="review-text" id="review-text" rows="3" maxlength="800" placeholder="What stood out for you?"></textarea>
+
+      <div class="review-actions">
+        <button type="button" class="face-btn face-btn-primary" id="review-submit" disabled>Send review</button>
+        <button type="button" class="face-btn face-btn-link" id="review-skip">Maybe later</button>
+      </div>
+      <p class="review-note" id="review-note"></p>
+    </div>
+
+    <div class="review-success" id="review-success" hidden>
+      <span class="review-success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      </span>
+      <h2 class="review-title" id="review-success-title">Thank you!</h2>
+      <p class="review-copy" id="review-success-copy">Your review has been received. It means a lot.</p>
+      <div class="review-success-stars" id="review-success-stars" aria-hidden="true"></div>
+      <p class="review-success-text" id="review-success-text" hidden></p>
+      <button type="button" class="face-btn face-btn-primary" id="review-done">Done</button>
+    </div>
   </div>
 </div>
 
@@ -2218,7 +2413,10 @@
       splash.setAttribute('aria-hidden', 'true');
       setTimeout(() => {
         splash.classList.add('is-hidden');
-        setTimeout(() => { splash.hidden = true; }, 650);
+        setTimeout(() => {
+          splash.hidden = true;
+          document.dispatchEvent(new CustomEvent('revive:splash-hidden'));
+        }, 650);
       }, 240);
     }
 
@@ -2677,6 +2875,9 @@
         });
       return firebaseLoading;
     }
+    // The optional review prompt reuses this loader, so Firebase still loads
+    // only when the gallery falls back or someone sends a review.
+    window.reviveEnsureFirebase = ensureFirebase;
 
     async function loadFromFirestore() {
       const db = window.reviveDb;
@@ -3594,6 +3795,318 @@
     });
 
     load();
+  })();
+</script>
+
+<script>
+  // ── Gallery review prompt ──────────────────────────────────
+  // A light, dismissible card that appears once the splash clears. The copy
+  // changes with the program: before 12 Dec 9:00 AM, during the program, and
+  // after it ends. One review is kept per browser; the CTA lets people reopen
+  // it later. Firebase loads only when someone actually sends a review.
+  (function () {
+    'use strict';
+
+    // Revive 26 runs Saturday 12 December 2026, 9:00 AM – 3:00 PM IST.
+    var EVENT_START = new Date('2026-12-12T09:00:00+05:30');
+    var EVENT_END = new Date('2026-12-12T15:00:00+05:30');
+    var SEEN_KEY = 'revive26_review_seen_v1';
+    var SAVED_KEY = 'revive26_review_saved_v1';
+    var DEVICE_KEY = 'revive26_review_device_v1';
+
+    var modal = document.getElementById('review-modal');
+    if (!modal) return;
+
+    var formView = document.getElementById('review-form');
+    var successView = document.getElementById('review-success');
+    var eyebrow = document.getElementById('review-eyebrow');
+    var title = document.getElementById('review-title');
+    var copy = document.getElementById('review-copy');
+    var stars = Array.prototype.slice.call(modal.querySelectorAll('.review-star'));
+    var ratingLabel = document.getElementById('review-rating-label');
+    var textarea = document.getElementById('review-text');
+    var submitBtn = document.getElementById('review-submit');
+    var skipBtn = document.getElementById('review-skip');
+    var closeBtn = document.getElementById('review-close');
+    var doneBtn = document.getElementById('review-done');
+    var note = document.getElementById('review-note');
+    var cta = document.getElementById('review-open');
+    var ctaLabel = document.getElementById('review-open-label');
+    var successTitle = document.getElementById('review-success-title');
+    var successCopy = document.getElementById('review-success-copy');
+    var successStars = document.getElementById('review-success-stars');
+    var successText = document.getElementById('review-success-text');
+
+    var STAR_PATH = 'M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z';
+    var RATING_WORDS = {
+      pre: ['', 'Not really', 'A little', 'Somewhat', 'Excited', 'Can’t wait!'],
+      live: ['', 'Not great', 'Okay', 'Good', 'Really good', 'Loved it'],
+      post: ['', 'Not great', 'Okay', 'Good', 'Really good', 'Loved it'],
+    };
+    var PHASE_COPY = {
+      pre: {
+        eyebrow: 'Revive 26 · 12 December',
+        title: 'Counting down to Revive 26?',
+        copy: 'The program begins Saturday at 9:00 AM. Share how you are feeling as we prepare to renew, rejoice and reignite.',
+        ctaLabel: 'Share your excitement',
+      },
+      live: {
+        eyebrow: 'Revive 26 · In progress',
+        title: 'How is the program going?',
+        copy: 'You are with us at Sacred Heart Church, Pulpally. How has the program been so far?',
+        ctaLabel: 'Rate the program',
+      },
+      post: {
+        eyebrow: 'Revive 26 · Thank you',
+        title: 'How was the program?',
+        copy: 'Thank you for being part of Revive 26. Tell us how it was — your words help us make the next one even better.',
+        ctaLabel: 'Leave a review',
+      },
+    };
+
+    var rating = 0;
+    var phase = 'post';
+    var lastFocus = null;
+    var submitting = false;
+
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (error) { return null; }
+    }
+    function safeSet(key, value) {
+      try { window.localStorage.setItem(key, value); } catch (error) { /* private mode */ }
+    }
+    function hasSeen() { return safeGet(SEEN_KEY) === '1'; }
+
+    function readSaved() {
+      var raw = safeGet(SAVED_KEY);
+      if (!raw) return null;
+      try {
+        var data = JSON.parse(raw);
+        return data && Number(data.rating) ? data : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function deviceId() {
+      var id = safeGet(DEVICE_KEY);
+      if (id) return id;
+      id = 'g-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      safeSet(DEVICE_KEY, id);
+      return id;
+    }
+
+    function currentPhase() {
+      var now = Date.now();
+      if (now < EVENT_START.getTime()) return 'pre';
+      if (now <= EVENT_END.getTime()) return 'live';
+      return 'post';
+    }
+
+    function revealCta() {
+      if (cta) cta.hidden = false;
+    }
+
+    function markSeen() {
+      safeSet(SEEN_KEY, '1');
+      revealCta();
+    }
+
+    function paintStars(value) {
+      stars.forEach(function (btn) {
+        btn.classList.toggle('is-on', Number(btn.dataset.value) <= value);
+      });
+    }
+
+    function setRating(value) {
+      rating = Math.max(0, Math.min(5, Number(value) || 0));
+      paintStars(rating);
+      stars.forEach(function (btn) {
+        btn.setAttribute('aria-checked', String(Number(btn.dataset.value) === rating));
+      });
+      submitBtn.disabled = rating < 1;
+      var words = RATING_WORDS[phase] || RATING_WORDS.post;
+      ratingLabel.textContent = rating ? words[rating] : 'Tap a star to rate';
+    }
+
+    function applyPhaseCopy() {
+      phase = currentPhase();
+      var meta = PHASE_COPY[phase] || PHASE_COPY.post;
+      eyebrow.textContent = meta.eyebrow;
+      title.textContent = meta.title;
+      copy.textContent = meta.copy;
+      if (ctaLabel) ctaLabel.textContent = meta.ctaLabel;
+    }
+
+    function showForm() {
+      formView.hidden = false;
+      successView.hidden = true;
+      note.textContent = '';
+      note.classList.remove('is-error');
+      textarea.value = '';
+      submitBtn.textContent = 'Send review';
+      submitting = false;
+      setRating(0);
+    }
+
+    function showSuccess(saved, repeat) {
+      formView.hidden = true;
+      successView.hidden = false;
+
+      var value = Math.max(0, Math.min(5, Number(saved && saved.rating) || 0));
+      successTitle.textContent = repeat ? 'Thank you again!' : 'Thank you!';
+      successCopy.textContent = repeat
+        ? 'You already shared this review with us.'
+        : 'Your review has been received. It means a lot.';
+
+      var html = '';
+      for (var i = 1; i <= 5; i++) {
+        html += '<svg class="' + (i <= value ? 'is-on' : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg>';
+      }
+      successStars.innerHTML = html;
+
+      var text = saved && saved.text ? String(saved.text) : '';
+      successText.textContent = text ? '“' + text + '”' : '';
+      successText.hidden = !text;
+    }
+
+    function openReview() {
+      if (!modal.hidden) return;
+      applyPhaseCopy();
+      var saved = readSaved();
+      if (saved) {
+        showSuccess(saved, true);
+        modal.setAttribute('aria-labelledby', 'review-success-title');
+      } else {
+        showForm();
+        modal.setAttribute('aria-labelledby', 'review-title');
+      }
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.documentElement.classList.add('review-locked');
+      window.requestAnimationFrame(function () {
+        var target = saved ? doneBtn : (stars[0] || closeBtn);
+        if (target) {
+          try { target.focus(); } catch (error) { /* ignore */ }
+        }
+      });
+    }
+
+    function closeReview() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.documentElement.classList.remove('review-locked');
+      markSeen();
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        try { lastFocus.focus(); } catch (error) { /* ignore */ }
+      }
+      lastFocus = null;
+    }
+
+    async function submitReview() {
+      if (submitting || rating < 1) return;
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      note.textContent = '';
+      note.classList.remove('is-error');
+
+      var text = textarea.value.trim().slice(0, 800);
+      try {
+        var db = window.reviveDb || await (window.reviveEnsureFirebase
+          ? window.reviveEnsureFirebase()
+          : Promise.resolve(null));
+        if (!db) throw new Error('Firestore is unavailable');
+
+        await db.collection('reviews').add({
+          rating: rating,
+          text: text,
+          phase: phase,
+          source: 'gallery',
+          device: deviceId(),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        });
+
+        var saved = { rating: rating, text: text, phase: phase, at: Date.now() };
+        safeSet(SAVED_KEY, JSON.stringify(saved));
+        markSeen();
+        showSuccess(saved, false);
+        modal.setAttribute('aria-labelledby', 'review-success-title');
+        try { doneBtn.focus(); } catch (error) { /* ignore */ }
+      } catch (error) {
+        console.error('Review could not be sent:', error);
+        note.textContent = 'Could not send your review. Check your connection and try again.';
+        note.classList.add('is-error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Try again';
+      } finally {
+        submitting = false;
+      }
+    }
+
+    stars.forEach(function (btn) {
+      var value = Number(btn.dataset.value);
+      btn.addEventListener('pointerenter', function () { paintStars(value); });
+      btn.addEventListener('pointerleave', function () { paintStars(rating); });
+      btn.addEventListener('click', function () { setRating(value); });
+      btn.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          var next = event.key === 'ArrowRight' || event.key === 'ArrowUp'
+            ? Math.min(5, (rating || value) + 1)
+            : Math.max(1, (rating || value) - 1);
+          setRating(next);
+          if (stars[next - 1]) stars[next - 1].focus();
+        }
+      });
+    });
+
+    if (cta) cta.addEventListener('click', openReview);
+    closeBtn.addEventListener('click', closeReview);
+    skipBtn.addEventListener('click', closeReview);
+    doneBtn.addEventListener('click', closeReview);
+    submitBtn.addEventListener('click', submitReview);
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeReview();
+    });
+
+    modal.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeReview();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      var focusable = Array.prototype.slice
+        .call(modal.querySelectorAll('button:not([disabled]), textarea, [href], input'))
+        .filter(function (el) { return el.offsetParent !== null; });
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    applyPhaseCopy();
+    setRating(0);
+    if (hasSeen()) revealCta();
+
+    // The gallery dispatches this once the splash has fully dissolved.
+    document.addEventListener('revive:splash-hidden', function () {
+      if (hasSeen()) {
+        revealCta();
+        return;
+      }
+      window.setTimeout(function () {
+        if (!hasSeen() && modal.hidden) openReview();
+      }, 420);
+    });
   })();
 </script>
 </body>

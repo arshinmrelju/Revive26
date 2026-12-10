@@ -56,6 +56,28 @@ service cloud.firestore {
         && data.publishedAt is timestamp;
     }
 
+    // Gallery reviews: stars (1-5), optional note, and the moment the review
+    // was written (before / during / after the program).
+    function validReview(data) {
+      return data.keys().hasOnly([
+        'rating', 'text', 'phase', 'source', 'device', 'createdAt'
+      ])
+        && data.keys().hasAll([
+          'rating', 'text', 'phase', 'source', 'device', 'createdAt'
+        ])
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.text is string
+        && data.text.size() <= 800
+        && data.phase in ['pre', 'live', 'post']
+        && data.source == 'gallery'
+        && data.device is string
+        && data.device.size() >= 8
+        && data.device.size() <= 64
+        && data.createdAt == request.time;
+    }
+
     function validPrayerDate(value) {
       let parts = value.split('-');
       let year = int(parts[0]);
@@ -170,6 +192,14 @@ service cloud.firestore {
         && request.resource.data.faces is list
         && request.resource.data.faces.size() <= 60;
       allow delete: if isMediaTeam();
+    }
+
+    // Reviews submitted from the gallery page. Anyone may leave one review;
+    // only the coordinator can read or moderate them.
+    match /reviews/{reviewId} {
+      allow read: if isAdmin();
+      allow create: if validReview(request.resource.data);
+      allow update, delete: if isAdmin();
     }
 
     function validRegistration(data, registrationId) {

@@ -1403,6 +1403,113 @@
       gap: 4px;
     }
 
+    /* ══ REVIEWS ════════════════════════════════════════ */
+    .review-stars-static {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--border-strong);
+    }
+
+    .review-stars-static svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      stroke: currentColor;
+      stroke-width: 0.8;
+    }
+
+    .review-stars-static svg.is-on {
+      color: #f5a623;
+    }
+
+    .review-stars-static .review-rating-num {
+      margin-left: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-phase {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .review-phase.phase-pre {
+      background: rgba(42, 127, 143, 0.12);
+      color: #1f6672;
+    }
+
+    .review-phase.phase-live {
+      background: rgba(245, 166, 35, 0.16);
+      color: #8c5605;
+    }
+
+    .review-phase.phase-post {
+      background: rgba(31, 138, 91, 0.12);
+      color: #176b47;
+    }
+
+    .review-text-cell {
+      max-width: 520px;
+      color: var(--ink-2);
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .review-text-cell.is-empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media (max-width: 720px) {
+      tbody tr.review-row {
+        grid-template-columns: 1fr auto;
+        gap: 7px 10px;
+      }
+
+      tbody tr.review-row td {
+        text-align: left;
+      }
+
+      tbody tr.review-row td.review-when {
+        grid-column: 1 / 2;
+        grid-row: 1;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      tbody tr.review-row td.review-moment {
+        grid-column: 2 / 3;
+        grid-row: 1;
+        text-align: right;
+      }
+
+      tbody tr.review-row td.review-rating {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      tbody tr.review-row td.review-note-cell {
+        grid-column: 1 / -1;
+        grid-row: 3;
+      }
+
+      .review-text-cell {
+        max-width: none;
+        font-size: 13px;
+      }
+    }
+
     .empty-state {
       padding: 56px 24px;
       text-align: center;
@@ -3461,6 +3568,10 @@
           onclick="switchTab('volunteers')">
           Volunteers <span class="tab-count" id="tab-count-volunteers">0</span>
         </button>
+        <button type="button" class="admin-tab" id="tab-reviews" role="tab" aria-selected="false"
+          onclick="switchTab('reviews')">
+          Reviews <span class="tab-count" id="tab-count-reviews">0</span>
+        </button>
       </div>
 
       <!-- ══ PARTICIPANTS SECTION ═══════════════════════════ -->
@@ -3983,6 +4094,104 @@
           <div class="panel-footer">
             <span id="v-row-count">Showing 0 volunteers</span>
             <span>Click any row to inspect details or reassign ministry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ REVIEWS SECTION ═══════════════════════════════ -->
+      <div class="tab-section" id="section-reviews" hidden>
+        <div class="mobile-kpi-bar">
+          <div class="mobile-kpi-top">
+            <div class="mobile-kpi-stats">
+              <span class="mobile-kpi-item"><strong id="review-mob-average">&mdash;</strong> avg</span>
+              <span class="mobile-kpi-sep">&middot;</span>
+              <span class="mobile-kpi-item"><strong id="review-mob-total">0</strong> reviews</span>
+              <span class="mobile-kpi-sep">&middot;</span>
+              <span class="mobile-kpi-item"><strong id="review-mob-written">0</strong> notes</span>
+            </div>
+            <div class="mobile-kpi-actions">
+              <button type="button" class="mobile-kpi-btn" id="review-stats-toggle" aria-expanded="false"
+                onclick="toggleMobileStats('review')">Stats</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="review-kpi-grid">
+          <div class="kpi-card kpi-gold">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Average Rating</span></div>
+              <div class="kpi-val mono" id="review-kpi-average">&mdash;</div>
+            </div>
+            <div class="kpi-sub"><span id="review-kpi-average-sub">No reviews yet</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">Total Reviews</span></div>
+              <div class="kpi-val mono" id="review-kpi-total">0</div>
+            </div>
+            <div class="kpi-sub"><span id="review-kpi-total-sub">0 with a written note</span></div>
+          </div>
+
+          <div class="kpi-card kpi-win">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">During Program</span></div>
+              <div class="kpi-val mono" id="review-kpi-live">0</div>
+            </div>
+            <div class="kpi-sub"><span id="review-kpi-live-sub">No ratings yet</span></div>
+          </div>
+
+          <div class="kpi-card kpi-parish">
+            <div>
+              <div class="kpi-top"><span class="kpi-lbl">After Program</span></div>
+              <div class="kpi-val mono" id="review-kpi-post">0</div>
+            </div>
+            <div class="kpi-sub"><span id="review-kpi-post-sub">No ratings yet</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="quick-bar">
+            <div class="chip-group" id="review-quick-chips" role="group" aria-label="Filter reviews by moment">
+              <button type="button" class="filter-chip active" data-filter=""
+                onclick="setReviewQuickFilter('')">All <span class="chip-num" id="review-chip-all">0</span></button>
+              <button type="button" class="filter-chip" data-filter="pre"
+                onclick="setReviewQuickFilter('pre')">Before <span class="chip-num" id="review-chip-pre">0</span></button>
+              <button type="button" class="filter-chip" data-filter="live"
+                onclick="setReviewQuickFilter('live')">During <span class="chip-num" id="review-chip-live">0</span></button>
+              <button type="button" class="filter-chip" data-filter="post"
+                onclick="setReviewQuickFilter('post')">After <span class="chip-num" id="review-chip-post">0</span></button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="review-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Moment</th>
+                  <th>Rating</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody id="review-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="review-empty-state" style="display:none;">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z" />
+              </svg>
+            </div>
+            <h3 id="review-empty-title">No reviews yet</h3>
+            <p id="review-empty-desc">Reviews left on the gallery page will appear here automatically.</p>
+          </div>
+
+          <div class="panel-footer">
+            <span id="review-row-count">Showing 0 reviews</span>
+            <span>Collected from the gallery page &middot; visible to coordinators only</span>
           </div>
         </div>
       </div>
@@ -4593,9 +4802,12 @@
 
     let registrations = [];
     let volunteers = [];
+    let reviews = [];
     let unsubscribe = null;
     let unsubscribeVolunteers = null;
+    let unsubscribeReviews = null;
     let activeTab = 'participants';
+    let reviewQuickFilter = '';
     let participantQuickFilter = '';
     let volunteerQuickFilter = '';
     let participantSearchScope = 'all';
@@ -4608,6 +4820,7 @@
     let inspectedRecord = null; // { id, source }
     let regSyncState = 'connecting';
     let volSyncState = 'connecting';
+    let reviewsSyncState = 'connecting';
     const MOBILE_VIEW_KEY = 'revive26_mobile_view';
 
     // ── Reception access control ────────────────────────────
@@ -4754,7 +4967,11 @@
 
     // ── Sync status pill ────────────────────────────────────
     function updateSyncPill() {
-      const activeState = activeTab === 'volunteers' ? volSyncState : regSyncState;
+      const activeState = activeTab === 'volunteers'
+        ? volSyncState
+        : activeTab === 'reviews'
+          ? reviewsSyncState
+          : regSyncState;
       syncPill.className = `sync-pill ${activeState}`;
       if (activeState === 'live') {
         syncStatus.innerHTML = 'Live<span class="sync-detail"> &middot; Firestore</span>';
@@ -4766,24 +4983,31 @@
     }
 
     function switchTab(tab) {
-      activeTab = tab === 'volunteers' ? 'volunteers' : 'participants';
+      activeTab = tab === 'volunteers' ? 'volunteers' : tab === 'reviews' ? 'reviews' : 'participants';
       const isVol = activeTab === 'volunteers';
+      const isRev = activeTab === 'reviews';
 
-      document.getElementById('tab-participants').classList.toggle('active', !isVol);
-      document.getElementById('tab-participants').setAttribute('aria-selected', String(!isVol));
+      document.getElementById('tab-participants').classList.toggle('active', !isVol && !isRev);
+      document.getElementById('tab-participants').setAttribute('aria-selected', String(!isVol && !isRev));
       document.getElementById('tab-volunteers').classList.toggle('active', isVol);
       document.getElementById('tab-volunteers').setAttribute('aria-selected', String(isVol));
+      document.getElementById('tab-reviews').classList.toggle('active', isRev);
+      document.getElementById('tab-reviews').setAttribute('aria-selected', String(isRev));
 
-      document.getElementById('bnav-participants').classList.toggle('active', !isVol);
+      document.getElementById('bnav-participants').classList.toggle('active', !isVol && !isRev);
       document.getElementById('bnav-volunteers').classList.toggle('active', isVol);
 
-      document.getElementById('section-participants').hidden = isVol;
+      document.getElementById('section-participants').hidden = isVol || isRev;
       document.getElementById('section-volunteers').hidden = !isVol;
-      document.getElementById('participants-head-btns').hidden = isVol;
+      document.getElementById('section-reviews').hidden = !isRev;
+      document.getElementById('participants-head-btns').hidden = isVol || isRev;
       document.getElementById('volunteers-head-btns').hidden = !isVol;
-      document.getElementById('page-title').textContent = isVol
-        ? 'Volunteers & Ministries'
-        : 'Registrations & Check-In';
+      document.getElementById('page-title').textContent = isRev
+        ? 'Participant Reviews'
+        : isVol
+          ? 'Volunteers & Ministries'
+          : 'Registrations & Check-In';
+      if (isRev) renderReviews();
       closeAllMenus();
       updateSyncPill();
     }
@@ -4806,6 +5030,7 @@
       gateError.style.display = 'none';
       subscribeToRegistrations();
       subscribeToVolunteers();
+      subscribeToReviews();
       subscribeToReceptionAccess();
     }
 
@@ -4822,6 +5047,10 @@
         unsubscribeVolunteers();
         unsubscribeVolunteers = null;
       }
+      if (unsubscribeReviews) {
+        unsubscribeReviews();
+        unsubscribeReviews = null;
+      }
       if (unsubscribeReceptionAccess) {
         unsubscribeReceptionAccess();
         unsubscribeReceptionAccess = null;
@@ -4829,6 +5058,7 @@
       receptionAccessLoaded = false;
       registrations = [];
       volunteers = [];
+      reviews = [];
       currentUser = null;
       await auth.signOut();
     }
@@ -5048,6 +5278,30 @@
       }, error => {
         console.error('Volunteers subscription failed:', error);
         volSyncState = 'error';
+        updateSyncPill();
+      });
+    }
+
+    function subscribeToReviews() {
+      if (unsubscribeReviews) unsubscribeReviews();
+      reviewsSyncState = 'connecting';
+      updateSyncPill();
+
+      unsubscribeReviews = db.collection('reviews').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+        reviews = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            ...data,
+            id: doc.id,
+            createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt
+          };
+        });
+        reviewsSyncState = 'live';
+        updateSyncPill();
+        renderReviews();
+      }, error => {
+        console.error('Reviews subscription failed:', error);
+        reviewsSyncState = 'error';
         updateSyncPill();
       });
     }
@@ -5364,6 +5618,111 @@
 
     // ── Render Participants ─────────────────────────────────
     let lastFilteredParticipants = [];
+
+    const REVIEW_PHASES = {
+      pre: { short: 'Before event' },
+      live: { short: 'During program' },
+      post: { short: 'After program' },
+    };
+
+    function setReviewQuickFilter(value) {
+      reviewQuickFilter = value === 'pre' || value === 'live' || value === 'post' ? value : '';
+      document.querySelectorAll('#review-quick-chips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === reviewQuickFilter);
+      });
+      renderReviews();
+    }
+
+    function reviewAverage(list) {
+      if (!list.length) return 0;
+      return list.reduce((sum, item) => sum + (Number(item.rating) || 0), 0) / list.length;
+    }
+
+    function reviewStarsMarkup(value) {
+      const rating = Math.max(0, Math.min(5, Number(value) || 0));
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        stars += `<svg class="${i <= rating ? 'is-on' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>`;
+      }
+      return `<span class="review-stars-static" aria-label="${rating} out of 5 stars">${stars}<span class="review-rating-num">${rating.toFixed(0)}/5</span></span>`;
+    }
+
+    function renderReviews() {
+      const all = reviews;
+      const total = all.length;
+      const written = all.filter(item => String(item.text || '').trim()).length;
+      const average = reviewAverage(all);
+      const pre = all.filter(item => item.phase === 'pre');
+      const live = all.filter(item => item.phase === 'live');
+      const post = all.filter(item => item.phase === 'post');
+
+      document.getElementById('tab-count-reviews').textContent = total;
+      document.getElementById('review-kpi-average').textContent = total ? average.toFixed(1) : '—';
+      document.getElementById('review-kpi-average-sub').textContent = total
+        ? `${average.toFixed(1)} out of 5`
+        : 'No reviews yet';
+      document.getElementById('review-kpi-total').textContent = total;
+      document.getElementById('review-kpi-total-sub').textContent = written
+        ? `${written} with a written note`
+        : 'No written notes yet';
+      document.getElementById('review-kpi-live').textContent = live.length;
+      document.getElementById('review-kpi-live-sub').textContent = live.length
+        ? `${reviewAverage(live).toFixed(1)} avg rating`
+        : 'No ratings yet';
+      document.getElementById('review-kpi-post').textContent = post.length;
+      document.getElementById('review-kpi-post-sub').textContent = post.length
+        ? `${reviewAverage(post).toFixed(1)} avg rating`
+        : 'No ratings yet';
+
+      document.getElementById('review-mob-average').textContent = total ? average.toFixed(1) : '—';
+      document.getElementById('review-mob-total').textContent = total;
+      document.getElementById('review-mob-written').textContent = written;
+
+      document.getElementById('review-chip-all').textContent = total;
+      document.getElementById('review-chip-pre').textContent = pre.length;
+      document.getElementById('review-chip-live').textContent = live.length;
+      document.getElementById('review-chip-post').textContent = post.length;
+
+      const filtered = reviewQuickFilter ? all.filter(item => item.phase === reviewQuickFilter) : all;
+      const tbody = document.getElementById('review-tbody');
+      const empty = document.getElementById('review-empty-state');
+      const tableWrap = document.getElementById('review-table-wrap');
+      tbody.innerHTML = '';
+
+      if (!filtered.length) {
+        tableWrap.style.display = 'none';
+        empty.style.display = 'block';
+        const emptyTitle = document.getElementById('review-empty-title');
+        const emptyDesc = document.getElementById('review-empty-desc');
+        if (total > 0) {
+          emptyTitle.textContent = 'No reviews in this moment';
+          emptyDesc.textContent = 'Try another filter to see the rest of the reviews.';
+        } else {
+          emptyTitle.textContent = 'No reviews yet';
+          emptyDesc.textContent = 'Reviews left on the gallery page will appear here automatically.';
+        }
+      } else {
+        tableWrap.style.display = '';
+        empty.style.display = 'none';
+        filtered.forEach(item => {
+          const phaseKey = REVIEW_PHASES[item.phase] ? item.phase : 'post';
+          const value = Math.max(0, Math.min(5, Number(item.rating) || 0));
+          const text = String(item.text || '').trim();
+          const tr = document.createElement('tr');
+          tr.className = 'review-row';
+          tr.innerHTML = `
+            <td class="mono review-when">${esc(formatTimestamp(item.createdAt))}</td>
+            <td class="review-moment"><span class="review-phase phase-${phaseKey}">${esc(REVIEW_PHASES[phaseKey].short)}</span></td>
+            <td class="review-rating">${reviewStarsMarkup(value)}</td>
+            <td class="review-note-cell"><div class="review-text-cell${text ? '' : ' is-empty'}">${text ? esc(text) : 'No note left'}</div></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('review-row-count').textContent =
+        `Showing ${filtered.length} of ${total} review${total === 1 ? '' : 's'}`;
+    }
 
     function render() {
       const all = registrations;
