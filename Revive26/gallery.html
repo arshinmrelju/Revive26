@@ -30,6 +30,10 @@
     img { display: block; max-width: 100%; height: auto; }
     a { -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
 
     /* ══ TOKENS ═════════════════════════════════════════ */
     :root {
@@ -234,6 +238,7 @@
       display: flex; align-items: center; gap: 6px;
     }
     .gallery-action {
+      position: relative;
       width: 34px; height: 34px; display: grid; place-items: center;
       border-radius: 50%; color: var(--cream); text-decoration: none;
       border: 1px solid rgba(255,255,255,0.28);
@@ -246,6 +251,15 @@
     .gallery-action:hover { background: rgba(245,166,35,0.92); color: #081c20; border-color: transparent; }
     .gallery-action:active { transform: scale(0.92); }
     .gallery-action:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .gallery-action.is-saving { pointer-events: none; }
+    .gallery-action.is-saving svg { opacity: 0.2; }
+    .gallery-action.is-saving::after {
+      content: ''; position: absolute; inset: 6px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.22); border-top-color: var(--gold-light);
+      animation: save-spin 0.7s linear infinite;
+    }
+    .gallery-action.is-saved { background: rgba(126,226,168,0.95); color: #05271a; border-color: transparent; }
+    .gallery-action.is-error { background: rgba(255,139,118,0.95); color: #3a0d08; border-color: transparent; }
 
     /* ══ LIVE GALLERY ═══════════════════════════════════ */
     .live-gallery {
@@ -672,65 +686,266 @@
     /* ══ LIGHTBOX ═══════════════════════════════════════ */
     .lightbox {
       position: fixed; inset: 0; z-index: 500;
-      display: none; align-items: center; justify-content: center;
-      padding: max(18px, env(safe-area-inset-top, 18px)) 16px max(18px, env(safe-area-inset-bottom, 18px));
-      background: rgba(5,22,26,0.94);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: none; flex-direction: column;
+      background: #051619;
+      overflow: hidden;
       touch-action: pan-y; overscroll-behavior: contain;
     }
     .lightbox.is-open { display: flex; }
-    .lightbox-figure {
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
-      max-width: 760px; max-height: 100%; margin: 0;
+    .lightbox:focus { outline: none; }
+
+    /* A blurred copy of the current photo fills the room, like a native viewer. */
+    .lightbox-ambient {
+      position: absolute; inset: -18%;
+      background-position: center; background-size: cover;
+      filter: blur(48px) saturate(1.45) brightness(0.78);
+      transform: scale(1.08);
+      opacity: 0; transition: opacity 0.45s ease;
+      pointer-events: none;
     }
-    .lightbox-img {
-      max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100svh - 150px);
-      width: auto; object-fit: contain; border-radius: 14px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-      border: 1px solid rgba(255,255,255,0.12);
+    .lightbox.is-open .lightbox-ambient { opacity: 0.85; }
+    .lightbox::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(115% 85% at 50% 44%, rgba(5,22,26,0) 0%, rgba(5,22,26,0.5) 66%, rgba(5,22,26,0.92) 100%);
+    }
+
+    .lightbox-top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: max(12px, env(safe-area-inset-top, 12px)) 16px 42px;
+      background: linear-gradient(180deg, rgba(4,18,21,0.86) 0%, rgba(4,18,21,0.45) 52%, transparent 100%);
+      pointer-events: none;
+    }
+    .lightbox-top > * { pointer-events: auto; }
+    .lightbox-top .lightbox-btn { position: static; }
+    .lightbox-counter {
+      position: absolute; left: 50%;
+      top: calc(max(12px, env(safe-area-inset-top, 12px)) + 22px);
+      transform: translate(-50%, -50%);
+      color: rgba(255,255,255,0.7); font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    }
+
+    .lightbox-figure {
+      position: relative; z-index: 1;
+      flex: 1; min-height: 0; width: 100%; max-width: 1120px;
+      margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      padding: 82px 20px 10px;
     }
     .lightbox-media {
       display: flex; align-items: center; justify-content: center;
-      max-width: 100%; min-width: 0;
+      width: 100%; height: 100%; max-width: 100%; min-width: 0;
+    }
+    .lightbox-figure, .lightbox-media { pointer-events: none; }
+    .lightbox-img, .lightbox-media iframe { pointer-events: auto; }
+    .lightbox-img {
+      max-width: 100%; max-height: 100%;
+      width: auto; height: auto; object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      animation: lightbox-media-in 0.28s ease-out;
     }
     .lightbox-media iframe {
-      display: block; width: min(92vw, 960px); height: min(68svh, 600px);
-      border: 0; border-radius: 14px; background: #000;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      display: block; width: min(100%, 960px); height: min(58svh, 560px);
+      max-height: 100%;
+      border: 0; border-radius: 10px; background: #000;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+      animation: lightbox-media-in 0.28s ease-out;
+    }
+    @keyframes lightbox-media-in {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* App-style bottom sheet: filmstrip, title and the save action. */
+    .lightbox-bottom {
+      position: relative; z-index: 4; flex: 0 0 auto;
+      padding: 18px 0 max(14px, env(safe-area-inset-bottom, 14px));
+      background: linear-gradient(180deg, rgba(12,45,52,0.96) 0%, rgba(7,29,34,0.99) 100%);
+      border-top: 1px solid rgba(255,255,255,0.09);
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -26px 64px rgba(0,0,0,0.5);
+      backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      pointer-events: auto;
+    }
+    .lightbox-bottom::before {
+      content: ''; position: absolute; top: 8px; left: 50%;
+      width: 38px; height: 4px; transform: translateX(-50%);
+      border-radius: 999px; background: rgba(255,255,255,0.2);
+    }
+    .lightbox.is-open .lightbox-bottom {
+      animation: lightbox-sheet-in 0.36s cubic-bezier(0.22, 0.9, 0.26, 1);
+    }
+    @keyframes lightbox-sheet-in {
+      from { transform: translateY(100%); }
+      to { transform: none; }
+    }
+    .lightbox.is-closing { opacity: 0; transition: opacity 0.19s ease; }
+    .lightbox.is-closing .lightbox-bottom {
+      transform: translateY(55%); transition: transform 0.19s ease-in;
+    }
+    .lightbox.is-closing .lightbox-figure {
+      transform: scale(0.985); transition: transform 0.19s ease;
+    }
+    .lightbox-strip {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; height: 60px; margin: 0 auto 2px;
+      padding: 0 16px;
+    }
+    .lightbox-thumb {
+      position: relative; flex: 0 0 auto; width: 46px; height: 46px;
+      padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      opacity: 0.55;
+      transition: opacity 0.2s, transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .lightbox-thumb:hover { opacity: 0.85; }
+    .lightbox-thumb.is-active {
+      opacity: 1; border-color: var(--gold); transform: scale(1.08);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,166,35,0.4);
+    }
+    .lightbox-thumb-play {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: rgba(4,18,21,0.35); color: #fff;
+    }
+    .lightbox-thumb-play svg { width: 14px; height: 14px; margin-left: 1px; }
+
+    .lightbox-info {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      width: 100%; max-width: 1060px; margin: 0 auto; padding: 6px 20px 2px;
     }
     .lightbox-caption {
+      flex: 1; min-width: 0;
       font-family: 'Chakra Petch', sans-serif; color: var(--cream);
-      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; text-align: center;
+      font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; text-align: left; line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .lightbox-btn {
       position: absolute; z-index: 2; width: 44px; height: 44px;
       display: grid; place-items: center; border-radius: 50%; cursor: pointer;
       color: var(--cream); border: 1px solid rgba(255,255,255,0.2);
       background: rgba(13,47,53,0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       transition: background 0.2s, transform 0.2s;
     }
     .lightbox-btn:hover { background: rgba(26,95,107,0.9); }
     .lightbox-btn:active { transform: scale(0.94); }
     .lightbox-btn svg { width: 20px; height: 20px; }
-    .lightbox-close { top: max(16px, env(safe-area-inset-top, 16px)); right: 16px; }
-    .lightbox-download { top: max(16px, env(safe-area-inset-top, 16px)); left: 16px; }
-    .lightbox-download[hidden] { display: none; }
-    .lightbox-prev { left: 12px; top: 50%; transform: translateY(-50%); }
-    .lightbox-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    .lightbox-prev { left: 14px; top: 45%; transform: translateY(-50%); }
+    .lightbox-next { right: 14px; top: 45%; transform: translateY(-50%); }
     .lightbox-prev:active, .lightbox-next:active { transform: translateY(-50%) scale(0.94); }
-    .lightbox-counter {
-      position: absolute; bottom: max(16px, env(safe-area-inset-bottom, 16px)); left: 50%;
-      transform: translateX(-50%); color: rgba(255,255,255,0.5);
-      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    }
     .lightbox-hint {
-      position: absolute; left: 50%; z-index: 2;
-      bottom: calc(max(16px, env(safe-area-inset-bottom, 16px)) + 24px);
+      position: absolute; left: 50%; z-index: 3;
+      bottom: calc(max(14px, env(safe-area-inset-bottom, 14px)) + 142px);
       transform: translateX(-50%);
       color: rgba(255,255,255,0.42); font-size: 0.58rem; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase;
       opacity: 0; transition: opacity 0.4s; pointer-events: none;
+    }
+
+    /* Download is the reward: an unmistakable button in the app's bottom bar. */
+    .lightbox-savebar {
+      position: relative; flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: flex-end;
+      margin-left: auto;
+    }
+    .lightbox-save {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      gap: 9px; min-width: 176px; min-height: 48px; padding: 0 22px;
+      border-radius: 999px; border: 1px solid rgba(255,226,170,0.75);
+      background: linear-gradient(135deg, #ffd98a 0%, var(--gold) 46%, #d98b14 100%);
+      color: #07252b; text-decoration: none; cursor: pointer;
+      font: inherit; font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      box-shadow: 0 12px 32px rgba(217,139,20,0.34), inset 0 1px 0 rgba(255,255,255,0.6);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .lightbox-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(217,139,20,0.45), inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+    .lightbox-save:active { transform: scale(0.96); }
+    .lightbox-save:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    .lightbox-save-sheen {
+      position: absolute; top: -80%; bottom: -80%; left: -45%; width: 34%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.62), transparent);
+      transform: skewX(-18deg); opacity: 0; pointer-events: none;
+    }
+    .lightbox.is-open .lightbox-save-sheen { animation: save-sheen 1.15s 0.45s ease-out 1; }
+    @keyframes save-sheen {
+      0% { left: -45%; opacity: 0; }
+      18% { opacity: 1; }
+      100% { left: 125%; opacity: 0; }
+    }
+    .lightbox-save-icon {
+      position: relative; display: grid; place-items: center;
+      width: 20px; height: 20px; flex: 0 0 auto;
+    }
+    .lightbox-save-icon svg { grid-area: 1 / 1; width: 20px; height: 20px; }
+    .lightbox-save-check { opacity: 0; transform: scale(0.3); }
+    .lightbox-save-spinner {
+      display: none; grid-area: 1 / 1; width: 17px; height: 17px; border-radius: 50%;
+      border: 2px solid rgba(7,37,43,0.24); border-top-color: #07252b;
+      animation: save-spin 0.7s linear infinite;
+    }
+    .lightbox-save-label { position: relative; z-index: 1; }
+    .lightbox-save-progress {
+      position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2px;
+      border-radius: 2px; background: rgba(7,37,43,0.16);
+      opacity: 0; transition: opacity 0.2s; overflow: hidden;
+    }
+    .lightbox-save-progress span {
+      display: block; height: 100%; width: 0%;
+      background: #07252b; border-radius: inherit; transition: width 0.18s linear;
+    }
+    .lightbox-save.is-saving { pointer-events: none; }
+    .lightbox-save.is-saving .lightbox-save-spinner { display: block; }
+    .lightbox-save.is-saving .lightbox-save-download { opacity: 0; }
+    .lightbox-save.is-saving .lightbox-save-progress { opacity: 1; }
+    .lightbox-save.is-done {
+      background: linear-gradient(135deg, #d9ffe9 0%, #7ee2a8 45%, #33b874 100%);
+      border-color: rgba(190,255,218,0.8); color: #05271a;
+      animation: save-pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.35);
+    }
+    .lightbox-save.is-done .lightbox-save-download { opacity: 0; }
+    .lightbox-save.is-done .lightbox-save-check {
+      opacity: 1; transform: scale(1);
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+    }
+    .lightbox-save.is-done .lightbox-save-progress { opacity: 0; }
+    .lightbox-save.is-error {
+      background: linear-gradient(135deg, #ffc4b8, #ff8b76 50%, #e35b45);
+      border-color: rgba(255,210,200,0.8); color: #3a0d08;
+    }
+    @keyframes save-spin { to { transform: rotate(360deg); } }
+    @keyframes save-pop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.08); box-shadow: 0 16px 40px rgba(51,184,116,0.5), 0 0 0 0 rgba(126,226,168,0.55); }
+      100% { transform: scale(1); box-shadow: 0 12px 32px rgba(51,184,116,0.3), 0 0 0 18px rgba(126,226,168,0); }
+    }
+    .lightbox-save-spark {
+      position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--gold-light); pointer-events: none;
+      box-shadow: 0 0 8px rgba(255,210,127,0.9);
+      animation: save-spark 0.72s ease-out forwards;
+    }
+    @keyframes save-spark {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.2);
+      }
     }
 
     /* ══ BACK TO TOP ════════════════════════════════════ */
@@ -950,12 +1165,23 @@
       .face-preview { width: 104px; height: 104px; }
       .face-video-wrap { max-height: 42dvh; }
 
-      .lightbox { padding: max(10px, env(safe-area-inset-top, 10px)) 8px max(10px, env(safe-area-inset-bottom, 10px)); }
-      .lightbox-img { max-height: calc(100dvh - 140px); border-radius: 12px; }
-      .lightbox-caption { font-size: 0.84rem; padding: 0 10px; }
+      .lightbox-top { padding: max(8px, env(safe-area-inset-top, 8px)) 10px 34px; }
+      .lightbox-counter { top: calc(max(8px, env(safe-area-inset-top, 8px)) + 23px); font-size: 0.6rem; }
+      .lightbox-figure { padding: 64px 0 4px; }
+      .lightbox-img { max-height: 100%; border-radius: 0; border: 0; box-shadow: none; }
+      .lightbox-media iframe { width: 100vw; height: min(54svh, 460px); border-radius: 0; }
       .lightbox-btn { width: 46px; height: 46px; }
-      .lightbox-close { top: max(10px, env(safe-area-inset-top, 10px)); right: 10px; }
-      .lightbox-download { top: max(10px, env(safe-area-inset-top, 10px)); left: 10px; }
+      .lightbox-bottom { padding: 16px 0 max(12px, env(safe-area-inset-bottom, 12px)); border-radius: 22px 22px 0 0; }
+      .lightbox-strip { height: 54px; gap: 7px; margin-bottom: 2px; padding: 0 12px; }
+      .lightbox-thumb { width: 42px; height: 42px; border-radius: 9px; }
+      .lightbox-info { flex-direction: column; align-items: stretch; gap: 12px; padding: 2px 16px 0; }
+      .lightbox-caption { font-size: 0.78rem; line-height: 1.35; }
+      .lightbox-savebar { width: 100%; }
+      .lightbox-save {
+        width: 100%; min-width: 0; min-height: 50px;
+        font-size: 0.7rem; padding: 0 20px; gap: 8px;
+      }
+      .lightbox-hint { bottom: calc(max(10px, env(safe-area-inset-bottom, 10px)) + 196px); }
 
       .footer-links { gap: 14px 18px; }
       .to-top { width: 44px; height: 44px; }
@@ -1128,25 +1354,43 @@
 </footer>
 
 <!-- ════════════ LIGHTBOX ══════════════════════════════ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media preview" hidden>
-  <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <a class="lightbox-btn lightbox-download" id="lightbox-download" href="#" download aria-label="Download photo" title="Download">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-  </a>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media preview" tabindex="-1" hidden>
+  <div class="lightbox-ambient" id="lightbox-ambient" aria-hidden="true"></div>
+  <div class="lightbox-top">
+    <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
+  </div>
   <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous item">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
   </button>
   <figure class="lightbox-figure">
     <div class="lightbox-media" id="lightbox-media"></div>
-    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
   </figure>
   <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next item">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
   </button>
-  <span class="lightbox-counter" id="lightbox-counter"></span>
+  <div class="lightbox-bottom">
+    <div class="lightbox-strip" id="lightbox-strip" role="group" aria-label="Nearby photos"></div>
+    <div class="lightbox-info">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="lightbox-savebar" id="lightbox-savebar" hidden>
+        <a class="lightbox-save" id="lightbox-download" href="#" download aria-label="Save photo" title="Save photo">
+          <span class="lightbox-save-sheen" aria-hidden="true"></span>
+          <span class="lightbox-save-icon" aria-hidden="true">
+            <svg class="lightbox-save-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg class="lightbox-save-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="lightbox-save-spinner"></span>
+          </span>
+          <span class="lightbox-save-label" id="lightbox-download-label">Save photo</span>
+          <span class="lightbox-save-progress" aria-hidden="true"><span id="lightbox-download-progress"></span></span>
+        </a>
+      </div>
+    </div>
+  </div>
   <span class="lightbox-hint" id="lightbox-hint" aria-hidden="true">Swipe to browse</span>
+  <span class="sr-only" id="lightbox-download-status" role="status" aria-live="polite"></span>
 </div>
 
 <!-- ════════════ SELFIE PHOTO FINDER ══════════════════ -->
@@ -1234,6 +1478,83 @@
     return 'https://drive.google.com/uc?export=download&confirm=t&id=' + encodeURIComponent(id);
   }
 
+  // Shared public Drive key (also used by the folder listing below).
+  const DRIVE_API_KEY = 'AIzaSyDbtFsINsMedvAFCsl5af9rrtoetUp5P_8';
+
+  // Haptics are best-effort: Android vibrates, iOS simply ignores it.
+  function haptic(pattern) {
+    if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    try { navigator.vibrate(pattern); } catch (error) { /* not supported */ }
+  }
+
+  function driveMediaUrl(id) {
+    return 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) +
+      '?alt=media&supportsAllDrives=true&key=' + encodeURIComponent(DRIVE_API_KEY);
+  }
+
+  // Download through the Drive API so the browser gets a real file (not a tab).
+  async function fetchDriveMedia(id, onProgress) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 120000);
+    try {
+      const res = await fetch(driveMediaUrl(id), {
+        cache: 'no-store', credentials: 'omit', signal: controller.signal,
+      });
+      if (!res.ok) {
+        const error = new Error('Drive download failed (' + res.status + ')');
+        error.status = res.status;
+        throw error;
+      }
+      const type = res.headers.get('content-type') || 'application/octet-stream';
+      const total = Number(res.headers.get('content-length')) || 0;
+      if (!res.body || !total) {
+        return { blob: await res.blob(), type };
+      }
+      const reader = res.body.getReader();
+      const chunks = [];
+      let received = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        received += value.length;
+        if (onProgress) onProgress(Math.min(1, received / total));
+      }
+      return { blob: new Blob(chunks, { type }), type };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  const MIME_EXT = {
+    'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp',
+    'image/gif': 'gif', 'image/avif': 'avif', 'image/heic': 'heic',
+    'image/heif': 'heif', 'video/mp4': 'mp4', 'video/quicktime': 'mov',
+    'video/webm': 'webm', 'video/x-matroska': 'mkv',
+  };
+
+  function downloadFilename(captionText, mimeType, kind) {
+    const base = String(captionText || 'Revive 26')
+      .replace(/[\\/:*?"<>|]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim() || 'Revive 26';
+    const type = String(mimeType || '').split(';')[0].trim().toLowerCase();
+    const ext = MIME_EXT[type] || (kind === 'video' ? 'mp4' : 'jpg');
+    return 'Revive 26 - ' + base + '.' + ext;
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
   // ── Navbar darken + back to top ──
   const toTop = document.getElementById('to-top');
   window.addEventListener('scroll', () => {
@@ -1276,10 +1597,21 @@
     const prevBtn = document.getElementById('lightbox-prev');
     const nextBtn = document.getElementById('lightbox-next');
     const downloadBtn = document.getElementById('lightbox-download');
+    const saveBar = document.getElementById('lightbox-savebar');
+    const saveLabel = document.getElementById('lightbox-download-label');
+    const saveProgress = document.getElementById('lightbox-download-progress');
+    const saveStatus = document.getElementById('lightbox-download-status');
+    const ambient = document.getElementById('lightbox-ambient');
+    const strip = document.getElementById('lightbox-strip');
     let index = 0;
     let lastFocused = null;
     let scrollLockY = 0;
     let hintTimer = null;
+    let currentFile = null;
+    let saveToken = 0;
+    let saveResetTimer = null;
+    let closing = false;
+    let closeTimer = null;
     const hint = document.getElementById('lightbox-hint');
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -1289,12 +1621,67 @@
 
     function preloadNeighbors(list) {
       if (list.length < 2) return;
-      [index - 1, index + 1].forEach(i => {
-        const item = list[(i + list.length) % list.length];
+      // Start of the wall: warm the next two so a forward swipe feels instant.
+      // Anywhere else: warm the immediate left and right. No wrap-around, so
+      // the first photo doesn't waste bandwidth on the very last one.
+      let offsets;
+      if (index === 0) offsets = [1, 2];
+      else if (index === list.length - 1) offsets = [-1, -2];
+      else offsets = [-1, 1];
+      offsets.forEach(offset => {
+        const i = index + offset;
+        if (i < 0 || i >= list.length) return;
+        const item = list[i];
         if (!item || item.dataset.kind === 'video' || !item.dataset.src) return;
         const img = new Image();
         img.src = item.dataset.src;
       });
+    }
+
+    function thumbSource(item) {
+      const thumb = item.querySelector('img');
+      return (thumb && (thumb.currentSrc || thumb.src)) || item.dataset.src || '';
+    }
+
+    function renderStrip(list) {
+      if (!strip) return;
+      strip.innerHTML = '';
+      // A short filmstrip around the current shot, like a phone gallery.
+      const start = Math.max(0, index - 2);
+      const end = Math.min(list.length, index + 3);
+      for (let i = start; i < end; i++) {
+        const item = list[i];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lightbox-thumb';
+        btn.setAttribute('aria-label',
+          'View ' + (item.dataset.caption || 'media') + ' — ' + (i + 1) + ' of ' + list.length);
+        if (i === index) {
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-current', 'true');
+        }
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.loading = 'lazy';
+        img.src = thumbSource(item);
+        btn.appendChild(img);
+        if (item.dataset.kind === 'video') {
+          const play = document.createElement('span');
+          play.className = 'lightbox-thumb-play';
+          play.setAttribute('aria-hidden', 'true');
+          play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.29-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z"/></svg>';
+          btn.appendChild(play);
+        }
+        btn.addEventListener('click', () => render(i));
+        strip.appendChild(btn);
+      }
+    }
+
+    function setAmbient(item, kind) {
+      if (!ambient) return;
+      const src = kind === 'video' ? thumbSource(item) : (item.dataset.src || thumbSource(item));
+      ambient.style.backgroundImage = src ? 'url("' + src.replace(/"/g, '%22') + '")' : 'none';
     }
 
     function showSwipeHint(list) {
@@ -1329,6 +1716,86 @@
       root.style.scrollBehavior = previous;
     }
 
+    function resetSaveState() {
+      saveToken += 1;
+      clearTimeout(saveResetTimer);
+      if (!downloadBtn) return;
+      downloadBtn.classList.remove('is-saving', 'is-done', 'is-error');
+      downloadBtn.removeAttribute('aria-busy');
+      if (saveProgress) saveProgress.style.width = '0%';
+      if (saveLabel) {
+        const what = currentFile && currentFile.kind === 'video' ? 'video' : 'photo';
+        saveLabel.textContent = 'Save ' + what;
+        downloadBtn.setAttribute('aria-label', 'Save ' + what);
+        downloadBtn.title = 'Save ' + what;
+      }
+    }
+
+    function burstSaveSparks() {
+      if (!saveBar) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'lightbox-save-spark';
+        const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.35;
+        const distance = 44 + Math.random() * 26;
+        spark.style.setProperty('--dx', Math.round(Math.cos(angle) * distance) + 'px');
+        spark.style.setProperty('--dy', Math.round(Math.sin(angle) * distance) + 'px');
+        spark.style.animationDelay = Math.round(i * 16) + 'ms';
+        saveBar.appendChild(spark);
+        spark.addEventListener('animationend', () => spark.remove(), { once: true });
+        setTimeout(() => spark.remove(), 1200);
+      }
+    }
+
+    async function saveCurrent() {
+      if (!currentFile || !downloadBtn) return;
+      if (downloadBtn.classList.contains('is-saving')) return;
+      const file = currentFile;
+      const token = ++saveToken;
+      clearTimeout(saveResetTimer);
+      downloadBtn.classList.remove('is-done', 'is-error');
+      downloadBtn.classList.add('is-saving');
+      downloadBtn.setAttribute('aria-busy', 'true');
+      downloadBtn.setAttribute('aria-label', 'Saving ' + file.kind + '…');
+      if (saveLabel) saveLabel.textContent = 'Saving…';
+      if (saveProgress) saveProgress.style.width = '0%';
+      if (saveStatus) saveStatus.textContent = 'Downloading your ' + file.kind + '…';
+      haptic(15);
+
+      try {
+        const { blob, type } = await fetchDriveMedia(file.id, (ratio) => {
+          if (token !== saveToken || !saveProgress) return;
+          saveProgress.style.width = Math.round(ratio * 100) + '%';
+        });
+        triggerDownload(blob, downloadFilename(file.caption, type, file.kind));
+        if (token !== saveToken) return;
+        downloadBtn.classList.remove('is-saving');
+        downloadBtn.removeAttribute('aria-busy');
+        downloadBtn.classList.add('is-done');
+        downloadBtn.setAttribute('aria-label', 'Saved to your device');
+        if (saveProgress) saveProgress.style.width = '100%';
+        if (saveLabel) saveLabel.textContent = 'Saved';
+        if (saveStatus) saveStatus.textContent = 'Saved to your device.';
+        burstSaveSparks();
+        haptic([18, 45, 28]);
+        saveResetTimer = setTimeout(resetSaveState, 2800);
+      } catch (error) {
+        console.warn('Gallery download failed, using the Drive link instead.', error);
+        if (token !== saveToken) return;
+        downloadBtn.classList.remove('is-saving');
+        downloadBtn.removeAttribute('aria-busy');
+        downloadBtn.classList.add('is-error');
+        downloadBtn.setAttribute('aria-label', 'Opening the original file');
+        if (saveLabel) saveLabel.textContent = 'Opening…';
+        if (saveStatus) saveStatus.textContent = 'Opening the original file instead.';
+        haptic([35, 45, 35]);
+        saveResetTimer = setTimeout(resetSaveState, 3200);
+        // Fall back to Drive's own download response.
+        window.location.assign(driveDownloadUrl(file.id));
+      }
+    }
+
     function render(i) {
       const list = allItems();
       if (!list.length) return;
@@ -1336,6 +1803,7 @@
       const item = list[index];
       const kind = item.dataset.kind === 'video' ? 'video' : 'photo';
       media.innerHTML = '';
+      setAmbient(item, kind);
 
       if (kind === 'video' && item.dataset.id) {
         const frame = document.createElement('iframe');
@@ -1369,37 +1837,56 @@
       counter.textContent = (index + 1) + ' / ' + total;
       prevBtn.hidden = total < 2;
       nextBtn.hidden = total < 2;
+      const fileId = item.dataset.id;
+      currentFile = fileId ? {
+        id: fileId,
+        caption: item.dataset.caption || '',
+        kind,
+      } : null;
+      resetSaveState();
+      if (saveBar) saveBar.hidden = !fileId;
       if (downloadBtn) {
-        const fileId = item.dataset.id;
         downloadBtn.hidden = !fileId;
         if (fileId) {
           const what = kind === 'video' ? 'video' : 'photo';
           downloadBtn.href = driveDownloadUrl(fileId);
-          downloadBtn.setAttribute('aria-label', 'Download ' + what);
-          downloadBtn.title = 'Download ' + what;
+          downloadBtn.setAttribute('aria-label', 'Save ' + what);
+          downloadBtn.title = 'Save ' + what;
+          if (saveLabel) saveLabel.textContent = 'Save ' + what;
         }
       }
+      renderStrip(list);
       preloadNeighbors(list);
     }
 
     function open(i) {
+      clearTimeout(closeTimer);
+      closing = false;
+      box.classList.remove('is-closing');
       lastFocused = document.activeElement;
       render(i);
       box.hidden = false;
       box.classList.add('is-open');
       lockBody();
       showSwipeHint(allItems());
-      closeBtn.focus();
+      box.focus();
     }
 
     function close() {
-      box.classList.remove('is-open');
-      box.hidden = true;
-      media.innerHTML = '';
-      unlockBody();
-      if (hint) hint.style.opacity = '0';
-      clearTimeout(hintTimer);
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      if (box.hidden || closing) return;
+      closing = true;
+      box.classList.add('is-closing');
+      closeTimer = setTimeout(() => {
+        box.classList.remove('is-open', 'is-closing');
+        box.hidden = true;
+        media.innerHTML = '';
+        unlockBody();
+        resetSaveState();
+        closing = false;
+        if (hint) hint.style.opacity = '0';
+        clearTimeout(hintTimer);
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }, 195);
     }
 
     // Delegated so dynamically loaded photos and videos work too.
@@ -1412,20 +1899,61 @@
       if (i !== -1) open(i);
     });
 
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        saveCurrent();
+      });
+    }
+
+    // Download icons on the cards get the same real-file download + feedback.
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('.gallery-download');
+      if (!link) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (link.classList.contains('is-saving')) return;
+      const id = link.dataset.fileId;
+      if (!id) return;
+      const kind = link.dataset.kind === 'video' ? 'video' : 'photo';
+      haptic(15);
+      link.classList.add('is-saving');
+      link.setAttribute('aria-busy', 'true');
+      fetchDriveMedia(id)
+        .then(({ blob, type }) => {
+          triggerDownload(blob, downloadFilename(link.dataset.caption, type, kind));
+          link.classList.remove('is-saving');
+          link.removeAttribute('aria-busy');
+          link.classList.add('is-saved');
+          haptic([18, 45, 28]);
+          setTimeout(() => link.classList.remove('is-saved'), 1500);
+        })
+        .catch((error) => {
+          console.warn('Gallery download failed, using the Drive link instead.', error);
+          link.classList.remove('is-saving');
+          link.removeAttribute('aria-busy');
+          link.classList.add('is-error');
+          setTimeout(() => link.classList.remove('is-error'), 1500);
+          window.location.assign(driveDownloadUrl(id));
+        });
+    });
+
     closeBtn.addEventListener('click', close);
     prevBtn.addEventListener('click', () => render(index - 1));
     nextBtn.addEventListener('click', () => render(index + 1));
 
-    // Swipe between photos/videos on touch devices.
+    // Swipe between photos/videos on touch devices, and swipe down to close.
     let touchStartX = 0;
     let touchStartY = 0;
     let touchTracking = false;
+    let touchStartTarget = null;
 
     box.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) { touchTracking = false; return; }
       touchTracking = true;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
+      touchStartTarget = e.target;
     }, { passive: true });
 
     box.addEventListener('touchend', (e) => {
@@ -1435,6 +1963,11 @@
       if (!touch) return;
       const dx = touch.clientX - touchStartX;
       const dy = touch.clientY - touchStartY;
+      const fromChrome = !!(touchStartTarget && touchStartTarget.closest &&
+        touchStartTarget.closest('.lightbox-bottom, .lightbox-top, .lightbox-btn'));
+      // Pull down on the media to dismiss, like a native viewer.
+      if (!fromChrome && dy > 110 && dy > Math.abs(dx) * 1.5) { close(); return; }
+      if (fromChrome) return;
       if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
       if (allItems().length < 2) return;
       render(index + (dx < 0 ? 1 : -1));
@@ -1474,7 +2007,7 @@
     // below is the public Firebase browser key from firebase-init.js, with the
     // Google Drive API allowed for read-only folder listing.
     const DRIVE = {
-      apiKey: 'AIzaSyDbtFsINsMedvAFCsl5af9rrtoetUp5P_8',
+      apiKey: DRIVE_API_KEY,
       folderId: '1pL0RzqVVfmllyr2zC8pIGKYR8D6c4-iU',
       photoFolder: 'photos',
       videoFolder: 'video',
@@ -1787,9 +2320,12 @@
       const download = document.createElement('a');
       download.className = 'gallery-action gallery-download';
       download.href = driveDownloadUrl(file.id);
+      download.dataset.fileId = file.id;
+      download.dataset.caption = name;
+      download.dataset.kind = video ? 'video' : 'photo';
       download.setAttribute('download', '');
-      download.setAttribute('aria-label', 'Download ' + (video ? 'video' : 'photo') + ': ' + name);
-      download.title = 'Download';
+      download.setAttribute('aria-label', 'Save ' + (video ? 'video' : 'photo') + ': ' + name);
+      download.title = 'Save ' + (video ? 'video' : 'photo');
       download.innerHTML = downloadIcon();
 
       const zoom = document.createElement('span');
