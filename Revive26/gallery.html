@@ -3369,10 +3369,13 @@
 
         const photos = state.photos;
         const missing = photos.filter(photo => !map.has(photo.id));
-        // Once the shared index exists, search it immediately. Any photos
-        // that are not indexed yet stay available through the "Scan more
-        // photos on this device" action instead of delaying every search.
-        const limit = shared.size ? 0 : 30;
+        // Even with a shared index, photos uploaded since the media desk last
+        // rebuilt it are missing. Scan the newest few right away instead of
+        // telling the visitor "Searched 6 of 7 photos" and waiting for them to
+        // tap the extra action — that is exactly when a new photo of them
+        // exists but the index predates it. Anything beyond this small batch
+        // is still reachable through "Scan more photos on this device".
+        const limit = shared.size ? 12 : 30;
         const toScan = missing.slice(0, limit);
 
         if (toScan.length) {
