@@ -1001,119 +1001,282 @@
       overscroll-behavior: contain;
     }
     .review-modal[hidden] { display: none; }
+    .review-modal::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(58% 46% at 50% 46%, rgba(255,196,110,0.1), transparent 72%);
+    }
+    /* A printed feedback card rather than another app dialog: dark event
+       cover on the left, warm paper form on the right. */
     .review-card {
-      position: relative;
-      width: min(100%, 430px);
-      max-height: 92dvh;
-      overflow-y: auto; overscroll-behavior: contain;
-      padding: 26px 22px 20px;
-      border-radius: 22px;
-      border: 1px solid rgba(255,255,255,0.16);
+      --review-paper: #f3e8cf;
+      --review-ink: #0d2f35;
+      --review-gold: #a5640a;
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 268px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      width: min(100%, 850px); max-height: 92dvh;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(245,233,200,0.22);
+      background: var(--review-paper);
+      box-shadow: 0 36px 110px rgba(0,0,0,0.6);
+      animation: review-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+      text-align: left;
+    }
+    @keyframes review-in {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .review-brand {
+      position: relative; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 24px;
+      padding: 28px 24px 24px; overflow: hidden;
+      color: var(--cream);
       background:
-        radial-gradient(120% 80% at 50% 0%, rgba(245,166,35,0.15), transparent 62%),
-        #0c2a30;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.58);
-      animation: face-card-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-      text-align: center;
+        linear-gradient(180deg, rgba(4,22,26,0.68), rgba(4,20,24,0.94)),
+        radial-gradient(120% 70% at 20% 18%, rgba(255,196,110,0.2), transparent 62%),
+        url('Assets/background.jpg') center 64% / cover no-repeat,
+        #08252b;
     }
-    .review-icon,
-    .review-success-icon {
-      width: 58px; height: 58px; display: grid; place-items: center;
-      margin: 0 auto 12px; border-radius: 50%; color: var(--gold-light);
-      background: rgba(245,166,35,0.15);
-      border: 1px solid rgba(245,166,35,0.34);
-      box-shadow: inset 0 0 24px rgba(245,166,35,0.12);
+    .review-brand::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      opacity: 0.07; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
     }
-    .review-icon svg { width: 28px; height: 28px; fill: currentColor; }
-    .review-success-icon { color: #081c20; background: var(--gold); border-color: transparent; }
-    .review-success-icon svg {
-      width: 27px; height: 27px; fill: none; stroke: currentColor;
-      stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    .review-brand > * { position: relative; z-index: 1; }
+    .review-brand-logo {
+      width: 132px; height: auto;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.4));
     }
+    .review-brand-quote { margin: 0; }
+    .review-brand-quote p {
+      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
+      font-size: 1.02rem; font-weight: 500; line-height: 1.42;
+    }
+    .review-brand-quote p::before { content: '“'; color: var(--gold-light); }
+    .review-brand-quote p::after { content: '”'; color: var(--gold-light); }
+    .review-brand-quote cite {
+      display: block; margin-top: 10px; font-style: normal;
+      font-size: 0.55rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,210,127,0.85);
+    }
+    .review-brand-foot {
+      display: flex; flex-direction: column; gap: 5px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .review-brand-date {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.82rem;
+      font-weight: 600; letter-spacing: 0.02em; color: #fff;
+    }
+    .review-brand-place {
+      font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(245,233,200,0.62); line-height: 1.5;
+    }
+    .review-body {
+      position: relative; min-width: 0; min-height: 0;
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 30px 32px 24px;
+      background: linear-gradient(180deg, #f7eeda 0%, #f1e4c8 100%);
+      color: var(--review-ink);
+    }
+    .review-close {
+      position: absolute; top: 16px; right: 16px; z-index: 3;
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 9px; border: 1px solid rgba(12,42,48,0.18);
+      background: transparent; color: rgba(12,42,48,0.72); cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+    .review-close:hover {
+      background: rgba(12,42,48,0.07); color: var(--review-ink);
+      border-color: rgba(12,42,48,0.32);
+    }
+    .review-close:active { transform: scale(0.94); }
+    .review-close:focus-visible { outline: 2px solid var(--review-gold); outline-offset: 2px; }
+    .review-close svg { width: 16px; height: 16px; }
     .review-eyebrow {
-      color: var(--gold); font-size: 0.58rem; font-weight: 700;
-      letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 7px;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 12px; padding-right: 44px;
+      color: var(--review-gold); font-size: 0.55rem; font-weight: 800;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .review-eyebrow::after {
+      content: ''; flex: 1; height: 1px; background: rgba(12,42,48,0.16);
     }
     .review-title {
-      font-family: 'Chakra Petch', sans-serif; color: var(--cream);
-      font-size: 1.35rem; font-weight: 700; line-height: 1.15;
-      letter-spacing: -0.01em;
+      font-family: 'Chakra Petch', sans-serif; color: var(--review-ink);
+      font-size: clamp(1.55rem, 2.8vw, 2rem); font-weight: 700;
+      line-height: 1.04; letter-spacing: -0.025em; max-width: 15ch;
+      text-wrap: balance;
+    }
+    .review-title em {
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic;
+      font-weight: 400; letter-spacing: -0.015em; color: var(--review-gold);
     }
     .review-copy {
-      max-width: 36ch; margin: 9px auto 0;
-      color: rgba(255,255,255,0.62); font-size: 0.82rem; line-height: 1.6;
+      max-width: 44ch; margin-top: 10px;
+      color: rgba(12,42,48,0.66); font-size: 0.85rem; line-height: 1.62;
     }
-    .review-stars {
-      display: flex; align-items: center; justify-content: center;
-      gap: 4px; margin: 10px 0 2px;
+    .review-rate {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; margin-top: 18px; padding: 11px 0;
+      border-top: 1px solid rgba(12,42,48,0.14);
+      border-bottom: 1px solid rgba(12,42,48,0.14);
     }
+    .review-rate-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .review-rate-kicker {
+      font-size: 0.52rem; font-weight: 800; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(12,42,48,0.5);
+    }
+    .review-rating-label {
+      min-height: 1.1em; font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.86rem; font-weight: 600; line-height: 1.15;
+      color: var(--review-gold);
+    }
+    .review-stars { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
     .review-star {
-      width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
-      border: 0; border-radius: 50%; background: transparent;
-      color: rgba(255,255,255,0.22); cursor: pointer; touch-action: manipulation;
-      transition: color 0.15s, transform 0.15s;
+      width: 36px; height: 40px; padding: 0; display: grid; place-items: center;
+      border: 0; border-radius: 8px; background: transparent;
+      color: rgba(12,42,48,0.18); cursor: pointer; touch-action: manipulation;
+      transition: color 0.15s, background 0.15s, transform 0.15s;
     }
     .review-star svg {
-      width: 32px; height: 32px; fill: currentColor; stroke: currentColor; stroke-width: 1.1;
+      width: 27px; height: 27px; fill: currentColor; stroke: currentColor; stroke-width: 0.8;
     }
-    .review-star:hover,
-    .review-star.is-on { color: var(--gold); }
+    .review-star:hover { background: rgba(165,100,10,0.08); }
+    .review-star.is-on { color: #c07a0c; }
     .review-star:active { transform: scale(0.9); }
-    .review-star:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 1px; }
-    .review-rating-label {
-      min-height: 18px; font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage);
-    }
+    .review-star:focus-visible { outline: 2px solid var(--review-gold); outline-offset: 0; }
     .review-label {
       display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-      margin-top: 14px; text-align: left;
-      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--cream);
+      margin-top: 16px; text-align: left;
+      font-size: 0.56rem; font-weight: 800; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(12,42,48,0.82);
     }
-    .review-label span { color: rgba(255,255,255,0.36); font-weight: 600; letter-spacing: 0.04em; }
+    .review-label span {
+      color: rgba(12,42,48,0.42); font-weight: 600;
+      letter-spacing: 0.04em; text-transform: none;
+    }
     .review-text {
-      width: 100%; min-height: 86px; margin-top: 8px; padding: 12px 14px;
-      resize: vertical; border-radius: 13px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.06); color: var(--cream);
-      font: inherit; font-size: 0.82rem; line-height: 1.5;
+      width: 100%; min-height: 92px; margin-top: 8px; padding: 12px 13px;
+      resize: vertical; border-radius: 10px;
+      border: 1px solid rgba(12,42,48,0.22);
+      background: #fbf5e7; color: var(--review-ink);
+      font: inherit; font-size: 0.86rem; line-height: 1.55;
     }
-    .review-text::placeholder { color: rgba(255,255,255,0.32); }
-    .review-text:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: transparent; }
-    .review-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .review-text::placeholder { color: rgba(12,42,48,0.38); }
+    .review-text:focus-visible {
+      outline: 2px solid var(--review-gold); outline-offset: 1px;
+      border-color: transparent;
+    }
+    .review-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 14px;
+    }
+    .review-submit {
+      min-height: 46px; padding: 0 20px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      border: 0; border-radius: 10px; cursor: pointer; touch-action: manipulation;
+      background: var(--review-ink); color: var(--review-paper);
+      font: inherit; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s, opacity 0.2s;
+    }
+    .review-submit::after { content: '→'; font-size: 0.95rem; line-height: 1; }
+    .review-submit:hover { background: #17444c; }
+    .review-submit:active { transform: scale(0.98); }
+    .review-submit:disabled { opacity: 0.22; cursor: default; }
+    .review-submit:focus-visible { outline: 2px solid var(--review-gold); outline-offset: 2px; }
+    .review-skip {
+      border: 0; background: none; cursor: pointer; padding: 8px 2px;
+      color: rgba(12,42,48,0.55); font: inherit; font-size: 0.72rem;
+      text-decoration: underline; text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .review-skip:hover { color: var(--review-ink); }
+    .review-skip:focus-visible { outline: 2px solid var(--review-gold); outline-offset: 2px; }
     .review-note {
       min-height: 16px; margin-top: 8px;
-      font-size: 0.66rem; line-height: 1.5; color: rgba(255,255,255,0.44);
+      font-size: 0.66rem; line-height: 1.5; color: rgba(12,42,48,0.52);
     }
-    .review-note.is-error { color: #ffb4a2; }
-    .review-success { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .review-note.is-error { color: #a13222; }
+    .review-success {
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
     .review-success[hidden] { display: none; }
-    .review-success-stars { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; }
-    .review-success-stars svg {
-      width: 24px; height: 24px; fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 1.2;
+    .review-success-stars {
+      display: flex; align-items: center; gap: 1px; width: 100%;
+      margin-top: 16px; padding: 10px 0;
+      border-top: 1px solid rgba(12,42,48,0.14);
+      border-bottom: 1px solid rgba(12,42,48,0.14);
     }
-    .review-success-stars svg.is-on { fill: var(--gold); stroke: var(--gold); }
+    .review-success-stars svg {
+      width: 22px; height: 22px; fill: none;
+      stroke: rgba(12,42,48,0.2); stroke-width: 1.1;
+    }
+    .review-success-stars svg.is-on { fill: #c07a0c; stroke: #c07a0c; }
     .review-success-text {
-      max-width: 34ch; color: rgba(255,255,255,0.66);
-      font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap;
+      max-width: 38ch; margin-top: 16px; padding-left: 12px;
+      border-left: 2px solid rgba(165,100,10,0.45);
+      color: rgba(12,42,48,0.7); font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic; font-size: 0.92rem; line-height: 1.55;
+      white-space: pre-wrap;
     }
     .review-success-text[hidden] { display: none; }
-    .review-success .face-btn { width: 100%; margin-top: 6px; }
+    .review-success .review-submit { width: 100%; margin-top: 20px; }
     .gallery-review-cta {
       display: inline-flex; align-items: center; gap: 8px;
-      min-height: 42px; margin-top: 20px; padding: 0 16px;
-      border-radius: 999px; border: 1px solid rgba(245,166,35,0.42);
-      background: rgba(245,166,35,0.12); color: var(--gold-light);
-      font: inherit; font-size: 0.66rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
+      min-height: 38px; margin-top: 20px; padding: 0 0 6px;
+      border: 0; border-bottom: 1px solid rgba(245,166,35,0.42);
+      background: none; color: var(--gold-light);
+      font: inherit; font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
       cursor: pointer; touch-action: manipulation;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      transition: color 0.2s, border-color 0.2s;
     }
     .gallery-review-cta[hidden] { display: none; }
-    .gallery-review-cta svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
-    .gallery-review-cta:hover { background: rgba(245,166,35,0.2); border-color: var(--gold); }
-    .gallery-review-cta:active { transform: scale(0.97); }
-    .gallery-review-cta:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .gallery-review-cta svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+    .gallery-review-cta:hover { color: #fff; border-color: var(--gold-light); }
+    .gallery-review-cta:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+    @media (max-width: 719px) {
+      .review-modal { padding: 0; align-items: flex-end; }
+      .review-card {
+        grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr);
+        width: 100%; max-height: 94dvh;
+        border-radius: 22px 22px 0 0; border-bottom: 0;
+      }
+      .review-brand {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        gap: 14px; padding: 14px 54px 14px 18px;
+      }
+      .review-brand-logo { width: 104px; }
+      .review-brand-quote { display: none; }
+      .review-brand-foot {
+        padding: 0; border: 0; gap: 3px;
+        text-align: right; align-items: flex-end;
+      }
+      .review-brand-date { font-size: 0.7rem; }
+      .review-brand-place { font-size: 0.48rem; }
+      .review-body { padding: 20px 20px max(20px, env(safe-area-inset-bottom, 20px)); }
+      .review-close {
+        top: 12px; right: 12px; color: rgba(245,233,200,0.86);
+        border-color: rgba(255,255,255,0.26); background: rgba(4,20,24,0.18);
+      }
+      .review-close:hover {
+        background: rgba(255,255,255,0.12); color: #fff;
+        border-color: rgba(255,255,255,0.4);
+      }
+      .review-title { font-size: clamp(1.45rem, 6.4vw, 1.85rem); }
+      .review-rate { gap: 8px; }
+      .review-star { width: 34px; height: 38px; }
+      .review-star svg { width: 25px; height: 25px; }
+      .review-submit { flex: 1; padding: 0 16px; }
+    }
+    @media (max-height: 660px) and (min-width: 720px) {
+      .review-brand { padding: 22px 20px 20px; gap: 16px; }
+      .review-brand-quote { display: none; }
+      .review-body { padding-top: 24px; }
+    }
 
     /* ══ SPLASH ═════════════════════════════════════════ */
     /* A cinematic, mobile-first cover: the event backdrop, a warm sunrise
@@ -1437,10 +1600,6 @@
       .live-facebar { padding: 9px 10px; gap: 8px; }
       .live-facebar-text { font-size: 0.64rem; }
       .face-card { padding: 22px 16px 18px; }
-      .review-card { padding: 22px 16px 18px; }
-      .review-title { font-size: 1.2rem; }
-      .review-star { width: 40px; height: 40px; }
-      .review-star svg { width: 29px; height: 29px; }
       .face-title { font-size: 1.2rem; }
       .face-preview { width: 104px; height: 104px; }
       .face-video-wrap { max-height: 42dvh; }
@@ -1772,61 +1931,75 @@
 <!-- ════════════ REVIEW ════════════════════════════════ -->
 <div class="review-modal" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" hidden>
   <div class="review-card">
-    <button type="button" class="face-close" id="review-close" aria-label="Close review">
+    <button type="button" class="review-close" id="review-close" aria-label="Close review">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
 
-    <div class="review-form" id="review-form">
-      <span class="review-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
-      </span>
-      <p class="review-eyebrow" id="review-eyebrow">Revive 26</p>
-      <h2 class="review-title" id="review-title">How was the program?</h2>
-      <p class="review-copy" id="review-copy">
-        Thank you for being part of Revive 26. Tell us how it was — your words help us make the next one even better.
-      </p>
-
-      <div class="review-stars" id="review-stars" role="radiogroup" aria-label="Rate the program out of 5 stars">
-        <button type="button" class="review-star" data-value="1" role="radio" aria-checked="false" aria-label="1 star">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
-        </button>
-        <button type="button" class="review-star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
-        </button>
-        <button type="button" class="review-star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
-        </button>
-        <button type="button" class="review-star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
-        </button>
-        <button type="button" class="review-star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
-        </button>
+    <aside class="review-brand">
+      <img class="review-brand-logo" src="Assets/revive logo.png" alt="Revive 26 — Renew. Rejoice. Reignite." />
+      <blockquote class="review-brand-quote">
+        <p>Those who look to him are radiant; their faces are never covered with shame.</p>
+        <cite>Psalm 34:5</cite>
+      </blockquote>
+      <div class="review-brand-foot">
+        <span class="review-brand-date">12 December 2026</span>
+        <span class="review-brand-place">Sacred Heart Church<br />Pulpally, Kerala</span>
       </div>
-      <p class="review-rating-label" id="review-rating-label" aria-live="polite">Tap a star to rate</p>
+    </aside>
 
-      <label class="review-label" for="review-text">
-        Share a few words
-        <span>optional</span>
-      </label>
-      <textarea class="review-text" id="review-text" rows="3" maxlength="800" placeholder="What stood out for you?"></textarea>
+    <div class="review-body">
+      <div class="review-form" id="review-form">
+        <p class="review-eyebrow" id="review-eyebrow">Feedback · 12 December</p>
+        <h2 class="review-title" id="review-title">What stayed <em>with you?</em></h2>
+        <p class="review-copy" id="review-copy">
+          Thank you for being part of Revive 26. A line or two helps the team behind it make the next one better.
+        </p>
 
-      <div class="review-actions">
-        <button type="button" class="face-btn face-btn-primary" id="review-submit" disabled>Send review</button>
-        <button type="button" class="face-btn face-btn-link" id="review-skip">Maybe later</button>
+        <div class="review-rate">
+          <div class="review-rate-copy">
+            <span class="review-rate-kicker" id="review-rate-label">Rate the program</span>
+            <p class="review-rating-label" id="review-rating-label" aria-live="polite">Tap a star to rate</p>
+          </div>
+          <div class="review-stars" id="review-stars" role="radiogroup" aria-label="Rate the program out of 5 stars">
+            <button type="button" class="review-star" data-value="1" role="radio" aria-checked="false" aria-label="1 star">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+            </button>
+            <button type="button" class="review-star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+            </button>
+            <button type="button" class="review-star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+            </button>
+            <button type="button" class="review-star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+            </button>
+            <button type="button" class="review-star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="review-label" for="review-text">
+          A word for the team
+          <span>optional</span>
+        </label>
+        <textarea class="review-text" id="review-text" rows="3" maxlength="800" placeholder="A moment, a word, a thank you…"></textarea>
+
+        <div class="review-actions">
+          <button type="button" class="review-submit" id="review-submit" disabled>Send note</button>
+          <button type="button" class="review-skip" id="review-skip">Not now</button>
+        </div>
+        <p class="review-note" id="review-note"></p>
       </div>
-      <p class="review-note" id="review-note"></p>
-    </div>
 
-    <div class="review-success" id="review-success" hidden>
-      <span class="review-success-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-      </span>
-      <h2 class="review-title" id="review-success-title">Thank you!</h2>
-      <p class="review-copy" id="review-success-copy">Your review has been received. It means a lot.</p>
-      <div class="review-success-stars" id="review-success-stars" aria-hidden="true"></div>
-      <p class="review-success-text" id="review-success-text" hidden></p>
-      <button type="button" class="face-btn face-btn-primary" id="review-done">Done</button>
+      <div class="review-success" id="review-success" hidden>
+        <p class="review-eyebrow">Feedback · received</p>
+        <h2 class="review-title" id="review-success-title">Thank you for <em>the note.</em></h2>
+        <p class="review-copy" id="review-success-copy">The team reads every word. Thank you for helping us make the next one better.</p>
+        <div class="review-success-stars" id="review-success-stars" aria-hidden="true"></div>
+        <p class="review-success-text" id="review-success-text" hidden></p>
+        <button type="button" class="review-submit" id="review-done">Back to the gallery</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3827,6 +4000,7 @@
     var copy = document.getElementById('review-copy');
     var stars = Array.prototype.slice.call(modal.querySelectorAll('.review-star'));
     var ratingLabel = document.getElementById('review-rating-label');
+    var rateLabel = document.getElementById('review-rate-label');
     var textarea = document.getElementById('review-text');
     var submitBtn = document.getElementById('review-submit');
     var skipBtn = document.getElementById('review-skip');
@@ -3842,28 +4016,34 @@
 
     var STAR_PATH = 'M12 2.6l2.8 5.9 6.5.8-4.8 4.4 1.3 6.4-5.8-3.2-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8L12 2.6z';
     var RATING_WORDS = {
-      pre: ['', 'Not really', 'A little', 'Somewhat', 'Excited', 'Can’t wait!'],
+      pre: ['', 'Not yet', 'A little', 'Getting there', 'Excited', 'Can’t wait!'],
       live: ['', 'Not great', 'Okay', 'Good', 'Really good', 'Loved it'],
       post: ['', 'Not great', 'Okay', 'Good', 'Really good', 'Loved it'],
     };
     var PHASE_COPY = {
       pre: {
-        eyebrow: 'Revive 26 · 12 December',
-        title: 'Counting down to Revive 26?',
-        copy: 'The program begins Saturday at 9:00 AM. Share how you are feeling as we prepare to renew, rejoice and reignite.',
+        eyebrow: 'Feedback · 12 December',
+        title: 'Counting down to <em>Revive 26?</em>',
+        copy: 'The program begins Saturday at 9:00 AM. Tell us what you are carrying in — and what you hope to find here.',
         ctaLabel: 'Share your excitement',
+        rateLabel: 'How excited are you?',
+        placeholder: 'What are you hoping for?',
       },
       live: {
-        eyebrow: 'Revive 26 · In progress',
-        title: 'How is the program going?',
+        eyebrow: 'Feedback · In progress',
+        title: 'How is the day <em>going?</em>',
         copy: 'You are with us at Sacred Heart Church, Pulpally. How has the program been so far?',
-        ctaLabel: 'Rate the program',
+        ctaLabel: 'Rate the day',
+        rateLabel: 'Rate the program',
+        placeholder: 'What has stood out so far?',
       },
       post: {
-        eyebrow: 'Revive 26 · Thank you',
-        title: 'How was the program?',
-        copy: 'Thank you for being part of Revive 26. Tell us how it was — your words help us make the next one even better.',
-        ctaLabel: 'Leave a review',
+        eyebrow: 'Feedback · Thank you',
+        title: 'What stayed <em>with you?</em>',
+        copy: 'Thank you for being part of Revive 26. A line or two helps the team behind it make the next one better.',
+        ctaLabel: 'Leave a note',
+        rateLabel: 'Rate the program',
+        placeholder: 'A moment, a word, a thank you…',
       },
     };
 
@@ -3936,8 +4116,10 @@
       phase = currentPhase();
       var meta = PHASE_COPY[phase] || PHASE_COPY.post;
       eyebrow.textContent = meta.eyebrow;
-      title.textContent = meta.title;
+      title.innerHTML = meta.title;
       copy.textContent = meta.copy;
+      if (rateLabel) rateLabel.textContent = meta.rateLabel;
+      if (textarea && meta.placeholder) textarea.placeholder = meta.placeholder;
       if (ctaLabel) ctaLabel.textContent = meta.ctaLabel;
     }
 
@@ -3947,7 +4129,7 @@
       note.textContent = '';
       note.classList.remove('is-error');
       textarea.value = '';
-      submitBtn.textContent = 'Send review';
+      submitBtn.textContent = 'Send note';
       submitting = false;
       setRating(0);
     }
@@ -3957,10 +4139,12 @@
       successView.hidden = false;
 
       var value = Math.max(0, Math.min(5, Number(saved && saved.rating) || 0));
-      successTitle.textContent = repeat ? 'Thank you again!' : 'Thank you!';
+      successTitle.innerHTML = repeat
+        ? 'Your note is <em>already in.</em>'
+        : 'Thank you for <em>the note.</em>';
       successCopy.textContent = repeat
-        ? 'You already shared this review with us.'
-        : 'Your review has been received. It means a lot.';
+        ? 'One review is kept per browser. Thank you again for being part of Revive 26.'
+        : 'The team reads every word. Thank you for helping us make the next one better.';
 
       var html = '';
       for (var i = 1; i <= 5; i++) {
