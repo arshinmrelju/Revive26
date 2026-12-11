@@ -1396,6 +1396,16 @@
   let tesseractLoadPromise = null;
   let ocrWorkerPromise = null;
 
+  function withTimeout(promise, ms, message) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(message)), ms);
+      promise.then(
+        value => { clearTimeout(timer); resolve(value); },
+        error => { clearTimeout(timer); reject(error); }
+      );
+    });
+  }
+
   function loadTesseract() {
     if (window.Tesseract) return Promise.resolve(window.Tesseract);
     if (!tesseractLoadPromise) {
@@ -1403,11 +1413,17 @@
         const script = document.createElement('script');
         script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
         script.async = true;
+        const timer = setTimeout(() => {
+          tesseractLoadPromise = null;
+          reject(new Error('Payment verification is taking too long. Please check your internet connection and try again.'));
+        }, 30000);
         script.onload = () => {
+          clearTimeout(timer);
           if (window.Tesseract) resolve(window.Tesseract);
           else reject(new Error('OCR library failed to initialize.'));
         };
         script.onerror = () => {
+          clearTimeout(timer);
           tesseractLoadPromise = null;
           reject(new Error('Could not connect to payment verification service. Please check your internet connection and try again.'));
         };
@@ -1722,7 +1738,11 @@
     status.className = 'screenshot-status';
 
     try {
-      const detectedDates = await detectScreenshotDate(file, today);
+      const detectedDates = await withTimeout(
+        detectScreenshotDate(file, today),
+        90000,
+        'Payment verification is taking too long. Please try a clearer screenshot or check your internet connection.'
+      );
       if (requestId !== ocrRequestId) return;
 
       const matchedDate = detectedDates.find(d => isSameLocalDay(d, today));
@@ -1759,10 +1779,12 @@
   form.querySelectorAll('input, select').forEach(el => {
     el.addEventListener('input', () => {
       el.closest('.q-card')?.classList.remove('has-error');
+      document.getElementById('form-error').style.display = 'none';
       syncSubmitButtonState();
     });
     el.addEventListener('change', () => {
       el.closest('.q-card')?.classList.remove('has-error');
+      document.getElementById('form-error').style.display = 'none';
       syncSubmitButtonState();
     });
   });
@@ -1827,7 +1849,10 @@
       submitBtn.textContent = 'Verifying payment...';
       return;
     }
-    submitBtn.disabled = !isFormComplete();
+    // Keep the button tappable even while the form is incomplete. A greyed-out
+    // button gives no feedback, so people think it is broken. Letting them tap
+    // it reveals exactly which question still needs an answer.
+    submitBtn.disabled = false;
     submitBtn.textContent = 'Submit';
   }
 
@@ -1857,7 +1882,30 @@
 
   form.addEventListener('submit', function(e) {
     e.preventDefault();
-    if (isSubmitting || isValidatingScreenshot || !validateForm()) return;
+    if (isSubmitting) return;
+
+    const errorBox = document.getElementById('form-error');
+    if (isValidatingScreenshot) {
+      errorBox.textContent = 'Please wait while your payment screenshot is being verified.';
+      errorBox.style.display = 'block';
+      errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    errorBox.style.display = 'none';
+    if (!validateForm()) {
+      const missing = Array.from(form.querySelectorAll('.q-card.has-error'))
+        .map(card => {
+          const label = card.querySelector('.q-label');
+          return label ? label.textContent.replace(/\s*\*\s*$/, '').trim() : '';
+        })
+        .filter(Boolean);
+      errorBox.textContent = missing.length === 1
+        ? `Please complete "${missing[0]}" before submitting.`
+        : 'Please complete the highlighted questions before submitting.';
+      errorBox.style.display = 'block';
+      return;
+    }
     saveRegistration();
   });
 

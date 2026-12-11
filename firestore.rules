@@ -56,6 +56,39 @@ service cloud.firestore {
         && data.publishedAt is timestamp;
     }
 
+    // ── Live guest upload handshake ────────────────────────────────
+    // Photos and videos travel directly between the guest phone and the
+    // media desk over WebRTC. Firestore only carries the tiny SDP handshake,
+    // and only while the coordinator's live session is open.
+    function liveSessionOpen(sessionId) {
+      let session = get(/databases/$(database)/documents/liveSessions/$(sessionId)).data;
+      return session.open == true && session.expiresAt > request.time;
+    }
+
+    function validLiveSession(data) {
+      return data.keys().hasOnly(['open', 'createdAt', 'expiresAt', 'createdBy', 'label'])
+        && data.open is bool
+        && data.createdAt is timestamp
+        && data.expiresAt is timestamp
+        && data.expiresAt > request.time
+        && data.createdBy is string
+        && data.createdBy.size() <= 200
+        && data.label is string
+        && data.label.size() <= 120;
+    }
+
+    function validLiveSignal(data) {
+      return data.keys().hasOnly(['type', 'guestId', 'sdp', 'at'])
+        && data.type in ['offer', 'answer']
+        && data.guestId is string
+        && data.guestId.size() > 0
+        && data.guestId.size() <= 64
+        && data.sdp is string
+        && data.sdp.size() > 0
+        && data.sdp.size() <= 40000
+        && data.at == request.time;
+    }
+
     // Gallery reviews: stars (1-5), optional note, and the moment the review
     // was written (before / during / after the program).
     function validReview(data) {
@@ -192,6 +225,42 @@ service cloud.firestore {
         && request.resource.data.faces is list
         && request.resource.data.faces.size() <= 60;
       allow delete: if isMediaTeam();
+    }
+
+    // Live upload sessions created by the media desk. The session document is
+    // readable by whoever scanned the QR code, but only the media team can
+    // create or close it. Signals are the WebRTC offer/answer exchange.
+    match /liveSessions/{sessionId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isMediaTeam()
+        && sessionId.matches('^[a-f0-9]{32}$')
+        && validLiveSession(request.resource.data)
+        && request.resource.data.open == true
+        && request.resource.data.createdBy == request.auth.token.email;
+      allow update: if isMediaTeam()
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.expiresAt == resource.data.expiresAt
+        && request.resource.data.keys().hasOnly(['open', 'createdAt', 'expiresAt', 'createdBy', 'label']);
+      allow delete: if isMediaTeam();
+
+      match /signals/{signalId} {
+        allow get, list: if liveSessionOpen(sessionId) || isMediaTeam();
+        // Guests may only post their own offer. The signed-in desk is the only
+        // side allowed to write the answer, so a scanned link can never spoof
+        // or replace the handshake answer.
+        allow create: if liveSessionOpen(sessionId)
+          && signalId.matches('^offer-[A-Za-z0-9-]{8,64}$')
+          && request.resource.data.type == 'offer'
+          && validLiveSignal(request.resource.data);
+        allow create: if isMediaTeam()
+          && liveSessionOpen(sessionId)
+          && signalId.matches('^answer-[A-Za-z0-9-]{8,64}$')
+          && request.resource.data.type == 'answer'
+          && validLiveSignal(request.resource.data);
+        allow update, delete: if isMediaTeam();
+      }
     }
 
     // Reviews submitted from the gallery page. Anyone may leave one review;

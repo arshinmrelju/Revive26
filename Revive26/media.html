@@ -1615,6 +1615,752 @@
       }
     }
 
+    /* ══ LIVE GUEST UPLOADS ═════════════════════════════ */
+    .live-desk {
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .live-desk-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff, #f7faf8);
+    }
+
+    .live-desk-head h2 {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .live-desk-head p {
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .live-desk-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .live-pill.is-live {
+      background: var(--positive-bg);
+      border-color: var(--positive-line);
+      color: var(--positive);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .live-pill.is-live .live-dot {
+      background: var(--positive);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+      animation: live-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes live-pulse {
+      50% {
+        box-shadow: 0 0 0 6px rgba(21, 128, 61, 0.02);
+      }
+    }
+
+    .live-body {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .live-qr {
+      width: 196px;
+      height: 196px;
+      padding: 9px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .live-qr svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .live-qr-fallback {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .live-info {
+      min-width: 0;
+    }
+
+    .live-info h3 {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .live-info > p {
+      margin-top: 5px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .live-link-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .live-link {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+    }
+
+    .live-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .live-meta-row strong {
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+
+    .live-wifi-note {
+      margin-top: 9px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--warning);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-line);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .live-transfers {
+      display: grid;
+      gap: 7px;
+      margin-top: 13px;
+    }
+
+    .live-transfer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-hover);
+      font-size: 11.5px;
+    }
+
+    .live-transfer-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .live-transfer-name {
+      display: block;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-transfer-meta {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-transfer-progress {
+      width: 74px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .live-transfer-progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #2a7f8f);
+      transition: width 120ms linear;
+    }
+
+    .live-inbox {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .live-inbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .live-inbox-head h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .live-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 139, 20, 0.28);
+      color: #8a5706;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-inbox-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .live-inbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+      gap: 9px;
+    }
+
+    .live-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      min-width: 0;
+    }
+
+    .live-item.is-queued {
+      opacity: 0.72;
+    }
+
+    .live-item-thumb {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      flex: 0 0 auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e7eeea, #f8faf8);
+      cursor: pointer;
+    }
+
+    .live-item-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .live-item-ext {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .live-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .live-item-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-item-meta {
+      margin-top: 2px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .live-item-actions .btn {
+      min-height: 27px;
+      padding: 0 8px;
+      font-size: 10.5px;
+      border-radius: 7px;
+    }
+
+    .live-empty {
+      padding: 26px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface-hover);
+    }
+
+    .live-empty strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+
+    .live-modal-stage {
+      min-height: 200px;
+    }
+
+    .live-modal-stage video {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100svh - 230px);
+      background: #000;
+    }
+
+    /* ══ GUEST UPLOAD PAGE ══════════════════════════════ */
+    .guest-page {
+      min-height: 100svh;
+      padding: 16px 14px 36px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(42, 127, 143, 0.34), transparent 60%),
+        var(--accent-deep);
+      color: var(--ink);
+    }
+
+    .guest-top {
+      max-width: 620px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guest-top img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .guest-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #ffd27f;
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.34);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .guest-live-pill .live-dot {
+      background: #f5a623;
+      box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.16);
+    }
+
+    .guest-main {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .guest-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .guest-hero {
+      padding: 20px 22px 18px;
+      background: linear-gradient(135deg, #0d2f35 0%, #144852 100%);
+      border-bottom: 2px solid rgba(245, 166, 35, 0.55);
+      color: #fff;
+    }
+
+    .guest-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffd27f;
+    }
+
+    .guest-eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: #f5a623;
+    }
+
+    .guest-hero h1 {
+      font-family: var(--display);
+      font-size: clamp(23px, 6vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    .guest-hero p {
+      margin-top: 5px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .guest-body {
+      padding: 18px 22px 22px;
+    }
+
+    .guest-status {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+
+    .guest-status .spinner {
+      margin-top: 1px;
+    }
+
+    .guest-status.is-live {
+      background: var(--positive-bg);
+      border-color: var(--positive-line);
+      color: #166534;
+    }
+
+    .guest-status.is-closed {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+      color: #991b1b;
+    }
+
+    .guest-field {
+      display: block;
+      margin-top: 14px;
+    }
+
+    .guest-field span {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .guest-field input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .guest-field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      outline: none;
+    }
+
+    .guest-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .guest-actions .btn {
+      min-height: 46px;
+      width: 100%;
+      white-space: normal;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .guest-hint {
+      margin-top: 9px;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .guest-queue {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .guest-item {
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-hover);
+    }
+
+    .guest-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .guest-item-name {
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guest-item-size {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .guest-item .progress-track {
+      margin-top: 7px;
+    }
+
+    .guest-item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .guest-item-foot strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .guest-item.is-sent .guest-item-foot strong {
+      color: var(--positive);
+    }
+
+    .guest-item.is-error .guest-item-foot strong {
+      color: var(--danger);
+    }
+
+    .guest-item-retry {
+      border: 0;
+      background: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .guest-item-error {
+      margin-top: 4px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--danger);
+    }
+
+    .guest-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .guest-note strong {
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+
+    .guest-foot {
+      margin: 14px auto 0;
+      max-width: 620px;
+      text-align: center;
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    .guest-foot a {
+      color: rgba(255, 255, 255, 0.76);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .live-body {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .live-info {
+        width: 100%;
+        text-align: left;
+      }
+
+      .live-link-row {
+        flex-wrap: wrap;
+      }
+
+      .live-link {
+        flex-basis: 100%;
+      }
+
+      .live-inbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .guest-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .live-body {
+        padding: 14px;
+      }
+    }
+
     /* ══ RESPONSIVE ═════════════════════════════════════ */
     @media (max-width: 720px) {
       .topbar-inner {
@@ -1836,6 +2582,65 @@
     </div>
   </div>
 
+  <!-- ══ GUEST LIVE UPLOAD ══════════════════════════════ -->
+  <div class="guest-page" id="guest" hidden>
+    <header class="guest-top">
+      <img src="Assets/revive logo.png" alt="Revive 26" />
+      <span class="guest-live-pill"><span class="live-dot" aria-hidden="true"></span> Guest upload</span>
+    </header>
+
+    <main class="guest-main">
+      <section class="guest-card">
+        <div class="guest-hero">
+          <p class="guest-eyebrow">Revive 26 · Live</p>
+          <h1>Share your photos</h1>
+          <p>Send your moments straight to the media team. Nothing is posted publicly until the media coordinator reviews it.</p>
+        </div>
+
+        <div class="guest-body">
+          <div class="guest-status" id="guest-session-status" role="status" aria-live="polite">
+            <span class="spinner" id="guest-status-spinner" aria-hidden="true"></span>
+            <span id="guest-session-status-text">Checking the live session…</span>
+          </div>
+
+          <label class="guest-field" for="guest-name">
+            <span>Your name (optional)</span>
+            <input type="text" id="guest-name" maxlength="40" autocomplete="name" placeholder="e.g. Anna" enterkeyhint="done" />
+          </label>
+
+          <div class="guest-actions">
+            <button type="button" class="btn btn-primary" id="guest-camera">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              Take a photo
+            </button>
+            <button type="button" class="btn btn-outline" id="guest-pick">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              Photos or videos
+            </button>
+          </div>
+
+          <input type="file" id="guest-camera-input" accept="image/*" capture="environment" hidden />
+          <input type="file" id="guest-file-input" accept="image/*,video/*,.heic,.heif,.mov,.mkv,.mts,.m2ts" multiple hidden />
+
+          <p class="guest-hint">Photos up to <span id="guest-max-photo">50</span> MB · videos up to <span id="guest-max-video">200</span> MB<br />Keep this page open until sending finishes.</p>
+
+          <div class="guest-queue" id="guest-queue" aria-live="polite"></div>
+
+          <p class="guest-note"><strong>Review required.</strong> Files are transferred directly to the media team's laptop over this Wi-Fi. They are never shared by link, and they appear in the public gallery only after approval.</p>
+        </div>
+      </section>
+
+      <p class="guest-foot">Revive 26 · Jesus Youth Pulpally &amp; KCYM Mullankolly Mekhala<br /><a href="privacy">Privacy Policy</a> · <a href="terms">Terms of Service</a></p>
+    </main>
+  </div>
+
   <!-- ══ APP ════════════════════════════════════════════ -->
   <div id="app" hidden>
     <header class="topbar">
@@ -1916,6 +2721,51 @@
           <span class="stat-sub">uploads to retry</span>
         </div>
       </div>
+
+      <section class="live-desk" id="live-desk" aria-labelledby="live-desk-title">
+        <div class="live-desk-head">
+          <div>
+            <h2 id="live-desk-title">Live guest uploads</h2>
+            <p>Show the QR code on this screen. Guests on the same Wi-Fi can scan it and send photos or videos straight to this laptop. Nothing is public until you approve it.</p>
+          </div>
+          <div class="live-desk-actions">
+            <span class="live-pill" id="live-state-pill"><span class="live-dot" aria-hidden="true"></span><span id="live-state-text">Off</span></span>
+            <button type="button" class="btn btn-gold btn-sm" id="live-start">Start live session</button>
+            <button type="button" class="btn btn-outline btn-sm" id="live-end" hidden>End session</button>
+          </div>
+        </div>
+
+        <div class="live-body" id="live-body" hidden>
+          <div class="live-qr" id="live-qr" aria-label="QR code for guests"></div>
+          <div class="live-info">
+            <h3>Scan to send</h3>
+            <p>Ask guests to point their phone camera at this code. Keep this media page open on the laptop until the session ends.</p>
+            <div class="live-link-row">
+              <code class="live-link" id="live-link">—</code>
+              <button type="button" class="btn btn-outline btn-sm" id="live-copy">Copy link</button>
+            </div>
+            <div class="live-meta-row">
+              <span>Ends <strong id="live-expiry">—</strong></span>
+              <span><strong id="live-connected">0</strong> connected</span>
+              <span><strong id="live-pending">0</strong> waiting for review</span>
+            </div>
+            <p class="live-wifi-note" id="live-wifi-note">Both devices must be on the same Wi-Fi. Guest files travel directly to this laptop and are not uploaded to a public link.</p>
+            <div class="live-transfers" id="live-transfers" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="live-inbox">
+          <div class="live-inbox-head">
+            <h3>Pending review <span class="live-count" id="live-inbox-count">0</span></h3>
+            <span class="live-inbox-note">Approve to add logos, upload to Drive and publish to the gallery.</span>
+          </div>
+          <div class="live-inbox-grid" id="live-inbox-grid"></div>
+          <div class="live-empty" id="live-inbox-empty">
+            <strong>No guest uploads waiting</strong>
+            Start a live session and shared photos will appear here for review.
+          </div>
+        </div>
+      </section>
 
       <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose photos or videos to upload">
         <div class="dropzone-icon">
@@ -2069,6 +2919,30 @@
     </div>
   </div>
 
+  <!-- ══ LIVE GUEST UPLOAD PREVIEW ══════════════════════ -->
+  <div class="media-modal" id="live-modal" hidden>
+    <div class="media-modal-backdrop" data-live-close></div>
+    <div class="media-modal-card" role="dialog" aria-modal="true" aria-labelledby="live-modal-title">
+      <div class="media-modal-head">
+        <div>
+          <h3 id="live-modal-title">Guest upload</h3>
+          <p id="live-modal-meta"></p>
+        </div>
+        <button type="button" class="icon-btn" data-live-close aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="media-modal-stage live-modal-stage" id="live-modal-stage"></div>
+      <div class="media-modal-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="live-modal-reject">Reject &amp; delete</button>
+        <button type="button" class="btn btn-primary btn-sm" id="live-modal-approve">Approve &amp; upload</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ══ ITEM TEMPLATE ══════════════════════════════════ -->
   <template id="upload-item-template">
     <article class="upload-item">
@@ -2117,6 +2991,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="firebase-init.js"></script>
+  <script src="qrcode.js"></script>
   <script src="face-index.js"></script>
   <script src="face-lib.js"></script>
   <script>
@@ -2168,11 +3043,38 @@
       orgLogos: ['Assets/Jesus Youth Logo.png', 'Assets/Kcym Logo.png'],
     }, MEDIA_CONFIG.branding || {});
 
+    // ── Live guest upload (LocalSend-style, same Wi-Fi) ────────────
+    // The QR code opens this same media page in guest mode. The guest phone
+    // streams files directly to the signed-in media desk over an encrypted
+    // WebRTC data channel. Firestore only carries the tiny SDP handshake.
+    // Keep iceServers empty for pure same-Wi-Fi transfers; add STUN/TURN only
+    // if guests need to reach the desk from another network.
+    const LIVE_CONFIG = Object.assign({
+      enabled: true,
+      sessionHours: 4,
+      chunkSize: 64 * 1024,
+      highWaterBytes: 1024 * 1024,
+      iceServers: [],
+    }, MEDIA_CONFIG.live || {});
+
     const SESSION_KEY = 'revive26_media_session';
     const LOG_KEY = 'revive26_media_uploads';
+    const LIVE_SESSION_KEY = 'revive26_live_session';
+    const LIVE_GUEST_NAME_KEY = 'revive26_guest_name';
+    const LIVE_SESSION_RE = /^[a-f0-9]{32}$/;
+    const LIVE_DB_NAME = 'revive26-live-inbox';
+    const LIVE_DB_VERSION = 1;
+    const LIVE_META_STORE = 'meta';
+    const LIVE_BLOB_STORE = 'blobs';
     const MAX_BYTES = MEDIA_CONFIG.maxFileSizeMB * 1024 * 1024;
     const MAX_VIDEO_BYTES = (MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB) * 1024 * 1024;
+    const LIVE_MAX_PHOTO_BYTES = (LIVE_CONFIG.maxPhotoMB || MEDIA_CONFIG.maxFileSizeMB) * 1024 * 1024;
+    const LIVE_MAX_VIDEO_BYTES = (LIVE_CONFIG.maxVideoMB || MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB) * 1024 * 1024;
     const MAX_CONCURRENT = Math.max(1, Number(MEDIA_CONFIG.concurrentUploads) || 3);
+
+    const LIVE_PARAM = new URLSearchParams(window.location.search).get('live') || '';
+    const IS_LIVE_GUEST = LIVE_SESSION_RE.test(LIVE_PARAM);
+    const LIVE_SESSION_ID = IS_LIVE_GUEST ? LIVE_PARAM : '';
 
     const IMAGE_MIME_BY_EXT = {
       jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
@@ -2234,6 +3136,40 @@
         index: 0,
         useLogos: true,
         renderToken: 0,
+      },
+      live: {
+        initialized: false,
+        active: false,
+        starting: false,
+        sessionId: '',
+        expiresAt: 0,
+        url: '',
+        peers: new Map(),
+        transfers: [],
+        inbox: [],
+        processing: {},
+        unsubSession: null,
+        unsubSignals: null,
+        expireTimer: null,
+        tickTimer: null,
+        previewId: '',
+        previewUrl: '',
+      },
+      guest: {
+        id: '',
+        name: '',
+        sessionOpen: false,
+        expiresAt: 0,
+        unsub: null,
+        expireTimer: null,
+        pc: null,
+        dc: null,
+        connecting: null,
+        connected: false,
+        queue: [],
+        busy: false,
+        pendingAcks: new Map(),
+        openWait: null,
       },
     };
 
@@ -2305,8 +3241,48 @@
     const reviewSkip = document.getElementById('review-skip');
     const reviewUpload = document.getElementById('review-upload');
 
+    // Guest mode
+    const guestPage = document.getElementById('guest');
+    const guestSessionStatus = document.getElementById('guest-session-status');
+    const guestSessionStatusText = document.getElementById('guest-session-status-text');
+    const guestStatusSpinner = document.getElementById('guest-status-spinner');
+    const guestNameInput = document.getElementById('guest-name');
+    const guestCameraBtn = document.getElementById('guest-camera');
+    const guestPickBtn = document.getElementById('guest-pick');
+    const guestCameraInput = document.getElementById('guest-camera-input');
+    const guestFileInput = document.getElementById('guest-file-input');
+    const guestQueueEl = document.getElementById('guest-queue');
+
+    // Desk live session
+    const liveStartBtn = document.getElementById('live-start');
+    const liveEndBtn = document.getElementById('live-end');
+    const liveStatePill = document.getElementById('live-state-pill');
+    const liveStateText = document.getElementById('live-state-text');
+    const liveBody = document.getElementById('live-body');
+    const liveQrEl = document.getElementById('live-qr');
+    const liveLinkEl = document.getElementById('live-link');
+    const liveCopyBtn = document.getElementById('live-copy');
+    const liveExpiryEl = document.getElementById('live-expiry');
+    const liveConnectedEl = document.getElementById('live-connected');
+    const livePendingEl = document.getElementById('live-pending');
+    const liveTransfersEl = document.getElementById('live-transfers');
+    const liveInboxCount = document.getElementById('live-inbox-count');
+    const liveInboxGrid = document.getElementById('live-inbox-grid');
+    const liveInboxEmpty = document.getElementById('live-inbox-empty');
+
+    const liveModal = document.getElementById('live-modal');
+    const liveModalTitle = document.getElementById('live-modal-title');
+    const liveModalMeta = document.getElementById('live-modal-meta');
+    const liveModalStage = document.getElementById('live-modal-stage');
+    const liveModalReject = document.getElementById('live-modal-reject');
+    const liveModalApprove = document.getElementById('live-modal-approve');
+
     document.getElementById('max-size-label').textContent = MEDIA_CONFIG.maxFileSizeMB;
     document.getElementById('max-video-size-label').textContent = MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB;
+    const guestMaxPhoto = document.getElementById('guest-max-photo');
+    const guestMaxVideo = document.getElementById('guest-max-video');
+    if (guestMaxPhoto) guestMaxPhoto.textContent = LIVE_CONFIG.maxPhotoMB || MEDIA_CONFIG.maxFileSizeMB;
+    if (guestMaxVideo) guestMaxVideo.textContent = LIVE_CONFIG.maxVideoMB || MEDIA_CONFIG.maxVideoSizeMB || MEDIA_CONFIG.maxFileSizeMB;
 
     // Firebase Auth instance created by firebase-init.js
     const auth = window.reviveAuth;
@@ -3768,6 +4744,7 @@
 
       renderQueue();
       updateStats();
+      initLiveDesk();
 
       if (state.paused) showAuthBanner('Your Google Drive session expired. Reconnect to continue.');
       else hideAuthBanner();
@@ -3778,6 +4755,9 @@
 
     async function signOut() {
       if (state.active > 0 && !window.confirm('Uploads are still running. Sign out anyway?')) return;
+
+      try { await endLiveSession({ silent: true }); } catch (error) { /* ignore */ }
+      closeLivePreview();
 
       state.items.forEach(item => {
         item.removed = true;
@@ -3820,6 +4800,1667 @@
       } catch (error) {
         console.error('Sign out failed:', error);
       }
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    //  LIVE GUEST UPLOADS (LocalSend-style, same Wi-Fi)
+    // ══════════════════════════════════════════════════════════════
+
+    // ── Shared helpers ────────────────────────────────────────────
+    function randomHex(byteLength) {
+      const bytes = new Uint8Array(byteLength);
+      crypto.getRandomValues(bytes);
+      let out = '';
+      for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, '0');
+      return out;
+    }
+
+    function cleanGuestText(value, max) {
+      return String(value || '')
+        .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, max || 80);
+    }
+
+    function liveIsVideo(type, name) {
+      return (type && String(type).indexOf('video/') === 0) || Boolean(VIDEO_MIME_BY_EXT[fileExt(name || '')]);
+    }
+
+    function liveIsImage(type, name) {
+      return (type && String(type).indexOf('image/') === 0) || Boolean(IMAGE_MIME_BY_EXT[fileExt(name || '')]);
+    }
+
+    function liveFileType(type, name) {
+      return type || MIME_BY_EXT[fileExt(name || '')] || 'application/octet-stream';
+    }
+
+    function liveLimitBytes(type, name) {
+      return liveIsVideo(type, name) ? LIVE_MAX_VIDEO_BYTES : LIVE_MAX_PHOTO_BYTES;
+    }
+
+    function liveClock(ms) {
+      try {
+        return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      } catch (error) {
+        return '\u2014';
+      }
+    }
+
+    function liveCountdown(ms) {
+      const left = Math.max(0, ms - Date.now());
+      if (!left) return 'ended';
+      const minutes = Math.ceil(left / 60000);
+      if (minutes < 60) return minutes + ' min left';
+      const hours = Math.floor(minutes / 60);
+      const rest = minutes % 60;
+      return hours + 'h' + (rest ? ' ' + rest + 'm' : '') + ' left';
+    }
+
+    function liveErrorText(error, fallback) {
+      const code = error && error.code ? error.code : '';
+      if (code === 'permission-denied') {
+        return 'Live upload is not enabled in Firestore yet. Deploy the updated firestore.rules, then try again.';
+      }
+      if (code === 'unavailable' || code === 'failed-precondition') {
+        return 'Could not reach Firestore. Check the internet connection on this device.';
+      }
+      return (error && error.message) || fallback;
+    }
+
+    function firestoreDb() {
+      return window.reviveDb || null;
+    }
+
+    // ── Local inbox (IndexedDB on the laptop) ─────────────────────
+    let liveDbPromise = null;
+
+    function openLiveDb() {
+      if (liveDbPromise) return liveDbPromise;
+      liveDbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('This browser cannot store guest uploads on this laptop.'));
+          return;
+        }
+        const request = indexedDB.open(LIVE_DB_NAME, LIVE_DB_VERSION);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(LIVE_META_STORE)) {
+            db.createObjectStore(LIVE_META_STORE, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(LIVE_BLOB_STORE)) {
+            db.createObjectStore(LIVE_BLOB_STORE, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Could not open local storage.'));
+      }).catch(error => {
+        liveDbPromise = null;
+        throw error;
+      });
+      return liveDbPromise;
+    }
+
+    function liveTxDone(tx) {
+      return new Promise((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('Local storage error.'));
+        tx.onabort = () => reject(tx.error || new Error('Local storage was interrupted.'));
+      });
+    }
+
+    function liveRequest(request) {
+      return new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Local storage error.'));
+      });
+    }
+
+    async function liveInboxPut(meta, blob) {
+      const db = await openLiveDb();
+      const tx = db.transaction([LIVE_META_STORE, LIVE_BLOB_STORE], 'readwrite');
+      tx.objectStore(LIVE_META_STORE).put(meta);
+      tx.objectStore(LIVE_BLOB_STORE).put({ id: meta.id, blob: blob });
+      await liveTxDone(tx);
+    }
+
+    async function liveInboxUpdateMeta(meta) {
+      const db = await openLiveDb();
+      const tx = db.transaction(LIVE_META_STORE, 'readwrite');
+      tx.objectStore(LIVE_META_STORE).put(meta);
+      await liveTxDone(tx);
+    }
+
+    async function liveInboxAll() {
+      const db = await openLiveDb();
+      const tx = db.transaction(LIVE_META_STORE, 'readonly');
+      const done = liveTxDone(tx);
+      const rows = await liveRequest(tx.objectStore(LIVE_META_STORE).getAll());
+      await done;
+      return Array.isArray(rows) ? rows : [];
+    }
+
+    async function liveInboxGetBlob(id) {
+      const db = await openLiveDb();
+      const tx = db.transaction(LIVE_BLOB_STORE, 'readonly');
+      const done = liveTxDone(tx);
+      const row = await liveRequest(tx.objectStore(LIVE_BLOB_STORE).get(id));
+      await done;
+      return row && row.blob ? row.blob : null;
+    }
+
+    async function liveInboxDelete(id) {
+      const db = await openLiveDb();
+      const tx = db.transaction([LIVE_META_STORE, LIVE_BLOB_STORE], 'readwrite');
+      tx.objectStore(LIVE_META_STORE).delete(id);
+      tx.objectStore(LIVE_BLOB_STORE).delete(id);
+      await liveTxDone(tx);
+    }
+
+    function liveThumbnail(blob, type) {
+      if (!type || String(type).indexOf('image/') !== 0 || /heic|heif/i.test(type)) {
+        return Promise.resolve('');
+      }
+      return new Promise(resolve => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.decoding = 'async';
+        const finish = value => {
+          URL.revokeObjectURL(url);
+          resolve(value);
+        };
+        img.onload = () => {
+          try {
+            const width = img.naturalWidth || img.width;
+            const height = img.naturalHeight || img.height;
+            const scale = Math.min(1, 360 / Math.max(width, height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(width * scale));
+            canvas.height = Math.max(1, Math.round(height * scale));
+            const ctx = canvas.getContext('2d');
+            if (!ctx) throw new Error('Canvas unavailable.');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            finish(canvas.toDataURL('image/jpeg', 0.72));
+          } catch (error) {
+            finish('');
+          }
+        };
+        img.onerror = () => finish('');
+        img.src = url;
+      });
+    }
+
+    // ── WebRTC plumbing ───────────────────────────────────────────
+    function waitForIceGathering(pc, timeout) {
+      if (pc.iceGatheringState === 'complete') return Promise.resolve();
+      return new Promise(resolve => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          pc.removeEventListener('icegatheringstatechange', check);
+          pc.removeEventListener('icecandidate', onCandidate);
+          resolve();
+        };
+        const check = () => {
+          if (pc.iceGatheringState === 'complete') finish();
+        };
+        const onCandidate = event => {
+          if (!event.candidate) finish();
+        };
+        pc.addEventListener('icegatheringstatechange', check);
+        pc.addEventListener('icecandidate', onCandidate);
+        setTimeout(finish, Math.max(500, Number(timeout) || 3500));
+      });
+    }
+
+    // ── Desk side ─────────────────────────────────────────────────
+    function readStoredLiveSession() {
+      try {
+        const raw = localStorage.getItem(LIVE_SESSION_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || !LIVE_SESSION_RE.test(parsed.sessionId || '') || !parsed.expiresAt) return null;
+        if (Date.now() >= Number(parsed.expiresAt)) {
+          clearStoredLiveSession();
+          return null;
+        }
+        return { sessionId: parsed.sessionId, expiresAt: Number(parsed.expiresAt) };
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveStoredLiveSession(value) {
+      try {
+        localStorage.setItem(LIVE_SESSION_KEY, JSON.stringify(value));
+      } catch (error) { /* ignore */ }
+    }
+
+    function clearStoredLiveSession() {
+      try {
+        localStorage.removeItem(LIVE_SESSION_KEY);
+      } catch (error) { /* ignore */ }
+    }
+
+    function buildLiveUrl(sessionId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('live', sessionId);
+      return url.toString();
+    }
+
+    function initLiveDesk() {
+      if (!state.live.initialized) {
+        state.live.initialized = true;
+
+        if (liveStartBtn) {
+          liveStartBtn.addEventListener('click', () => {
+            startLiveSession().catch(error => toast(liveErrorText(error, 'Could not start the live session.'), 'error'));
+          });
+        }
+        if (liveEndBtn) {
+          liveEndBtn.addEventListener('click', () => {
+            endLiveSession().catch(() => {});
+          });
+        }
+        if (liveCopyBtn) {
+          liveCopyBtn.addEventListener('click', copyLiveLink);
+        }
+        if (liveModal) {
+          liveModal.addEventListener('click', event => {
+            if (event.target.closest('[data-live-close]')) closeLivePreview();
+          });
+          liveModalReject.addEventListener('click', () => {
+            const id = state.live.previewId;
+            closeLivePreview();
+            if (id) rejectLiveItem(id);
+          });
+          liveModalApprove.addEventListener('click', () => {
+            const id = state.live.previewId;
+            closeLivePreview();
+            if (id) approveLiveItem(id);
+          });
+          document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !liveModal.hidden) closeLivePreview();
+          });
+        }
+
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
+      }
+
+      loadLiveInbox();
+      restoreLiveSession();
+    }
+
+    async function loadLiveInbox() {
+      try {
+        const rows = await liveInboxAll();
+        rows.sort((a, b) => (Number(b.receivedAt) || 0) - (Number(a.receivedAt) || 0));
+
+        // A reload interrupts any upload that was running, so items left in a
+        // transient state go back to pending review.
+        const previous = new Map(state.live.inbox.map(item => [item.id, item]));
+        const loaded = rows.map(row => {
+          const current = previous.get(row.id);
+          let status = current ? current.status : (row.status || 'pending');
+          if (!current && (status === 'queued' || status === 'preparing')) status = 'pending';
+          return Object.assign({}, row, { status: status });
+        });
+
+        // Keep anything that arrived while the IndexedDB read was in flight.
+        const loadedIds = new Set(loaded.map(item => item.id));
+        const arrived = state.live.inbox.filter(item => !loadedIds.has(item.id));
+        state.live.inbox = arrived.concat(loaded);
+      } catch (error) {
+        console.warn('Live inbox could not be opened:', error);
+        toast('Guest uploads could not be read from this laptop. New guest files may not be saved.', 'error');
+      }
+      renderLiveInbox();
+      updateLiveMeta();
+    }
+
+    async function restoreLiveSession() {
+      if (state.live.active) return;
+      const stored = readStoredLiveSession();
+      if (!stored) return;
+      const db = firestoreDb();
+      if (!db) return;
+      try {
+        const snap = await db.collection('liveSessions').doc(stored.sessionId).get();
+        if (!snap.exists) {
+          clearStoredLiveSession();
+          return;
+        }
+        const data = snap.data() || {};
+        const expires = data.expiresAt && data.expiresAt.toMillis ? data.expiresAt.toMillis() : 0;
+        if (!data.open || !expires || expires <= Date.now()) {
+          clearStoredLiveSession();
+          return;
+        }
+        activateLiveSession(stored.sessionId, expires);
+      } catch (error) {
+        console.warn('Live session could not be restored:', error);
+      }
+    }
+
+    async function startLiveSession() {
+      if (state.live.active || state.live.starting) {
+        toast('The live session is already running.', 'error');
+        return;
+      }
+      if (!state.session) {
+        toast('Sign in with Google first.', 'error');
+        return;
+      }
+      const db = firestoreDb();
+      if (!db) {
+        toast('Live upload needs Firestore. Check the connection and refresh.', 'error');
+        return;
+      }
+
+      const sessionId = randomHex(16);
+      const hours = Math.max(1, Number(LIVE_CONFIG.sessionHours) || 4);
+      const expiresAt = Date.now() + hours * 60 * 60 * 1000;
+
+      state.live.starting = true;
+      if (liveStartBtn) liveStartBtn.disabled = true;
+      try {
+        await db.collection('liveSessions').doc(sessionId).set({
+          open: true,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          expiresAt: firebase.firestore.Timestamp.fromDate(new Date(expiresAt)),
+          createdBy: state.session.email || '',
+          label: 'Revive 26 live upload',
+        });
+
+        saveStoredLiveSession({ sessionId: sessionId, expiresAt: expiresAt });
+        activateLiveSession(sessionId, expiresAt);
+        toast('Live upload is on. Show the QR code to guests.', 'success');
+      } finally {
+        state.live.starting = false;
+        if (liveStartBtn) liveStartBtn.disabled = false;
+      }
+    }
+
+    function activateLiveSession(sessionId, expiresAt) {
+      state.live.active = true;
+      state.live.sessionId = sessionId;
+      state.live.expiresAt = Number(expiresAt) || 0;
+      state.live.url = buildLiveUrl(sessionId);
+
+      liveBody.hidden = false;
+      liveStartBtn.hidden = true;
+      liveEndBtn.hidden = false;
+      liveStatePill.classList.add('is-live');
+      liveStateText.textContent = 'Live';
+      liveLinkEl.textContent = state.live.url;
+      liveLinkEl.title = state.live.url;
+      renderLiveQr(state.live.url);
+
+      watchLiveSessionDoc(sessionId);
+      watchLiveSignals(sessionId);
+      scheduleLiveExpiry(state.live.expiresAt);
+      updateLiveMeta();
+    }
+
+    function renderLiveQr(url) {
+      try {
+        if (typeof qrcode !== 'function') throw new Error('QR library missing.');
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        liveQrEl.innerHTML = qr.createSvgTag({
+          cellSize: 8,
+          margin: 4,
+          scalable: true,
+          alt: { text: 'Scan to send photos to Revive 26' },
+          title: { text: 'Revive 26 live upload' },
+        });
+      } catch (error) {
+        liveQrEl.innerHTML = '<div class="live-qr-fallback">QR code could not be drawn. Use the Copy link button instead.</div>';
+      }
+    }
+
+    function watchLiveSessionDoc(sessionId) {
+      if (state.live.unsubSession) {
+        try { state.live.unsubSession(); } catch (error) { /* ignore */ }
+      }
+      const db = firestoreDb();
+      if (!db) return;
+      state.live.unsubSession = db.collection('liveSessions').doc(sessionId).onSnapshot(snap => {
+        if (!snap.exists) {
+          endLiveSession({ silent: true, closeDoc: false });
+          return;
+        }
+        const data = snap.data() || {};
+        const expires = data.expiresAt && data.expiresAt.toMillis ? data.expiresAt.toMillis() : 0;
+        if (!data.open || !expires || expires <= Date.now()) {
+          endLiveSession({ silent: true, closeDoc: false });
+        }
+      }, error => {
+        console.warn('Live session listener failed:', error);
+      });
+    }
+
+    function watchLiveSignals(sessionId) {
+      if (state.live.unsubSignals) {
+        try { state.live.unsubSignals(); } catch (error) { /* ignore */ }
+      }
+      const db = firestoreDb();
+      if (!db) return;
+
+      state.live.unsubSignals = db.collection('liveSessions').doc(sessionId)
+        .collection('signals')
+        .onSnapshot(snapshot => {
+          snapshot.docChanges().forEach(change => {
+            if (change.type !== 'added' && change.type !== 'modified') return;
+            if (!state.live.active || state.live.sessionId !== sessionId) return;
+            const data = change.doc.data() || {};
+            if (data.type !== 'offer' || !data.guestId || !data.sdp) return;
+            // Offers are created on demand, so an old one is a leftover from a
+            // closed tab or a failed attempt. Ignore it instead of rebuilding
+            // a dead peer connection.
+            const at = data.at && data.at.toMillis ? data.at.toMillis() : 0;
+            if (at && Date.now() - at > 10 * 60 * 1000) return;
+            handleLiveOffer(cleanGuestText(data.guestId, 64), String(data.sdp))
+              .catch(error => console.warn('Live guest connection failed:', error));
+          });
+        }, error => {
+          console.warn('Live signal listener failed:', error);
+        });
+    }
+
+    async function handleLiveOffer(guestId, sdp) {
+      if (!guestId || !sdp || !state.live.active) return;
+      const sessionId = state.live.sessionId;
+      if (!sessionId) return;
+
+      const existing = state.live.peers.get(guestId);
+      if (existing) {
+        if (existing.offerSdp === sdp) return;
+        if (existing.dc && existing.dc.readyState === 'open') return;
+        closeLivePeer(guestId);
+      }
+
+      const db = firestoreDb();
+      if (!db) return;
+
+      const pc = new RTCPeerConnection({ iceServers: LIVE_CONFIG.iceServers || [] });
+      const peer = {
+        guestId: guestId,
+        pc: pc,
+        dc: null,
+        incoming: null,
+        transfer: null,
+        offerSdp: sdp,
+        guest: '',
+      };
+      state.live.peers.set(guestId, peer);
+
+      pc.ondatachannel = event => setupDeskChannel(peer, event.channel);
+      pc.onconnectionstatechange = () => {
+        if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+          closeLivePeer(guestId);
+        } else {
+          updateLiveMeta();
+        }
+      };
+
+      try {
+        await pc.setRemoteDescription({ type: 'offer', sdp: sdp });
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        await waitForIceGathering(pc, 3500);
+        if (!state.live.active || state.live.sessionId !== sessionId) {
+          closeLivePeer(guestId);
+          return;
+        }
+        await db.collection('liveSessions').doc(sessionId)
+          .collection('signals')
+          .doc('answer-' + guestId)
+          .set({
+            type: 'answer',
+            guestId: guestId,
+            sdp: pc.localDescription.sdp,
+            at: firebase.firestore.FieldValue.serverTimestamp(),
+          });
+      } catch (error) {
+        closeLivePeer(guestId);
+        throw error;
+      }
+    }
+
+    function setupDeskChannel(peer, dc) {
+      peer.dc = dc;
+      dc.binaryType = 'arraybuffer';
+
+      dc.onopen = () => {
+        updateLiveMeta();
+      };
+      dc.onclose = () => {
+        closeLivePeer(peer.guestId);
+      };
+      dc.onerror = () => {};
+      dc.onmessage = event => {
+        if (typeof event.data === 'string') {
+          handleDeskMessage(peer, event.data);
+          return;
+        }
+        if (event.data instanceof ArrayBuffer) {
+          handleDeskChunk(peer, event.data);
+        }
+      };
+    }
+
+    function sendDeskMessage(peer, payload) {
+      try {
+        if (peer.dc && peer.dc.readyState === 'open') peer.dc.send(JSON.stringify(payload));
+      } catch (error) { /* ignore */ }
+    }
+
+    function handleDeskMessage(peer, raw) {
+      let message;
+      try {
+        message = JSON.parse(raw);
+      } catch (error) {
+        return;
+      }
+      if (!message || !message.t) return;
+
+      if (message.t === 'meta') {
+        const id = cleanGuestText(message.id, 80) || uid();
+        const name = cleanGuestText(message.name, 240) || 'guest-file';
+        const type = liveFileType(cleanGuestText(message.type, 120), name);
+        const size = Number(message.size) || 0;
+        const limit = liveLimitBytes(type, name);
+
+        if (!size || size > limit) {
+          sendDeskMessage(peer, {
+            t: 'error',
+            id: id,
+            message: 'This file is too large. Photos can be up to ' +
+              Math.round(LIVE_MAX_PHOTO_BYTES / 1048576) + ' MB and videos up to ' +
+              Math.round(LIVE_MAX_VIDEO_BYTES / 1048576) + ' MB.',
+          });
+          return;
+        }
+
+        peer.guest = cleanGuestText(message.guest, 40) || 'Guest';
+        peer.incoming = {
+          id: id,
+          name: name,
+          type: type,
+          size: size,
+          guest: peer.guest,
+          chunks: [],
+          bytes: 0,
+        };
+        peer.transfer = {
+          name: name,
+          size: size,
+          received: 0,
+          guest: peer.guest,
+        };
+        renderLiveTransfers();
+        return;
+      }
+
+      if (message.t === 'end') {
+        if (!peer.incoming || (message.id && message.id !== peer.incoming.id)) return;
+        finalizeLiveFile(peer).catch(error => {
+          console.warn('Guest file could not be saved:', error);
+          const id = peer.incoming ? peer.incoming.id : '';
+          sendDeskMessage(peer, {
+            t: 'error',
+            id: id,
+            message: error && error.message ? error.message : 'The laptop could not save this file.',
+          });
+          peer.incoming = null;
+          peer.transfer = null;
+          renderLiveTransfers();
+        });
+      }
+    }
+
+    function handleDeskChunk(peer, buffer) {
+      if (!peer.incoming) return;
+      peer.incoming.chunks.push(buffer);
+      peer.incoming.bytes += buffer.byteLength;
+      if (peer.incoming.bytes > peer.incoming.size + 1024) {
+        sendDeskMessage(peer, {
+          t: 'error',
+          id: peer.incoming.id,
+          message: 'The file arrived incomplete. Please try sending it again.',
+        });
+        peer.incoming = null;
+        peer.transfer = null;
+        renderLiveTransfers();
+        return;
+      }
+      if (peer.transfer) {
+        peer.transfer.received = peer.incoming.bytes;
+        scheduleLiveTransfersRender();
+      }
+    }
+
+    async function finalizeLiveFile(peer) {
+      const incoming = peer.incoming;
+      if (!incoming) return;
+      if (incoming.bytes !== incoming.size) {
+        throw new Error('The file did not arrive completely. Please try again.');
+      }
+
+      const blob = new Blob(incoming.chunks, { type: incoming.type || 'application/octet-stream' });
+      const thumb = await liveThumbnail(blob, incoming.type);
+
+      const meta = {
+        id: incoming.id,
+        name: incoming.name,
+        size: incoming.size,
+        type: incoming.type,
+        guest: incoming.guest || 'Guest',
+        receivedAt: Date.now(),
+        sessionId: state.live.sessionId,
+        thumb: thumb,
+        status: 'pending',
+      };
+
+      await liveInboxPut(meta, blob);
+      peer.incoming = null;
+      state.live.inbox = state.live.inbox.filter(item => item.id !== meta.id);
+      state.live.inbox.unshift(meta);
+      peer.transfer = null;
+
+      sendDeskMessage(peer, { t: 'ack', id: meta.id });
+      renderLiveInbox();
+      renderLiveTransfers();
+      updateLiveMeta();
+      toast('New guest upload from ' + meta.guest + '. Review it below.', 'success');
+    }
+
+    function closeLivePeer(guestId) {
+      const peer = state.live.peers.get(guestId);
+      if (!peer) return;
+      state.live.peers.delete(guestId);
+      try { if (peer.dc) peer.dc.close(); } catch (error) { /* ignore */ }
+      try { if (peer.pc) peer.pc.close(); } catch (error) { /* ignore */ }
+      renderLiveTransfers();
+      updateLiveMeta();
+    }
+
+    function scheduleLiveExpiry(expiresAt) {
+      if (state.live.expireTimer) clearTimeout(state.live.expireTimer);
+      if (state.live.tickTimer) clearInterval(state.live.tickTimer);
+
+      const check = () => {
+        if (!state.live.active) return;
+        if (Date.now() >= state.live.expiresAt) {
+          endLiveSession({ silent: true }).catch(() => {});
+        } else {
+          updateLiveMeta();
+        }
+      };
+
+      state.live.expireTimer = setTimeout(check, Math.max(0, expiresAt - Date.now()) + 80);
+      state.live.tickTimer = setInterval(check, 30000);
+    }
+
+    async function endLiveSession(options) {
+      const opts = options || {};
+      const sessionId = state.live.sessionId;
+      const wasActive = state.live.active;
+
+      if (state.live.unsubSession) {
+        try { state.live.unsubSession(); } catch (error) { /* ignore */ }
+        state.live.unsubSession = null;
+      }
+      if (state.live.unsubSignals) {
+        try { state.live.unsubSignals(); } catch (error) { /* ignore */ }
+        state.live.unsubSignals = null;
+      }
+      if (state.live.expireTimer) {
+        clearTimeout(state.live.expireTimer);
+        state.live.expireTimer = null;
+      }
+      if (state.live.tickTimer) {
+        clearInterval(state.live.tickTimer);
+        state.live.tickTimer = null;
+      }
+
+      Array.from(state.live.peers.keys()).forEach(closeLivePeer);
+      state.live.active = false;
+      state.live.sessionId = '';
+      state.live.expiresAt = 0;
+      state.live.url = '';
+      state.live.transfers = [];
+      clearStoredLiveSession();
+
+      if (liveBody) liveBody.hidden = true;
+      if (liveStartBtn) liveStartBtn.hidden = false;
+      if (liveEndBtn) liveEndBtn.hidden = true;
+      if (liveStatePill) liveStatePill.classList.remove('is-live');
+      if (liveStateText) liveStateText.textContent = 'Off';
+      if (liveQrEl) liveQrEl.innerHTML = '';
+      if (liveLinkEl) liveLinkEl.textContent = '\u2014';
+      if (liveTransfersEl) liveTransfersEl.innerHTML = '';
+      updateLiveMeta();
+
+      if (sessionId) {
+        const db = firestoreDb();
+        if (db) {
+          if (opts.closeDoc !== false) {
+            try {
+              await db.collection('liveSessions').doc(sessionId).update({ open: false });
+            } catch (error) {
+              console.warn('Live session could not be closed:', error);
+            }
+          }
+          // The handshake documents are tiny, but clear them so no stale SDP
+          // with private local addresses is kept after the session.
+          try {
+            const signals = await db.collection('liveSessions').doc(sessionId).collection('signals').get();
+            if (!signals.empty) {
+              const batch = db.batch();
+              signals.docs.forEach(doc => batch.delete(doc.ref));
+              await batch.commit();
+            }
+          } catch (error) {
+            console.warn('Live handshake cleanup failed:', error);
+          }
+        }
+      }
+
+      if (wasActive && !opts.silent) toast('Live upload ended.', 'success');
+    }
+
+    async function copyLiveLink() {
+      if (!state.live.url) return;
+      try {
+        await navigator.clipboard.writeText(state.live.url);
+        toast('Guest link copied.', 'success');
+      } catch (error) {
+        window.prompt('Copy this guest link:', state.live.url);
+      }
+    }
+
+    function updateLiveMeta() {
+      const connected = Array.from(state.live.peers.values())
+        .filter(peer => peer.dc && peer.dc.readyState === 'open').length;
+      const pending = state.live.inbox
+        .filter(item => item.status !== 'queued' && item.status !== 'preparing').length;
+
+      if (liveConnectedEl) liveConnectedEl.textContent = String(connected);
+      if (livePendingEl) livePendingEl.textContent = String(pending);
+      if (liveInboxCount) liveInboxCount.textContent = String(pending);
+      if (liveExpiryEl) {
+        liveExpiryEl.textContent = state.live.active && state.live.expiresAt
+          ? liveClock(state.live.expiresAt) + ' \u00B7 ' + liveCountdown(state.live.expiresAt)
+          : '\u2014';
+      }
+    }
+
+    let liveTransferFrame = 0;
+    function scheduleLiveTransfersRender() {
+      if (liveTransferFrame) return;
+      liveTransferFrame = requestAnimationFrame(() => {
+        liveTransferFrame = 0;
+        renderLiveTransfers();
+      });
+    }
+
+    function renderLiveTransfers() {
+      if (!liveTransfersEl) return;
+      liveTransfersEl.innerHTML = '';
+      state.live.peers.forEach(peer => {
+        if (!peer.transfer) return;
+        const row = document.createElement('div');
+        row.className = 'live-transfer';
+        const copy = document.createElement('div');
+        copy.className = 'live-transfer-copy';
+        const name = document.createElement('span');
+        name.className = 'live-transfer-name';
+        name.textContent = peer.transfer.name;
+        const meta = document.createElement('span');
+        meta.className = 'live-transfer-meta';
+        const percent = peer.transfer.size
+          ? Math.min(100, Math.round((peer.transfer.received / peer.transfer.size) * 100))
+          : 0;
+        meta.textContent = (peer.transfer.guest || 'Guest') + ' \u00B7 ' + formatBytes(peer.transfer.received) +
+          ' of ' + formatBytes(peer.transfer.size) + ' \u00B7 ' + percent + '%';
+        copy.appendChild(name);
+        copy.appendChild(meta);
+        const track = document.createElement('div');
+        track.className = 'live-transfer-progress';
+        const fill = document.createElement('span');
+        fill.style.width = percent + '%';
+        track.appendChild(fill);
+        row.appendChild(copy);
+        row.appendChild(track);
+        liveTransfersEl.appendChild(row);
+      });
+    }
+
+    function renderLiveInbox() {
+      if (!liveInboxGrid || !liveInboxEmpty) return;
+      liveInboxGrid.innerHTML = '';
+      const items = state.live.inbox;
+      const hasItems = items.length > 0;
+      liveInboxGrid.hidden = !hasItems;
+      liveInboxEmpty.hidden = hasItems;
+      if (!hasItems) {
+        updateLiveMeta();
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      items.forEach(item => fragment.appendChild(buildLiveInboxCard(item)));
+      liveInboxGrid.appendChild(fragment);
+      updateLiveMeta();
+    }
+
+    function buildLiveInboxCard(item) {
+      const card = document.createElement('article');
+      const queued = item.status === 'queued' || item.status === 'preparing';
+      card.className = 'live-item' + (queued ? ' is-queued' : '');
+
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'live-item-thumb';
+      thumb.title = 'Preview ' + item.name;
+      thumb.setAttribute('aria-label', 'Preview ' + item.name);
+      if (item.thumb) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.src = item.thumb;
+        thumb.appendChild(img);
+      } else {
+        const ext = document.createElement('span');
+        ext.className = 'live-item-ext';
+        ext.textContent = liveIsVideo(item.type, item.name) ? 'Video' : (fileExt(item.name) || 'File').toUpperCase();
+        thumb.appendChild(ext);
+      }
+      thumb.addEventListener('click', () => openLivePreview(item.id));
+
+      const body = document.createElement('div');
+      body.className = 'live-item-body';
+      const name = document.createElement('p');
+      name.className = 'live-item-name';
+      name.textContent = item.name;
+      name.title = item.name;
+      const meta = document.createElement('p');
+      meta.className = 'live-item-meta';
+      const received = item.receivedAt ? new Date(item.receivedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+      meta.textContent = [
+        formatBytes(Number(item.size) || 0),
+        'from ' + (item.guest || 'Guest'),
+        received,
+      ].filter(Boolean).join(' \u00B7 ');
+      body.appendChild(name);
+      body.appendChild(meta);
+
+      const actions = document.createElement('div');
+      actions.className = 'live-item-actions';
+      if (queued) {
+        const status = document.createElement('span');
+        status.className = 'live-inbox-note';
+        status.textContent = item.status === 'preparing' ? 'Preparing\u2026' : 'Uploading to Drive\u2026';
+        actions.appendChild(status);
+
+        // If the Drive session expired, the upload stays queued. Let the
+        // coordinator cancel it instead of leaving the photo stuck forever.
+        if (item.status === 'queued') {
+          const cancel = document.createElement('button');
+          cancel.type = 'button';
+          cancel.className = 'btn btn-ghost btn-sm lib-delete';
+          cancel.textContent = 'Reject';
+          cancel.addEventListener('click', () => rejectLiveItem(item.id));
+          actions.appendChild(cancel);
+        }
+      } else {
+        const preview = document.createElement('button');
+        preview.type = 'button';
+        preview.className = 'btn btn-ghost btn-sm';
+        preview.textContent = 'Preview';
+        preview.addEventListener('click', () => openLivePreview(item.id));
+
+        const approve = document.createElement('button');
+        approve.type = 'button';
+        approve.className = 'btn btn-primary btn-sm';
+        approve.textContent = 'Approve';
+        approve.addEventListener('click', () => approveLiveItem(item.id));
+
+        const reject = document.createElement('button');
+        reject.type = 'button';
+        reject.className = 'btn btn-ghost btn-sm lib-delete';
+        reject.textContent = 'Reject';
+        reject.addEventListener('click', () => rejectLiveItem(item.id));
+
+        actions.appendChild(preview);
+        actions.appendChild(approve);
+        actions.appendChild(reject);
+      }
+
+      card.appendChild(thumb);
+      card.appendChild(body);
+      card.appendChild(actions);
+      return card;
+    }
+
+    async function openLivePreview(id) {
+      const item = state.live.inbox.find(entry => entry.id === id);
+      if (!item) return;
+      let blob;
+      try {
+        blob = await liveInboxGetBlob(id);
+      } catch (error) {
+        blob = null;
+      }
+      if (!blob) {
+        toast('This guest upload is no longer stored on this laptop.', 'error');
+        return;
+      }
+
+      closeLivePreview();
+      state.live.previewId = id;
+      state.live.previewUrl = URL.createObjectURL(blob);
+
+      liveModalTitle.textContent = item.name;
+      liveModalMeta.textContent = [
+        formatBytes(Number(item.size) || 0),
+        'from ' + (item.guest || 'Guest'),
+        liveIsVideo(item.type, item.name) ? 'Video' : 'Photo',
+      ].join(' \u00B7 ');
+
+      const previewId = item.id;
+      const notPreviewable = () => {
+        if (state.live.previewId !== previewId) return;
+        liveModalStage.innerHTML = '<p class="media-modal-note">This file can\u2019t be previewed in this browser, but Approve &amp; upload will still send the original.</p>';
+      };
+
+      liveModalStage.innerHTML = '';
+      if (liveIsVideo(item.type, item.name)) {
+        const video = document.createElement('video');
+        video.src = state.live.previewUrl;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.addEventListener('error', notPreviewable, { once: true });
+        liveModalStage.appendChild(video);
+      } else {
+        const ext = fileExt(item.name);
+        if (ext === 'heic' || ext === 'heif') {
+          notPreviewable();
+        } else {
+          const img = document.createElement('img');
+          img.src = state.live.previewUrl;
+          img.alt = item.name;
+          img.addEventListener('error', notPreviewable, { once: true });
+          liveModalStage.appendChild(img);
+        }
+      }
+
+      const preparing = item.status === 'preparing';
+      const queued = item.status === 'queued';
+      liveModalApprove.disabled = preparing || queued;
+      liveModalReject.disabled = preparing;
+      liveModalApprove.textContent = preparing ? 'Preparing\u2026' : (queued ? 'Uploading\u2026' : 'Approve & upload');
+
+      liveModal.hidden = false;
+      document.body.classList.add('modal-open');
+    }
+
+    function closeLivePreview() {
+      if (!liveModal || liveModal.hidden) return;
+      liveModal.hidden = true;
+      liveModalStage.innerHTML = '';
+      if (state.live.previewUrl) {
+        URL.revokeObjectURL(state.live.previewUrl);
+        state.live.previewUrl = '';
+      }
+      state.live.previewId = '';
+      document.body.classList.remove('modal-open');
+    }
+
+    async function approveLiveItem(id) {
+      if (state.live.processing[id]) return;
+      const item = state.live.inbox.find(entry => entry.id === id);
+      if (!item || item.status === 'queued' || item.status === 'preparing') return;
+
+      state.live.processing[id] = true;
+      let blob;
+      try {
+        blob = await liveInboxGetBlob(id);
+      } catch (error) {
+        blob = null;
+      }
+      if (!blob) {
+        delete state.live.processing[id];
+        toast('This guest upload is no longer stored on this laptop.', 'error');
+        return;
+      }
+
+      const file = new File([blob], item.name, {
+        type: item.type || blob.type || 'application/octet-stream',
+        lastModified: Date.now(),
+      });
+
+      let outFile = file;
+      let branded = false;
+      const image = liveIsImage(item.type, item.name);
+      if (image && canPreview(file) && brandingEnabled()) {
+        item.status = 'preparing';
+        renderLiveInbox();
+        try {
+          outFile = await brandPhoto(file);
+          branded = true;
+        } catch (error) {
+          toast('The Revive 26 logos could not be added \u2014 uploading the original.', 'error');
+        }
+      }
+
+      const previewUrl = image ? URL.createObjectURL(outFile) : '';
+      queueUpload(outFile, {
+        name: item.name,
+        previewUrl: previewUrl,
+        branded: branded,
+        original: { name: item.name, size: item.size, lastModified: file.lastModified },
+        liveInboxId: id,
+      });
+
+      item.status = 'queued';
+      renderLiveInbox();
+      renderQueue();
+      updateStats();
+      pump();
+      delete state.live.processing[id];
+      toast('Approved. Uploading to Drive\u2026', 'success');
+    }
+
+    async function rejectLiveItem(id) {
+      const item = state.live.inbox.find(entry => entry.id === id);
+      if (!item) return;
+      if (!window.confirm('Reject "' + item.name + '" and delete it from this laptop? It will not be published.')) return;
+
+      state.live.inbox = state.live.inbox.filter(entry => entry.id !== id);
+      const queued = state.items.filter(entry => entry.liveInboxId === id);
+      state.items = state.items.filter(entry => entry.liveInboxId !== id);
+      queued.forEach(entry => {
+        entry.removed = true;
+        try { if (entry.xhr) entry.xhr.abort(); } catch (error) { /* ignore */ }
+        if (entry.previewUrl) URL.revokeObjectURL(entry.previewUrl);
+      });
+
+      try {
+        await liveInboxDelete(id);
+      } catch (error) {
+        console.warn('Rejected guest upload could not be deleted:', error);
+      }
+
+      renderLiveInbox();
+      renderQueue();
+      updateStats();
+      toast('Guest upload rejected and deleted.', 'success');
+    }
+
+    async function removeLiveInboxItem(id, options) {
+      if (!id) return;
+      state.live.inbox = state.live.inbox.filter(entry => entry.id !== id);
+      try {
+        await liveInboxDelete(id);
+      } catch (error) {
+        console.warn('Live inbox cleanup failed:', error);
+      }
+      renderLiveInbox();
+      if (!(options && options.silent)) toast('Guest upload published.', 'success');
+    }
+
+    function markLiveInboxStatus(id, status) {
+      const item = state.live.inbox.find(entry => entry.id === id);
+      if (!item || item.status === status) return;
+      item.status = status;
+      liveInboxUpdateMeta(item).catch(() => {});
+      renderLiveInbox();
+    }
+
+    // ── Guest side ────────────────────────────────────────────────
+    function setGuestStatus(text, mode) {
+      if (!guestSessionStatus || !guestSessionStatusText) return;
+      guestSessionStatusText.textContent = text;
+      guestSessionStatus.classList.toggle('is-live', mode === 'live');
+      guestSessionStatus.classList.toggle('is-closed', mode === 'closed' || mode === 'error');
+      if (guestStatusSpinner) guestStatusSpinner.hidden = mode !== 'checking';
+
+      const enabled = mode === 'live';
+      if (guestCameraBtn) guestCameraBtn.disabled = !enabled;
+      if (guestPickBtn) guestPickBtn.disabled = !enabled;
+    }
+
+    function guestSessionClosed(message) {
+      state.guest.sessionOpen = false;
+      if (state.guest.expireTimer) {
+        clearTimeout(state.guest.expireTimer);
+        state.guest.expireTimer = null;
+      }
+      setGuestStatus(message || 'This live upload session has ended.', 'closed');
+      closeGuestPeer();
+      state.guest.queue.forEach(entry => {
+        if (entry.status === 'waiting' || entry.status === 'connecting' || entry.status === 'sending') {
+          entry.status = 'error';
+          entry.error = 'The live session ended before this file was sent.';
+        }
+      });
+      renderGuestQueue();
+    }
+
+    function scheduleGuestExpiry(expiresAt) {
+      if (state.guest.expireTimer) clearTimeout(state.guest.expireTimer);
+      const wait = Math.max(0, expiresAt - Date.now()) + 80;
+      state.guest.expireTimer = setTimeout(() => {
+        if (Date.now() >= expiresAt) guestSessionClosed('This live upload session has ended.');
+      }, wait);
+    }
+
+    function watchGuestSession() {
+      const db = firestoreDb();
+      if (!db) {
+        setGuestStatus('Live upload is unavailable right now. Ask the media team for a new QR code.', 'closed');
+        return;
+      }
+
+      const ref = db.collection('liveSessions').doc(LIVE_SESSION_ID);
+      state.guest.unsub = ref.onSnapshot(snap => {
+        if (!snap.exists) {
+          guestSessionClosed('This live session no longer exists.');
+          return;
+        }
+        const data = snap.data() || {};
+        const expires = data.expiresAt && data.expiresAt.toMillis ? data.expiresAt.toMillis() : 0;
+        if (!data.open || !expires || expires <= Date.now()) {
+          guestSessionClosed('This live upload session has ended.');
+          return;
+        }
+        state.guest.sessionOpen = true;
+        state.guest.expiresAt = expires;
+        setGuestStatus('Live now \u00B7 send your photos before ' + liveClock(expires) + '.', 'live');
+        scheduleGuestExpiry(expires);
+      }, error => {
+        guestSessionClosed(liveErrorText(error, 'Could not reach the media desk. Check this Wi-Fi connection.'));
+      });
+    }
+
+    function bindGuestEvents() {
+      if (state.guest.eventsBound) return;
+      state.guest.eventsBound = true;
+
+      guestCameraBtn.addEventListener('click', () => guestCameraInput.click());
+      guestPickBtn.addEventListener('click', () => guestFileInput.click());
+
+      guestCameraInput.addEventListener('change', () => {
+        enqueueGuestFiles(guestCameraInput.files);
+        guestCameraInput.value = '';
+      });
+      guestFileInput.addEventListener('change', () => {
+        enqueueGuestFiles(guestFileInput.files);
+        guestFileInput.value = '';
+      });
+
+      window.addEventListener('beforeunload', () => {
+        closeGuestPeer();
+      });
+    }
+
+    function bootGuest() {
+      gate.hidden = true;
+      app.hidden = true;
+      guestPage.hidden = false;
+
+      state.guest.id = randomHex(16);
+      try {
+        state.guest.name = localStorage.getItem(LIVE_GUEST_NAME_KEY) || '';
+      } catch (error) {
+        state.guest.name = '';
+      }
+
+      if (guestNameInput) {
+        guestNameInput.value = state.guest.name;
+        guestNameInput.addEventListener('input', () => {
+          state.guest.name = cleanGuestText(guestNameInput.value, 40);
+          try {
+            localStorage.setItem(LIVE_GUEST_NAME_KEY, state.guest.name);
+          } catch (error) { /* ignore */ }
+        });
+      }
+
+      bindGuestEvents();
+
+      if (!LIVE_CONFIG.enabled) {
+        guestSessionClosed('Guest uploads are turned off.');
+        return;
+      }
+
+      setGuestStatus('Checking the live session\u2026', 'checking');
+      watchGuestSession();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        if (state.guest.sessionOpen && state.guest.expiresAt && Date.now() >= state.guest.expiresAt) {
+          guestSessionClosed('This live upload session has ended.');
+        }
+      });
+    }
+
+    function enqueueGuestFiles(fileList) {
+      if (!state.guest.sessionOpen) {
+        setGuestStatus('This live upload session has ended.', 'closed');
+        return;
+      }
+
+      const entries = [];
+      Array.from(fileList || []).forEach(file => {
+        const video = liveIsVideo(file.type, file.name);
+        const image = liveIsImage(file.type, file.name);
+        if (!video && !image) {
+          toast(file.name + ' is not a photo or video.', 'error');
+          return;
+        }
+        const limit = video ? LIVE_MAX_VIDEO_BYTES : LIVE_MAX_PHOTO_BYTES;
+        if (!file.size) {
+          toast(file.name + ' is empty.', 'error');
+          return;
+        }
+        if (file.size > limit) {
+          toast(file.name + ' is larger than ' + Math.round(limit / 1048576) + ' MB.', 'error');
+          return;
+        }
+        entries.push({
+          key: uid(),
+          file: file,
+          name: file.name,
+          size: file.size,
+          type: liveFileType(file.type, file.name),
+          status: 'waiting',
+          progress: 0,
+          error: '',
+        });
+      });
+
+      if (!entries.length) return;
+      state.guest.queue.push(...entries);
+      renderGuestQueue();
+      processGuestQueue();
+    }
+
+    let guestRenderFrame = 0;
+    function scheduleGuestRender() {
+      if (guestRenderFrame) return;
+      guestRenderFrame = requestAnimationFrame(() => {
+        guestRenderFrame = 0;
+        renderGuestQueue();
+      });
+    }
+
+    function renderGuestQueue() {
+      if (!guestQueueEl) return;
+      guestQueueEl.innerHTML = '';
+      state.guest.queue.forEach(entry => {
+        const row = document.createElement('div');
+        row.className = 'guest-item' +
+          (entry.status === 'sent' ? ' is-sent' : '') +
+          (entry.status === 'error' ? ' is-error' : '');
+
+        const head = document.createElement('div');
+        head.className = 'guest-item-head';
+        const name = document.createElement('span');
+        name.className = 'guest-item-name';
+        name.textContent = entry.name;
+        name.title = entry.name;
+        const size = document.createElement('span');
+        size.className = 'guest-item-size';
+        size.textContent = formatBytes(entry.size);
+        head.appendChild(name);
+        head.appendChild(size);
+
+        const track = document.createElement('div');
+        track.className = 'progress-track';
+        track.setAttribute('role', 'progressbar');
+        track.setAttribute('aria-valuemin', '0');
+        track.setAttribute('aria-valuemax', '100');
+        const percent = entry.status === 'sent' ? 100 : (entry.progress || 0);
+        track.setAttribute('aria-valuenow', String(percent));
+        const fill = document.createElement('span');
+        fill.className = 'progress-fill';
+        fill.style.width = percent + '%';
+        track.appendChild(fill);
+
+        const foot = document.createElement('div');
+        foot.className = 'guest-item-foot';
+        const status = document.createElement('strong');
+        if (entry.status === 'sent') status.textContent = 'Sent for review';
+        else if (entry.status === 'error') status.textContent = 'Failed';
+        else if (entry.status === 'connecting') status.textContent = 'Connecting\u2026';
+        else if (entry.status === 'sending') status.textContent = entry.progress + '%';
+        else status.textContent = 'Waiting';
+        foot.appendChild(status);
+
+        if (entry.status === 'error') {
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'guest-item-retry';
+          retry.textContent = 'Retry';
+          retry.addEventListener('click', () => {
+            entry.status = 'waiting';
+            entry.progress = 0;
+            entry.error = '';
+            renderGuestQueue();
+            processGuestQueue();
+          });
+          foot.appendChild(retry);
+        } else {
+          const hint = document.createElement('span');
+          hint.textContent = entry.status === 'sent' ? 'Waiting for approval' : '';
+          foot.appendChild(hint);
+        }
+
+        row.appendChild(head);
+        row.appendChild(track);
+        row.appendChild(foot);
+
+        if (entry.error) {
+          const error = document.createElement('p');
+          error.className = 'guest-item-error';
+          error.textContent = entry.error;
+          row.appendChild(error);
+        }
+
+        guestQueueEl.appendChild(row);
+      });
+    }
+
+    async function processGuestQueue() {
+      if (state.guest.busy) return;
+      state.guest.busy = true;
+      try {
+        while (true) {
+          const entry = state.guest.queue.find(item => item.status === 'waiting');
+          if (!entry) break;
+          if (!state.guest.sessionOpen) {
+            entry.status = 'error';
+            entry.error = 'The live session ended before this file was sent.';
+            renderGuestQueue();
+            break;
+          }
+
+          entry.status = 'connecting';
+          entry.progress = 0;
+          entry.error = '';
+          renderGuestQueue();
+
+          try {
+            await ensureGuestChannel();
+            entry.status = 'sending';
+            renderGuestQueue();
+            await sendGuestFile(entry);
+            entry.status = 'sent';
+            entry.progress = 100;
+          } catch (error) {
+            entry.status = 'error';
+            entry.error = liveErrorText(error, 'Could not send this file.');
+          }
+          renderGuestQueue();
+        }
+      } finally {
+        state.guest.busy = false;
+        if (state.guest.sessionOpen && state.guest.queue.some(item => item.status === 'waiting')) {
+          setTimeout(processGuestQueue, 0);
+        }
+      }
+    }
+
+    function ensureGuestChannel() {
+      if (state.guest.dc && state.guest.dc.readyState === 'open') return Promise.resolve();
+      if (state.guest.connecting) return state.guest.connecting;
+
+      state.guest.connecting = (async () => {
+        closeGuestPeer();
+        if (!window.RTCPeerConnection) throw new Error('This browser does not support direct transfer.');
+        if (!state.guest.sessionOpen) throw new Error('The live upload session has ended.');
+
+        const db = firestoreDb();
+        if (!db) throw new Error('Live upload is unavailable right now.');
+
+        // A fresh ID per connection attempt keeps an old answer from a failed
+        // attempt from being reused for the new offer.
+        state.guest.id = randomHex(16);
+
+        const pc = new RTCPeerConnection({ iceServers: LIVE_CONFIG.iceServers || [] });
+        state.guest.pc = pc;
+        const dc = pc.createDataChannel('revive-live', { ordered: true });
+        state.guest.dc = dc;
+        setupGuestDataChannel(dc);
+
+        const opened = waitForDataChannelOpen(dc, 25000);
+        // The channel open promise is awaited after the answer arrives; make
+        // sure an early close does not surface as an unhandled rejection.
+        opened.catch(() => {});
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await waitForIceGathering(pc, 3500);
+
+        await db.collection('liveSessions').doc(LIVE_SESSION_ID)
+          .collection('signals')
+          .doc('offer-' + state.guest.id)
+          .set({
+            type: 'offer',
+            guestId: state.guest.id,
+            sdp: pc.localDescription.sdp,
+            at: firebase.firestore.FieldValue.serverTimestamp(),
+          });
+
+        await waitForGuestAnswer(pc, 25000);
+        await opened;
+        state.guest.connected = true;
+      })().catch(error => {
+        closeGuestPeer();
+        throw error;
+      }).finally(() => {
+        state.guest.connecting = null;
+      });
+
+      return state.guest.connecting;
+    }
+
+    function waitForDataChannelOpen(dc, timeout) {
+      if (dc.readyState === 'open') return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        let done = false;
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error('Could not connect to the media desk. Make sure both devices are on the same Wi-Fi and the media page is open.'));
+        }, timeout);
+
+        const onOpen = () => {
+          if (done) return;
+          done = true;
+          cleanup();
+          resolve();
+        };
+        const onClose = () => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error('The connection to the media desk closed. Try again.'));
+        };
+        function cleanup() {
+          clearTimeout(timer);
+          dc.removeEventListener('open', onOpen);
+          dc.removeEventListener('close', onClose);
+        }
+
+        dc.addEventListener('open', onOpen);
+        dc.addEventListener('close', onClose);
+      });
+    }
+
+    function waitForGuestAnswer(pc, timeout) {
+      const db = firestoreDb();
+      if (!db) return Promise.reject(new Error('Live upload is unavailable right now.'));
+      const ref = db.collection('liveSessions').doc(LIVE_SESSION_ID)
+        .collection('signals')
+        .doc('answer-' + state.guest.id);
+
+      return new Promise((resolve, reject) => {
+        let done = false;
+        let unsub = null;
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          if (unsub) unsub();
+          reject(new Error('The media desk did not answer. Ask them to keep the media page open.'));
+        }, timeout);
+
+        unsub = ref.onSnapshot(snap => {
+          if (done || !snap.exists) return;
+          const data = snap.data() || {};
+          if (data.type !== 'answer' || !data.sdp) return;
+          done = true;
+          clearTimeout(timer);
+          if (unsub) unsub();
+          pc.setRemoteDescription({ type: 'answer', sdp: String(data.sdp) })
+            .then(resolve)
+            .catch(reject);
+        }, error => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          if (unsub) unsub();
+          reject(new Error(liveErrorText(error, 'Could not receive the media desk answer.')));
+        });
+      });
+    }
+
+    function setupGuestDataChannel(dc) {
+      dc.binaryType = 'arraybuffer';
+      dc.bufferedAmountLowThreshold = Math.min(1024 * 1024, Math.max(64 * 1024, Number(LIVE_CONFIG.highWaterBytes) / 2));
+
+      dc.onmessage = event => {
+        if (typeof event.data !== 'string') return;
+        let message;
+        try {
+          message = JSON.parse(event.data);
+        } catch (error) {
+          return;
+        }
+        if (!message || !message.t) return;
+        if (message.t === 'ack') {
+          resolveGuestAck(message.id, null);
+        } else if (message.t === 'error') {
+          resolveGuestAck(message.id, new Error(message.message || 'The media desk could not save this file.'));
+        }
+      };
+
+      dc.onclose = () => {
+        state.guest.connected = false;
+        rejectAllGuestAcks(new Error('The connection to the media desk closed. Try again.'));
+      };
+      dc.onerror = () => {};
+    }
+
+    function waitForGuestAck(id, timeout) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          state.guest.pendingAcks.delete(id);
+          reject(new Error('The media desk did not confirm this file. Check that the laptop is still open.'));
+        }, timeout);
+        state.guest.pendingAcks.set(id, { resolve, reject, timer });
+      });
+    }
+
+    function resolveGuestAck(id, error) {
+      const pending = state.guest.pendingAcks.get(id);
+      if (!pending) return;
+      state.guest.pendingAcks.delete(id);
+      clearTimeout(pending.timer);
+      if (error) pending.reject(error);
+      else pending.resolve();
+    }
+
+    function rejectAllGuestAcks(error) {
+      Array.from(state.guest.pendingAcks.values()).forEach(pending => {
+        clearTimeout(pending.timer);
+        pending.reject(error);
+      });
+      state.guest.pendingAcks.clear();
+    }
+
+    async function waitForGuestBuffer(dc) {
+      const high = Math.max(128 * 1024, Number(LIVE_CONFIG.highWaterBytes) || 1024 * 1024);
+      while (dc.bufferedAmount > high) {
+        await new Promise(resolve => {
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            dc.removeEventListener('bufferedamountlow', finish);
+            resolve();
+          };
+          dc.addEventListener('bufferedamountlow', finish);
+          setTimeout(finish, 150);
+        });
+      }
+    }
+
+    async function sendGuestFile(entry) {
+      const dc = state.guest.dc;
+      if (!dc || dc.readyState !== 'open') throw new Error('Not connected to the media desk.');
+
+      // Give large videos a generous window, and mark the promise handled so a
+      // timeout while the bytes are still in flight is not an unhandled
+      // rejection (the send loop awaits it further down).
+      const ack = waitForGuestAck(entry.key, Math.max(180000, Math.ceil(entry.size / 1048576) * 5000));
+      ack.catch(() => {});
+      dc.send(JSON.stringify({
+        t: 'meta',
+        id: entry.key,
+        name: entry.name,
+        size: entry.size,
+        type: entry.type,
+        guest: state.guest.name || '',
+      }));
+
+      let offset = 0;
+      while (offset < entry.size) {
+        if (!state.guest.dc || state.guest.dc.readyState !== 'open') {
+          throw new Error('The connection to the media desk closed. Try again.');
+        }
+        await waitForGuestBuffer(state.guest.dc);
+
+        const slice = entry.file.slice(offset, Math.min(entry.size, offset + LIVE_CONFIG.chunkSize));
+        const buffer = await slice.arrayBuffer();
+        state.guest.dc.send(buffer);
+        offset += buffer.byteLength;
+
+        const percent = Math.round((offset / entry.size) * 100);
+        if (percent !== entry.progress) {
+          entry.progress = percent;
+          scheduleGuestRender();
+        }
+      }
+
+      state.guest.dc.send(JSON.stringify({ t: 'end', id: entry.key }));
+      await ack;
+    }
+
+    function closeGuestPeer() {
+      const dc = state.guest.dc;
+      const pc = state.guest.pc;
+      state.guest.dc = null;
+      state.guest.pc = null;
+      state.guest.connected = false;
+      rejectAllGuestAcks(new Error('The transfer was interrupted. Try again.'));
+      try { if (dc) dc.close(); } catch (error) { /* ignore */ }
+      try { if (pc) pc.close(); } catch (error) { /* ignore */ }
     }
 
     // ── Upload log (survives refresh in this tab) ──────────────────
@@ -4058,6 +6699,9 @@
         item.previewUrl = '';
       }
       if (item.id) removeFromLog(item.id);
+      if (item.liveInboxId && item.status !== 'done') {
+        markLiveInboxStatus(item.liveInboxId, 'pending');
+      }
 
       state.items = state.items.filter(entry => entry.key !== item.key);
       renderQueue();
@@ -4547,6 +7191,7 @@
           ? opts.previewUrl
           : (canPreview(file) ? URL.createObjectURL(file) : ''),
         branded: Boolean(opts.branded),
+        liveInboxId: opts.liveInboxId || '',
         restored: false,
       };
       state.items.push(item);
@@ -4670,10 +7315,18 @@
           }
         }
 
+        if (item.liveInboxId && !item.removed) {
+          removeLiveInboxItem(item.liveInboxId, { silent: true }).catch(() => {});
+        }
+
         toast(item.name + ' uploaded.', 'success');
         scheduleLibraryRefresh();
       } catch (err) {
         if (item.removed) return;
+
+        if (item.liveInboxId) {
+          markLiveInboxStatus(item.liveInboxId, err && err.code === 'AUTH' ? 'queued' : 'pending');
+        }
 
         if (err && err.code === 'AUTH') {
           item.status = 'queued';
@@ -4939,6 +7592,11 @@
 
     // ── Boot ───────────────────────────────────────────────────────
     function boot() {
+      if (IS_LIVE_GUEST) {
+        bootGuest();
+        return;
+      }
+
       bindEvents();
 
       if (!isConfigured()) {
