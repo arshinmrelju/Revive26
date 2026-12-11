@@ -2161,6 +2161,84 @@
       color: #991b1b;
     }
 
+    .guest-conn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+
+    .guest-conn[hidden] {
+      display: none;
+    }
+
+    .guest-conn-dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .guest-conn.is-busy .guest-conn-dot {
+      background: #b8860b;
+      animation: guest-pulse 1.2s ease-in-out infinite;
+    }
+
+    .guest-conn.is-ok {
+      background: var(--positive-bg);
+      border-color: var(--positive-line);
+      color: #166534;
+    }
+
+    .guest-conn.is-ok .guest-conn-dot {
+      background: #16a34a;
+    }
+
+    .guest-conn.is-bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+      color: #991b1b;
+    }
+
+    .guest-conn.is-bad .guest-conn-dot {
+      background: #dc2626;
+    }
+
+    .guest-conn-text {
+      flex: 1;
+    }
+
+    .guest-conn-retry {
+      flex: none;
+      padding: 3px 9px;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guest-conn-retry[hidden] {
+      display: none;
+    }
+
+    @keyframes guest-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
     .guest-field {
       display: block;
       margin-top: 14px;
@@ -2601,6 +2679,12 @@
           <div class="guest-status" id="guest-session-status" role="status" aria-live="polite">
             <span class="spinner" id="guest-status-spinner" aria-hidden="true"></span>
             <span id="guest-session-status-text">Checking the live session…</span>
+          </div>
+
+          <div class="guest-conn" id="guest-conn" role="status" aria-live="polite" hidden>
+            <span class="guest-conn-dot" aria-hidden="true"></span>
+            <span class="guest-conn-text" id="guest-conn-text"></span>
+            <button type="button" class="guest-conn-retry" id="guest-conn-retry" hidden>Try again</button>
           </div>
 
           <label class="guest-field" for="guest-name">
@@ -3047,14 +3131,23 @@
     // The QR code opens this same media page in guest mode. The guest phone
     // streams files directly to the signed-in media desk over an encrypted
     // WebRTC data channel. Firestore only carries the tiny SDP handshake.
-    // Keep iceServers empty for pure same-Wi-Fi transfers; add STUN/TURN only
-    // if guests need to reach the desk from another network.
+    // A public STUN server is used only to discover network addresses; media
+    // still travels directly between the two devices. It makes the handshake
+    // work on Wi-Fi networks that block mDNS or client-to-client multicast.
     const LIVE_CONFIG = Object.assign({
       enabled: true,
       sessionHours: 4,
       chunkSize: 64 * 1024,
       highWaterBytes: 1024 * 1024,
-      iceServers: [],
+      iceServers: [
+        {
+          urls: [
+            'stun:stun.l.google.com:19302',
+            'stun:stun1.l.google.com:19302',
+            'stun:stun.cloudflare.com:3478',
+          ],
+        },
+      ],
     }, MEDIA_CONFIG.live || {});
 
     const SESSION_KEY = 'revive26_media_session';
@@ -3166,6 +3259,9 @@
         dc: null,
         connecting: null,
         connected: false,
+        presenceTimer: null,
+        presenceAttempts: 0,
+        reconnecting: false,
         queue: [],
         busy: false,
         pendingAcks: new Map(),
@@ -3252,6 +3348,9 @@
     const guestCameraInput = document.getElementById('guest-camera-input');
     const guestFileInput = document.getElementById('guest-file-input');
     const guestQueueEl = document.getElementById('guest-queue');
+    const guestConnEl = document.getElementById('guest-conn');
+    const guestConnText = document.getElementById('guest-conn-text');
+    const guestConnRetry = document.getElementById('guest-conn-retry');
 
     // Desk live session
     const liveStartBtn = document.getElementById('live-start');
@@ -3266,6 +3365,7 @@
     const liveConnectedEl = document.getElementById('live-connected');
     const livePendingEl = document.getElementById('live-pending');
     const liveTransfersEl = document.getElementById('live-transfers');
+    const liveWifiNote = document.getElementById('live-wifi-note');
     const liveInboxCount = document.getElementById('live-inbox-count');
     const liveInboxGrid = document.getElementById('live-inbox-grid');
     const liveInboxEmpty = document.getElementById('live-inbox-empty');
@@ -5295,8 +5395,15 @@
         transfer: null,
         offerSdp: sdp,
         guest: '',
+        failTimer: null,
       };
       state.live.peers.set(guestId, peer);
+
+      // A phone that cannot reach this laptop (wrong Wi-Fi, mobile data, or a
+      // blocked peer-to-peer path) would otherwise leave a dead peer forever.
+      peer.failTimer = setTimeout(() => {
+        if (!peer.dc || peer.dc.readyState !== 'open') closeLivePeer(guestId);
+      }, 30000);
 
       pc.ondatachannel = event => setupDeskChannel(peer, event.channel);
       pc.onconnectionstatechange = () => {
@@ -5336,6 +5443,10 @@
       dc.binaryType = 'arraybuffer';
 
       dc.onopen = () => {
+        if (peer.failTimer) {
+          clearTimeout(peer.failTimer);
+          peer.failTimer = null;
+        }
         updateLiveMeta();
       };
       dc.onclose = () => {
@@ -5483,6 +5594,10 @@
       const peer = state.live.peers.get(guestId);
       if (!peer) return;
       state.live.peers.delete(guestId);
+      if (peer.failTimer) {
+        clearTimeout(peer.failTimer);
+        peer.failTimer = null;
+      }
       try { if (peer.dc) peer.dc.close(); } catch (error) { /* ignore */ }
       try { if (peer.pc) peer.pc.close(); } catch (error) { /* ignore */ }
       renderLiveTransfers();
@@ -5591,6 +5706,11 @@
         .filter(item => item.status !== 'queued' && item.status !== 'preparing').length;
 
       if (liveConnectedEl) liveConnectedEl.textContent = String(connected);
+      if (liveWifiNote) {
+        liveWifiNote.textContent = connected
+          ? 'Direct connection active with ' + connected + (connected === 1 ? ' guest' : ' guests') + '. Files travel straight to this laptop.'
+          : 'Waiting for a guest to connect. Guests must turn off mobile data and any VPN, then join the same Wi-Fi as this laptop before scanning.';
+      }
       if (livePendingEl) livePendingEl.textContent = String(pending);
       if (liveInboxCount) liveInboxCount.textContent = String(pending);
       if (liveExpiryEl) {
@@ -5937,6 +6057,9 @@
 
     function guestSessionClosed(message) {
       state.guest.sessionOpen = false;
+      clearGuestConnectionRetry();
+      state.guest.presenceAttempts = 0;
+      setGuestConnection('', '');
       if (state.guest.expireTimer) {
         clearTimeout(state.guest.expireTimer);
         state.guest.expireTimer = null;
@@ -5958,6 +6081,63 @@
       state.guest.expireTimer = setTimeout(() => {
         if (Date.now() >= expiresAt) guestSessionClosed('This live upload session has ended.');
       }, wait);
+    }
+
+    function setGuestConnection(mode, text) {
+      if (!guestConnEl) return;
+      guestConnEl.hidden = !text;
+      guestConnEl.classList.toggle('is-busy', mode === 'busy');
+      guestConnEl.classList.toggle('is-ok', mode === 'ok');
+      guestConnEl.classList.toggle('is-bad', mode === 'bad');
+      if (guestConnText) guestConnText.textContent = text || '';
+      if (guestConnRetry) guestConnRetry.hidden = mode !== 'bad';
+    }
+
+    function clearGuestConnectionRetry() {
+      if (!state.guest.presenceTimer) return;
+      clearTimeout(state.guest.presenceTimer);
+      state.guest.presenceTimer = null;
+    }
+
+    // Open the direct channel as soon as the guest page loads. The media desk
+    // then shows a live "connected" count straight after the QR is scanned,
+    // and the guest gets an honest answer about whether the phone is really on
+    // the same Wi-Fi before choosing a file.
+    function connectGuestPresence(options) {
+      const opts = options || {};
+      if (!state.guest.sessionOpen) return;
+      if (state.guest.dc && state.guest.dc.readyState === 'open') {
+        setGuestConnection('ok', 'Connected to the media desk. Ready to send.');
+        return;
+      }
+      if (state.guest.connecting) return;
+      if (!opts.force && state.guest.presenceAttempts >= 3) {
+        setGuestConnection('bad', 'Still not connected. Turn off mobile data and any VPN, join the same Wi-Fi as the laptop, then tap Try again.');
+        return;
+      }
+
+      clearGuestConnectionRetry();
+      state.guest.presenceAttempts += 1;
+      state.guest.reconnecting = true;
+      setGuestConnection('busy', 'Connecting to the media desk\u2026');
+
+      ensureGuestChannel()
+        .then(() => {
+          state.guest.presenceAttempts = 0;
+          setGuestConnection('ok', 'Connected to the media desk. Ready to send.');
+        })
+        .catch(error => {
+          setGuestConnection('bad', liveErrorText(error, 'Could not reach the media desk. Turn off mobile data and any VPN, then join the same Wi-Fi as the laptop.'));
+          if (state.guest.sessionOpen && state.guest.presenceAttempts < 3) {
+            state.guest.presenceTimer = setTimeout(() => {
+              state.guest.presenceTimer = null;
+              connectGuestPresence();
+            }, 6000);
+          }
+        })
+        .finally(() => {
+          state.guest.reconnecting = false;
+        });
     }
 
     function watchGuestSession() {
@@ -5983,6 +6163,7 @@
         state.guest.expiresAt = expires;
         setGuestStatus('Live now \u00B7 send your photos before ' + liveClock(expires) + '.', 'live');
         scheduleGuestExpiry(expires);
+        if (!state.guest.connected) connectGuestPresence();
       }, error => {
         guestSessionClosed(liveErrorText(error, 'Could not reach the media desk. Check this Wi-Fi connection.'));
       });
@@ -6006,6 +6187,19 @@
 
       window.addEventListener('beforeunload', () => {
         closeGuestPeer();
+      });
+
+      if (guestConnRetry) {
+        guestConnRetry.addEventListener('click', () => {
+          state.guest.presenceAttempts = 0;
+          connectGuestPresence({ force: true });
+        });
+      }
+      window.addEventListener('online', () => {
+        if (state.guest.sessionOpen && !state.guest.connected) {
+          state.guest.presenceAttempts = 0;
+          connectGuestPresence({ force: true });
+        }
       });
     }
 
@@ -6045,6 +6239,11 @@
         if (document.visibilityState !== 'visible') return;
         if (state.guest.sessionOpen && state.guest.expiresAt && Date.now() >= state.guest.expiresAt) {
           guestSessionClosed('This live upload session has ended.');
+          return;
+        }
+        if (state.guest.sessionOpen && !state.guest.connected) {
+          state.guest.presenceAttempts = 0;
+          connectGuestPresence({ force: true });
         }
       });
     }
@@ -6221,6 +6420,7 @@
       if (state.guest.connecting) return state.guest.connecting;
 
       state.guest.connecting = (async () => {
+        state.guest.reconnecting = true;
         closeGuestPeer();
         if (!window.RTCPeerConnection) throw new Error('This browser does not support direct transfer.');
         if (!state.guest.sessionOpen) throw new Error('The live upload session has ended.');
@@ -6264,6 +6464,7 @@
         throw error;
       }).finally(() => {
         state.guest.connecting = null;
+        state.guest.reconnecting = false;
       });
 
       return state.guest.connecting;
@@ -6277,7 +6478,7 @@
           if (done) return;
           done = true;
           cleanup();
-          reject(new Error('Could not connect to the media desk. Make sure both devices are on the same Wi-Fi and the media page is open.'));
+          reject(new Error('Could not reach the media desk. Turn off mobile data and any VPN, join the same Wi-Fi as the laptop, then try again.'));
         }, timeout);
 
         const onOpen = () => {
@@ -6361,8 +6562,16 @@
       };
 
       dc.onclose = () => {
+        const wasConnected = state.guest.connected;
         state.guest.connected = false;
         rejectAllGuestAcks(new Error('The connection to the media desk closed. Try again.'));
+        if (wasConnected && state.guest.sessionOpen && !state.guest.reconnecting) {
+          setGuestConnection('bad', 'The connection to the media desk closed. Tap Try again.');
+        }
+      };
+      dc.onopen = () => {
+        state.guest.connected = true;
+        setGuestConnection('ok', 'Connected to the media desk. Ready to send.');
       };
       dc.onerror = () => {};
     }
