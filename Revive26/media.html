@@ -3251,6 +3251,8 @@
         lastAlert: 0,
         hiddenAddress: null,
         hiddenWarned: false,
+        branded: new Map(),
+        brandChain: Promise.resolve(),
       },
       guest: {
         id: '',
@@ -5094,6 +5096,80 @@
       });
     }
 
+    // ── Guest photo branding ──────────────────────────────────────
+    // Guest photos are branded the moment they land on this laptop, not at
+    // approval time, so the coordinator reviews exactly what will be uploaded
+    // and approving a batch of photos stays fast.
+    const LIVE_BRAND_CACHE_LIMIT = 12;
+
+    function liveBrandCache() {
+      if (!(state.live.branded instanceof Map)) state.live.branded = new Map();
+      return state.live.branded;
+    }
+
+    function liveBrandable(item, blob) {
+      if (!item || !brandingEnabled()) return false;
+      if (!liveIsImage(item.type, item.name)) return false;
+      return canPreview({ name: item.name, type: item.type || (blob && blob.type) || '' });
+    }
+
+    function liveBrandedFile(item, blob) {
+      const cache = liveBrandCache();
+      const cached = cache.get(item.id);
+      if (cached) return Promise.resolve(cached);
+      if (!liveBrandable(item, blob)) return Promise.resolve(null);
+      if (!state.live.brandChain) state.live.brandChain = Promise.resolve();
+
+      const job = state.live.brandChain.then(async () => {
+        const again = cache.get(item.id);
+        if (again) return again;
+        const original = new File([blob], item.name, {
+          type: item.type || blob.type || 'image/jpeg',
+          lastModified: Date.now(),
+        });
+        const file = await brandPhoto(original);
+        const entry = { file: file };
+        cache.set(item.id, entry);
+        while (cache.size > LIVE_BRAND_CACHE_LIMIT) {
+          cache.delete(cache.keys().next().value);
+        }
+        return entry;
+      });
+      // Keep the chain usable even when one photo fails to decode.
+      state.live.brandChain = job.catch(() => {});
+      return job;
+    }
+
+    async function brandLiveItem(item) {
+      if (!item || item.brandState === 'done' || item.brandState === 'none') {
+        return liveBrandCache().get(item.id) || null;
+      }
+      let blob = null;
+      try { blob = await liveInboxGetBlob(item.id); } catch (error) { blob = null; }
+      if (!blob) return null;
+      if (!liveBrandable(item, blob)) {
+        item.brandState = 'none';
+        return null;
+      }
+
+      item.brandState = 'working';
+      try {
+        const entry = await liveBrandedFile(item, blob);
+        item.brandState = entry ? 'done' : 'none';
+        if (entry) {
+          const thumb = await liveThumbnail(entry.file, entry.file.type || 'image/jpeg');
+          if (thumb) item.thumb = thumb;
+        }
+        return entry;
+      } catch (error) {
+        item.brandState = 'failed';
+        console.warn('Guest photo could not be branded:', error);
+        return null;
+      } finally {
+        if (state.live.inbox.indexOf(item) !== -1) renderLiveInbox();
+      }
+    }
+
     // ── WebRTC plumbing ───────────────────────────────────────────
     function waitForIceGathering(pc, timeout) {
       if (pc.iceGatheringState === 'complete') return Promise.resolve();
@@ -5679,6 +5755,10 @@
       renderLiveTransfers();
       updateLiveMeta();
       toast('New guest upload from ' + meta.guest + '. Review it below.', 'success');
+
+      // Brand in the background so the review grid and the approval step show
+      // the finished, watermarked photo without any extra tap.
+      if (liveBrandable(meta, blob)) brandLiveItem(meta);
     }
 
     function closeLivePeer(guestId) {
@@ -5740,6 +5820,7 @@
       state.live.expiresAt = 0;
       state.live.url = '';
       state.live.transfers = [];
+      if (state.live.branded instanceof Map) state.live.branded.clear();
       clearStoredLiveSession();
 
       if (liveBody) liveBody.hidden = true;
@@ -5961,6 +6042,31 @@
       return card;
     }
 
+    function setLivePreviewMeta(item, branded) {
+      if (!liveModalTitle || !liveModalMeta) return;
+      liveModalTitle.textContent = item.name;
+      liveModalMeta.textContent = [
+        formatBytes(Number(item.size) || 0),
+        'from ' + (item.guest || 'Guest'),
+        liveIsVideo(item.type, item.name) ? 'Video' : 'Photo',
+        branded ? 'Revive 26 logos added' : '',
+      ].filter(Boolean).join(' \u00B7 ');
+    }
+
+    function swapLivePreviewImage(previewId, file, item) {
+      if (state.live.previewId !== previewId) return;
+      const img = liveModalStage.querySelector('img');
+      if (!img) return;
+      const url = URL.createObjectURL(file);
+      const previous = state.live.previewUrl;
+      img.src = url;
+      state.live.previewUrl = url;
+      if (previous && previous !== url) {
+        URL.revokeObjectURL(previous);
+      }
+      setLivePreviewMeta(item, true);
+    }
+
     async function openLivePreview(id) {
       const item = state.live.inbox.find(entry => entry.id === id);
       if (!item) return;
@@ -5977,14 +6083,11 @@
 
       closeLivePreview();
       state.live.previewId = id;
-      state.live.previewUrl = URL.createObjectURL(blob);
+      const cachedBrand = liveBrandCache().get(id);
+      state.live.previewUrl = URL.createObjectURL(cachedBrand ? cachedBrand.file : blob);
+      const showingBrand = Boolean(cachedBrand);
 
-      liveModalTitle.textContent = item.name;
-      liveModalMeta.textContent = [
-        formatBytes(Number(item.size) || 0),
-        'from ' + (item.guest || 'Guest'),
-        liveIsVideo(item.type, item.name) ? 'Video' : 'Photo',
-      ].join(' \u00B7 ');
+      setLivePreviewMeta(item, showingBrand);
 
       const previewId = item.id;
       const notPreviewable = () => {
@@ -6011,6 +6114,16 @@
           img.alt = item.name;
           img.addEventListener('error', notPreviewable, { once: true });
           liveModalStage.appendChild(img);
+
+          // The branded copy may still be rendering (or was evicted from the
+          // cache). Swap it in as soon as it is ready, without closing the
+          // preview, so the coordinator always sees the final photo.
+          if (!showingBrand && liveBrandable(item, blob)) {
+            brandLiveItem(item).then(entry => {
+              if (!entry || state.live.previewId !== id) return;
+              swapLivePreviewImage(id, entry.file, item);
+            });
+          }
         }
       }
 
@@ -6062,12 +6175,16 @@
       let outFile = file;
       let branded = false;
       const image = liveIsImage(item.type, item.name);
-      if (image && canPreview(file) && brandingEnabled()) {
+      if (image && liveBrandable(item, blob)) {
         item.status = 'preparing';
         renderLiveInbox();
         try {
-          outFile = await brandPhoto(file);
-          branded = true;
+          const entry = await liveBrandedFile(item, blob);
+          if (entry) {
+            outFile = entry.file;
+            branded = true;
+            item.brandState = 'done';
+          }
         } catch (error) {
           toast('The Revive 26 logos could not be added \u2014 uploading the original.', 'error');
         }
@@ -6087,6 +6204,7 @@
       renderQueue();
       updateStats();
       pump();
+      liveBrandCache().delete(id);
       delete state.live.processing[id];
       toast('Approved. Uploading to Drive\u2026', 'success');
     }
@@ -6097,6 +6215,7 @@
       if (!window.confirm('Reject "' + item.name + '" and delete it from this laptop? It will not be published.')) return;
 
       state.live.inbox = state.live.inbox.filter(entry => entry.id !== id);
+      liveBrandCache().delete(id);
       const queued = state.items.filter(entry => entry.liveInboxId === id);
       state.items = state.items.filter(entry => entry.liveInboxId !== id);
       queued.forEach(entry => {
