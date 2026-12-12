@@ -7248,6 +7248,85 @@
       ctx.closePath();
     }
 
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const l = (max + min) / 2;
+      if (max === min) return { h: 0, s: 0, l: l };
+      const d = max - min;
+      const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      let h;
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
+      else if (max === g) h = ((b - r) / d + 2);
+      else h = ((r - g) / d + 4);
+      return { h: h * 60, s: s, l: l };
+    }
+
+    function badgeAreaColor(ctx, x, y, w, h) {
+      const sx = Math.max(0, Math.floor(x));
+      const sy = Math.max(0, Math.floor(y));
+      const sw = Math.max(1, Math.min(Math.floor(w), ctx.canvas.width - sx));
+      const sh = Math.max(1, Math.min(Math.floor(h), ctx.canvas.height - sy));
+      let pixels;
+      try {
+        pixels = ctx.getImageData(sx, sy, sw, sh).data;
+      } catch (error) {
+        return null;
+      }
+      // Sample roughly 24k pixels so this stays instant on 4K photos.
+      const step = Math.max(1, Math.floor((sw * sh) / 24000)) * 4;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < pixels.length; i += step) {
+        r += pixels[i]; g += pixels[i + 1]; b += pixels[i + 2]; n += 1;
+      }
+      if (!n) return null;
+      return { r: r / n, g: g / n, b: b / n };
+    }
+
+    // The badge picks its colour from the part of the photo it sits on: the
+    // hue comes from the photo, the darkness is adjusted so the white Revive
+    // wordmark always stays readable (including on very dark or very bright
+    // photos).
+    function badgeTone(ctx, x, y, w, h) {
+      const tone = { h: 190, s: 0.4, l: 0.16, alpha: 0.86, stroke: 0.24, glow: false };
+      const sample = badgeAreaColor(ctx, x, y, w, h);
+      if (!sample) return tone;
+
+      const luminance = (0.299 * sample.r + 0.587 * sample.g + 0.114 * sample.b) / 255;
+      const hsl = rgbToHsl(sample.r, sample.g, sample.b);
+      if (hsl.s >= 0.1) {
+        tone.h = hsl.h;
+        tone.s = Math.min(0.45, Math.max(0.22, hsl.s * 0.75));
+      }
+      if (luminance > 0.72) {
+        // Bright photo: a deep tinted plaque reads cleanly.
+        tone.l = 0.13;
+        tone.alpha = 0.9;
+        tone.stroke = 0.2;
+      } else if (luminance > 0.45) {
+        tone.l = 0.16;
+        tone.alpha = 0.87;
+        tone.stroke = 0.22;
+      } else if (luminance > 0.3) {
+        tone.l = 0.22;
+        tone.alpha = 0.86;
+        tone.stroke = 0.3;
+      } else {
+        // Dark photo: lift the plaque into a frosted glass panel and give it a
+        // light edge so it does not disappear into the shadows.
+        tone.l = 0.33;
+        tone.alpha = 0.88;
+        tone.stroke = 0.42;
+        tone.glow = true;
+      }
+      return tone;
+    }
+
+    function hsla(hue, sat, light, alpha) {
+      return 'hsla(' + Math.round(hue) + ', ' + Math.round(sat * 100) + '%, ' + Math.round(light * 100) + '%, ' + alpha + ')';
+    }
+
     function drawBrandBadge(ctx, width, height, assets) {
       const short = Math.min(width, height);
       const reviveAspect = assets.revive.width / assets.revive.height;
@@ -7276,12 +7355,27 @@
 
       if (x < margin * 0.5) return;
 
+      const tone = badgeTone(ctx, x, y, badgeW, badgeH);
+
       ctx.save();
       roundedRectPath(ctx, x, y, badgeW, badgeH, badgeH * 0.28);
-      ctx.fillStyle = 'rgba(13, 47, 53, 0.86)';
+      // A soft shadow keeps the badge separated even when the photo behind it
+      // is dark or busy. On dark photos a light halo works better than a
+      // black shadow.
+      ctx.shadowColor = tone.glow ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.38)';
+      ctx.shadowBlur = badgeH * (tone.glow ? 0.34 : 0.28);
+      ctx.shadowOffsetY = badgeH * (tone.glow ? 0 : 0.06);
+      const gradient = ctx.createLinearGradient(0, y, 0, y + badgeH);
+      gradient.addColorStop(0, hsla(tone.h, tone.s, Math.min(0.5, tone.l + 0.04), tone.alpha));
+      gradient.addColorStop(1, hsla(tone.h, tone.s, Math.max(0.06, tone.l - 0.04), tone.alpha));
+      ctx.fillStyle = gradient;
       ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      roundedRectPath(ctx, x, y, badgeW, badgeH, badgeH * 0.28);
       ctx.lineWidth = Math.max(1, badgeH * 0.008);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, ' + tone.stroke + ')';
       ctx.stroke();
       ctx.clip();
 
