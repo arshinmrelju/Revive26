@@ -3249,6 +3249,8 @@
         previewUrl: '',
         wakeBound: false,
         lastAlert: 0,
+        hiddenAddress: null,
+        hiddenWarned: false,
       },
       guest: {
         id: '',
@@ -5314,6 +5316,7 @@
       watchLiveSignals(sessionId);
       scheduleLiveExpiry(state.live.expiresAt);
       updateLiveMeta();
+      probeDeskAddress();
 
       // Chrome can suspend a background tab, and a sleeping laptop or a
       // network change can silently drop the Firestore listeners. Re-attach
@@ -5374,6 +5377,47 @@
       if (now - (Number(state.live.lastAlert) || 0) < 20000) return;
       state.live.lastAlert = now;
       toast(message, 'error');
+    }
+
+    // Chrome normally replaces this machine's Wi-Fi address with a random
+    // ".local" name (mDNS). Phones on a hotspot usually cannot resolve that
+    // name, so the laptop must advertise its real address. The desk can spot
+    // the bad case by reading its own candidates.
+    function deskHiddenAddress(sdp) {
+      const hosts = String(sdp || '').split('\n')
+        .filter(line => /^a=candidate:\S+ \d+ \S+ \d+ \S+ \d+ typ host/.test(line));
+      if (!hosts.length) return false;
+      return hosts.every(line => /\.local(\s|$)/.test(line));
+    }
+
+    const DESK_HIDDEN_HINT = 'Phones cannot reach this Chrome window because it hides the laptop address. Close Chrome fully, then open the desk from the "Revive 26 Media Desk" shortcut on the desktop.';
+
+    function liveLinkAlert() {
+      liveDeskAlert(state.live.hiddenAddress
+        ? DESK_HIDDEN_HINT
+        : 'A phone could not open a direct link. Ask the guest to turn off mobile data and any VPN, rejoin this Wi-Fi, and scan again.');
+    }
+
+    async function probeDeskAddress() {
+      if (!window.RTCPeerConnection || !state.live.active) return;
+      let pc = null;
+      try {
+        pc = new RTCPeerConnection({ iceServers: [] });
+        pc.createDataChannel('probe');
+        await pc.setLocalDescription(await pc.createOffer());
+        await waitForIceGathering(pc, 1200);
+        const hidden = deskHiddenAddress(pc.localDescription && pc.localDescription.sdp);
+        state.live.hiddenAddress = hidden;
+        if (hidden && !state.live.hiddenWarned) {
+          state.live.hiddenWarned = true;
+          toast(DESK_HIDDEN_HINT, 'error');
+        }
+      } catch (error) {
+        /* best effort */
+      } finally {
+        try { if (pc) pc.close(); } catch (error) { /* ignore */ }
+        updateLiveMeta();
+      }
     }
 
     function watchLiveSignals(sessionId) {
@@ -5441,7 +5485,7 @@
       peer.failTimer = setTimeout(() => {
         if (!peer.dc || peer.dc.readyState !== 'open') {
           closeLivePeer(guestId);
-          liveDeskAlert('A phone could not open a direct link. Ask the guest to turn off mobile data and any VPN, rejoin this Wi-Fi, and scan again.');
+          liveLinkAlert();
         }
       }, 20000);
 
@@ -5449,7 +5493,7 @@
       pc.onconnectionstatechange = () => {
         if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
           closeLivePeer(guestId);
-          liveDeskAlert('A phone could not open a direct link. Ask the guest to turn off mobile data and any VPN, rejoin this Wi-Fi, and scan again.');
+          liveLinkAlert();
         } else {
           updateLiveMeta();
         }
@@ -5464,6 +5508,12 @@
           closeLivePeer(guestId);
           return;
         }
+        state.live.hiddenAddress = deskHiddenAddress(pc.localDescription.sdp);
+        if (state.live.hiddenAddress && !state.live.hiddenWarned) {
+          state.live.hiddenWarned = true;
+          toast(DESK_HIDDEN_HINT, 'error');
+        }
+        updateLiveMeta();
         await db.collection('liveSessions').doc(sessionId)
           .collection('signals')
           .doc('answer-' + guestId)
@@ -5748,9 +5798,13 @@
 
       if (liveConnectedEl) liveConnectedEl.textContent = String(connected);
       if (liveWifiNote) {
-        liveWifiNote.textContent = connected
-          ? 'Direct connection active with ' + connected + (connected === 1 ? ' guest' : ' guests') + '. Files travel straight to this laptop.'
-          : 'Waiting for a guest to connect. Guests must turn off mobile data and any VPN, then join the same Wi-Fi as this laptop before scanning.';
+        if (connected) {
+          liveWifiNote.textContent = 'Direct connection active with ' + connected + (connected === 1 ? ' guest' : ' guests') + '. Files travel straight to this laptop.';
+        } else if (state.live.hiddenAddress) {
+          liveWifiNote.textContent = 'Phones cannot reach this Chrome window because it hides the laptop address. Close Chrome fully, then open the desk from the "Revive 26 Media Desk" shortcut on the desktop.';
+        } else {
+          liveWifiNote.textContent = 'Waiting for a guest to connect. Guests must turn off mobile data and any VPN, then join the same Wi-Fi as this laptop before scanning.';
+        }
       }
       if (livePendingEl) livePendingEl.textContent = String(pending);
       if (liveInboxCount) liveInboxCount.textContent = String(pending);
@@ -6495,11 +6549,16 @@
           });
 
         await waitForGuestAnswer(pc, 20000);
-        setGuestConnection('busy', 'Media desk found. Opening a direct connection\u2026');
+        const deskHidden = deskHiddenAddress(pc.remoteDescription && pc.remoteDescription.sdp);
+        setGuestConnection('busy', deskHidden
+          ? 'Media desk found, but it is hiding the laptop address\u2026'
+          : 'Media desk found. Opening a direct connection\u2026');
 
         // The channel waiter only starts once the answer is in: before that
         // no ICE checks can run, so an early timer would always expire.
-        const opened = waitForGuestChannel(dc, pc, 15000);
+        const opened = waitForGuestChannel(dc, pc, deskHidden ? 6000 : 15000, deskHidden
+          ? 'The media desk is hiding the laptop\u2019s Wi-Fi address, so this phone cannot reach it. Ask the media team to reopen the desk from the "Revive 26 Media Desk" shortcut on the laptop, then tap Try again.'
+          : '');
         opened.catch(() => {});
         await opened;
         state.guest.connected = true;
@@ -6519,8 +6578,9 @@
     // Wait for the data channel, but stop as soon as ICE gives up. Without
     // this the phone sits on "connecting" for the whole timeout even though
     // the browser already knows there is no usable path.
-    function waitForGuestChannel(dc, pc, timeout) {
+    function waitForGuestChannel(dc, pc, timeout, noPathMessage) {
       if (dc.readyState === 'open') return Promise.resolve();
+      const noPath = noPathMessage || GUEST_NO_PATH_MESSAGE;
       return new Promise((resolve, reject) => {
         let done = false;
         const finish = error => {
@@ -6530,12 +6590,12 @@
           if (error) reject(error);
           else resolve();
         };
-        const timer = setTimeout(() => finish(new Error(GUEST_NO_PATH_MESSAGE)), timeout);
+        const timer = setTimeout(() => finish(new Error(noPath)), timeout);
         const onOpen = () => finish();
         const onClose = () => finish(new Error('The media desk closed the connection. Ask them to keep the media page open, then tap Try again.'));
         const onState = () => {
           if (pc.connectionState === 'failed' || pc.iceConnectionState === 'failed') {
-            finish(new Error(GUEST_NO_PATH_MESSAGE));
+            finish(new Error(noPath));
           }
         };
         function cleanup() {
