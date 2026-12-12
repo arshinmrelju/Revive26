@@ -3247,6 +3247,8 @@
         tickTimer: null,
         previewId: '',
         previewUrl: '',
+        wakeBound: false,
+        lastAlert: 0,
       },
       guest: {
         id: '',
@@ -5266,6 +5268,16 @@
       state.live.starting = true;
       if (liveStartBtn) liveStartBtn.disabled = true;
       try {
+        // Close any session this laptop left open earlier. Otherwise an old QR
+        // link keeps showing "Live" while nothing is listening on it.
+        const previous = readStoredLiveSession();
+        if (previous) {
+          try {
+            await db.collection('liveSessions').doc(previous.sessionId).update({ open: false });
+          } catch (error) { /* best effort */ }
+          clearStoredLiveSession();
+        }
+
         await db.collection('liveSessions').doc(sessionId).set({
           open: true,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -5302,6 +5314,19 @@
       watchLiveSignals(sessionId);
       scheduleLiveExpiry(state.live.expiresAt);
       updateLiveMeta();
+
+      // Chrome can suspend a background tab, and a sleeping laptop or a
+      // network change can silently drop the Firestore listeners. Re-attach
+      // them whenever the desk tab comes back to the foreground.
+      if (!state.live.wakeBound) {
+        state.live.wakeBound = true;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible' || !state.live.active) return;
+          watchLiveSessionDoc(state.live.sessionId);
+          watchLiveSignals(state.live.sessionId);
+          updateLiveMeta();
+        });
+      }
     }
 
     function renderLiveQr(url) {
@@ -5340,7 +5365,15 @@
         }
       }, error => {
         console.warn('Live session listener failed:', error);
+        liveDeskAlert('Live session updates stopped. Reload this page before guests scan.');
       });
+    }
+
+    function liveDeskAlert(message) {
+      const now = Date.now();
+      if (now - (Number(state.live.lastAlert) || 0) < 20000) return;
+      state.live.lastAlert = now;
+      toast(message, 'error');
     }
 
     function watchLiveSignals(sessionId) {
@@ -5364,10 +5397,14 @@
             const at = data.at && data.at.toMillis ? data.at.toMillis() : 0;
             if (at && Date.now() - at > 10 * 60 * 1000) return;
             handleLiveOffer(cleanGuestText(data.guestId, 64), String(data.sdp))
-              .catch(error => console.warn('Live guest connection failed:', error));
+              .catch(error => {
+                console.warn('Live guest connection failed:', error);
+                liveDeskAlert('A guest could not be answered. Reload this page, sign in again, and try once more.');
+              });
           });
         }, error => {
           console.warn('Live signal listener failed:', error);
+          liveDeskAlert('Live guest updates stopped. Reload this page to keep receiving photos.');
         });
     }
 
@@ -5402,13 +5439,17 @@
       // A phone that cannot reach this laptop (wrong Wi-Fi, mobile data, or a
       // blocked peer-to-peer path) would otherwise leave a dead peer forever.
       peer.failTimer = setTimeout(() => {
-        if (!peer.dc || peer.dc.readyState !== 'open') closeLivePeer(guestId);
-      }, 30000);
+        if (!peer.dc || peer.dc.readyState !== 'open') {
+          closeLivePeer(guestId);
+          liveDeskAlert('A phone could not open a direct link. Ask the guest to turn off mobile data and any VPN, rejoin this Wi-Fi, and scan again.');
+        }
+      }, 20000);
 
       pc.ondatachannel = event => setupDeskChannel(peer, event.channel);
       pc.onconnectionstatechange = () => {
         if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
           closeLivePeer(guestId);
+          liveDeskAlert('A phone could not open a direct link. Ask the guest to turn off mobile data and any VPN, rejoin this Wi-Fi, and scan again.');
         } else {
           updateLiveMeta();
         }
@@ -6119,7 +6160,7 @@
       clearGuestConnectionRetry();
       state.guest.presenceAttempts += 1;
       state.guest.reconnecting = true;
-      setGuestConnection('busy', 'Connecting to the media desk\u2026');
+      setGuestConnection('busy', 'Looking for the media desk\u2026');
 
       ensureGuestChannel()
         .then(() => {
@@ -6132,7 +6173,7 @@
             state.guest.presenceTimer = setTimeout(() => {
               state.guest.presenceTimer = null;
               connectGuestPresence();
-            }, 6000);
+            }, 2000);
           }
         })
         .finally(() => {
@@ -6438,14 +6479,11 @@
         state.guest.dc = dc;
         setupGuestDataChannel(dc);
 
-        const opened = waitForDataChannelOpen(dc, 25000);
-        // The channel open promise is awaited after the answer arrives; make
-        // sure an early close does not surface as an unhandled rejection.
-        opened.catch(() => {});
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
-        await waitForIceGathering(pc, 3500);
+        await waitForIceGathering(pc, 3000);
 
+        setGuestConnection('busy', 'Looking for the media desk\u2026');
         await db.collection('liveSessions').doc(LIVE_SESSION_ID)
           .collection('signals')
           .doc('offer-' + state.guest.id)
@@ -6456,7 +6494,13 @@
             at: firebase.firestore.FieldValue.serverTimestamp(),
           });
 
-        await waitForGuestAnswer(pc, 25000);
+        await waitForGuestAnswer(pc, 20000);
+        setGuestConnection('busy', 'Media desk found. Opening a direct connection\u2026');
+
+        // The channel waiter only starts once the answer is in: before that
+        // no ICE checks can run, so an early timer would always expire.
+        const opened = waitForGuestChannel(dc, pc, 15000);
+        opened.catch(() => {});
         await opened;
         state.guest.connected = true;
       })().catch(error => {
@@ -6470,37 +6514,43 @@
       return state.guest.connecting;
     }
 
-    function waitForDataChannelOpen(dc, timeout) {
+    const GUEST_NO_PATH_MESSAGE = 'The media desk answered, but this Wi-Fi is blocking a direct phone-to-laptop link. Turn off mobile data and any VPN, reconnect to the same Wi-Fi, then tap Try again.';
+
+    // Wait for the data channel, but stop as soon as ICE gives up. Without
+    // this the phone sits on "connecting" for the whole timeout even though
+    // the browser already knows there is no usable path.
+    function waitForGuestChannel(dc, pc, timeout) {
       if (dc.readyState === 'open') return Promise.resolve();
       return new Promise((resolve, reject) => {
         let done = false;
-        const timer = setTimeout(() => {
+        const finish = error => {
           if (done) return;
           done = true;
           cleanup();
-          reject(new Error('Could not reach the media desk. Turn off mobile data and any VPN, join the same Wi-Fi as the laptop, then try again.'));
-        }, timeout);
-
-        const onOpen = () => {
-          if (done) return;
-          done = true;
-          cleanup();
-          resolve();
+          if (error) reject(error);
+          else resolve();
         };
-        const onClose = () => {
-          if (done) return;
-          done = true;
-          cleanup();
-          reject(new Error('The connection to the media desk closed. Try again.'));
+        const timer = setTimeout(() => finish(new Error(GUEST_NO_PATH_MESSAGE)), timeout);
+        const onOpen = () => finish();
+        const onClose = () => finish(new Error('The media desk closed the connection. Ask them to keep the media page open, then tap Try again.'));
+        const onState = () => {
+          if (pc.connectionState === 'failed' || pc.iceConnectionState === 'failed') {
+            finish(new Error(GUEST_NO_PATH_MESSAGE));
+          }
         };
         function cleanup() {
           clearTimeout(timer);
           dc.removeEventListener('open', onOpen);
           dc.removeEventListener('close', onClose);
+          pc.removeEventListener('connectionstatechange', onState);
+          pc.removeEventListener('iceconnectionstatechange', onState);
         }
 
         dc.addEventListener('open', onOpen);
         dc.addEventListener('close', onClose);
+        pc.addEventListener('connectionstatechange', onState);
+        pc.addEventListener('iceconnectionstatechange', onState);
+        onState();
       });
     }
 
@@ -6518,7 +6568,7 @@
           if (done) return;
           done = true;
           if (unsub) unsub();
-          reject(new Error('The media desk did not answer. Ask them to keep the media page open.'));
+          reject(new Error('The media desk did not answer. Ask them to keep the media page open and signed in, then tap Try again.'));
         }, timeout);
 
         unsub = ref.onSnapshot(snap => {
@@ -6566,7 +6616,17 @@
         state.guest.connected = false;
         rejectAllGuestAcks(new Error('The connection to the media desk closed. Try again.'));
         if (wasConnected && state.guest.sessionOpen && !state.guest.reconnecting) {
-          setGuestConnection('bad', 'The connection to the media desk closed. Tap Try again.');
+          // Most closes on a phone are the browser freezing the tab or the
+          // screen locking. Rebuild the channel quietly instead of telling the
+          // guest to start over while the session is still live.
+          setGuestConnection('busy', 'Connection lost. Reconnecting\u2026');
+          clearGuestConnectionRetry();
+          state.guest.presenceTimer = setTimeout(() => {
+            state.guest.presenceTimer = null;
+            if (!state.guest.sessionOpen || state.guest.connected) return;
+            state.guest.presenceAttempts = 0;
+            connectGuestPresence({ force: true });
+          }, 1200);
         }
       };
       dc.onopen = () => {
