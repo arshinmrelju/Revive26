@@ -3534,6 +3534,16 @@
             </svg>
             <span class="hide-sm">Export </span>PDF
           </button>
+          <button type="button" class="btn btn-outline" onclick="openPDFExport('volunteer-details')" title="Preview and download a branded PDF with volunteer name, house name, parish, phone, and date of birth">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+              <line x1="9" y1="11" x2="15" y2="11" />
+            </svg>
+            Details PDF
+          </button>
           <div class="menu-wrap">
             <button type="button" class="btn btn-outline" id="v-more-btn" aria-haspopup="true" aria-expanded="false"
               onclick="toggleMenu('v-more-menu', this)">
@@ -7527,12 +7537,12 @@
       const JsPDF = window.jspdf?.jsPDF;
       if (!JsPDF) throw new Error('PDF library unavailable');
 
-      const isVol = source === 'volunteers';
-      const isDetails = source === 'registration-details';
+      const isVol = source === 'volunteers' || source === 'volunteer-details';
+      const isDetails = source === 'registration-details' || source === 'volunteer-details';
       const list = isVol ? lastFilteredVolunteers : lastFilteredParticipants;
-      const reportTitle = isVol
-        ? 'Volunteer Data Report'
-        : isDetails ? 'Jesus Youth Pulpally - Participant Details' : 'Participant Data Report';
+      const reportTitle = isDetails
+        ? `Jesus Youth Pulpally - ${isVol ? 'Volunteer' : 'Participant'} Details`
+        : isVol ? 'Volunteer Data Report' : 'Participant Data Report';
       const brand = await loadPDFBrandAssets();
 
       const doc = new JsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
@@ -7817,14 +7827,14 @@
       }
 
       const filename = isVol
-        ? 'revive26-volunteers-report.pdf'
+        ? isDetails ? 'jesus-youth-pulpally-volunteer-details.pdf' : 'revive26-volunteers-report.pdf'
         : isDetails ? 'jesus-youth-pulpally-participant-details.pdf' : 'revive26-participants-report.pdf';
       const blob = doc.output('blob');
       return { blob, filename, count: list.length, isVol };
     }
 
     function openPDFExport(source = 'registrations') {
-      const isVol = source === 'volunteers';
+      const isVol = source === 'volunteers' || source === 'volunteer-details';
       const list = isVol ? lastFilteredVolunteers : lastFilteredParticipants;
       if (!list.length) {
         showToast(`No ${isVol ? 'volunteers' : 'participants'} to export with the current view.`, 'error');
