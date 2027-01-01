@@ -3460,6 +3460,16 @@
             </svg>
             <span class="hide-sm">Export </span>PDF
           </button>
+          <button type="button" class="btn btn-outline" onclick="openPDFExport('registration-details')" title="Preview and download a branded PDF with name, house name, parish, phone, and date of birth">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+              <line x1="9" y1="11" x2="15" y2="11" />
+            </svg>
+            Details PDF
+          </button>
           <div class="menu-wrap">
             <button type="button" class="btn btn-outline" id="p-more-btn" aria-haspopup="true" aria-expanded="false"
               onclick="toggleMenu('p-more-menu', this)">
@@ -7518,8 +7528,11 @@
       if (!JsPDF) throw new Error('PDF library unavailable');
 
       const isVol = source === 'volunteers';
+      const isDetails = source === 'registration-details';
       const list = isVol ? lastFilteredVolunteers : lastFilteredParticipants;
-      const reportTitle = isVol ? 'Volunteer Data Report' : 'Participant Data Report';
+      const reportTitle = isVol
+        ? 'Volunteer Data Report'
+        : isDetails ? 'Jesus Youth Pulpally - Participant Details' : 'Participant Data Report';
       const brand = await loadPDFBrandAssets();
 
       const doc = new JsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
@@ -7547,17 +7560,19 @@
         doc.addImage(brand.jesusYouth, 'PNG', logoX, logoY, logoSize, logoSize);
       }
       logoX += logoSize + 8;
-      if (brand.kcym) {
+      if (!isDetails && brand.kcym) {
         doc.addImage(brand.kcym, 'PNG', logoX, logoY, logoSize, logoSize);
       }
-      logoX += logoSize + 12;
+      if (!isDetails) logoX += logoSize + 12;
 
       doc.setTextColor(255, 210, 127);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7);
-      doc.text('JESUS YOUTH PULPALLY  \u00B7  KCYM MULLANKOLLY MEKHALA', logoX, logoY + 10);
+      doc.text(isDetails
+        ? 'JESUS YOUTH PULPALLY'
+        : 'JESUS YOUTH PULPALLY  \u00B7  KCYM MULLANKOLLY MEKHALA', logoX, logoY + 10);
 
-      if (brand.revive) {
+      if (!isDetails && brand.revive) {
         const logoProps = doc.getImageProperties(brand.revive);
         const reviveH = 30;
         const reviveW = reviveH * (logoProps.width / logoProps.height);
@@ -7581,51 +7596,61 @@
       doc.text(`Generated ${pdfDateStamp()}  \u00B7  Based on current view`, margin, 136);
       doc.text(`${list.length} record${list.length === 1 ? '' : 's'}`, pageW - margin, 136, { align: 'right' });
 
-      // ── Summary cards ──
-      const checked = list.filter(item => item.checkedIn).length;
-      const parishes = new Set(list.map(item => item.parish).filter(Boolean)).size;
-      let stats;
-      if (isVol) {
-        const withContribution = list.filter(item => Number(item.paymentAmount || 0) > 0).length;
-        stats = [
-          { label: 'Total Volunteers', value: String(list.length), color: [21, 83, 93] },
-          { label: 'Checked In', value: String(checked), color: [21, 128, 61] },
-          { label: 'Contributions', value: String(withContribution), color: [217, 139, 20] },
-          { label: 'Parishes', value: String(parishes), color: [42, 127, 143] }
-        ];
-      } else {
-        const feeCollected = list.reduce((sum, item) => sum + (item.paid ? participantAmount(item) : 0), 0);
-        stats = [
-          { label: 'Total Registered', value: String(list.length), color: [21, 83, 93] },
-          { label: 'Checked In', value: String(checked), color: [21, 128, 61] },
-          { label: 'Fee Collected', value: pdfMoney(feeCollected), color: [217, 139, 20] },
-          { label: 'Parishes', value: String(parishes), color: [42, 127, 143] }
-        ];
-      }
+      if (!isDetails) {
+        const checked = list.filter(item => item.checkedIn).length;
+        const parishes = new Set(list.map(item => item.parish).filter(Boolean)).size;
+        let stats;
+        if (isVol) {
+          const withContribution = list.filter(item => Number(item.paymentAmount || 0) > 0).length;
+          stats = [
+            { label: 'Total Volunteers', value: String(list.length), color: [21, 83, 93] },
+            { label: 'Checked In', value: String(checked), color: [21, 128, 61] },
+            { label: 'Contributions', value: String(withContribution), color: [217, 139, 20] },
+            { label: 'Parishes', value: String(parishes), color: [42, 127, 143] }
+          ];
+        } else {
+          const feeCollected = list.reduce((sum, item) => sum + (item.paid ? participantAmount(item) : 0), 0);
+          stats = [
+            { label: 'Total Registered', value: String(list.length), color: [21, 83, 93] },
+            { label: 'Checked In', value: String(checked), color: [21, 128, 61] },
+            { label: 'Fee Collected', value: pdfMoney(feeCollected), color: [217, 139, 20] },
+            { label: 'Parishes', value: String(parishes), color: [42, 127, 143] }
+          ];
+        }
 
-      const gap = 10;
-      const cardW = (contentW - gap * 3) / 4;
-      const cardY = 148;
-      const cardH = 52;
-      stats.forEach((stat, i) => {
-        const x = margin + i * (cardW + gap);
-        doc.setFillColor(252, 254, 253);
-        doc.setDrawColor(198, 214, 212);
-        doc.setLineWidth(0.6);
-        doc.roundedRect(x, cardY, cardW, cardH, 7, 7, 'FD');
-        doc.setFillColor(stat.color[0], stat.color[1], stat.color[2]);
-        doc.rect(x, cardY, cardW, 3, 'F');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(7);
-        doc.setTextColor(92, 116, 118);
-        doc.text(stat.label.toUpperCase(), x + 12, cardY + 20);
-        doc.setFontSize(15);
-        doc.setTextColor(16, 33, 36);
-        doc.text(stat.value, x + 12, cardY + 41);
-      });
+        const gap = 10;
+        const cardW = (contentW - gap * 3) / 4;
+        const cardY = 148;
+        const cardH = 52;
+        stats.forEach((stat, i) => {
+          const x = margin + i * (cardW + gap);
+          doc.setFillColor(252, 254, 253);
+          doc.setDrawColor(198, 214, 212);
+          doc.setLineWidth(0.6);
+          doc.roundedRect(x, cardY, cardW, cardH, 7, 7, 'FD');
+          doc.setFillColor(stat.color[0], stat.color[1], stat.color[2]);
+          doc.rect(x, cardY, cardW, 3, 'F');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7);
+          doc.setTextColor(92, 116, 118);
+          doc.text(stat.label.toUpperCase(), x + 12, cardY + 20);
+          doc.setFontSize(15);
+          doc.setTextColor(16, 33, 36);
+          doc.text(stat.value, x + 12, cardY + 41);
+        });
+      }
 
       // ── Table ──
       const body = list.map((item, index) => {
+        if (isDetails) {
+          return [
+            item.fullname || '-',
+            item.house || '-',
+            item.parish || '-',
+            formatPhoneDisplay(item.phone) || '-',
+            item.dob || '-'
+          ];
+        }
         const phone = formatPhoneDisplay(item.phone);
         if (isVol) {
           const amount = Number(item.paymentAmount || 0);
@@ -7660,38 +7685,57 @@
         ];
       });
 
-      const head = isVol
-        ? [['#', 'Volunteer', 'Parish', 'Phone', 'Ministry', 'Contribution', 'Check-In']]
-        : [['#', 'Participant', 'Parish', 'Phone', 'Course / Job', 'Fee', 'Check-In']];
+      const head = isDetails
+        ? [['Name', 'House Name', 'Parish', 'Phone', 'Date of Birth']]
+        : isVol
+          ? [['#', 'Volunteer', 'Parish', 'Phone', 'Ministry', 'Contribution', 'Check-In']]
+          : [['#', 'Participant', 'Parish', 'Phone', 'Course / Job', 'Fee', 'Check-In']];
 
-      const columnStyles = isVol
+      const columnStyles = isDetails
         ? {
-          0: { cellWidth: 26, halign: 'right' },
-          1: { cellWidth: 146 },
-          2: { cellWidth: 188 },
-          3: { cellWidth: 96 },
-          4: { cellWidth: 120 },
-          5: { cellWidth: 107 },
-          6: { cellWidth: 78 }
+          0: { cellWidth: 160 },
+          1: { cellWidth: 155 },
+          2: { cellWidth: 215 },
+          3: { cellWidth: 125 },
+          4: { cellWidth: 100 }
         }
-        : {
-          0: { cellWidth: 26, halign: 'right' },
-          1: { cellWidth: 150 },
-          2: { cellWidth: 184 },
-          3: { cellWidth: 96 },
-          4: { cellWidth: 128 },
-          5: { cellWidth: 97 },
-          6: { cellWidth: 80 }
-        };
+        : isVol
+          ? {
+            0: { cellWidth: 26, halign: 'right' },
+            1: { cellWidth: 146 },
+            2: { cellWidth: 188 },
+            3: { cellWidth: 96 },
+            4: { cellWidth: 120 },
+            5: { cellWidth: 107 },
+            6: { cellWidth: 78 }
+          }
+          : {
+            0: { cellWidth: 26, halign: 'right' },
+            1: { cellWidth: 150 },
+            2: { cellWidth: 184 },
+            3: { cellWidth: 96 },
+            4: { cellWidth: 128 },
+            5: { cellWidth: 97 },
+            6: { cellWidth: 80 }
+          };
 
       doc.autoTable({
         head,
         body,
-        startY: 214,
-        margin: { left: margin, right: margin, top: 124, bottom: 58 },
+        startY: isDetails ? 148 : 214,
+        margin: { left: margin, right: margin, top: isDetails ? 40 : 124, bottom: 58 },
         theme: 'grid',
         willDrawPage: () => {
-          if (doc.internal.getCurrentPageInfo().pageNumber > 1) paintBackdrop();
+          if (doc.internal.getCurrentPageInfo().pageNumber > 1) {
+            if (isDetails) {
+              doc.setFillColor(248, 250, 249);
+              doc.rect(0, 0, pageW, pageH, 'F');
+              doc.setFillColor(217, 139, 20);
+              doc.rect(0, 0, pageW, 4, 'F');
+            } else {
+              paintBackdrop();
+            }
+          }
         },
         styles: {
           font: 'helvetica',
@@ -7740,12 +7784,14 @@
       const pageCount = doc.internal.getNumberOfPages();
       for (let page = 1; page <= pageCount; page++) {
         doc.setPage(page);
-        if (page > 1) {
+        if (page > 1 && !isDetails) {
           let headX = margin;
           if (brand.jesusYouth) doc.addImage(brand.jesusYouth, 'PNG', headX, 38, 20, 20);
           headX += 27;
-          if (brand.kcym) doc.addImage(brand.kcym, 'PNG', headX, 38, 20, 20);
-          headX += 32;
+          if (brand.kcym) {
+            doc.addImage(brand.kcym, 'PNG', headX, 38, 20, 20);
+            headX += 27;
+          }
 
           doc.setTextColor(255, 255, 255);
           doc.setFont('helvetica', 'bold');
@@ -7764,11 +7810,15 @@
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(92, 116, 118);
-        doc.text('Revive 26  \u00B7  Jesus Youth Pulpally  \u00B7  KCYM Mullankolly Mekhala  \u00B7  12 Dec 2026', margin, pageH - 31);
+        doc.text(isDetails
+          ? 'Jesus Youth Pulpally'
+          : 'Revive 26  \u00B7  Jesus Youth Pulpally  \u00B7  KCYM Mullankolly Mekhala  \u00B7  12 Dec 2026', margin, pageH - 31);
         doc.text(`Page ${page} of ${pageCount}`, pageW - margin, pageH - 31, { align: 'right' });
       }
 
-      const filename = isVol ? 'revive26-volunteers-report.pdf' : 'revive26-participants-report.pdf';
+      const filename = isVol
+        ? 'revive26-volunteers-report.pdf'
+        : isDetails ? 'jesus-youth-pulpally-participant-details.pdf' : 'revive26-participants-report.pdf';
       const blob = doc.output('blob');
       return { blob, filename, count: list.length, isVol };
     }
